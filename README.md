@@ -24,6 +24,7 @@ fe.html                 基本情報コースの入口（中身は数行。engin
 habsburg.html           ハプスブルク年代記コースの入口
 trig.html               三角比・平面図形コースの入口
 vocab.html              単語アプリ（スペイン語）の入口。中身は vocab/（設計は docs/vocab/設計.md）
+plaza.html              WORD PLAZA（甥・姪に渡す英単語アプリ）。エンジンは vocab/ と同じ。サンプル20語だけ内蔵・保存領域は plaza.〜 で別・お知らせ／コース一覧へのリンクなし（docs/vocab/履歴.md の v17）
 mole.html               モル教室（化学基礎・物質量）。エンジンを使わない独立アプリ。中身は mole/（先生とのトーク形式）
 relativo.html           ¡QUE FUSIÓN!（スペイン語の関係詞・西検4級）。独立アプリ。中身は relativo/（文の合体・使い分けマスター・道場・西検チャレンジ・ボス戦・ガチャ）
 manda.html              ¡MANDA!（スペイン語の命令表現・西検4級）。独立アプリ。中身は manda/（島を育てる神さまの命令・自動で進む神託・ボス戦・ラッシュ・奇跡の祈り）

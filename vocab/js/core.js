@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   var D = window.VOCAB_DECK;
-  var KEY = 'vocab.' + D.id + '.v1';
+  var KEY = window.VocabDecks ? VocabDecks.progressKey(D.id) : 'vocab.' + D.id + '.v1';   /* WORD PLAZA は plaza.<id>.v1 */
   var HOUR = 3600e3, DAY = 24 * HOUR;
 
   var RANKS = [

@@ -116,5 +116,14 @@ window.LE_COURSES = [
     title: 'WORD AVENUE', brand: 'ターゲット', icon: '🎯',
     desc: '単語帳ターゲットの S1〜S5（440語）。例文には同じセクションのほかの単語も出てくるので、例文を読むたびにもう一度会える。',
     color: '#8fb8de', color2: '#e0a83b', words: 440
+  },
+  /* WORD PLAZA（plaza.html）：甥や姪に渡す英単語アプリ。エンジンは単語アプリと同じだが、ほかのアプリとはつながない
+   *  （コース一覧へのリンク・お知らせ・クラウド保存なし）。保存領域は plaza.〜 で別。ここ（目次）にだけ載せる。
+   *  進み具合はサンプルのデッキの分（自分で読み込んだデッキは plaza.decks.v1 にあり、この一覧には並べない） */
+  {
+    id: 'plaza', kind: 'vocab', entry: 'plaza.html', storageKey: 'plaza.plaza-sample.v1',
+    title: 'WORD PLAZA', brand: '甥・姪に渡す版', icon: '🏛',
+    desc: '英単語アプリの、ほかの人に渡す版。入っているのはサンプル20語だけで、単語は AI に作ってもらったデッキを読み込んで使う（❓ つかい方・デッキの作り方つき）。自宅用とは記録が別。',
+    color: '#9fc7a6', color2: '#e0a83b', words: 20
   }
 ];

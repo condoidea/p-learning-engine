@@ -1824,6 +1824,9 @@
    *  進み具合は単語の id で記録しているので、どちらでも引き継がれる。
    * ========================================================= */
   var APP = D.app || D.lang || 'es';
+  /* 入口（vocab.html／WORD PLAZA の plaza.html）。デッキの切りかえは同じ入口の中で */
+  var AINFO = (window.VocabDecks && VocabDecks.app) || { id: 'vocab', entry: 'vocab.html' };
+  var ENTRY = AINFO.entry, PLAZA = AINFO.id === 'plaza';
   function deckName() { return D.title; }
   function openDecks(msg) {
     var box = $('#sheetBody'), list = (window.VocabDecks ? VocabDecks.list() : []).filter(function (d) { return (d.lang || 'es') === APP; });
@@ -1834,15 +1837,19 @@
     };
     var vq = myDeck() ? verbIssues(D) : null;
     box.innerHTML = '<p class="u-title">📚 デッキ</p>' +
+      (window.PlazaHelp ? '<button class="ghost hp-open" id="dkHelp">❓ つかい方・デッキの作り方</button>' : '') +
       (vq ? '<button class="' + (vq.length ? 'next' : 'ghost') + '" id="dkVerb">🔍 動詞の活用チェック' + (vq.length ? '（確かめる動詞 ' + vq.length + '語）' : '（確かめる動詞はありません）') + '</button>' : '') +
-      builtin.map(function (b) { return item(b.id, b.brand + '　' + b.title, 'アプリに入っている単語（' + b.sub + '・' + b.words + '語）', 'vocab.html?deck=' + b.id); }).join('') +
-      list.map(function (d) { return item(d.id, d.brand + '　' + d.title, /^charla/.test(d.id) ? '💬 会話アプリ CHARLA で調べた語・' + d.words + '語（ダイアログごとの区間）' : (d.book ? '📗 ' + d.book + '・' : '') + d.words + '語（この端末に読み込んだデッキ）', 'vocab.html?deck=' + encodeURIComponent(d.id)); }).join('') +
-      '<div class="deck-imp"><p class="u-cap"><b>＋ 参考書のデッキを読み込む</b></p>' +
-      '<p class="note">参考書に合わせて作った単語のファイル（.json）を、この端末に読み込みます。端末の中だけに保存され、公開されません。数百語でも大丈夫です。<br>同じデッキに、課ごとのファイルを足していくこともできます。</p>' +
+      builtin.map(function (b) { return item(b.id, b.brand + '　' + b.title, 'アプリに入っている単語（' + b.sub + '・' + b.words + '語）', ENTRY + '?deck=' + b.id); }).join('') +
+      list.map(function (d) { return item(d.id, d.brand + '　' + d.title, /^charla/.test(d.id) ? '💬 会話アプリ CHARLA で調べた語・' + d.words + '語（ダイアログごとの区間）' : (d.book ? '📗 ' + d.book + '・' : '') + d.words + '語（この端末に読み込んだデッキ）', ENTRY + '?deck=' + encodeURIComponent(d.id)); }).join('') +
+      (PLAZA ? '<div class="deck-imp"><p class="u-cap"><b>＋ 自分で作ったデッキを読み込む</b></p>' +
+        '<p class="note">AI に作ってもらったデッキ（.json のファイル、または文字）を、この端末に読み込みます。端末の中だけに保存されます。<br>作り方は、上の「❓ つかい方・デッキの作り方」に。</p>'
+      : '<div class="deck-imp"><p class="u-cap"><b>＋ 参考書のデッキを読み込む</b></p>' +
+        '<p class="note">参考書に合わせて作った単語のファイル（.json）を、この端末に読み込みます。端末の中だけに保存され、公開されません。数百語でも大丈夫です。<br>同じデッキに、課ごとのファイルを足していくこともできます。</p>') +
       '<button class="next" id="dkFile">📂 ファイルをえらぶ</button>' +
       '<details><summary>テキストを貼りつける（少しのとき）</summary><textarea id="dkText" rows="5" placeholder="{ &quot;id&quot;: &quot;...&quot;, &quot;words&quot;: [ ... ] }"></textarea><button class="ghost" id="dkPaste">読み込む</button></details>' +
       '<div class="dk-msg" id="dkMsg">' + (msg || '') + '</div></div>';
     $('#dkFile', box).addEventListener('click', function () { $('#deckFile').click(); });
+    if ($('#dkHelp', box)) $('#dkHelp', box).addEventListener('click', function () { PlazaHelp.open(box, function () { openDecks(); }); });
     if ($('#dkVerb', box)) $('#dkVerb', box).addEventListener('click', openVerbCheck);
     $('#dkPaste', box).addEventListener('click', function () { importDeck($('#dkText', box).value); });
     $('#sheet').hidden = false;
@@ -1871,8 +1878,12 @@
   }
   function importDeck(text) {
     var N;
-    try { N = JSON.parse(text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text); } catch (e) { return dkMsg('✖ JSON として読めません：' + esc(e.message)); }
+    /* WORD PLAZA：AI の返事を丸ごと貼っても読めるように、前後の文やコードの囲み（```）は外す */
+    if (PLAZA) { var a = text.indexOf('{'), z = text.lastIndexOf('}'); if (a >= 0 && z > a) text = text.slice(a, z + 1); }
+    try { N = JSON.parse(text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text); } catch (e) { return dkMsg('✖ JSON として読めません：' + esc(e.message) + (PLAZA ? '<br>AI の返事の { から } までを、まるごとコピーしてね' : '')); }
     if (!N || !N.id) return dkMsg('✖ デッキの id がありません');
+    /* WORD PLAZA は英語のアプリ：書きもれた設定を英語のものにする */
+    if (PLAZA) { N.lang = N.lang || 'en'; N.app = 'en'; N.skin = N.skin || 'avenue'; N.sound = N.sound || 'us'; N.brand = N.brand || 'WORD PLAZA'; }
     var old = window.VocabDecks && VocabDecks.get(N.id);
     if (!old) return finishImport(N, '読み込みました');
     var addN = (N.words || []).filter(function (w) { return !old.words.some(function (o) { return o.id === w.id; }); }).length;
@@ -1899,7 +1910,7 @@
     }
     try { VocabDecks.save(N); } catch (e) { return dkMsg('✖ 保存できませんでした（端末の保存領域がいっぱい、またはプライベートブラウズ）'); }
     dkMsg('✔ 「' + esc(N.title) + '」を' + esc(done) + '（' + N.words.length + '語）。開きます…');
-    setTimeout(function () { location.href = 'vocab.html?deck=' + encodeURIComponent(N.id); }, 900);
+    setTimeout(function () { location.href = ENTRY + '?deck=' + encodeURIComponent(N.id); }, 900);
   }
 
 
@@ -3215,7 +3226,7 @@
    * ========================================================= */
   function bind() {
     if (window.VOCAB_DECK_MISSING) {
-      document.getElementById('app').innerHTML = '<div class="interlude"><p class="big-t">📗 デッキが見つからない</p><p>「' + esc(window.VOCAB_DECK_MISSING) + '」は、この端末にまだ読み込まれていません。<br>アプリの「📚 デッキ」から読み込んでください。</p><a class="next" href="index.html">コース一覧へ</a></div>';
+      document.getElementById('app').innerHTML = '<div class="interlude"><p class="big-t">📗 デッキが見つからない</p><p>「' + esc(window.VOCAB_DECK_MISSING) + '」は、この端末にまだ読み込まれていません。<br>アプリの「📚 デッキ」から読み込んでください。</p>' + (PLAZA ? '<a class="next" href="plaza.html">サンプルのデッキへ</a>' : '<a class="next" href="index.html">コース一覧へ</a>') + '</div>';
       return;
     }
     document.title = D.brand + '｜' + D.title;

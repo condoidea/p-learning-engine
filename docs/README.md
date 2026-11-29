@@ -13,6 +13,7 @@
 | ¡MANDA!・¡OJALÁ!・¡PROTESTO!・¿QUIÉN FUE?・¿QUÉ SERÁ?・¡QUE FUSIÓN! を直す | 原則.md ＋ 語学アプリの型.md ＋ apps/manda.md・ojala.md・protesto.md・quien.md・futuro.md・relativo.md |
 | モル教室・ユーキ・クエストを直す | 原則.md ＋ apps/mole.md・yuki.md |
 | 単語アプリ（vocab.html）を直す | vocab/設計.md（履歴は必要な v だけ） |
+| WORD PLAZA（plaza.html・甥や姪に渡す版）を直す | vocab/履歴.md の v17。AI への指示文は vocab/js/plaza-help.js（デッキの形を変えたら合わせる） |
 | 単語デッキを作る | vocab/単語データの作り方.md |
 | 次のスペイン語アプリで使う語を選ぶ | vocab/スペイン語単語メモ.md |
 | お知らせ（news）を足す | お知らせ.md |

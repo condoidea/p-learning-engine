@@ -11,7 +11,7 @@
   var POS = ['n', 'v', 'adj', 'adv', 'phr'];
   var CLUE = ['def', 'cog', 'trap', 'parts', 'ctx'];
   var TENSES = ['pres', 'pret', 'impf', 'perf', 'fut', 'cond', 'subj', 'imp'];
-  var BUILTIN = ['spanish', 'juku-1009', 'target'];
+  var BUILTIN = ['spanish', 'juku-1009', 'target', 'plaza-sample'];
 
   function check(D, Conj, opt) {
     opt = opt || {};
