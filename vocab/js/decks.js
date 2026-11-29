@@ -33,7 +33,8 @@
   /* アプリに入っているデッキ（app＝アプリの言語。📚 デッキの一覧は同じ app のものだけ並べる） */
   Decks.builtin = [
     { id: 'spanish', app: 'es', brand: '¡VAMOS!', title: 'スペイン語 単語', sub: '西検 5級 → 4級', words: 78, src: 'vocab/decks/spanish/deck.js' },
-    { id: 'juku-1009', app: 'en', brand: 'WORD AVENUE', title: '塾プリント10月9日', sub: 'Lesson 7', words: 47, src: 'vocab/decks/english/juku-1009.js' }
+    { id: 'juku-1009', app: 'en', brand: 'WORD AVENUE', title: '塾プリント10月9日', sub: 'Lesson 7', words: 47, src: 'vocab/decks/english/juku-1009.js' },
+    { id: 'target', app: 'en', brand: 'WORD AVENUE', title: 'ターゲット', sub: 'S1〜S5', words: 440, src: 'vocab/decks/english/target.js' }
   ];
   window.VocabDecks = Decks;
 

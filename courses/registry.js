@@ -110,5 +110,11 @@ window.LE_COURSES = [
     title: 'WORD AVENUE', brand: 'ENGLISH', icon: '🗽',
     desc: '塾プリント Lesson 7 の英単語・熟語。英英の説明から意味を予想し、捕まえて図鑑で育てる。',
     color: '#8fb8de', color2: '#e0a83b', words: 47
+  },
+  {
+    id: 'target', kind: 'vocab', entry: 'vocab.html?deck=target', storageKey: 'vocab.target.v1',
+    title: 'WORD AVENUE', brand: 'ターゲット', icon: '🎯',
+    desc: '単語帳ターゲットの S1〜S5（440語）。例文には同じセクションのほかの単語も出てくるので、例文を読むたびにもう一度会える。',
+    color: '#8fb8de', color2: '#e0a83b', words: 440
   }
 ];
