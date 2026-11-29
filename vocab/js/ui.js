@@ -2090,7 +2090,7 @@
     document.body.appendChild(el);
     if (window.Snd) { if (o.kind === 'back') Snd.back(); else if (o.kind === 'grad') Snd.levelUp(3); else Snd.capture(); }
     setTimeout(function () { Speech.say(o.say || V.head(w)); }, 500);
-    var bud = $('.bond-bud', el), canGo = false;
+    var bud = $('.bond-bud', el), canGo = false, tl = null;
     function wake() {
       bud.innerHTML = cs(w, { mood: 'happy', holo: o.kind === 'grad' }); bud.classList.add('joined'); FX.burst(bud, o.kind === 'meet' ? 'petal' : 'tile', 36);
       var h = document.createElement('span'); h.className = 'bond-heart'; h.textContent = o.kind === 'grad' ? '🎓' : o.kind === 'back' ? '💙' : '💛';
@@ -2098,7 +2098,7 @@
       if (G) G.fromTo(h, { y: 10, scale: 0.3, opacity: 0 }, { y: -30, scale: 1.2, opacity: 1, duration: 0.6, ease: 'back.out(3)' });
     }
     if (G) {
-      G.timeline()
+      tl = G.timeline()
         .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3 })
         .fromTo($('.bond-glow', el), { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'power2.out' }, 0)
         .fromTo(bud, { x: 150, scale: 0.45, filter: o.kind === 'back' ? 'grayscale(1)' : 'none' }, { x: 0, scale: 1, filter: 'grayscale(0)', duration: 1.1, ease: 'power2.out' }, 0.2)
@@ -2108,6 +2108,9 @@
         .fromTo($('.bond-word', el), { opacity: 0, letterSpacing: '0.4em' }, { opacity: 1, letterSpacing: '0em', duration: 0.9, ease: 'power3.out' }, 1.2)
         .fromTo($('.bond-ja', el), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5 }, 1.7)
         .fromTo($('.bond-line', el), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 2.1)
+        /* 「もう、知らない単語じゃない。」が出はじめたら、タップで先へ進める（2026-11-29 依頼者。
+         *  それより前の、キャラが来て色が戻る・音が鳴る所はごほうびなので飛ばさない＝v14 の失敗） */
+        .add(function () { canGo = true; }, 2.1)
         .fromTo($('.bond-mem', el) || {}, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5 }, 2.4)
         .fromTo($('.bond-go', el), { opacity: 0 }, { opacity: 1, duration: 0.4, onComplete: function () { canGo = true; } }, 2.9);
     } else { wake(); canGo = true; }
@@ -2115,6 +2118,8 @@
     el.addEventListener('click', function () {
       if (!canGo) return;
       canGo = false;
+      if (tl) tl.kill();   /* 途中で飛ばしたとき：残りの文字の出方を止めて、そのまま消える */
+      if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }   /* 読み上げを次の画面に残さない */
       var end = function () { el.remove(); done && done(); };
       if (G) G.to(el, { opacity: 0, duration: 0.3, onComplete: end }); else end();
     });
@@ -3275,6 +3280,8 @@
     /* おしかえせ！を始める（?debug のときは、集めた語が足りなくても遊べる）。VUI.cur ＝ { id, push, ally：正しい味方の番号, dir }。
      *  VUI.pushP(p)：もやもやの位置を変える（?debug のときだけ。0＝クリアの線、1＝守る線） */
     push: function (stage) { startPush(stage || 0); return !!PSH; },
+    /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
+    bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
     pushP: function (p) { if (!isDebug() || !PSH) return false; PSH.p = p; pshPlace(); return PSH.p; },
     /* ふれあいイベントを、条件を無視して始める（?debug のときだけ）。kind：'anniv' | 'intro' | 'ask' */
     event: function (kind, id) {
