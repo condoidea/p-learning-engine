@@ -407,27 +407,47 @@
     if (o.state === 'tight' || o.state === 'late') o.need = roadPace(R.goal, uN, R.rest, total - td);
     return o;
   }
-  /* ホームの1枚。目線は「出会いが終わる日」の1つだけ */
+  /* ホームの1枚（2026-11-29 作り直し：依頼者「ダサい・日付が大きすぎる・右が空いている」）
+   *  左＝出会いが終わる日（小さめ）と添え書き、右＝今日の出会いの円グラフ（100% で止める。こえた分は数字だけ）。
+   *  今日の分をクリアしたら円が金色に。その日はじめてホームで見たときだけ、円から花びらがはじける（音は出さない＝ホームは静か） */
+  function roadRing(today, pace) {
+    var p = pace ? Math.min(1, today / pace) : 0, r = 27, c = 2 * Math.PI * r;
+    return '<svg class="rd-ring" viewBox="0 0 68 68" aria-hidden="true"><circle class="rg-bg" cx="34" cy="34" r="' + r + '"/>' +
+      '<circle class="rg-fg" cx="34" cy="34" r="' + r + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - p)).toFixed(1) + '" transform="rotate(-90 34 34)"/></svg>';
+  }
   function renderRoad() {
     var el = $('#hRoad'), o = roadInfo();
     if (!o) { el.className = 'road-btn anim'; el.innerHTML = '🗺 ロードマップ：<b>いつまでに何語？</b><small>決める ›</small>'; return; }
-    var big, sub = [];
+    var big, sub = [], gauge = '', clear = false;
     if (o.state === 'done') { big = '✔ ひと通り出会った'; sub.push(o.restDays ? 'ゴールまで あと ' + o.restDays + '日。あとは復習' : 'あとは復習'); }
     else if (o.state === 'over') { big = 'ゴールの日を過ぎた'; sub.push('残り ' + o.left + '語。タップして決め直そう'); }
     else {
       big = dTxt(o.fin);
-      sub.push(o.tLeft ? '今日の出会い ' + o.today + ' / ' + o.pace : '✔ 今日の分 ' + o.today + ' / ' + o.pace + '・あと ' + o.step + '語で1日早まる');
+      clear = !o.tLeft;
       if (o.state === 'ok') sub.push('復習だけの日 ' + o.restDays + '日');
       else if (o.state === 'tight') sub.push('⚠ 復習だけの日が ' + o.restDays + '日 に（予定 ' + o.rest + '日）');
       else sub.push('⚠ このままだとゴールの日に間に合わない');
+      if (clear) sub.push('あと ' + o.step + '語で1日早まる');
+      gauge = '<span class="rd-today' + (clear ? ' clear' : '') + '"><span class="rd-gauge">' + roadRing(o.today, o.pace) +
+        '<span class="rd-num"><b>' + o.today + '</b><small>/' + o.pace + '</small></span></span>' +
+        '<span class="rd-cap">' + (clear ? '🎉 今日の分クリア' : '今日の出会い') + '</span></span>';
     }
     var noWords = o.left && !V.meetList().length;
-    el.className = 'road-card anim st-' + o.state;
+    el.className = 'road-card anim st-' + o.state + (clear ? ' is-clear' : '');
     el.innerHTML = '<span class="rd-h">🗺 ロードマップ<small>ゴール ' + dTxt(o.until) + '・' + o.goal + '語</small></span>' +
+      '<span class="rd-body"><span class="rd-main">' +
       (o.state === 'done' || o.state === 'over' ? '' : '<span class="rd-lbl">出会いが終わる日</span>') +
       '<b class="rd-fin">' + big + '</b>' +
-      '<span class="rd-sub">' + sub.map(esc).join('<br>') + '</span>' +
+      '<span class="rd-sub">' + sub.map(esc).join('<br>') + '</span></span>' + gauge + '</span>' +
       (noWords ? '<span class="rd-sub">📚 出会う単語がもうない。次の単語を読み込もう（残り ' + o.left + '語）</span>' : '');
+    /* クリアした日の最初の1回だけ、はなやかに（毎回だと目線をうばう） */
+    var day = dIso(new Date());
+    if (clear && S.road.cheer !== day) {
+      S.road.cheer = day; V.save();
+      var g = $('.rd-gauge', el);
+      g.classList.add('pop');
+      setTimeout(function () { if (document.body.contains(g)) FX.burst(g, 'petal', 34); }, 350);
+    }
   }
   /* 決める・決め直すシート */
   function openRoad() {
