@@ -12,7 +12,7 @@ window.VOCAB_DECK = {
   app: 'en',
   title: 'サンプル',
   brand: 'WORD PLAZA',
-  sub: '英検3級くらい・20語',
+  sub: '',
   lang: 'en',
   skin: 'avenue',
   sound: 'us',

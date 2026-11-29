@@ -47,7 +47,7 @@
   ];
   /* WORD PLAZA に入っているのは、お試しのサンプルだけ（自宅用のデッキは見せない） */
   if (APPINFO.id === 'plaza') Decks.builtin = [
-    { id: 'plaza-sample', app: 'en', brand: 'WORD PLAZA', title: 'サンプル', sub: '英検3級くらい', words: 20, src: 'vocab/decks/plaza/sample.js' }
+    { id: 'plaza-sample', app: 'en', brand: 'WORD PLAZA', title: 'サンプル', sub: 'お試し用', words: 20, src: 'vocab/decks/plaza/sample.js' }
   ];
   window.VocabDecks = Decks;
 
