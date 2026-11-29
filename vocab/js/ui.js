@@ -424,9 +424,9 @@
     else {
       big = dTxt(o.fin);
       clear = !o.tLeft;
-      if (o.state === 'ok') sub.push('復習だけの日 ' + o.restDays + '日');
-      else if (o.state === 'tight') sub.push('⚠ 復習だけの日が ' + o.restDays + '日 に（予定 ' + o.rest + '日）');
-      else sub.push('⚠ このままだとゴールの日に間に合わない');
+      /* 遅れたとき：「間に合わない」とは書かない（気持ちの負担になる＝依頼者 2026-11-29）。
+       *  直せることだけを、落ち着いた色で1行。組み直すかは、タップした先で本人がえらぶ */
+      if (o.state !== 'late') sub.push('復習だけの日 ' + o.restDays + '日');
       if (clear) sub.push('あと ' + o.step + '語で1日早まる');
       gauge = '<span class="rd-today' + (clear ? ' clear' : '') + '"><span class="rd-gauge">' + roadRing(o.today, o.pace) +
         '<span class="rd-num"><b>' + o.today + '</b><small>/' + o.pace + '</small></span></span>' +
@@ -438,7 +438,8 @@
       '<span class="rd-body"><span class="rd-main">' +
       (o.state === 'done' || o.state === 'over' ? '' : '<span class="rd-lbl">出会いが終わる日</span>') +
       '<b class="rd-fin">' + big + '</b>' +
-      '<span class="rd-sub">' + sub.map(esc).join('<br>') + '</span></span>' + gauge + '</span>' +
+      '<span class="rd-sub">' + sub.map(esc).join('<br>') + '</span>' +
+      (o.need ? '<span class="rd-hint">ゴールに合わせて組み直せるよ ›</span>' : '') + '</span>' + gauge + '</span>' +
       (noWords ? '<span class="rd-sub">📚 出会う単語がもうない。次の単語を読み込もう（残り ' + o.left + '語）</span>' : '');
     /* クリアした日の最初の1回だけ、はなやかに（毎回だと目線をうばう） */
     var day = dIso(new Date());
@@ -455,8 +456,8 @@
     var tN = dnum(new Date()), before = o ? o.total - o.today : 0;
     var def = R ? R.until : dIso(dFromNum(tN + 14));
     box.innerHTML = '<p class="u-title">🗺 ロードマップ</p>' +
-      (o && o.need ? '<div class="rd-fix"><p>' + (o.state === 'late' ? 'このままだと、ゴールの日に間に合わない計算です。' : '復習だけの日が ' + o.restDays + '日 に減りそうです（予定 ' + o.rest + '日）。') +
-        '<br>1日 <b>' + o.need + '語</b> にすると、予定どおりになります。</p><button class="next" id="rdNeed">1日 ' + o.need + '語にする</button></div>' : '') +
+      (o && o.need ? '<div class="rd-fix"><p>' + (o.state === 'late' ? '今のペースだと、出会いが終わるのは <b>' + dTxt(o.fin) + '</b>（ゴールの日のあと）になりそうです。' : '今のペースだと、復習だけの日は ' + o.restDays + '日 になりそうです（予定 ' + o.rest + '日）。') +
+        '<br>今日から組み直すと、予定どおりにできます。</p><button class="next" id="rdNeed">ゴールに間に合うように組み直す</button><small class="rd-fix-n">組み直すと 1日 ' + o.need + '語 になります</small></div>' : '') +
       '<p class="note rd-note">いつまでに、何語と出会うかを決めると、1日に出会う語数が決まります。<br>先にすすめると、<b>出会いが終わる日</b>が早まります。<br>最後の数日は、新しい語なしで復習だけにします。</p>' +
       '<div class="rd-form">' +
       '<label>目標の語数<input type="number" id="rdGoal" inputmode="numeric" min="1" max="5000" placeholder="例：500" value="' + (R ? R.goal : '') + '"></label>' +
