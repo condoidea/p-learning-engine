@@ -278,7 +278,7 @@
     var soon = careAll().length;
     var total = D.words.length, got = V.caughtCount(), wild = V.wildList().length, face = V.faceList().length, meet = V.meetList().length;
     $('#hBrand').textContent = D.brand;
-    var vq = myDeck() ? verbIssues(D).length : 0;
+    var vq = myDeck() ? verbIssues(V.D0).length : 0;
     $('#hDeck').innerHTML = '📚 デッキ：<b>' + esc(deckName()) + '</b><small>' + (vq ? '🔍 動詞の確認 ' + vq + '・' : '') + '切りかえ・読み込み ›</small>';
     $('#hSub').textContent = D.sub;
     $('#hDex').textContent = got + ' / ' + total;
@@ -361,7 +361,7 @@
       box.innerHTML = '<p class="u-title">📗 範囲をえらぶ</p><p class="note">えらんだ範囲の単語だけで、出会い・野生戦・活用をする</p><div class="rng">' +
         D.sections.map(function (x) {
           var ws = D.words.filter(function (w) { return w.s === x.id; }), got = ws.filter(function (w) { return V.card(w.id); }).length;
-          return '<button class="rchip' + (r.indexOf(x.id) >= 0 ? ' on' : '') + '" data-sec="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><small>' + (x.ref ? esc(x.ref) + '　' : '') + got + ' / ' + ws.length + '</small></button>';
+          return (D.with && x.head ? '<p class="rng-h">' + esc(x.head) + '</p>' : '') + '<button class="rchip' + (r.indexOf(x.id) >= 0 ? ' on' : '') + '" data-sec="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><small>' + (x.ref ? esc(x.ref) + '　' : '') + got + ' / ' + ws.length + '</small></button>';
         }).join('') + '</div><div class="d-btns"><button class="next" id="rOk">この範囲にする</button><button class="ghost" id="rAll">すべてにする</button></div>';
       $$('.rchip', box).forEach(function (b) { b.addEventListener('click', function () { var i = r.indexOf(b.dataset.sec); if (i >= 0) r.splice(i, 1); else r.push(b.dataset.sec); draw(); }); });
       $('#rOk', box).addEventListener('click', function () { S.settings.range = r.length === D.sections.length ? [] : r; V.save(); closeSheet(); renderHome(); });
@@ -806,7 +806,7 @@
     return homoHtml(w) + (w.fem ? '<small class="use">女性：la ' + esc(w.fem) + '</small>' : '') + (w.use ? '<small class="use">' + esc(w.use) + '</small>' : '');
   }
   function refHtml(w) {
-    if (!D.book) return '';
+    if (!(w.dk ? w.bk : D.book)) return '';
     var sec = V.SEC[w.s];
     /* CHARLA から足した語（区間 id が charla-）は、区間名が「💬 …」なので 📗 をつけない */
     var talk = String(w.s).indexOf('charla-') === 0;
@@ -1828,17 +1828,22 @@
   /* 入口（vocab.html／WORD PLAZA の plaza.html）。デッキの切りかえは同じ入口の中で */
   var AINFO = (window.VocabDecks && VocabDecks.app) || { id: 'vocab', entry: 'vocab.html' };
   var ENTRY = AINFO.entry, PLAZA = AINFO.id === 'plaza';
-  function deckName() { return D.title; }
+  function deckName() { return D.title + (D.with ? ' ＋ ほか' + D.with.length : ''); }
   function openDecks(msg) {
     var box = $('#sheetBody'), list = (window.VocabDecks ? VocabDecks.list() : []).filter(function (d) { return (d.lang || 'es') === APP; });
     var builtin = (window.VocabDecks && VocabDecks.builtin || []).filter(function (b) { return b.app === APP; });
     var cur = D.id;
+    /* 📚 いっしょに出す：いまのデッキに、ほかのデッキの単語もまぜる（右の「＋ いっしょに」で切りかえ。進み具合はそれぞれのデッキに記録） */
+    var withs = window.VocabDecks && VocabDecks.withOf ? VocabDecks.withOf(cur) : [];
     var item = function (id, name, sub, href) {
-      return '<a class="deck-item' + (id === cur ? ' cur' : '') + '" href="' + href + '">' + (id === cur ? '<span class="dcur">✔ いま使っている</span>' : '') + '<b>' + esc(name) + '</b><small>' + esc(sub) + '</small></a>';   /* 札は見出しの上の行（長い名前と重ならないように） */
+      var on = withs.indexOf(id) >= 0;
+      var a = '<a class="deck-item' + (id === cur ? ' cur' : on ? ' with' : '') + '" href="' + href + '">' + (id === cur ? '<span class="dcur">✔ いま使っている' + (withs.length ? '（＋ ほか' + withs.length + '）' : '') + '</span>' : on ? '<span class="dcur">＋ いっしょに出している</span>' : '') + '<b>' + esc(name) + '</b><small>' + esc(sub) + '</small></a>';   /* 札は見出しの上の行（長い名前と重ならないように） */
+      return id === cur || PLAZA ? a : '<div class="deck-row">' + a + '<button class="dk-with' + (on ? ' on' : '') + '" data-with="' + esc(id) + '" aria-pressed="' + on + '">' + (on ? '✔' : '＋') + '<small>いっしょに</small></button></div>';
     };
-    var vq = myDeck() ? verbIssues(D) : null;
+    var vq = myDeck() ? verbIssues(V.D0) : null;
     box.innerHTML = '<p class="u-title">📚 デッキ</p>' +
       (window.PlazaHelp ? '<button class="ghost hp-open" id="dkHelp">❓ つかい方・デッキの作り方</button>' : '') +
+      (PLAZA ? '' : '<p class="note dk-wnote">右の「＋ いっしょに」で、ほかのデッキの単語も同時に出せます（進み具合は、それぞれのデッキに記録）</p>') +
       (vq ? '<button class="' + (vq.length ? 'next' : 'ghost') + '" id="dkVerb">🔍 動詞の活用チェック' + (vq.length ? '（確かめる動詞 ' + vq.length + '語）' : '（確かめる動詞はありません）') + '</button>' : '') +
       builtin.map(function (b) { return item(b.id, b.brand + '　' + b.title, 'アプリに入っている単語（' + b.sub + '・' + b.words + '語）', ENTRY + '?deck=' + b.id); }).join('') +
       list.map(function (d) { return item(d.id, d.brand + '　' + d.title, /^charla/.test(d.id) ? '💬 会話アプリ CHARLA で調べた語・' + d.words + '語（ダイアログごとの区間）' : (d.book ? '📗 ' + d.book + '・' : '') + d.words + '語（この端末に読み込んだデッキ）', ENTRY + '?deck=' + encodeURIComponent(d.id)); }).join('') +
@@ -1852,6 +1857,14 @@
     $('#dkFile', box).addEventListener('click', function () { $('#deckFile').click(); });
     if ($('#dkHelp', box)) $('#dkHelp', box).addEventListener('click', function () { PlazaHelp.open(box, function () { openDecks(); }); });
     if ($('#dkVerb', box)) $('#dkVerb', box).addEventListener('click', openVerbCheck);
+    $$('.dk-with', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.dataset.with, l = withs.filter(function (x) { return x !== id; });
+        if (l.length === withs.length) l.push(id);
+        try { VocabDecks.setWith(cur, l); } catch (e) { return dkMsg('✖ 保存できませんでした'); }
+        location.reload();   /* 単語の読みこみからやり直す */
+      });
+    });
     $('#dkPaste', box).addEventListener('click', function () { importDeck($('#dkText', box).value); });
     $('#sheet').hidden = false;
     tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
@@ -2082,10 +2095,10 @@
   }
   /* 読み込んだあと：いまのデッキの動詞を確かめる。直したら、端末のデッキにもすぐ保存する */
   function openVerbCheck() {
-    var box = $('#sheetBody'), items = verbIssues(D);
+    var box = $('#sheetBody'), items = verbIssues(V.D0);
     box.innerHTML = '<p class="u-title">🔍 動詞の活用チェック</p><p class="note">「' + esc(D.title) + '」の動詞</p><div id="vkBox"></div><button class="ghost" id="vkBack">← デッキへ</button>';
     if (!items.length) $('#vkBox', box).innerHTML = '<p class="vk-lead">✔ 確かめる動詞はありません。どの動詞も、アプリが知っている活用か、確かめ済みです。</p>';
-    else verbCheckList($('#vkBox', box), D, items, function (w) {
+    else verbCheckList($('#vkBox', box), V.D0, items, function (w) {
       try {
         var st = VocabDecks.get(D.id); if (!st) return;
         st.words.forEach(function (x) {
@@ -2512,7 +2525,7 @@
       var ws = D.words.filter(function (w) { return w.s === sec.id; });
       var g = ws.filter(function (w) { return V.card(w.id); }).length;
       var open = !big || r.indexOf(sec.id) >= 0 || sec.id === firstOpen;
-      return '<details class="xsec" data-sec="' + esc(sec.id) + '"' + (open ? ' open' : '') + '><summary><h3>' + esc(sec.name) + (sec.ref ? '<i>' + esc(sec.ref) + '</i>' : '') + '<small>' + g + ' / ' + ws.length + '</small></h3></summary>' +
+      return (D.with && sec.head ? '<p class="x-dk">' + esc(sec.head) + '</p>' : '') + '<details class="xsec" data-sec="' + esc(sec.id) + '"' + (open ? ' open' : '') + '><summary><h3>' + esc(sec.name) + (sec.ref ? '<i>' + esc(sec.ref) + '</i>' : '') + '<small>' + g + ' / ' + ws.length + '</small></h3></summary>' +
         '<div class="grid">' + (open ? ws.map(miniCard).join('') : '') + '</div></details>';
     }).join('');
     $$('#xBody .xsec').forEach(function (d) {

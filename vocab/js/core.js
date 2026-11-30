@@ -12,9 +12,53 @@
  * ========================================================= */
 (function () {
   'use strict';
-  var D = window.VOCAB_DECK;
-  var KEY = window.VocabDecks ? VocabDecks.progressKey(D.id) : 'vocab.' + D.id + '.v1';   /* WORD PLAZA は plaza.<id>.v1 */
+  var D0 = window.VOCAB_DECK, D = D0;
+  var PKEY = function (id) { return window.VocabDecks ? VocabDecks.progressKey(id) : 'vocab.' + id + '.v1'; };
+  var KEY = PKEY(D.id);   /* WORD PLAZA は plaza.<id>.v1 */
   var HOUR = 3600e3, DAY = 24 * HOUR;
+
+  /* ---- 📚 いっしょに出すデッキ（window.VOCAB_WITH。decks.js が読み込む） ----
+   *  いまのデッキ（主）に、ほかのデッキの単語をまぜて1つのデッキとして使う。進み具合はそれぞれのデッキに書き戻す（単独で開いても続きから）。
+   *  ・区間の id は「id~デッキid」にする（課の名前 L01 などが重ならないように）。各デッキの最初の区間に head（デッキ名）
+   *  ・単語の id が同じでつづりも同じ → 同じ語として1枚にまとめる（記録は育っているほうを使い、両方のデッキに書く）
+   *    id が同じでつづりがちがう → 「id~デッキid」にする
+   *  ・主のデッキの記録（S）には、主の単語の分だけを書く。連続記録・経験値・範囲などは主のデッキに記録する */
+  var EXS = [];
+  (function () {
+    var L = (window.VOCAB_WITH || []).filter(function (X) { return X && X.words && X.sections && X.id !== D0.id && (X.lang || 'es') === (D0.lang || 'es'); });
+    var ord = window.VOCAB_WITH_IDS || [];
+    L.sort(function (a, b) { return ord.indexOf(a.id) - ord.indexOf(b.id); });
+    if (!L.length) return;
+    var have = {}, mine = {};
+    D0.words.forEach(function (w) { have[w.id] = w; mine[w.id] = 1; });
+    D = Object.assign({}, D0, { words: D0.words.slice(), sections: D0.sections.map(function (x, i) { return i ? x : Object.assign({}, x, { head: D0.brand || D0.title }); }) });
+    L.forEach(function (X) {
+      var E = { id: X.id, key: PKEY(X.id), fwd: {}, back: {} };
+      var sid = function (id) { return id + '~' + X.id; };
+      X.sections.forEach(function (x, i) { D.sections.push(Object.assign({}, x, { id: sid(x.id), head: i ? '' : (X.brand || X.title), dk: X.id })); });
+      X.words.forEach(function (w) {
+        var h = have[w.id], m = w.id;
+        if (!h || h.w !== w.w) {
+          if (h) m = sid(w.id);
+          if (have[m]) return;
+          have[m] = Object.assign({}, w, { id: m, s: sid(w.s), dk: X.id, bk: X.book || '' });
+          D.words.push(have[m]);
+        }
+        E.fwd[w.id] = m; E.back[m] = w.id;
+      });
+      EXS.push(E);
+    });
+    /* 主のデッキにない（ほかのデッキだけの）語 */
+    D.only = {}; D.words.forEach(function (w) { if (!mine[w.id]) D.only[w.id] = 1; });
+    D.with = L.map(function (X) { return { id: X.id, brand: X.brand || '', title: X.title || '' }; });
+  })();
+  /* 記録の id（活用カード cj:動詞:時制 は動詞の部分）を、デッキの id ⇔ まぜたデッキの id で読みかえる */
+  function baseId(id) { return id.indexOf('cj:') === 0 ? id.split(':')[1] : id; }
+  function mapId(id, M) {
+    if (id.indexOf('cj:') !== 0) return M[id] || null;
+    var a = id.split(':'), v = M[a[1]]; return v ? 'cj:' + v + ':' + a[2] : null;
+  }
+  function onlyEx(id) { return !!(D.only && D.only[baseId(id)]); }
 
   var RANKS = [
     /* rel：単語キャラとの関係（＝距離）。ゴールド以上を「定着」とよぶ */
@@ -50,15 +94,50 @@
     return { cards: {}, meet: [], day: { date: '', exp: 0, grown: [], caught: [] }, total: { exp: 0, answered: 0, correct: 0 },
       settings: { sound: true, speak: true, mood: 'firm' }, notes: {} };
   }
-  function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) { var f = fresh(); for (var k in f) if (!(k in s)) s[k] = f[k]; return s; } } catch (e) { /* 保存領域が使えない */ }
+  function load(key) {
+    try { var s = JSON.parse(localStorage.getItem(key || KEY)); if (s && s.cards) { var f = fresh(); for (var k in f) if (!(k in s)) s[k] = f[k]; return s; } } catch (e) { /* 保存領域が使えない */ }
     return fresh();
   }
   var S = load();
+  /* いっしょに出すデッキの記録を読みこむ（同じ語は、育っているほうを使う） */
+  EXS.forEach(function (E) {
+    var T = E.S = load(E.key);
+    Object.keys(T.cards).forEach(function (o) {
+      var m = mapId(o, E.fwd), c = T.cards[o], a = m && S.cards[m]; if (!m) return;
+      if (!a || (c.lv || 0) > (a.lv || 0) || ((c.lv || 0) === (a.lv || 0) && (c.s || 0) > (a.s || 0))) S.cards[m] = c;
+    });
+    Object.keys(T.notes || {}).forEach(function (o) { var m = E.fwd[o]; if (m && !S.notes[m]) S.notes[m] = T.notes[o]; });
+    (T.meet || []).forEach(function (o) { var m = E.fwd[o]; if (m && S.meet.indexOf(m) < 0) S.meet.push(m); });
+    Object.keys(T.mix || {}).forEach(function (o) {
+      var m = E.fwd[o]; if (!m) return;
+      S.mix = S.mix || {}; if (!S.mix[m]) S.mix[m] = T.mix[o].map(function (x) { return E.fwd[x]; }).filter(Boolean);
+    });
+  });
   Object.keys(S.cards).forEach(function (k) { var c = S.cards[k], l = rankS(c); if (l > (c.lv || 0)) c.lv = l; });   /* 記憶の強さのランク（前からの記録にも） */
   /* 久しぶりに開いたか（最後に答えてから何日か）。開いた時点で決める */
   var AWAY = S.lastSeen ? (Date.now() - S.lastSeen) / (24 * 3600e3) : 0;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 保存できなくても学習は続ける */ } }
+  function save() {
+    try {
+      if (!EXS.length) { localStorage.setItem(KEY, JSON.stringify(S)); return; }
+      /* 主のデッキには、主の単語の分だけ */
+      var P = Object.assign({}, S), pick = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { if (!onlyEx(k)) r[k] = o[k]; }); return r; };
+      P.cards = pick(S.cards); P.notes = pick(S.notes); P.mix = pick(S.mix);
+      P.meet = S.meet.filter(function (k) { return !onlyEx(k); });
+      P.day = Object.assign({}, S.day, { grown: S.day.grown.filter(function (k) { return !onlyEx(k); }), caught: S.day.caught.filter(function (k) { return !onlyEx(k); }) });
+      localStorage.setItem(KEY, JSON.stringify(P));
+      /* いっしょに出しているデッキには、そのデッキの単語の分を書き戻す */
+      EXS.forEach(function (E) {
+        var T = E.S;
+        Object.keys(S.cards).forEach(function (k) { var o = mapId(k, E.back); if (o) T.cards[o] = S.cards[k]; });
+        Object.keys(S.notes || {}).forEach(function (k) { var o = E.back[k]; if (o) T.notes[o] = S.notes[k]; });
+        Object.keys(E.back).forEach(function (k) { if (T.notes && !(S.notes || {})[k]) delete T.notes[E.back[k]]; });
+        T.meet = (T.meet || []).filter(function (o) { return !E.fwd[o]; }).concat(S.meet.map(function (k) { return E.back[k]; }).filter(Boolean));
+        Object.keys(S.mix || {}).forEach(function (k) { var o = E.back[k]; if (o) { T.mix = T.mix || {}; T.mix[o] = S.mix[k].map(function (x) { return E.back[x]; }).filter(Boolean); } });
+        T.lastSeen = S.lastSeen;
+        localStorage.setItem(E.key, JSON.stringify(T));
+      });
+    } catch (e) { /* 保存できなくても学習は続ける */ }
+  }
 
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function rollDay() { var t = today(); if (S.day.date !== t) S.day = { date: t, exp: 0, grown: [], caught: [] }; }
@@ -122,6 +201,8 @@
   /* 動詞のくせ（cj）がデッキに書かれていれば、活用エンジンに足す */
   if (window.Conj) D.words.forEach(function (w) { if (w.pos === 'v' && w.cj) Conj.addIrr(w.w, w.cj); });
   var SEC = {}; D.sections.forEach(function (s) { SEC[s.id] = s; });
+  /* 範囲に、いまはない区間（いっしょに出すのをやめたデッキの課など）が残っていたら外す（全部なくなったら「すべて」） */
+  if (S.settings.range && S.settings.range.length) S.settings.range = S.settings.range.filter(function (id) { return SEC[id]; });
 
   /* 冠詞：g が mf（el/la estudiante のように男女で形が同じ）なら el/la */
   function art(w) {
@@ -191,7 +272,7 @@
   function cj(id) { var a = id.split(':'); return { id: id, verb: W[a[1]], tense: a[2] }; }
 
   var V = {
-    D: D, S: S, W: W, SEC: SEC, RANKS: RANKS, save: save, art: art, card: card, condition: condition, state: state,
+    D: D, D0: D0, S: S, W: W, SEC: SEC, RANKS: RANKS, save: save, art: art, card: card, condition: condition, state: state,
     word: function (id) { return W[id]; },
     /* 冠詞つきの見出し */
     head: function (w) { var a = art(w); return (a ? a + ' ' : '') + w.w; },
