@@ -508,9 +508,10 @@ mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 4
   color: var(--muted); font-size: 13px; text-align: left; }
 .home-tip[hidden] { display: none; }
 .home-tip small { margin-left: auto; font-size: 14px; }
-/* 気づかせる：まわりを暗くして、その場所だけ見せる（フェードだけ。opacity と transform だけ） */
-#spot { position: fixed; inset: 0; z-index: 2000; animation: spot-in .3s ease-out; }
-.spot-hole { position: fixed; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 0 0 200vmax rgba(15, 20, 30, .6); pointer-events: none; }
+/* 気づかせる：その場所に枠と吹き出しを約3秒（暗くしない。opacity と transform だけ） */
+#spot { position: fixed; inset: 0; z-index: 2000; pointer-events: none; animation: spot-in .3s ease-out; transition: opacity .5s; }
+#spot.out { opacity: 0; }
+.spot-hole { position: fixed; border-radius: 18px; border: 3px solid var(--accent); pointer-events: none; }
 .spot-lb { position: fixed; left: 50%; margin: 0; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
   font-weight: 800; font-size: 15px; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); animation: spot-lb .45s ease-out; }
 @keyframes spot-in { from { opacity: 0; } to { opacity: 1; } }

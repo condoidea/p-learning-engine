@@ -2211,9 +2211,9 @@
    *     そのあと来た日が3日たっても 🛡 おしかえせ で遊んでいなければ、おしかえせを1回だけ。どちらも「またこんど」で終わり
    *  ② ボスのいない日は、ボスの帯の場所に小さな一言（ホームを開くたびに次の一言へ。動かない・色は控えめ）
    *  記録：S.pshN（おしかえせで遊んだ回数）、S.nudge = { bingo: 来た日の数, push: 来た日の数 }、S.tipI */
-  /* その場所までスクロールして止まったら、まわりを暗くして、そこだけ穴をあけて見せる＋吹き出し（label）。
-   *  どこかをタップで消える。穴の中（そのボタン）をタップしたら、そのボタンを押したことにする（開くのは自分で選んだとき） */
-  function spotOff() { var o = document.getElementById('spot'); if (o) o.remove(); window.removeEventListener('scroll', spotOff); }
+  /* その場所までスクロールして止まったら、まわりに枠＋吹き出し（label）を約3秒だけ。画面は暗くしない（依頼者：スクロールすれば十分）。
+   *  開くのは自分で選んだとき（ボタンはそのまま押せる） */
+  function spotOff() { var o = document.getElementById('spot'); if (o) o.remove(); }
   function spotOn(el, label) {
     if (!el) return;
     spotOff();
@@ -2229,13 +2229,9 @@
       o.id = 'spot';
       o.innerHTML = '<div class="spot-hole" style="left:' + (r.left - pad) + 'px;top:' + (r.top - pad) + 'px;width:' + (r.width + pad * 2) + 'px;height:' + (r.height + pad * 2) + 'px"></div>' +
         '<p class="spot-lb ' + (below ? 'below' : 'above') + '" style="left:' + Math.round(Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2))) + 'px;' + (below ? 'top:' + (r.bottom + pad + 10) : 'bottom:' + (innerHeight - r.top + pad + 10)) + 'px">' + esc(label || '👆 ここ') + '</p>';
-      document.body.appendChild(o);
-      o.addEventListener('click', function (e) {
-        var x = e.clientX, y = e.clientY, hit = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-        spotOff();
-        if (hit) el.click();
-      });
-      setTimeout(function () { window.addEventListener('scroll', spotOff); }, 50);
+      document.body.appendChild(o);   /* 画面は暗くしない・タップはそのまま下へ通す。約3秒でふっと消える */
+      setTimeout(function () { o.classList.add('out'); }, 2800);
+      setTimeout(function () { o.remove(); }, 3300);
     })();
   }
   function playTile() { return $('#alacarte [data-block="play"]'); }
