@@ -2211,13 +2211,32 @@
    *     そのあと来た日が3日たっても 🛡 おしかえせ で遊んでいなければ、おしかえせを1回だけ。どちらも「またこんど」で終わり
    *  ② ボスのいない日は、ボスの帯の場所に小さな一言（ホームを開くたびに次の一言へ。動かない・色は控えめ）
    *  記録：S.pshN（おしかえせで遊んだ回数）、S.nudge = { bingo: 来た日の数, push: 来た日の数 }、S.tipI */
-  function spotOn(el) {
+  /* その場所までスクロールして止まったら、まわりを暗くして、そこだけ穴をあけて見せる＋吹き出し（label）。
+   *  どこかをタップで消える。穴の中（そのボタン）をタップしたら、そのボタンを押したことにする（開くのは自分で選んだとき） */
+  function spotOff() { var o = document.getElementById('spot'); if (o) o.remove(); window.removeEventListener('scroll', spotOff); }
+  function spotOn(el, label) {
     if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(function () {
-      el.classList.remove('spot'); void el.offsetWidth; el.classList.add('spot');
-      setTimeout(function () { el.classList.remove('spot'); }, 3800);
-    }, 450);
+    spotOff();
+    /* 画面のまん中へ（なめらかに。効かない機種のために、0.4秒たって動いていなければ一気に） */
+    var y0 = scrollY, rr = el.getBoundingClientRect(), to = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, scrollY + rr.top + rr.height / 2 - innerHeight / 2));
+    try { window.scrollTo({ top: to, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, to); }
+    setTimeout(function () { if (Math.abs(to - y0) > 2 && Math.abs(scrollY - y0) < 2) window.scrollTo(0, to); }, 400);
+    var last = null, n = 0;
+    (function wait() {   /* スクロールが止まるまで待つ（最大 約1.5秒） */
+      var top = el.getBoundingClientRect().top;
+      if ((last === null || n < 5 || Math.abs(top - last) > 0.5) && n++ < 20) { last = top; return setTimeout(wait, 100); }
+      var r = el.getBoundingClientRect(), pad = 6, o = document.createElement('div'), below = r.top + r.height / 2 < innerHeight / 2;
+      o.id = 'spot';
+      o.innerHTML = '<div class="spot-hole" style="left:' + (r.left - pad) + 'px;top:' + (r.top - pad) + 'px;width:' + (r.width + pad * 2) + 'px;height:' + (r.height + pad * 2) + 'px"></div>' +
+        '<p class="spot-lb ' + (below ? 'below' : 'above') + '" style="left:' + Math.round(Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2))) + 'px;' + (below ? 'top:' + (r.bottom + pad + 10) : 'bottom:' + (innerHeight - r.top + pad + 10)) + 'px">' + esc(label || '👆 ここ') + '</p>';
+      document.body.appendChild(o);
+      o.addEventListener('click', function (e) {
+        var x = e.clientX, y = e.clientY, hit = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        spotOff();
+        if (hit) el.click();
+      });
+      setTimeout(function () { window.addEventListener('scroll', spotOff); }, 50);
+    })();
   }
   function playTile() { return $('#alacarte [data-block="play"]'); }
   function nudgeKind() {
@@ -2237,7 +2256,7 @@
         : '<p class="ndg-ico">🛡</p><p class="u-title">おしかえせ！</p><p class="ndg-t">下りてくる「わすれんぼう」のプラカードに合う子をタップして、おし返すあそび。とおされても、何も失わない。</p>') +
         '<p class="ndg-s">ホームの「🎈 あそび場」から、いつでも遊べる</p>' +
         '<button class="next" id="ndgGo">あそび場を見る</button><button class="ghost" id="ndgNo">またこんど</button></div>';
-      $('#ndgGo', box).addEventListener('click', function () { closeSheet(); spotOn(playTile()); });
+      $('#ndgGo', box).addEventListener('click', function () { closeSheet(); spotOn(playTile(), '🎈 あそび場は ここ'); });
       $('#ndgNo', box).addEventListener('click', closeSheet);
       $('#sheet').hidden = false;
       tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
@@ -2246,12 +2265,12 @@
   /* ボスのいない日の一言。その日に意味のあるものだけを順番に（同じものが続かない） */
   function homeTips() {
     var L = [], ev = evtToday(), pet = Object.keys(S.cards).filter(function (id) { return V.word(id) && petOk(id); })[0];
-    if (!(S.day.date && S.day.exp)) L.push({ k: 'min', t: '⏱ まずは 5分、やってみる？', el: function () { return $('.omakase [data-min="5"]'); } });
-    if (bngReady() || pshReady()) L.push({ k: 'play', t: '🎈 あそび場で、集めた子と遊べる', el: playTile });
-    if (ev && !ev.done) L.push({ k: 'evt', t: '！ が出ている子を、タッチしてみよう', el: function () { var b = $('#plaza .evt-bub'); return b && b.closest('.p-bud'); } });
-    if (pet) L.push({ k: 'pet', t: '🤚 相棒の子は、広場でタッチするとなでられる', el: function () { return $('#plaza .p-bud[data-id="' + pet + '"]'); } });
-    if (!roadInfo()) L.push({ k: 'road', t: '🗺 ロードマップで、いつまでに何語かを決められる', el: function () { return $('#hRoad'); } });
-    if (V.caughtCount() >= 3) L.push({ k: 'dex', t: '📖 図鑑で、集めた子をながめられる', el: function () { return $('.dex-st'); } });
+    if (!(S.day.date && S.day.exp)) L.push({ k: 'min', t: '⏱ まずは 5分、やってみる？', lb: '⏱ ここから 5分', el: function () { return $('.omakase [data-min="5"]'); } });
+    if (bngReady() || pshReady()) L.push({ k: 'play', t: '🎈 あそび場で、集めた子と遊べる', lb: '🎈 あそび場は ここ', el: playTile });
+    if (ev && !ev.done) L.push({ k: 'evt', t: '！ が出ている子を、タッチしてみよう', lb: '！ この子', el: function () { var b = $('#plaza .evt-bub'); return b && b.closest('.p-bud'); } });
+    if (pet) L.push({ k: 'pet', t: '🤚 相棒の子は、広場でタッチするとなでられる', lb: '🤚 この子を タッチ', el: function () { return $('#plaza .p-bud[data-id="' + pet + '"]'); } });
+    if (!roadInfo()) L.push({ k: 'road', t: '🗺 ロードマップで、いつまでに何語かを決められる', lb: '🗺 ロードマップは ここ', el: function () { return $('#hRoad'); } });
+    if (V.caughtCount() >= 3) L.push({ k: 'dex', t: '📖 図鑑で、集めた子をながめられる', lb: '📖 図鑑は ここ', el: function () { return $('.dex-st'); } });
     return L;
   }
   var TIP = null;
@@ -3310,7 +3329,7 @@
     $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
     $('#hRange').addEventListener('click', openRange);
     $('#hRoad').addEventListener('click', openRoad);
-    $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el()); var b = todaysBoss(); if (b && !b.won) startBoss(); });
+    $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el(), TIP.lb); var b = todaysBoss(); if (b && !b.won) startBoss(); });
     $('#hDeck').addEventListener('click', function () { openDecks(); });
     $('#hMorningGo').addEventListener('click', startMorning);
     $('#hMorningLater').addEventListener('click', function () { if (S.nite) S.nite.seen = null; V.save(); renderMorning(); });

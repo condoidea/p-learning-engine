@@ -508,12 +508,14 @@ mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 4
   color: var(--muted); font-size: 13px; text-align: left; }
 .home-tip[hidden] { display: none; }
 .home-tip small { margin-left: auto; font-size: 14px; }
-/* 気づかせる輪（3回だけ・transform と opacity だけ） */
-.spot { position: relative; }
-.spot::after { content: ''; position: absolute; inset: -5px; border-radius: 20px; border: 3px solid var(--accent2); pointer-events: none; opacity: 0; animation: spot 1.2s ease-out 3; }
-@keyframes spot { 0% { opacity: 0; transform: scale(.96); } 35% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.04); } }
-.p-bud.spot::after { border-radius: 50%; }
-@media (prefers-reduced-motion: reduce) { .spot::after { animation: none; opacity: 1; } }
+/* 気づかせる：まわりを暗くして、その場所だけ見せる（フェードだけ。opacity と transform だけ） */
+#spot { position: fixed; inset: 0; z-index: 2000; animation: spot-in .3s ease-out; }
+.spot-hole { position: fixed; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 0 0 200vmax rgba(15, 20, 30, .6); pointer-events: none; }
+.spot-lb { position: fixed; left: 50%; margin: 0; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font-weight: 800; font-size: 15px; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); animation: spot-lb .45s ease-out; }
+@keyframes spot-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spot-lb { from { opacity: 0; transform: translateX(-50%) translateY(6px); } to { opacity: 1; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { #spot, .spot-lb { animation: none; } }
 /* あそび場のおすすめ */
 .ndg { text-align: center; }
 .ndg-ico { margin: 0; font-size: 44px; line-height: 1.2; }
