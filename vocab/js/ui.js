@@ -1078,10 +1078,19 @@
   var CHUNK = 12, SEC_PER = 25;   /* ひと区切り＝12体・約5分（2026-10-11 ユーザーと決定。スペイン語・英語とも） */
   function chunkSize() { return V.awayDays >= 7 && !(S.day.chunks > 0) ? Math.round(CHUNK / 2) : CHUNK; }
   function chunkMin(n) { return Math.max(1, Math.round(n * SEC_PER / 60)); }
+  /* 活用のカードは、並びのどこで切っても半分まで（単語の復習を押しのけない。2026-11-30 依頼者「割く時間は半分くらい」）。
+   *  単語のしおれた子がいなければ、活用だけで埋める（残りは消えない。次のひと区切りへ） */
+  var CJ_SHARE = 0.5;
   function wildQueue() {
-    return wildAll().map(function (id) { var m = V.memory(id); return { id: id, r: V.condition(id), strong: m && m.s >= 14 }; })
+    var q = wildAll().map(function (id) { var m = V.memory(id); return { id: id, r: V.condition(id), strong: m && m.s >= 14 }; })
       .sort(function (a, b) { return (a.strong - b.strong) || (a.r - b.r); })
       .map(function (x) { return x.id; });
+    var ws = q.filter(function (id) { return !V.isCj(id); }), cs = q.filter(V.isCj), out = [], nc = 0;
+    while (ws.length || cs.length) {
+      var takeCj = cs.length && (!ws.length || (q.indexOf(cs[0]) < q.indexOf(ws[0]) && nc + 1 <= Math.ceil((out.length + 1) * CJ_SHARE)));
+      if (takeCj) { out.push(cs.shift()); nc++; } else out.push(ws.shift());
+    }
+    return out;
   }
   var chunkSet = {};
   function refreshChunk() { chunkSet = {}; wildQueue().slice(0, chunkSize()).forEach(function (id) { chunkSet[id] = 1; }); }
@@ -1128,6 +1137,14 @@
   function pronOf(p, t) { return t === 'imp' ? (p === 1 ? 'tú' : 'usted') : PRON_SHOW[p]; }
   function pjOf(p, t) { return t === 'imp' ? (p === 1 ? '君に' : 'あなたに') : Conj.PRON_JA[p]; }
   function personsOf(w, t) { return [0, 1, 2, 3, 4, 5].filter(function (p) { return Conj.form(w.w, t, p); }); }
+  /* 規則どおりの形か（その時制の全部の人称が、規則で作った形と同じ）。core.js が、思い出せたときの伸びを大きくするのに使う */
+  var EASY = {};
+  V.easyCj = function (id) {
+    if (id in EASY) return EASY[id];
+    var c = V.cj(id), w = c.verb, t = c.tense, r = false;
+    if (w && window.Conj && Conj.regularForm) { var ps = personsOf(w, t); r = ps.length > 0 && ps.every(function (p) { return Conj.form(w.w, t, p) === Conj.regularForm(w.w, t, p); }); }
+    return (EASY[id] = r);
+  };
   function tBadge(t) { var L = CU.look[t]; return '<span class="tbadge" style="--tc:' + L.color + '">' + L.ico + ' ' + TN[t].name + '</span>'; }
   function unitOf(id) { return CU.units.filter(function (u) { return u.id === id; })[0]; }
   function unitCards(u) {
@@ -3404,6 +3421,7 @@
     push: function (stage) { startPush(stage || 0); return !!PSH; },
     /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
+    wildQ: function () { return isDebug() ? wildQueue() : null; },   /* ?debug：ひと区切りの並び（活用は半分まで） */
     nudge: function (k) { if (!isDebug()) return false; S.nudge = k === 'push' ? { bingo: 1 } : {}; S.bngN = 0; S.pshN = 0; return nudgeKind(); },   /* ?debug：おすすめの記録を消す */
     pushP: function (p) { if (!isDebug() || !PSH) return false; PSH.p = p; pshPlace(); return PSH.p; },
     /* ふれあいイベントを、条件を無視して始める（?debug のときだけ）。kind：'anniv' | 'intro' | 'ask' */
