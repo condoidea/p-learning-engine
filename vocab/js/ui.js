@@ -325,6 +325,7 @@
     $('#tgSpeak').checked = S.settings.speak;
     $('#tgSpeakRow').hidden = !Speech.ok();
     if (G) G.fromTo('#home .anim', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: 'power3.out' });
+    maybeNudge();
   }
 
   /* 連続記録の説明（ホームの1行をタップ）。数字は「来た日の数」。切れたこと・残りの時間にはふれない */
@@ -2204,9 +2205,69 @@
     V.save();
     return S.boss;
   }
+  /* ---- 気づかせる（押しつけない）----
+   *  spotOn(el)：ホームのその場所までスクロールして、まわりの輪を3回だけふわっと光らせる（直接は開かない。自分で入り方が分かるように）
+   *  ① あそび場のおすすめ：来た日が4日以上で、まだ遊んでいなければ 🎯 ビンゴを1回だけ。
+   *     そのあと来た日が3日たっても 🛡 おしかえせ で遊んでいなければ、おしかえせを1回だけ。どちらも「またこんど」で終わり
+   *  ② ボスのいない日は、ボスの帯の場所に小さな一言（ホームを開くたびに次の一言へ。動かない・色は控えめ）
+   *  記録：S.pshN（おしかえせで遊んだ回数）、S.nudge = { bingo: 来た日の数, push: 来た日の数 }、S.tipI */
+  function spotOn(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () {
+      el.classList.remove('spot'); void el.offsetWidth; el.classList.add('spot');
+      setTimeout(function () { el.classList.remove('spot'); }, 3800);
+    }, 450);
+  }
+  function playTile() { return $('#alacarte [data-block="play"]'); }
+  function nudgeKind() {
+    var n = V.cameDays(), N = S.nudge || {};
+    if (!N.bingo && n >= 4 && !S.bngN && !S.pshN && bngReady()) return 'bingo';
+    if (!N.push && N.bingo && n - N.bingo >= 3 && !S.pshN && pshReady()) return 'push';
+    return '';
+  }
+  function maybeNudge() {
+    var k = nudgeKind(); if (!k) return;
+    setTimeout(function () {
+      if ($('#home').hidden || !$('#sheet').hidden || document.querySelector('.le-news-bg') || document.getElementById('bond') || nudgeKind() !== k) return;
+      S.nudge = S.nudge || {}; S.nudge[k] = V.cameDays(); V.save();
+      var box = $('#sheetBody');
+      box.innerHTML = '<div class="ndg">' + (k === 'bingo'
+        ? '<p class="ndg-ico">🎯</p><p class="u-title">思い出しビンゴ</p><p class="ndg-t">集めた子9人で遊べるよ。呼ばれたものに合うマスをタップするだけ。時間制限も、負けもなし。</p>'
+        : '<p class="ndg-ico">🛡</p><p class="u-title">おしかえせ！</p><p class="ndg-t">下りてくる「わすれんぼう」のプラカードに合う子をタップして、おし返すあそび。とおされても、何も失わない。</p>') +
+        '<p class="ndg-s">ホームの「🎈 あそび場」から、いつでも遊べる</p>' +
+        '<button class="next" id="ndgGo">あそび場を見る</button><button class="ghost" id="ndgNo">またこんど</button></div>';
+      $('#ndgGo', box).addEventListener('click', function () { closeSheet(); spotOn(playTile()); });
+      $('#ndgNo', box).addEventListener('click', closeSheet);
+      $('#sheet').hidden = false;
+      tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+    }, 900);
+  }
+  /* ボスのいない日の一言。その日に意味のあるものだけを順番に（同じものが続かない） */
+  function homeTips() {
+    var L = [], ev = evtToday(), pet = Object.keys(S.cards).filter(function (id) { return V.word(id) && petOk(id); })[0];
+    if (!(S.day.date && S.day.exp)) L.push({ k: 'min', t: '⏱ まずは 5分、やってみる？', el: function () { return $('.omakase [data-min="5"]'); } });
+    if (bngReady() || pshReady()) L.push({ k: 'play', t: '🎈 あそび場で、集めた子と遊べる', el: playTile });
+    if (ev && !ev.done) L.push({ k: 'evt', t: '！ が出ている子を、タッチしてみよう', el: function () { var b = $('#plaza .evt-bub'); return b && b.closest('.p-bud'); } });
+    if (pet) L.push({ k: 'pet', t: '🤚 相棒の子は、広場でタッチするとなでられる', el: function () { return $('#plaza .p-bud[data-id="' + pet + '"]'); } });
+    if (!roadInfo()) L.push({ k: 'road', t: '🗺 ロードマップで、いつまでに何語かを決められる', el: function () { return $('#hRoad'); } });
+    if (V.caughtCount() >= 3) L.push({ k: 'dex', t: '📖 図鑑で、集めた子をながめられる', el: function () { return $('.dex-st'); } });
+    return L;
+  }
+  var TIP = null;
+  function renderTip(box) {
+    var L = homeTips();
+    if (!L.length) { box.hidden = true; TIP = null; return; }
+    S.tipI = ((S.tipI || 0) + 1) % 1000;
+    TIP = L[S.tipI % L.length];
+    box.hidden = false;
+    box.className = 'home-tip anim';
+    box.innerHTML = '<span>' + esc(TIP.t) + '</span><small>›</small>';
+  }
   function renderBossBanner() {
     var box = $('#hBoss'), b = todaysBoss();
-    if (!b) { box.hidden = true; return; }
+    if (!b) return renderTip(box);
+    TIP = null;
     box.hidden = false;
     box.className = 'boss-alert anim' + (b.won ? ' won' : '');
     box.innerHTML = b.won
@@ -2783,6 +2844,7 @@
     if (pool.length < PSH_HAND + 1) { toast('あと少し集めると、遊べるよ', ''); return; }
     if (window.Sfx) Sfx.unlock();
     var keep = PSH && stage ? PSH : null;
+    if (!keep) { S.pshN = (S.pshN || 0) + 1; V.save(); }
     sndKey();
     if (!keep) ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'おしかえせ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', push: true };
     var st = stage || 0;
@@ -3248,7 +3310,7 @@
     $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
     $('#hRange').addEventListener('click', openRange);
     $('#hRoad').addEventListener('click', openRoad);
-    $('#hBoss').addEventListener('click', function () { var b = todaysBoss(); if (b && !b.won) startBoss(); });
+    $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el()); var b = todaysBoss(); if (b && !b.won) startBoss(); });
     $('#hDeck').addEventListener('click', function () { openDecks(); });
     $('#hMorningGo').addEventListener('click', startMorning);
     $('#hMorningLater').addEventListener('click', function () { if (S.nite) S.nite.seen = null; V.save(); renderMorning(); });
@@ -3314,6 +3376,7 @@
     push: function (stage) { startPush(stage || 0); return !!PSH; },
     /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
+    nudge: function (k) { if (!isDebug()) return false; S.nudge = k === 'push' ? { bingo: 1 } : {}; S.bngN = 0; S.pshN = 0; return nudgeKind(); },   /* ?debug：おすすめの記録を消す */
     pushP: function (p) { if (!isDebug() || !PSH) return false; PSH.p = p; pshPlace(); return PSH.p; },
     /* ふれあいイベントを、条件を無視して始める（?debug のときだけ）。kind：'anniv' | 'intro' | 'ask' */
     event: function (kind, id) {
