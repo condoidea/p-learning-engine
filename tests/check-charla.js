@@ -81,21 +81,21 @@ W.CHARLA_DIALOGS.forEach(function (it) {
   if (!N.sceneJa) Wn('notes.json', 'sceneJa（場面の説明）がない。単語アプリの手がかりに使う');
   var dict = new T.Dict(N, W.ES_WORDS), unknown = {}, usedPh = {};
   var section = { id: D.id, name: D.title };
-  deck.sections.push(section);
+  if (!SS.shelf) deck.sections.push(section);   /* 棚のシリーズ（shelf）は単語アプリに送らない */
   D.lines.forEach(function (l, i) {
     dict.line(l.text, i + 1).forEach(function (t) {
       var ws = t.t === 'ph' ? t.toks : [t];
       if (t.t === 'ph') {
         usedPh[t.ph.t] = 1;
         var rp = T.toVocab({ kind: 'p', w: t.ph.t, pos: 'phr', ja: t.ph.ja, surf: t.s, line: i, note: t.ph.note || '' }, D, N);
-        if (rp.word) addWord(rp.word); else E('セリフ' + (i + 1), '「' + t.ph.t + '」を単語アプリに送れない：' + rp.why);
+        if (rp.word) SS.shelf || addWord(rp.word); else E('セリフ' + (i + 1), '「' + t.ph.t + '」を単語アプリに送れない：' + rp.why);
       }
       ws.forEach(function (x) {
         if (x.t !== 'w') return;
         if (!x.g) { unknown[x.k] = (unknown[x.k] || 0) + 1; return; }
         if (x.g.name || x.g.src !== 'notes' || ['art', 'prep'].indexOf(x.g.pos) >= 0) return;
         var r = T.toVocab({ kind: 'w', w: x.g.w, pos: x.g.pos, g: x.g.g, ja: x.g.ja, surf: x.s, line: i, form: x.g.form, note: x.g.note, clue: x.g.clue, cj: x.g.cj, reg: x.g.reg }, D, N);
-        if (r.word) addWord(r.word); else E('セリフ' + (i + 1), '「' + x.s + '」を単語アプリに送れない：' + r.why);
+        if (r.word) SS.shelf || addWord(r.word); else E('セリフ' + (i + 1), '「' + x.s + '」を単語アプリに送れない：' + r.why);
       });
     });
   });

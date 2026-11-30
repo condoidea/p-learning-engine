@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "20261130-121507-0ba5",
+  "title": "06 Con mi letra",
+  "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
+  "accent": "es-ES",
+  "createdAt": "2026-11-30T03:15:43.858Z",
+  "audio": "audio.mp3",
+  "durationMs": 17872,
+  "speakers": [
+    {
+      "id": "A",
+      "gender": "male",
+      "persona": "Nico, un niño de diez años. Ahora trabaja en una panadería y escribe él mismo, por primera vez, una carta a su madre. Voz joven, orgullosa y un poco emocionada"
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Querida mamá:",
+      "direction": "con alegría tímida",
+      "startMs": 700,
+      "endMs": 2150
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "No hay nadie que me conozca aquí.",
+      "direction": "un poco triste",
+      "startMs": 3295,
+      "endMs": 5975
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Pero tengo un amigo que sabe leer.",
+      "direction": "animándose",
+      "startMs": 7220,
+      "endMs": 9978
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "Ahora trabajo en una panadería.",
+      "direction": "orgulloso, feliz",
+      "startMs": 11217,
+      "endMs": 14527
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Nico.",
+      "direction": "orgulloso, despacio",
+      "startMs": 15782,
+      "endMs": 16272
+    }
+  ]
+}

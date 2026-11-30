@@ -70,6 +70,14 @@ window.CHARLA_SERIES = [
     names: ['Marco', 'Luz', 'Nico', 'Félix', 'Anselmo', 'Inés'],
     dialogs: [
       /* tools/ojala-cartas/build.py が足す */
+      { id: '20261130-121253-7b17', no: 1, lesson: 'L1', title: 'Querido Marco', titleJa: '親愛なるマルコへ' },
+      { id: '20261130-121327-7319', no: 2, lesson: 'L2', title: 'Querida mamá', titleJa: 'お母さんへ' },
+      { id: '20261130-121349-3c5b', no: 3, lesson: 'L3', title: 'Querido Félix', titleJa: '親愛なるフェリックスへ' },
+      { id: '20261130-121411-87ae', no: 4, lesson: 'L4', title: 'Estimado señor alcalde', titleJa: '市長さまへ' },
+      { id: '20261130-121431-e7c3', no: 5, lesson: 'L5', title: 'Cuando vuelvas', titleJa: '帰ってきたら' },
+      { id: '20261130-121507-0ba5', no: 6, lesson: 'L6', title: 'Con mi letra', titleJa: 'ぼくの字で' },
+      { id: '20261130-121543-5bad', no: 7, lesson: 'L7a', title: 'Hermano', titleJa: '兄さん' },
+      { id: '20261130-121552-c3fe', no: 8, lesson: 'L7b', title: 'Queridos amigos', titleJa: 'みんなへ' }
     ]
   }
 ];

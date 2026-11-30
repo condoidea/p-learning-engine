@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "20261130-121253-7b17",
+  "title": "01 Querido Marco",
+  "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
+  "accent": "es-ES",
+  "createdAt": "2026-11-30T03:13:12.637Z",
+  "audio": "audio.mp3",
+  "durationMs": 15697,
+  "speakers": [
+    {
+      "id": "A",
+      "gender": "female",
+      "persona": "Luz, 24 años, camarera del puerto. Escribe a su novio marinero, que lleva tres meses sin dar noticias. Voz suave, cariñosa, con una pena contenida"
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Querido Marco:",
+      "direction": "en voz baja, con ternura",
+      "startMs": 700,
+      "endMs": 1800
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "Quiero que regreses pronto.",
+      "direction": "con añoranza, despacio",
+      "startMs": 2931,
+      "endMs": 4991
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Espero que descanses bien.",
+      "direction": "con cariño, un poco preocupada",
+      "startMs": 6211,
+      "endMs": 7971
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "Sé que trabajas mucho.",
+      "direction": "con orgullo tierno",
+      "startMs": 9170,
+      "endMs": 11010
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Tu Luz.",
+      "direction": "despacio, con una sonrisa triste",
+      "startMs": 12207,
+      "endMs": 14097
+    }
+  ]
+}

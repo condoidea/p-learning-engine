@@ -1096,7 +1096,7 @@
   if (SHELF) {
     var sh = window.CHARLA_SERIES[0];
     if (sh) { openSeries[sh.id] = true; $('#home .back').href = sh.back || 'index.html'; $('#home .logo').innerHTML = esc(sh.title) + '<small>' + esc(sh.sub || '') + '</small>'; }
-    $('#hWords').hidden = true; $('#home .hint').hidden = true;
+    $('#hWords').hidden = true; $('#pWords').hidden = true; $('#home .hint').hidden = true;
   }
   var q = /[?&]d=([A-Za-z0-9-]+)/.exec(location.search);
   if (q) openDialog(q[1]); else home();

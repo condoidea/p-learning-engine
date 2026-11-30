@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "20261130-121349-3c5b",
+  "title": "03 Querido Félix",
+  "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
+  "accent": "es-ES",
+  "createdAt": "2026-11-30T03:14:07.568Z",
+  "audio": "audio.mp3",
+  "durationMs": 19438,
+  "speakers": [
+    {
+      "id": "A",
+      "gender": "male",
+      "persona": "Anselmo, relojero de 70 años. Escribe a su hermano Félix, al que perdió en la guerra y acaba de encontrar vivo en Sevilla. Voz grave, cálida, conmovida"
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Querido Félix:",
+      "direction": "emocionado, la voz algo temblorosa",
+      "startMs": 700,
+      "endMs": 2010
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "Me alegro de que estés bien.",
+      "direction": "con alegría profunda y contenida",
+      "startMs": 3149,
+      "endMs": 5329
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Me alegro de que tengas trabajo.",
+      "direction": "con calidez",
+      "startMs": 6554,
+      "endMs": 9204
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "Espero que llegues pronto.",
+      "direction": "con esperanza, despacio",
+      "startMs": 10439,
+      "endMs": 14459
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Tu hermano, Anselmo.",
+      "direction": "con ternura, muy despacio",
+      "startMs": 15743,
+      "endMs": 17838
+    }
+  ]
+}

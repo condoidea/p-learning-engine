@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "20261130-121431-e7c3",
+  "title": "05 Cuando vuelvas",
+  "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
+  "accent": "es-ES",
+  "createdAt": "2026-11-30T03:15:07.143Z",
+  "audio": "audio.mp3",
+  "durationMs": 26668,
+  "speakers": [
+    {
+      "id": "A",
+      "gender": "female",
+      "persona": "Luz, 24 años, camarera del puerto. Por fin ha recibido carta de Marco y le contesta. Voz suave, ilusionada y tierna"
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Querido Marco:",
+      "direction": "feliz, en voz baja",
+      "startMs": 700,
+      "endMs": 2330
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "Cuando termino de trabajar, miro el mar.",
+      "direction": "tranquila, un poco nostálgica",
+      "startMs": 3482,
+      "endMs": 6872
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Escribo con letras grandes para que leas bien.",
+      "direction": "con dulzura, sonriendo",
+      "startMs": 8145,
+      "endMs": 12295
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "Recibe mi carta antes de que salga el barco.",
+      "direction": "con un poco de prisa y cariño",
+      "startMs": 13590,
+      "endMs": 17830
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Cuando vuelvas, vamos a bailar.",
+      "direction": "ilusionada, soñando",
+      "startMs": 19123,
+      "endMs": 22053
+    },
+    {
+      "index": 5,
+      "speaker": "A",
+      "text": "Tu Luz.",
+      "direction": "con ternura",
+      "startMs": 23348,
+      "endMs": 25068
+    }
+  ]
+}

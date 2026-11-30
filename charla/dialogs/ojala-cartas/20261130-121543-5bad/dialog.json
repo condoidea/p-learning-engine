@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "20261130-121543-5bad",
+  "title": "07 Hermano",
+  "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
+  "accent": "es-ES",
+  "createdAt": "2026-11-30T03:15:50.874Z",
+  "audio": "audio.mp3",
+  "durationMs": 8641,
+  "speakers": [
+    {
+      "id": "A",
+      "gender": "male",
+      "persona": "Félix, unos 65 años, hermano de Anselmo. Hombre de pocas palabras; detrás de la sequedad hay mucha emoción. Voz grave y breve"
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Hermano:",
+      "direction": "seco, pero con emoción escondida",
+      "startMs": 700,
+      "endMs": 1440
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "Llego el domingo.",
+      "direction": "breve, firme, con un temblor al final",
+      "startMs": 2556,
+      "endMs": 4996
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Félix.",
+      "direction": "despacio",
+      "startMs": 6231,
+      "endMs": 7041
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "20261130-121327-7319",
+  "title": "02 Querida mamá",
+  "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
+  "accent": "es-ES",
+  "createdAt": "2026-11-30T03:13:45.818Z",
+  "audio": "audio.mp3",
+  "durationMs": 21161,
+  "speakers": [
+    {
+      "id": "A",
+      "gender": "male",
+      "persona": "Nico, un niño de diez años que limpia zapatos en el puerto. Su madre vive en el campo. Voz joven, sencilla, tímida y llena de cariño"
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Querida mamá:",
+      "direction": "tímido, con cariño",
+      "startMs": 700,
+      "endMs": 2690
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "Sé que me quieres mucho.",
+      "direction": "seguro, con una sonrisa",
+      "startMs": 3856,
+      "endMs": 6756
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Quiero que me escribas pronto.",
+      "direction": "con ganas, un poco impaciente",
+      "startMs": 8009,
+      "endMs": 11519
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "Ojalá vengas a la ciudad.",
+      "direction": "soñando, con esperanza",
+      "startMs": 12788,
+      "endMs": 16208
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Tu hijo, Nico.",
+      "direction": "orgulloso, despacio",
+      "startMs": 17468,
+      "endMs": 19561
+    }
+  ]
+}

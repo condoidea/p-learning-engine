@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "20261130-121552-c3fe",
+  "title": "08 Queridos amigos",
+  "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
+  "accent": "es-ES",
+  "createdAt": "2026-11-30T03:16:03.696Z",
+  "audio": "audio.mp3",
+  "durationMs": 14567,
+  "speakers": [
+    {
+      "id": "A",
+      "gender": "female",
+      "persona": "Luz, 24 años. Marco ha vuelto y van a casarse. Voz feliz, luminosa y emocionada"
+    },
+    {
+      "id": "B",
+      "gender": "male",
+      "persona": "Marco, 28 años, marinero recién llegado. Voz cálida y alegre"
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Queridos amigos:",
+      "direction": "feliz, con emoción",
+      "startMs": 700,
+      "endMs": 2350
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "Marco ya está aquí.",
+      "direction": "radiante, casi riendo",
+      "startMs": 3503,
+      "endMs": 5343
+    },
+    {
+      "index": 2,
+      "speaker": "B",
+      "text": "Esperamos que vengáis a la boda.",
+      "direction": "cálido, sonriendo",
+      "startMs": 6454,
+      "endMs": 9804
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "Luz y Marco.",
+      "direction": "con ternura",
+      "startMs": 10967,
+      "endMs": 12967
+    }
+  ]
+}
