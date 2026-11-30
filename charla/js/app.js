@@ -20,6 +20,18 @@
   'use strict';
   var T = window.CharlaText;
   var SANDBOX = /[?&]sandbox/.test(location.search);
+  /* 棚：ほかのアプリが自分のシリーズ（list.js の shelf）を CHARLA で再生するとき ?shelf=<名前>（&only=<id>,<id>… でその話だけ）。
+   *  棚では そのシリーズだけを出し、← は s.back へ。語は記録しない（単語アプリとはつながない）。
+   *  ふつうに開いた CHARLA には 棚のシリーズを出さない */
+  var SHELF = (/[?&]shelf=([a-z0-9-]+)/.exec(location.search) || [])[1] || '';
+  (function () {
+    var m = /[?&]only=([A-Za-z0-9,-]*)/.exec(location.search), only = m ? m[1].split(',') : null;
+    window.CHARLA_SERIES = (window.CHARLA_SERIES || []).filter(function (s) { return (s.shelf || '') === SHELF; }).map(function (s) {
+      return Object.assign({}, s, { dialogs: s.dialogs.filter(function (d) { return !only || only.indexOf(d.id) >= 0; }) });
+    });
+    window.CHARLA_DIALOGS = [];
+    window.CHARLA_SERIES.forEach(function (s) { window.CHARLA_DIALOGS = window.CHARLA_DIALOGS.concat(s.dialogs); });
+  })();
   var KEY = SANDBOX ? 'charla.sandbox.v1' : 'charla.v1';
   var DECK_ID = SANDBOX ? 'charla-sandbox' : 'charla';
   var PRE = 120, TAIL = 250;                 /* セリフの前後の余白（ms）。書き出しの時刻は声の約30ms前〜約60ms後 */
@@ -889,6 +901,7 @@
   }
 
   function record(r) {
+    if (SHELF) return;
     var id = C.D.id, box = S.looked[id] = S.looked[id] || {}, key = r.kind + ':' + r.w.toLowerCase();
     var old = box[key];
     r.n = (old ? old.n : 0) + 1;
@@ -1080,6 +1093,11 @@
 
   /* ---------- はじめ ---------- */
   document.addEventListener('visibilitychange', function () { if (!document.hidden && !au.paused) { cancelAnimationFrame(P.raf); P.raf = requestAnimationFrame(loopRaf); } });
+  if (SHELF) {
+    var sh = window.CHARLA_SERIES[0];
+    if (sh) { openSeries[sh.id] = true; $('#home .back').href = sh.back || 'index.html'; $('#home .logo').innerHTML = esc(sh.title) + '<small>' + esc(sh.sub || '') + '</small>'; }
+    $('#hWords').hidden = true; $('#home .hint').hidden = true;
+  }
   var q = /[?&]d=([A-Za-z0-9-]+)/.exec(location.search);
   if (q) openDialog(q[1]); else home();
   window.CHARLA_DEBUG = { S: S, P: function () { return P; }, au: au };

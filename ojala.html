@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=EB+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
 <script src="shared/smooth-fonts.js?v=1"></script>
 <script src="shared/speech-fix.js?v=2"></script>
-<link rel="stylesheet" href="ojala/css/ojala.css?v=18">
+<link rel="stylesheet" href="ojala/css/ojala.css?v=19">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="glow"></i><i class="haze"></i><span class="motes"><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
@@ -46,6 +46,7 @@
       <button class="qb" id="hMap"><span class="qi">🗺</span><b>地図</b><small id="hMapN"></small></button>
       <button class="qb" id="hBook"><span class="qi">📖</span><b>帳面</b><small id="hBookN"></small></button>
     </div>
+    <a class="mis listen" id="hListen" hidden>🎧 書いた手紙を聞く <small id="hListenN"></small></a>
     <button class="mis" id="hMis"></button>
     <div class="settings">
       <label><input type="checkbox" id="tgSound"> 🔈 効果音</label>
@@ -102,7 +103,8 @@
 <script src="engine/js/audio.js?v=10"></script>
 <script src="ojala/js/sound.js?v=1"></script>
 <script src="ojala/js/fx.js?v=2"></script>
-<script src="ojala/js/app.js?v=9"></script>
+<script src="charla/dialogs/list.js?v=10"></script>
+<script src="ojala/js/app.js?v=10"></script>
 <script src="news/news.js?v=5"></script>
 </body>
 </html>

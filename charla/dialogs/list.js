@@ -62,6 +62,15 @@ window.CHARLA_SERIES = [
       { id: '20261124-180023-d99c', no: '18-2', guide: 'guide-18.md', gno: 2, title: 'La nueva estrategia', titleJa: '新しい戦略' },
       { id: '20261124-180144-5e81', no: '18-3', guide: 'guide-18.md', gno: 3, title: 'La caja de la azotea', titleJa: '屋上の箱' }
     ]
+  },
+  {
+    /* 棚（shelf）のシリーズ：ふつうの CHARLA には出さない。¡OJALÁ! が ?shelf=ojala&only=… で開く（クリアした話の手紙だけ）。
+     *  lesson＝¡OJALÁ! のレッスンの id。訳は notes.json の lines。作り方は tools/ojala-cartas/README.md */
+    id: 'ojala-cartas', shelf: 'ojala', back: 'ojala.html', title: '代書屋の手紙', sub: '¡OJALÁ! で書いた手紙を聞く',
+    names: ['Marco', 'Luz', 'Nico', 'Félix', 'Anselmo', 'Inés'],
+    dialogs: [
+      /* tools/ojala-cartas/build.py が足す */
+    ]
   }
 ];
 /* ダイアログを id で引けるように（シリーズの id と、ファイルの場所をつける） */

@@ -1982,6 +1982,12 @@
     $('#hGachaN').textContent = '🎟 ' + S.tickets;
     $('#hWorkN').textContent = workVerbs().length ? workVerbs().length + '語' : '🔒';
     $('#hBookN').textContent = Object.keys(S.cards).length + '枚';
+    /* 🎧 書いた手紙を聞く：クリアした依頼の手紙（音声は CHARLA の棚 ojala-cartas。lesson は L7a・L7b のように1課に2通もある）だけを CHARLA で */
+    var cs = (window.CHARLA_SERIES || []).filter(function (x) { return x.id === 'ojala-cartas'; })[0];
+    var cids = (cs ? cs.dialogs : []).filter(function (d) { return nodeDone({ type: 'L', id: String(d.lesson).replace(/[a-z]$/, '') }); }).map(function (d) { return d.id; });
+    $('#hListen').hidden = !cids.length;
+    $('#hListen').href = 'charla.html?shelf=ojala&only=' + cids.join(',');
+    $('#hListenN').textContent = cids.length + '通';
     $('#hMapN').textContent = mapOpenN() + '/' + MAP.nodes.length;
     $('#hMockN').textContent = allLessonsDone() ? (S.mockBest ? 'BEST ' + S.mockBest + '%' : '20問') : '🔒';
     $('#hMock').classList.toggle('alert', allLessonsDone() && (S.mockBest || 0) < 70);
