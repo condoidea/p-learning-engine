@@ -43,7 +43,7 @@
 - きまり：**直説法現在 yo の形**から作る。
   1. yo の形の最後の **-o をとる**（hablo → habl-、como → com-）
   2. **-ar 動詞は e、-er・-ir 動詞は a** をつける（hable・coma・viva）
-  3. 人称の語尾は直説法と同じ（-s・-mos・-is・-n）
+  3. 人称の語尾は直説法と同じ（-s・-mos・-is・-n）。母音だけ e／a に入れかわる（vosotros は -éis・-áis）
 - 覚え方：-ar 動詞は直説法で a の音（hablas）なので、接続法は e。-er・-ir 動詞は直説法で e の音（comes・vives）なので、接続法は a。**母音を入れかえる**と覚える。
 - 注意：yo と él・ella・usted は同じ形（hable・coma）。
 
@@ -132,6 +132,7 @@
   - Me alegro de que **estés** bien.（君が元気で、うれしい）
   - No creo que la harina **llegue** mañana.（小麦粉が明日届くとは思わない）／ Creo que **llega** mañana.（明日届くと思う）
   - Es importante que los niños **coman** bien.（子どもたちがちゃんと食べることが大事だ）
+- 注意：sentir que が「〜という気がする」の意味なら直説法（Siento que me **engañas**.）。感情の「残念だ」のときだけ接続法。
 - 注意1：**主語が同じなら que を使わず原形**。Quiero **ir**.（私は行きたい）／ Quiero que **vayas**.（君に行ってほしい）。接続法になるのは「別の人に〜してほしい」とき。
 - 注意2：**decir que** は2通り。伝える内容が事実なら直説法（Dile que **viene** Ana. アナが来ると伝えて）、「〜するように」という依頼なら接続法（Dile que **venga**. 来るように言って）。
 - 注意3：**creer** は肯定なら直説法、否定なら接続法（Creo que **viene**／No creo que **venga**）。
@@ -141,11 +142,11 @@
 | | 例 | 法 |
 |---|---|---|
 | 実際にいる・ある（特定の人・もの） | Tengo un amigo que **habla** inglés. | 直説法 |
-| いるか分からない（さがしている） | Busco a alguien que **hable** inglés. | 接続法 |
+| いるか分からない（だれでもいい人をさがしている） | Busco a alguien que **hable** inglés. | 接続法 |
 | いない・ない | No hay nadie que **hable** inglés aquí. | 接続法 |
 
 - なぜ：説明している人が実際にいるなら、その人のことを事実として述べられる。さがしている人・いない人は、頭の中の条件にすぎないので、事実として述べられない。
-- 注意：que の前の語（先行詞）は同じでも、「いるかどうか」で法が分かれる。
+- 注意：que の前の語（先行詞）は同じでも、「いるかどうか」で法が分かれる。特定の人（あの人）をさがしているなら直説法（Busco a la chica que **habla** inglés.）。
 
 ### 2-3. 副詞節（時・目的のつなぎの語のあと）
 
@@ -171,7 +172,7 @@
 | quizá・tal vez（たぶん） | 接続法（直説法もある） | 本当だと言い切っていない。かなり確かだと思うときは直説法も使う |
 
 - 例：Ojalá **vengas** a la ciudad.／ Quizá **llueva** mañana.
-- 注意：ojalá のあとに que はいらない（つけてもよい）。
+- 注意：ojalá のあとに que はなくてよい（つけてもよい）。
 
 ### 2-5. 参考：命令の形
 
