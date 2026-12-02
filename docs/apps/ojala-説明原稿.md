@@ -60,9 +60,9 @@
 | ver（見る） | veo | vea… |
 
 - きまり：作り方は 1-1 と同じ。**yo の形から作る**ので、yo の形の不規則（-g-・-zc- など）がそのまま全人称に残る。
-- なぜ yo の形から作るのか：接続法は yo の形を土台にできた形だから。原形から作ろうとすると tener → tena のようにまちがえる。
+- なぜ不規則が残るのか：作り方のもとが、原形ではなく yo の形だから（これは理由というより作り方の決まり）。原形から作ろうとすると tener → tena のようにまちがえる。
 
-### 1-3. 語幹の母音が変わる動詞（e → ie・o → ue）
+### 1-3. 語幹の母音が変わる動詞（e → ie・o → ue・e → i）
 
 | | querer（ほしい） | poder（できる） | volver（帰る） |
 |---|---|---|---|
@@ -73,9 +73,9 @@
 | vosotros | **queráis** | **podáis** | **volváis** |
 | ellos | quieran | puedan | vuelvan |
 
-- きまり：直説法と同じところで母音が変わる。**nosotros・vosotros だけは変わらない**（原形の語幹）。
+- きまり：直説法と同じところで母音が変わる。**-ar・-er 動詞の nosotros・vosotros は変わらない**（原形の語幹）。
 - なぜ：直説法現在でも、nosotros・vosotros は queremos・podemos と変わらない。母音が変わるのは、そこに強勢（アクセント）があるときだけで、nosotros・vosotros は強勢が語尾にあるから。
-- 参考：-ir 動詞（pedir・dormir など）は nosotros・vosotros でも少し変わる（pidamos・durmamos）。4級では読めれば十分。
+- -ir 動詞は nosotros・vosotros も e → i・o → u（sintamos・durmamos）。pedir 型（e → i）は全部の人称で i（pida・pidamos）。この i・u は理由で説明しにくいので、決まりとして覚える。
 
 ### 1-4. つづりが変わる動詞（-car・-gar・-zar）
 
@@ -100,7 +100,7 @@
 | saber（知っている） | sé | sepa |
 
 - なぜ形を覚えるのか：yo の形が **-o で終わらない**ので、1-1 の作り方が使えない。
-- 注意：estar は全人称にアクセント記号（esté・estés・estemos…）。dar は dé だけ（des・demos・den）。
+- 注意：estar は nosotros 以外にアクセント記号（esté・estés・estéis・estén。estemos にはつかない）。dar は dé だけ（des・demos・den）。
 
 ---
 
