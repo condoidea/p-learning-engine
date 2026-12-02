@@ -552,10 +552,10 @@ details p { margin: 6px 0 0; padding: 8px 10px; border-left: 2px solid var(--lin
 .mini { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; font-weight: 700; font-size: 14px; }
 
 /* ---------- 重ねる部品（ごほうびの文字・光） ---------- */
-#combo { position: fixed; top: 150px; right: max(10px, calc(50vw - 270px)); z-index: 50; text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s; }
-#combo.on { opacity: 1; }
-#combo b { display: block; font: italic 600 36px/1 var(--f-latin); color: var(--brass); text-shadow: 0 0 14px rgba(255, 246, 220, .95), 0 0 2px #fffdf6; }
-#combo small { font-size: 10.5px; font-weight: 700; color: var(--ink2); letter-spacing: .15em; text-shadow: 0 0 6px #fffdf6; }
+#combo { display: none; flex: none; text-align: center; line-height: 1; pointer-events: none; }  /* 上の帯の中（XP の左）。fx.js が見えている .pbar に入れる */
+#combo.on { display: block; }
+#combo b { display: block; font: italic 600 20px/1 var(--f-latin); color: var(--brass); text-shadow: 0 0 14px rgba(255, 246, 220, .95), 0 0 2px #fffdf6; }
+#combo small { font-size: 9px; font-weight: 700; color: var(--ink2); letter-spacing: .15em; text-shadow: 0 0 6px #fffdf6; }
 #combo.fever b { color: var(--wax-red); }
 /* 大きな文字：インクで書いたように、ふわっと浮かんで消える */
 #slam { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; pointer-events: none; }
@@ -654,32 +654,26 @@ details p { margin: 6px 0 0; padding: 8px 10px; border-left: 2px solid var(--lin
 .tp.weak .tp-bar i { background: linear-gradient(90deg, var(--wax-red), var(--wax-red2)); }
 #modal.hint-m .card { margin: 8px 0 0; }
 
-/* ---------- 🗺 封蝋の地図 ---------- */
+/* ---------- 📋 接続法のまとめ（文法書の章立て。いつも全体を出す） ---------- */
 .pbar .x.map { font-size: 18px; }
-.cmap-card { padding: 10px 8px 4px; }
-.cmap { display: grid; gap: 10px; margin-bottom: 6px; }
-.cmap-g { padding: 8px 8px 4px; border-radius: 4px; border: 1px solid var(--line); }
-.cmap-h { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
-.cmap-h small { font-size: 13.5px; color: var(--ink-soft); font-weight: 700; }
-.cmap-h b { font-size: 16px; color: var(--who); }
-.cmap-sx { margin-left: 8px; font-size: 17px; font-weight: 700; }
-.cmap-h em { margin-left: 4px; font-style: normal; font-size: 13.5px; color: var(--ink-soft); }
-.cmap-b { margin: 0 0 6px; }
-.cmap-kids { margin: 6px 0 0 8px; padding-left: 8px; border-left: 1px solid var(--line2); }
-.cmap-n { position: relative; padding: 6px 10px; border-radius: 3px; background: rgba(28, 42, 72, .04); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
-.cmap-who { font-weight: 700; }
-.cmap-flow { color: var(--ink2); }
-.cmap-ex { display: inline-block; white-space: nowrap; font: 600 20px var(--f-es); color: var(--ink); }   /* できる形は途中で折り返さない */
-.cmap-ja { margin-left: 8px; font-size: 13.5px; color: var(--ink-soft); }
-.cmap-n.ex { background: transparent; border: 1px dashed var(--line2); font-size: 13.5px; }
-.cmap-n.ex .cmap-who { font-size: 13.5px; color: var(--ink2); }
-.cmap-n.ex .cmap-ex { font-size: 17px; }
-.cmap-n.lock { background: transparent; color: var(--ink-soft); font-size: 14px; }
-.cmap-n.lock small { margin-left: 8px; font-size: 13.5px; }
-.cmap-n.hi { background: rgba(244, 197, 108, .16); border: 1px solid var(--brass); }
-.cmap-n.hi::after { content: ''; position: absolute; inset: -4px; border-radius: 6px; border: 1px solid var(--brass2); opacity: 0; pointer-events: none; animation: cmapPulse 2.4s ease-in-out infinite; }
+.cmap-card { padding: 10px 8px 6px; }
+.chart { display: grid; gap: 12px; }
+.ch-h { margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--who); }
+.ch-rule { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--brass); background: rgba(244, 197, 108, .1); font-size: 14.5px; line-height: 1.65; }
+.ch-g { margin: 0 0 8px; }
+.ch-gh { margin: 0 0 4px; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+.ch-r { position: relative; margin: 0 0 5px; padding: 5px 10px; border-radius: 3px; background: rgba(28, 42, 72, .04); font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.ch-r.sub { border-left: 3px solid var(--wax-red); }
+.ch-r.ind { border-left: 3px solid var(--wax-blue); }
+.ch-m { margin-right: 6px; font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--ink2); white-space: nowrap; }
+.ch-ex { font: 600 17px/1.5 var(--f-es); }
+.ch-x { font-size: 13.5px; color: var(--ink2); }
+.ch-eg { font: 500 17px/1.5 var(--f-es); }
+.ch-r.lock { background: transparent; border-left-color: var(--line2); color: var(--ink-soft); font-size: 14px; }
+.ch-r.lock small { margin-left: 8px; font-size: 12.5px; }
+.ch-r.hi { background: rgba(244, 197, 108, .16); box-shadow: inset 0 0 0 1px var(--brass); }
+.ch-r.hi::after { content: ''; position: absolute; inset: -3px; border-radius: 5px; border: 1px solid var(--brass2); opacity: 0; pointer-events: none; animation: cmapPulse 2.4s ease-in-out infinite; }
 @keyframes cmapPulse { 50% { opacity: .9; } }
-.cmap-here { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 99px; background: var(--brass2); color: #2a1a04; font-size: 13px; font-weight: 700; line-height: 1.6; vertical-align: 1px; }
 .cmap-rw { flex: 1; min-width: 0; }
 .cmap-chip { margin-top: 4px; padding: 4px 8px; border-left: 2px solid var(--line2); font-size: 13.5px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
 .cmap-chip i { font-style: normal; color: var(--ink-soft); }
@@ -701,35 +695,8 @@ details p { margin: 6px 0 0; padding: 8px 10px; border-left: 2px solid var(--lin
 .opts.forge2-opts { grid-template-columns: 1fr; }
 .opts.forge2-opts.two { grid-template-columns: 1fr 1fr; }
 .opts.forge2-opts .opt { font-size: 18px; }
-.cmap-g.hi { border-color: var(--brass); background: rgba(244, 197, 108, .1); }
-.cmap-g.hi > .cmap-h b { color: var(--brass); }
-.forge2-map { margin-top: 2px; }
 .forge2-go { display: block; margin-top: 6px; padding: 7px 14px; border: 1px solid var(--brass); border-radius: 6px; background: rgba(244, 197, 108, .12); color: var(--ink); font-size: 14px; font-weight: 700; }
 
-/* 🗺 しぼった表示：1行の道 ＋ hi の札。右上の 🗺 で全体 */
-.cmap-card.cmap-focus, .cmap-card.forge2-map { padding: 8px 10px 8px; }
-.cmap-card.cmap-focus .qtag, .cmap-card.forge2-map .qtag { margin-bottom: 3px; }
-.cmap.focus { position: relative; display: block; gap: 4px; margin: 0; }
-.cmap.focus .cmap-g { padding: 4px 6px 2px; }
-.cmap.focus .cmap-h { margin: 0 0 3px; line-height: 1.35; }
-.cmap.focus .cmap-b { margin: 0 0 3px; }
-.cmap.focus .cmap-kids { margin: 3px 0 0 4px; padding-left: 6px; }
-.cmap.focus .cmap-n { margin-top: 4px; padding: 3px 8px; line-height: 1.4; }
-.cmap.focus .cmap-n.par { background: transparent; }
-.cmap.focus .cmap-n.par .cmap-who { font-weight: 500; color: var(--ink2); }
-.cmap.focus .cmap-n.par .cmap-ex { font-size: 18px; }
-.cmap.focus .cmap-n.hi::after { inset: -3px; border-radius: 5px; }
-.cmap.focus .cmap-here, .cmap.focus .cmap-ja { display: none; }
-.cmap-more { display: block; margin: 0 auto 2px; padding: 2px 12px; min-height: 28px; border: 0; border-radius: 99px; background: transparent; color: var(--ink-soft); font-size: 15px; font-weight: 700; font-family: inherit; text-decoration: underline; cursor: pointer; }
-.cmap.focus .cmap-more { position: absolute; top: -4px; right: -4px; margin: 0; padding: 0; width: 34px; height: 30px; min-height: 0; border-radius: 6px; background: rgba(28, 42, 72, .06); font-size: 16px; text-decoration: none; }
-.cmap-path { margin: 0 34px 4px 2px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
-.cmap-path small { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
-.cmap-path b.cmap-pst { color: var(--who); font-size: 15px; }
-.cmap-path b.cmap-pst.hi { background: rgba(244, 197, 108, .25); border-radius: 3px; padding: 0 4px; }
-.cmap-path .cmap-sx { margin-left: 2px; font-size: 16px; }
-.cmap-path i { font-style: normal; color: var(--ink-soft); }
-.cmap-path .cmap-pn { white-space: nowrap; }
-.cmap-path .cmap-ex { font-size: 17px; }
 
 /* ================= 封蝋と手紙 ================= */
 /* 伝書バトのパロマ（翼の動き） */
@@ -791,7 +758,8 @@ svg.dove .owl-wing { transform-origin: 30px 58px; }
 
 /* 場面の地の文（scene）：便せんではなく、光の中に浮かぶ数行 */
 .card.scene { background: transparent; box-shadow: none; border: 0; padding: 18px 8px; text-align: left; }
-.card.scene p { margin: 0 0 .55em; font: 500 16px/1.9 var(--f-body); color: var(--ink); letter-spacing: .04em; opacity: 0; animation: sceneIn .9s ease forwards; }
+/* 地の文は紙なしで空の上に出る → 文字は空に合わせた色（夜・嵐は明るい字）。光のにじみの上でも読めるよう、空の色で縁取る */
+.card.scene p { margin: 0 0 .55em; font: 500 16px/1.9 var(--f-body); color: var(--on-bg); text-shadow: 0 0 6px var(--sky1), 0 0 2px var(--sky1); letter-spacing: .04em; opacity: 0; animation: sceneIn .9s ease forwards; }
 .card.scene p:nth-child(2) { animation-delay: .5s; }
 .card.scene p:nth-child(3) { animation-delay: 1s; }
 @keyframes sceneIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

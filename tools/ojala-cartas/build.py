@@ -26,6 +26,7 @@ RENDER = {'sameSpeakerGapMs': 1200, 'gapMs': 1100, 'jitterMs': 120, 'leadInMs': 
 
 LUZ = ('A', 'female', 'es-es-concierge-3')
 NICO = ('A', 'male', 'es-es-training-9')
+ANSELMO = ('A', 'male', 'es-es-assistant-3')
 
 # (lesson, no, 題, 日本語の題, 場面（日本語）, 話者 [(id, 性別, 声, 人物)], セリフ [(話者, 読み方の指示, スペイン語, 訳)])
 LETTERS = [
@@ -40,25 +41,39 @@ LETTERS = [
    [NICO + ('Nico, un niño de diez años que limpia zapatos en el puerto. Su madre vive en el campo. Voz joven, sencilla, tímida y llena de cariño',)], [
     ('A', 'tímido, con cariño', 'Querida mamá:', 'お母さんへ'),
     ('A', 'seguro, con una sonrisa', 'Sé que me quieres mucho.', 'ぼくのことを大事に思ってくれてるの、知ってるよ。'),
-    ('A', 'con ganas, un poco impaciente', 'Quiero que me escribas pronto.', 'すぐに手紙を書いてほしい。'),
-    ('A', 'soñando, con esperanza', 'Ojalá vengas a la ciudad.', '町に来られたらいいなあ。'),
+    ('A', 'con ganas, un poco impaciente', 'Quiero que me digas cómo estás.', 'どうしているか、教えてほしい。'),
+    ('A', 'soñando, con esperanza', 'Espero que puedas venir a la ciudad.', '町に来られるといいな。'),
+    ('A', 'con ilusión', 'Quiero que me busques en el puerto.', '港で、ぼくをさがしてね。'),
     ('A', 'orgulloso, despacio', 'Tu hijo, Nico.', 'あなたの息子、ニコより')]),
-  ('L3', 3, 'Querido Félix', '親愛なるフェリックスへ', '✉️ 時計屋のアンセルモから、戦争で別れた弟フェリックスへ',
-   [('A', 'male', 'es-es-assistant-3', 'Anselmo, relojero de 70 años. Escribe a su hermano Félix, al que perdió en la guerra y acaba de encontrar vivo en Sevilla. Voz grave, cálida, conmovida')], [
-    ('A', 'emocionado, la voz algo temblorosa', 'Querido Félix:', '親愛なるフェリックスへ'),
-    ('A', 'con alegría profunda y contenida', 'Me alegro de que estés bien.', 'おまえが元気で、うれしい。'),
-    ('A', 'con calidez', 'Me alegro de que tengas trabajo.', 'おまえに仕事があって、うれしい。'),
-    ('A', 'con esperanza, despacio', 'Espero que llegues pronto.', 'おまえが早く着くといいな。'),
+  ('L3', 3, 'Querido Félix', '親愛なるフェリクスへ', '✉️ 時計屋のアンセルモから、戦争で別れた弟フェリクスへ',
+   [ANSELMO + ('Anselmo, relojero de 70 años. Escribe a su hermano Félix, al que perdió en la guerra y acaba de encontrar vivo en Sevilla. Voz grave, cálida, conmovida',)], [
+    ('A', 'emocionado, la voz algo temblorosa', 'Querido Félix:', '親愛なるフェリクスへ'),
+    ('A', 'con alegría contenida', 'Sé que vives en Sevilla.', 'おまえがセビリアに住んでおるのは、知っておる。'),
+    ('A', 'con ternura, despacio', 'Ojalá estés bien.', '元気でおるといいが。'),
+    ('A', 'con calidez, pidiendo', 'Quiero que vengas a mi tienda.', 'わしの店に来てほしい。'),
+    ('A', 'con esperanza, un poco preocupado', 'Espero que sepas dónde está.', '場所が分かるといいが。'),
     ('A', 'con ternura, muy despacio', 'Tu hermano, Anselmo.', 'おまえの兄、アンセルモより')]),
-  ('L4', 4, 'Estimado señor alcalde', '市長さまへ', '✉️ パン屋のイネスから、市長へ（小麦粉が届かない）',
+  ('L4a', 4, 'Hermano', '兄さん', '✉️ アンセルモに届いた、弟フェリクスからの短い返事',
+   [('A', 'male', 'es-es-advisor-9', 'Félix, unos 65 años, hermano de Anselmo. Hombre de pocas palabras; detrás de la sequedad hay mucha emoción. Voz grave y breve')], [
+    ('A', 'seco, pero con emoción escondida', 'Hermano:', '兄さん'),
+    ('A', 'breve, firme, con un temblor al final', 'Llego el domingo.', '日曜に着く。'),
+    ('A', 'despacio', 'Félix.', 'フェリクス')]),
+  ('L4b', 5, 'Teo', 'テオへ', '✉️ アンセルモから、郵便配達のテオへのことづて',
+   [ANSELMO + ('Anselmo, relojero de 70 años. Le deja una nota a Teo, el cartero del pueblo: su hermano Félix llega el domingo en tren y él no puede ir a la estación. Voz grave, cálida, un poco nerviosa',)], [
+    ('A', 'con confianza', 'Teo:', 'テオへ'),
+    ('A', 'tranquilizando, con calidez', 'Dile a Félix que estoy bien.', 'フェリクスに、わしは元気だと伝えてくれ。'),
+    ('A', 'pidiendo, con emoción', 'Dile que venga a mi tienda.', 'わしの店に来るよう、言ってくれ。'),
+    ('A', 'con pena, despacio', 'Quiero ir a la estación, pero no puedo.', '駅に迎えに行きたいが、行けん。'),
+    ('A', 'breve', 'Anselmo.', 'アンセルモ')]),
+  ('L5', 6, 'Estimado señor alcalde', '市長さまへ', '✉️ パン屋のイネスから、市長へ（小麦粉が届かない）',
    [('A', 'female', 'es-es-tutor-12', 'Inés, panadera de 45 años. Escribe al ayuntamiento porque la harina no llega desde hace un mes. Voz firme y educada, con preocupación por los niños')], [
     ('A', 'formal, educada', 'Estimado señor alcalde:', '市長さま'),
     ('A', 'comprensiva', 'Sé que ustedes tienen mucho trabajo.', 'みなさんにお仕事がたくさんあるのは分かっています。'),
-    ('A', 'preocupada, sincera', 'No creo que la harina llegue mañana.', '明日小麦粉が届くとは思えません。'),
+    ('A', 'con tristeza sincera', 'Siento que los niños no tengan pan.', '子どもたちにパンがないのが、悲しいです。'),
+    ('A', 'preocupada', 'No creo que la harina llegue mañana.', '明日小麦粉が届くとは思えません。'),
     ('A', 'con firmeza y emoción contenida', 'Es importante que los niños coman pan.', '子どもたちがパンを食べることが大事です。'),
-    ('A', 'con esperanza, humilde', 'Espero que usted me ayude.', 'あなたが助けてくださるといいのですが。'),
     ('A', 'formal, serena', 'Atentamente, Inés.', '敬具　イネス')]),
-  ('L5', 5, 'Cuando vuelvas', '帰ってきたら', '✉️ やっと返事が来た。ルスから、マルコへ',
+  ('L7a', 8, 'Cuando vuelvas', '帰ってきたら', '✉️ やっと返事が来た。ルスから、マルコへ',
    [LUZ + ('Luz, 24 años, camarera del puerto. Por fin ha recibido carta de Marco y le contesta. Voz suave, ilusionada y tierna',)], [
     ('A', 'feliz, en voz baja', 'Querido Marco:', '親愛なるマルコへ'),
     ('A', 'tranquila, un poco nostálgica', 'Cuando termino de trabajar, miro el mar.', '仕事が終わると、いつも海を見るの。'),
@@ -66,19 +81,14 @@ LETTERS = [
     ('A', 'con un poco de prisa y cariño', 'Recibe mi carta antes de que salga el barco.', '船が出る前に、この手紙を受け取ってね。'),
     ('A', 'ilusionada, soñando', 'Cuando vuelvas, vamos a bailar.', '帰ってきたら、いっしょに踊ろう。'),
     ('A', 'con ternura', 'Tu Luz.', 'あなたのルスより')]),
-  ('L6', 6, 'Con mi letra', 'ぼくの字で', '✉️ ニコが、はじめて自分で書いた手紙',
+  ('L6', 7, 'Con mi letra', 'ぼくの字で', '✉️ ニコが、はじめて自分で書いた手紙',
    [NICO + ('Nico, un niño de diez años. Ahora trabaja en una panadería y escribe él mismo, por primera vez, una carta a su madre. Voz joven, orgullosa y un poco emocionada',)], [
     ('A', 'con alegría tímida', 'Querida mamá:', 'お母さんへ'),
     ('A', 'un poco triste', 'No hay nadie que me conozca aquí.', 'ここには、ぼくを知っている人はだれもいない。'),
     ('A', 'animándose', 'Pero tengo un amigo que sabe leer.', 'でも、字が読める友だちがいる。'),
     ('A', 'orgulloso, feliz', 'Ahora trabajo en una panadería.', 'いまは、パン屋で働いてるよ。'),
     ('A', 'orgulloso, despacio', 'Nico.', 'ニコ')]),
-  ('L7a', 7, 'Hermano', '兄さん', '✉️ アンセルモに届いた、弟フェリックスからの短い返事',
-   [('A', 'male', 'es-es-advisor-9', 'Félix, unos 65 años, hermano de Anselmo. Hombre de pocas palabras; detrás de la sequedad hay mucha emoción. Voz grave y breve')], [
-    ('A', 'seco, pero con emoción escondida', 'Hermano:', '兄さん'),
-    ('A', 'breve, firme, con un temblor al final', 'Llego el domingo.', '日曜に着く。'),
-    ('A', 'despacio', 'Félix.', 'フェリックス')]),
-  ('L7b', 8, 'Queridos amigos', 'みんなへ', '💌 ルスとマルコの、結婚式の招待状',
+  ('L7b', 9, 'Queridos amigos', 'みんなへ', '💌 ルスとマルコの、結婚式の招待状',
    [LUZ + ('Luz, 24 años. Marco ha vuelto y van a casarse. Voz feliz, luminosa y emocionada',),
     ('B', 'male', 'es-es-csagent-3', 'Marco, 28 años, marinero recién llegado. Voz cálida y alegre')], [
     ('A', 'feliz, con emoción', 'Queridos amigos:', 'みんなへ'),
@@ -96,8 +106,7 @@ PHRASES = [
 ]
 # そのセリフだけの意味（語#セリフの番号）
 WORDS = {
-  'L3': {'trabajo#3': {'w': 'trabajo', 'pos': 'n', 'g': 'm', 'ja': '仕事'}},
-  'L4': {'trabajo#2': {'w': 'trabajo', 'pos': 'n', 'g': 'm', 'ja': '仕事'}},
+  'L5': {'trabajo#2': {'w': 'trabajo', 'pos': 'n', 'g': 'm', 'ja': '仕事'}},
 }
 
 

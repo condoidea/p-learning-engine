@@ -673,6 +673,7 @@
   W('conserje', '管理人・守衛', 'n', 3);
   W('domingo', '日曜日', 'n', 5, 'domingos');
   W('lunes', '月曜日', 'n', 5);
+  W('martes', '火曜日', 'n', 5);
   W('sábado', '土曜日', 'n', 5);
   W('uno', '1・ひとつ（el uno al otro＝おたがいに）', 'num', 4);
   W('seis', '6', 'num', 4);
@@ -982,8 +983,9 @@
   W('tal', '（tal vez で）たぶん・〜かもしれない', 'adj', 4);
   F('pensar', 'piense, pienses, pensemos, penséis, piensen');
   F('pedir', 'pidamos, pidáis');
+  F('poder', 'podéis');
   F('dormir', 'durmamos, durmáis');
-  W('（接続法アプリのひっかけ）', '（実在しない形）', 'bad', 0, 'comi, busces, llege, esten, empieze, volvas, puedamos, dés');
+  W('（接続法アプリのひっかけ）', '（実在しない形）', 'bad', 0, 'comi, busces, llege, esten, empieze, volvas, puedamos, dés, deca, dica, tena, busce, podas, esty');
   /* わざとまちがえた形（ひっかけの選択肢。バルーン・復習には出ない） */
   W('（時制アプリのひっかけ）', '（実在しない形）', 'bad', 0, 'duermirás, duermiré, duermás, sabé, saberé, saberás, saberán, poderé, poderás, poderemos, poderéis, poderán, poderá, poderías, quererá, quereremos, haberá, tenerás, teneré, tenerán, tenerías, tenería, tenremos, teneremos, tenré, salré, saliré, saliremos, salirá, salirían, salremos, venirá, venirás, veniréis, venrás, venríamos, ponerán, ponrán, deciré, decirá, decirías, decería, dicé, hacerá, hacería, haceremos, hacido, volvido, vivado, vivando, deciendo, dicendo, dormiendo, pediendo, leiendo, leido, veído');
 

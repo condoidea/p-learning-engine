@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "id": "20261130-121349-3c5b",
+  "id": "20261203-001152-50a4",
   "title": "03 Querido Félix",
   "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
   "accent": "es-ES",
-  "createdAt": "2026-11-30T03:14:07.568Z",
+  "createdAt": "2026-12-02T15:12:36.226Z",
   "audio": "audio.mp3",
-  "durationMs": 19438,
+  "durationMs": 22222,
   "speakers": [
     {
       "id": "A",
@@ -21,39 +21,47 @@
       "text": "Querido Félix:",
       "direction": "emocionado, la voz algo temblorosa",
       "startMs": 700,
-      "endMs": 2010
+      "endMs": 2170
     },
     {
       "index": 1,
       "speaker": "A",
-      "text": "Me alegro de que estés bien.",
-      "direction": "con alegría profunda y contenida",
-      "startMs": 3149,
-      "endMs": 5329
+      "text": "Sé que vives en Sevilla.",
+      "direction": "con alegría contenida",
+      "startMs": 3316,
+      "endMs": 5706
     },
     {
       "index": 2,
       "speaker": "A",
-      "text": "Me alegro de que tengas trabajo.",
-      "direction": "con calidez",
-      "startMs": 6554,
-      "endMs": 9204
+      "text": "Ojalá estés bien.",
+      "direction": "con ternura, despacio",
+      "startMs": 6939,
+      "endMs": 9199
     },
     {
       "index": 3,
       "speaker": "A",
-      "text": "Espero que llegues pronto.",
-      "direction": "con esperanza, despacio",
-      "startMs": 10439,
-      "endMs": 14459
+      "text": "Quiero que vengas a mi tienda.",
+      "direction": "con calidez, pidiendo",
+      "startMs": 10418,
+      "endMs": 12858
     },
     {
       "index": 4,
       "speaker": "A",
+      "text": "Espero que sepas dónde está.",
+      "direction": "con esperanza, un poco preocupado",
+      "startMs": 14079,
+      "endMs": 16699
+    },
+    {
+      "index": 5,
+      "speaker": "A",
       "text": "Tu hermano, Anselmo.",
       "direction": "con ternura, muy despacio",
-      "startMs": 15743,
-      "endMs": 17838
+      "startMs": 17982,
+      "endMs": 20622
     }
   ]
 }

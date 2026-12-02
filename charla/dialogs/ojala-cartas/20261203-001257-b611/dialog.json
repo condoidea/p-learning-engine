@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "id": "20261130-121411-87ae",
-  "title": "04 Estimado señor alcalde",
+  "id": "20261203-001257-b611",
+  "title": "06 Estimado señor alcalde",
   "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
   "accent": "es-ES",
-  "createdAt": "2026-11-30T03:14:29.689Z",
+  "createdAt": "2026-12-02T15:13:32.871Z",
   "audio": "audio.mp3",
-  "durationMs": 27157,
+  "durationMs": 28414,
   "speakers": [
     {
       "id": "A",
@@ -21,47 +21,47 @@
       "text": "Estimado señor alcalde:",
       "direction": "formal, educada",
       "startMs": 700,
-      "endMs": 3390
+      "endMs": 4140
     },
     {
       "index": 1,
       "speaker": "A",
       "text": "Sé que ustedes tienen mucho trabajo.",
       "direction": "comprensiva",
-      "startMs": 4584,
-      "endMs": 7284
+      "startMs": 5364,
+      "endMs": 9114
     },
     {
       "index": 2,
       "speaker": "A",
-      "text": "No creo que la harina llegue mañana.",
-      "direction": "preocupada, sincera",
-      "startMs": 8529,
-      "endMs": 11989
+      "text": "Siento que los niños no tengan pan.",
+      "direction": "con tristeza sincera",
+      "startMs": 10401,
+      "endMs": 13991
     },
     {
       "index": 3,
       "speaker": "A",
-      "text": "Es importante que los niños coman pan.",
-      "direction": "con firmeza y emoción contenida",
-      "startMs": 13256,
-      "endMs": 17896
+      "text": "No creo que la harina llegue mañana.",
+      "direction": "preocupada",
+      "startMs": 15263,
+      "endMs": 18393
     },
     {
       "index": 4,
       "speaker": "A",
-      "text": "Espero que usted me ayude.",
-      "direction": "con esperanza, humilde",
-      "startMs": 19205,
-      "endMs": 22055
+      "text": "Es importante que los niños coman pan.",
+      "direction": "con firmeza y emoción contenida",
+      "startMs": 19641,
+      "endMs": 23031
     },
     {
       "index": 5,
       "speaker": "A",
       "text": "Atentamente, Inés.",
       "direction": "formal, serena",
-      "startMs": 23347,
-      "endMs": 25557
+      "startMs": 24344,
+      "endMs": 26814
     }
   ]
 }

@@ -71,13 +71,14 @@ window.CHARLA_SERIES = [
     dialogs: [
       /* tools/ojala-cartas/build.py が足す */
       { id: '20261130-121253-7b17', no: 1, lesson: 'L1', title: 'Querido Marco', titleJa: '親愛なるマルコへ' },
-      { id: '20261130-121327-7319', no: 2, lesson: 'L2', title: 'Querida mamá', titleJa: 'お母さんへ' },
-      { id: '20261130-121349-3c5b', no: 3, lesson: 'L3', title: 'Querido Félix', titleJa: '親愛なるフェリックスへ' },
-      { id: '20261130-121411-87ae', no: 4, lesson: 'L4', title: 'Estimado señor alcalde', titleJa: '市長さまへ' },
-      { id: '20261130-121431-e7c3', no: 5, lesson: 'L5', title: 'Cuando vuelvas', titleJa: '帰ってきたら' },
-      { id: '20261130-121507-0ba5', no: 6, lesson: 'L6', title: 'Con mi letra', titleJa: 'ぼくの字で' },
-      { id: '20261130-121543-5bad', no: 7, lesson: 'L7a', title: 'Hermano', titleJa: '兄さん' },
-      { id: '20261130-121552-c3fe', no: 8, lesson: 'L7b', title: 'Queridos amigos', titleJa: 'みんなへ' }
+      { id: '20261203-001128-5c9e', no: 2, lesson: 'L2', title: 'Querida mamá', titleJa: 'お母さんへ' },
+      { id: '20261203-001152-50a4', no: 3, lesson: 'L3', title: 'Querido Félix', titleJa: '親愛なるフェリクスへ' },
+      { id: '20261130-121543-5bad', no: 4, lesson: 'L4a', title: 'Hermano', titleJa: '兄さん' },
+      { id: '20261203-001237-4130', no: 5, lesson: 'L4b', title: 'Teo', titleJa: 'テオへ' },
+      { id: '20261203-001257-b611', no: 6, lesson: 'L5', title: 'Estimado señor alcalde', titleJa: '市長さまへ' },
+      { id: '20261130-121507-0ba5', no: 7, lesson: 'L6', title: 'Con mi letra', titleJa: 'ぼくの字で' },
+      { id: '20261130-121431-e7c3', no: 8, lesson: 'L7a', title: 'Cuando vuelvas', titleJa: '帰ってきたら' },
+      { id: '20261130-121552-c3fe', no: 9, lesson: 'L7b', title: 'Queridos amigos', titleJa: 'みんなへ' }
     ]
   }
 ];

@@ -10,7 +10,7 @@
  *   ・問題：正解の番号が選択肢の中か、bug の語が文の中か、mood の full と s が合うか、ng の fit、id の重複、同じ選択肢
  *   ・レッスン：q の id、forge（w の最後が cut・add が o の中）、seal（mood・a・out・mis・人）、
  *     読むだけ（say・tip・map）が4つ以上続かないか、パロマが3回つづけて話さないか、吹き出しの1行が長すぎないか
- *   ・地図：枝の from・L、レッスンの map の hi がまだ習っていない枝でないか
+ *   ・まとめ（OQ.chart）：行の L・中身、レッスンの map の hi がまだ習っていない行でないか
  *   ・🖋 形の工房（verbs.js）：6つの形がぜんぶ単語帳にあるか（つづりの書きかえ・例外の形も）
  *   ・カード：id の重複・絵文字の重複・レッスンごとの枚数・UR
  * ========================================================= */
@@ -63,7 +63,8 @@ OQ.questions.forEach(q => {
   addTicks(src, q.why);
 });
 OQ.cards.forEach(c => addEs('card ' + c.id, c.es));
-OQ.map.nodes.forEach(n => { addEs('map ' + n.id, n.ex); if (n.op) addEs('map ' + n.id, n.op.replace(/（[^）]*）/g, ' ')); });
+const CH_ROWS = OQ.chart.forms.concat(...OQ.chart.uses.map(g => g.rows));
+CH_ROWS.forEach(n => { addEs('chart ' + n.id, n.eg); if (n.ex) addEs('chart ' + n.id, n.ex.replace(/（[^）]*）/g, ' ').replace(/…/g, ' ')); });
 
 const used = new Map(), unknown = new Map();
 texts.forEach(t => tokens(t.es).forEach(tok => {
@@ -128,7 +129,7 @@ OQ.questions.forEach(q => {
 
 /* ---------- レッスン ---------- */
 const PASSIVE = { say: 1, tip: 1, map: 1 };
-const mapNode = id => OQ.map.nodes.find(x => x.id === id);
+const mapNode = id => CH_ROWS.find(x => x.id === id);
 OQ.lessons.forEach((L, li) => {
   let run = 0, owl = 0;
   const here = new Set(L.actors || []);
@@ -165,7 +166,7 @@ OQ.lessons.forEach((L, li) => {
       if (!Array.isArray(st.hi) || !st.hi.length) err(at + '：map の hi が空');
       (st.hi || []).forEach(id => {
         const n = mapNode(id);
-        if (!n) return err(at + '：map の hi「' + id + '」が OQ.map.nodes にない');
+        if (!n) return err(at + '：map の hi「' + id + '」が OQ.chart にない');
         const ni = OQ.lessons.findIndex(x => x.no === n.L);
         if (ni < 0 || ni > li) err(at + '：map の hi「' + id + '」はまだ習っていない依頼（L' + n.L + '）の枝');
       });
@@ -199,14 +200,16 @@ OQ.bosses.forEach(B => {
   B.from.forEach(id => { if (!OQ.lessons.some(L => L.id === id)) err(B.id + '：from の ' + id + ' がない'); });
 });
 
-/* ---------- 封蝋の地図（OQ.map） ---------- */
-const sids = new Set(OQ.map.starts.map(x => x.id)), nids = new Set(OQ.map.nodes.map(x => x.id));
-OQ.map.nodes.forEach(n => {
-  if (!sids.has(n.from) && !nids.has(n.from)) err('地図の枝 ' + n.id + '：from「' + n.from + '」がない');
-  if (!OQ.lessons.some(x => x.no === n.L)) err('地図の枝 ' + n.id + '：L' + n.L + ' の依頼がない');
-  if (n.kind === 'ex' ? !n.ti : !(n.who && n.op)) err('地図の枝 ' + n.id + '：who・op（例外の札は ti）がない');
-  if (!n.ex) err('地図の枝 ' + n.id + '：ex がない');
+/* ---------- 接続法のまとめ（OQ.chart） ---------- */
+const chIds = new Set();
+CH_ROWS.forEach(n => {
+  if (chIds.has(n.id)) err('まとめの行 id の重複：' + n.id);
+  chIds.add(n.id);
+  if (!OQ.lessons.some(x => x.no === n.L)) err('まとめの行 ' + n.id + '：L' + n.L + ' の依頼がない');
+  if (!n.ti || !n.eg) err('まとめの行 ' + n.id + '：ti・eg がない');
+  if (n.mood ? !(n.ex && n.why) : !n.rule) err('まとめの行 ' + n.id + '：用法は ex・why、活用は rule がいる');
 });
+OQ.lessons.forEach(L => { if (!CH_ROWS.some(n => n.L === L.no)) warn(L.id + '：まとめの表に、この依頼で習う行がない'); });
 
 /* ---------- カード ---------- */
 const cids = new Set(), icons = new Set();

@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "20261203-001237-4130",
+  "title": "05 Teo",
+  "scene": "Un pequeño puerto, unos años después de la guerra. En una tienda de escribano, alguien lee en voz alta una carta que acaba de dictar, despacio, de noche, a la luz de una lámpara. Lectura íntima y emotiva, con pausas largas entre las frases, sin exagerar ni dramatizar.",
+  "accent": "es-ES",
+  "createdAt": "2026-12-02T15:12:57.191Z",
+  "audio": "audio.mp3",
+  "durationMs": 18070,
+  "speakers": [
+    {
+      "id": "A",
+      "gender": "male",
+      "persona": "Anselmo, relojero de 70 años. Le deja una nota a Teo, el cartero del pueblo: su hermano Félix llega el domingo en tren y él no puede ir a la estación. Voz grave, cálida, un poco nerviosa"
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "A",
+      "text": "Teo:",
+      "direction": "con confianza",
+      "startMs": 700,
+      "endMs": 1113
+    },
+    {
+      "index": 1,
+      "speaker": "A",
+      "text": "Dile a Félix que estoy bien.",
+      "direction": "tranquilizando, con calidez",
+      "startMs": 2216,
+      "endMs": 5516
+    },
+    {
+      "index": 2,
+      "speaker": "A",
+      "text": "Dile que venga a mi tienda.",
+      "direction": "pidiendo, con emoción",
+      "startMs": 6785,
+      "endMs": 9745
+    },
+    {
+      "index": 3,
+      "speaker": "A",
+      "text": "Quiero ir a la estación, pero no puedo.",
+      "direction": "con pena, despacio",
+      "startMs": 10992,
+      "endMs": 14506
+    },
+    {
+      "index": 4,
+      "speaker": "A",
+      "text": "Anselmo.",
+      "direction": "breve",
+      "startMs": 15770,
+      "endMs": 16470
+    }
+  ]
+}
