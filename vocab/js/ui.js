@@ -545,12 +545,15 @@
    * ========================================================= */
   var ses = null;
   var BNAME = { face: '👀 顔見知りチェック', meet: '🌱 出会い', wild: '⚔ 野生戦', rescue: '🚑 救出', conj: '🔁 活用', learn: '💬 新しいフォルム', care: '🤝 なつかせる', exfill: '📝 文で使う', morning: '☀ ゆうべの3体' };
-  function start(plan, label) {
+  /* again：メニューから1つのモードだけを始めたとき、そのブロックのひな形（{ type, n } など）。
+   *  結果の画面の「もう1セット」で、同じモードをもう一回始める（2026-12-02 依頼者「顔見知りでもう一セットを押したら、顔見知りをもう一回」） */
+  function start(plan, label, again) {
     if (!plan.length) { toast('いまは、やることがありません', '図鑑を眺めたり、別のメニューを選んだりしてみよう'); return; }
     if (window.Sfx) Sfx.unlock();
     var w0 = CU ? wantsList().map(function (x) { return x.w.id + ':' + x.t; }) : [];
     ses = { grads: [], wants0: w0, plan: plan, bi: -1, label: label || '', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '' };
     ses.road0 = (roadInfo() || {}).fin;
+    ses.again = again || null;
     go('play');
     renderSteps();
     nextBlock();
@@ -2584,12 +2587,21 @@
       soon ? '🔮 明日、<b>' + soon + '枚</b> がしおれ始めそう。そのときに思い出せると、大きく育つ' : '🔮 いまはみんな元気。明日また会おう';
     if (V.faceList().length) ntxt += '<br>👀 顔見知りチェックは あと ' + V.faceList().length + '語';
     $('#dNext').innerHTML = ntxt;
-    $('#dMore').textContent = wilt ? 'もうひと区切り ▶' : 'もう5分 ▶';
+    $('#dMore').textContent = againOk() ? (ses.again.type === 'wild' ? 'もうひと区切り ▶' : BNAME[ses.again.type] + 'を もう1セット ▶') : wilt ? 'もうひと区切り ▶' : 'もう5分 ▶';
     niteIds = niteCands();   /* 🌙 おやすみ前の3体（控えめなボタン。1語もなければ出さない） */
     var nb = $('#dNite'); nb.hidden = !niteIds.length; nb.disabled = false; nb.textContent = '🌙 おやすみ前に、' + niteIds.length + '体だけ顔を見る';
     if (G) G.fromTo('#done .anim, #dCards .mini', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.6)' });
     if (ses.caught.length + ses.ups.length >= 3 || nm.length) FX.rain();
   }
+
+  /* 同じモードを、もう一回できるか（やる語が残っているか）。残っていなければ、ふだんの「もうひと区切り／もう5分」 */
+  function againOk() {
+    var a = ses && ses.again; if (!a) return false;
+    var left = { face: function () { return V.faceList().length; }, meet: function () { return V.meetList().length; }, care: function () { return careAll().length; },
+      exfill: function () { return exCands().length; }, wild: function () { return wildAll().length; }, conj: function () { return true; } }[a.type];
+    return !!(left && left());
+  }
+  function startAgain() { var a = ses.again; start([Object.assign({}, a)], ses.label, a); }
 
   /* =========================================================
    * 🏅 あしあと（節目のお祝い）
@@ -3455,13 +3467,12 @@
       if (id === 'dex') return go('dex');
       if (id === 'conj') return go('conj');
       if (id === 'play') return openPlay();
-      if (id === 'care') return start([{ type: 'care', n: 8 }]);
-      if (id === 'exfill') return start([{ type: 'exfill', n: 6 }]);
-      start([{ type: id, n: id === 'meet' ? 3 : id === 'face' ? 10 : id === 'wild' ? chunkSize() : 6 }]);
+      var b = id === 'care' ? { type: 'care', n: 8 } : id === 'exfill' ? { type: 'exfill', n: 6 } : { type: id, n: id === 'meet' ? 3 : id === 'face' ? 10 : id === 'wild' ? chunkSize() : 6 };
+      start([Object.assign({}, b)], '', b);
     });
     $('#quit').addEventListener('click', function () { if (window.speechSynthesis) speechSynthesis.cancel(); finish(); });
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); }); });
-    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
+    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (againOk()) return startAgain(); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
     $('#hRange').addEventListener('click', openRange);
     $('#hRoad').addEventListener('click', openRoad);
     $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el(), TIP.lb); var b = todaysBoss(); if (b && !b.won) startBoss(); });
@@ -3499,7 +3510,7 @@
       var c = e.target.closest('.cjc'); if (c) openCjSheet(c.dataset.cj);
     });
     $$('.x-tabs button').forEach(function (b) { b.addEventListener('click', function () { dexTab = b.dataset.tab; renderDex(); }); });
-    $('#cjList').addEventListener('click', function (e) { var u = e.target.closest('.cunit'); if (u) start([{ type: 'conj', unit: u.dataset.unit, n: 4 }]); });
+    $('#cjList').addEventListener('click', function (e) { var u = e.target.closest('.cunit'); if (u) { var b = { type: 'conj', unit: u.dataset.unit, n: 4 }; start([Object.assign({}, b)], '', b); } });
     $('#dCards').addEventListener('click', function (e) { var m = e.target.closest('.mini'); if (m) openSheet(m.dataset.id); });
     $('#hStk').addEventListener('click', openStreak);
     $('#sheet').addEventListener('click', function (e) { if (e.target.id === 'sheet' || e.target.closest('.sh-close')) closeSheet(); });
