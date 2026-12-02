@@ -127,10 +127,14 @@
     d.animate([{ opacity: 0.55 }, { opacity: 0 }], { duration: 380, fill: 'forwards' });
     setTimeout(function () { d.remove(); }, 450);
   }
-  /* コンボ表示（右上でポンッ） */
+  /* コンボ表示（上の帯の XP の左でポンッ） */
   var comboEl = document.getElementById('combo');
   function combo(n, fever) {
     if (n < 2) { comboEl.className = ''; comboEl.innerHTML = ''; return; }
+    /* 見えている画面の上の帯（XP の左）に置く。画面の中に浮かせると、文や選択肢に重なる */
+    var bar = Array.prototype.filter.call(document.querySelectorAll('.pbar'), function (b) { return b.offsetParent !== null; })[0];
+    if (!bar) { comboEl.className = ''; return; }
+    if (comboEl.parentNode !== bar) bar.insertBefore(comboEl, bar.querySelector('.pxp'));
     comboEl.className = 'on' + (fever ? ' fever' : '');
     comboEl.innerHTML = '<b>' + n + '</b><small>COMBO' + (fever ? ' ×2' : '') + '</small>';
     pop(comboEl, 1.35);

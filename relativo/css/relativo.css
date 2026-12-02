@@ -410,10 +410,10 @@ details p { margin: 6px 0 0; padding: 8px 10px; border-radius: 12px; background:
 .slot.none span { font: 400 26px var(--f-latin); color: rgba(255, 255, 255, .2); }
 
 /* ---------- 重ねる部品 ---------- */
-#combo { position: fixed; top: 136px; right: max(10px, calc(50vw - 270px)); z-index: 50; text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
-#combo.on { opacity: 1; }
-#combo b { display: block; font: 400 34px/1 var(--f-latin); color: var(--prep); text-shadow: 0 0 16px var(--prep), 2px 2px 0 #8a1f2a; }
-#combo small { font: 400 11px var(--f-latin); color: #fff; }
+#combo { display: none; flex: none; text-align: center; line-height: 1; pointer-events: none; }  /* 上の帯の中（XP の左）。fx.js が見えている .pbar に入れる */
+#combo.on { display: block; }
+#combo b { display: block; font: 400 20px/1 var(--f-latin); color: var(--prep); text-shadow: 0 0 16px var(--prep), 2px 2px 0 #8a1f2a; }
+#combo small { font: 400 9px var(--f-latin); color: #fff; }
 #combo.fever b { color: #fff; animation: rainbowTxt .6s linear infinite; }
 @keyframes rainbowTxt { 0% { text-shadow: 0 0 16px #ff4fa3; } 33% { text-shadow: 0 0 16px #ffd23f; } 66% { text-shadow: 0 0 16px #38e8ff; } }
 #slam { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; pointer-events: none; }

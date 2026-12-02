@@ -73,7 +73,8 @@ body[data-screen=lesson] #topbar { display: none; }
 .ls-count { font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 44px; text-align: right; }
 .ls-xp { font-family: var(--f-latin); font-weight: 900; color: var(--gold); text-shadow: 0 0 10px rgba(255,216,77,.5); white-space: nowrap; }
 .ls-xp small { font-size: 9px; margin-left: 2px; }
-.ls-combo { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 20; font-family: var(--f-display); font-size: 20px; color: var(--gold); text-shadow: 0 0 14px #ff6a3d; opacity: 0; pointer-events: none; }
+/* 連続正解は上の帯の中（進みぐあいの右）。画面の中に浮かせると問題文に重なる */
+.ls-combo { flex: none; white-space: nowrap; font-family: var(--f-display); font-size: 14px; color: var(--gold); text-shadow: 0 0 14px #ff6a3d; opacity: 0; pointer-events: none; }
 .ls-stage { flex: 1; }
 .ls-step { display: flex; flex-direction: column; gap: 16px; padding-top: 6px; }
 .ls-talk { display: flex; align-items: flex-start; gap: 12px; }

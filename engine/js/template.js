@@ -213,10 +213,10 @@ window.LE_TEMPLATE = `
       <div class="ls-top">
         <button class="icon-btn" id="lsClose" aria-label="レッスンを中断">✕</button>
         <div class="ls-prog"><i id="lsBar"></i></div>
+        <div class="ls-combo" id="lsCombo"></div>
         <span class="ls-count" id="lsCount"></span>
         <div class="ls-xp">+<b id="lsXp">0</b><small>XP</small></div>
       </div>
-      <div class="ls-combo" id="lsCombo"></div>
       <div class="ls-stage" id="lsStage"></div>
       <div class="ls-foot">
         <div class="ls-fb" id="lsFb"></div>

@@ -406,7 +406,7 @@
       FX.burst(c[0], c[1], { n: 30 + P.combo * 6, speed: 8 });
       Sfx.correct(P.combo);
       FX3D.pulse(1 + P.combo / 5);
-      if (P.combo >= 3) { var cb = $('#lsCombo'); cb.textContent = P.combo + '連続正解！'; gsap.fromTo(cb, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }); gsap.to(cb, { opacity: 0, delay: 1.4, duration: 0.4 }); }
+      if (P.combo >= 3) { var cb = $('#lsCombo'); cb.textContent = P.combo + '連続正解！'; gsap.killTweensOf(cb); gsap.fromTo(cb, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }); gsap.to(cb, { opacity: 0, delay: 1.4, duration: 0.4, onComplete: function () { cb.textContent = ''; } }); }
     } else {
       zoneOut();
       P.combo = 0;
