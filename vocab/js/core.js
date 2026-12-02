@@ -71,6 +71,10 @@
   var KEEP = [1.2, 3.2, 7, 16];
   var FRESH = 0.75, WILD = 0.45;    // これ未満で「しおれ」、さらに未満で「野生に戻りかけ」
   var S0 = 1.2;                     // 出会ったばかりの s（約12時間でしおれ始める）
+  /* 👀 顔見知りチェックで「知ってた」語の s。約2週間（34 × 0.415 日）でしおれ始める。思い出せたら 85 → 212 → 530（卒業）。
+   *  出会ったばかりの語（S0）と同じにすると、知っている語が毎日の野生戦にまざって、新しい語の復習の枠を取ってしまう
+   *  （2026-12-03 依頼者「知ってる語ばかりが復習に出てくると無駄」）。まちがえたら、ふだんどおり強さが下がって復習に戻る */
+  var KNOWN_S = 34;
   var GROW = 2.5;                   // 思い出せたときの基本の倍率
   /* 規則どおりの形（その時制の全部の人称が、規則で作れる形と同じ）の活用カードは、思い出せたときの倍率を大きく。
    *  時期どおりなら s は 3 → 10.5 → 37 → 129 → 450（卒業）。ふつうの 6回 が 4回になる（カードは減らさない。形と語の復習にはなる）。
@@ -118,6 +122,8 @@
       S.mix = S.mix || {}; if (!S.mix[m]) S.mix[m] = T.mix[o].map(function (x) { return E.fwd[x]; }).filter(Boolean);
     });
   });
+  /* 前からの「知ってた」語（まちがえたことがなく、まだ KNOWN_S に届いていない）も、同じ強さに。しおれ始める時刻は捕獲の時から数える */
+  Object.keys(S.cards).forEach(function (k) { var c = S.cards[k]; if (c.known && !c.grad && !(c.miss > 0) && (c.s || 0) < KNOWN_S) { c.s = KNOWN_S; c.j = 1; } });
   Object.keys(S.cards).forEach(function (k) { var c = S.cards[k], l = rankS(c); if (l > (c.lv || 0)) c.lv = l; });   /* 記憶の強さのランク（前からの記録にも） */
   /* 久しぶりに開いたか（最後に答えてから何日か）。開いた時点で決める */
   var AWAY = S.lastSeen ? (Date.now() - S.lastSeen) / (24 * 3600e3) : 0;
@@ -286,10 +292,11 @@
     capture: function (id, known) {
       rollDay();
       var now = Date.now();
-      if (!S.cards[id]) S.cards[id] = { lv: 0, exp: 0, cap: now, ok: now, last: now, streak: 0, known: !!known, miss: 0, s: S0, j: 1 };
+      if (!S.cards[id]) S.cards[id] = { lv: 0, exp: 0, cap: now, ok: now, last: now, streak: 0, known: !!known, miss: 0, s: known ? KNOWN_S : S0, j: 1 };
       var i = S.meet.indexOf(id); if (i >= 0) S.meet.splice(i, 1);
       if (S.day.caught.indexOf(id) < 0) S.day.caught.push(id);
       var r = gain(id, known ? 10 : 5);
+      var ls = rankS(S.cards[id]); if (ls > S.cards[id].lv) S.cards[id].lv = ls;   /* 「知ってた」語は s が大きいので、はじめから顔なじみ（読み直したときと同じに） */
       S.lastSeen = now; came();
       save();
       return r;
