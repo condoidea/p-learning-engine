@@ -223,6 +223,79 @@ OQ.cards.forEach(c => {
 OQ.lessons.forEach(L => { const n = OQ.cards.filter(c => c.L === L.no).length; if (n < 5) warn(L.id + '：カードが ' + n + ' 枚（5枚のはず）'); });
 OQ.bosses.forEach(B => { if (!OQ.cards.some(c => c.id === 'u-' + B.id)) err(B.id + '：UR カード u-' + B.id + ' がない'); });
 
+/* ---------- 説明の中の文法の主張を、形の表と照らす ----------
+ *  学習用の説明の誤りは致命的（2026-12-03：vosotros の語尾を -éis、seáis を「e に ´」と書いていた）。
+ *  ・「語尾 -X … `形`」→ 形は -X で終わる
+ *  ・「（a に ´）… `形`」→ 形にその ´ がある
+ *  ・form の問題：正解が、工房の形の表（OQ.subForms）の形と同じ
+ *  ・動詞が分かる説明：「`形` は直説法」の形が接続法の表にない／「`形` は tú の形」が表の tú と同じ */
+const VERB = {}; (OQ.verbs || []).forEach(v => { VERB[v.inf] = v; });
+const PKEY = { yo: 'yo', 'tú': 'tú', 'él': 'él', 'él・ella': 'él', usted: 'él', nosotros: 'nosotros', vosotros: 'vosotros', ellos: 'ellos', 'ellos・ustedes': 'ellos', ustedes: 'ellos' };
+const ACC = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
+function subOf(inf) { const v = VERB[inf]; if (!v) return null; const F = OQ.subForms(v); return Array.isArray(F) ? { yo: F[0], 'tú': F[1], 'él': F[2], nosotros: F[3], vosotros: F[4], ellos: F[5] } : F; }
+function claims(src, text, inf) {
+  const sub = inf ? subOf(inf) : null;
+  String(text || '').split('\n').forEach(line => {
+    line.replace(/語尾\s*(-[a-záéíóúñ]+)[^。`]*?`\{?([A-Za-záéíóúñü]+)\}?`/g, (m, end, form) => {
+      if (!form.toLowerCase().endsWith(end.slice(1))) err(src + '：「語尾 ' + end + '」なのに `' + form + '`');
+      return m;
+    });
+    line.replace(/（([aeiou]) に ´）[^`]*`\{?([A-Za-záéíóúñü]+)\}?`/g, (m, vow, form) => {
+      if (form.indexOf(ACC[vow]) < 0) err(src + '：「' + vow + ' に ´」なのに `' + form + '`');
+      return m;
+    });
+    if (!sub) return;
+    const subs = Object.keys(sub).map(k => sub[k]);
+    line.replace(/`\{?([A-Za-záéíóúñü]+)\}?`\s*は(?:\s*\S+\s*の)?直説法/g, (m, form) => {
+      if (subs.indexOf(form) >= 0) err(src + '：`' + form + '` を直説法と書いている（' + inf + ' の接続法）');
+      return m;
+    });
+    line.replace(/`\{?([A-Za-záéíóúñü]+)\}?`\s*は\s*(yo|tú|él・ella|él|usted|nosotros|vosotros|ellos・ustedes|ellos|ustedes)\s*の形/g, (m, form, p) => {
+      if (subs.indexOf(form) >= 0 && sub[PKEY[p]] !== form) err(src + '：`' + form + '` は ' + p + ' の形ではない（' + p + ' は ' + sub[PKEY[p]] + '）');
+      return m;
+    });
+  });
+}
+OQ.questions.forEach(q => {
+  claims(q.id, q.why, q.v);
+  if (q.k === 'form') {
+    const sub = subOf(q.v);
+    if (!sub) warn(q.id + '：form の動詞 ' + q.v + ' が工房の表にない（形を照らせない）');
+    else if (sub[PKEY[q.p] || q.p] !== q.o[q.a]) err(q.id + '：正解 ' + q.o[q.a] + ' が表の形 ' + sub[PKEY[q.p] || q.p] + ' と合わない');
+  }
+});
+OQ.lessons.forEach(L => L.steps.forEach((st, i) => {
+  const src = L.id + ' #' + i + ' ' + st.t;
+  ['x', 'r', 'why', 'more', 'q', 'mis'].forEach(k => claims(src, st[k], st.v));
+  (st.li || []).forEach(x => claims(src, x, st.v));
+}));
+CH_ROWS.forEach(n => claims('まとめ ' + n.id, [n.rule, n.why].join('\n')));
+
+/* ---------- 手紙の文と読み上げ音声（CHARLA の棚 ojala-cartas）が同じか ----------
+ *  手紙の文を変えたら、音声を作り直す（tools/ojala-cartas/build.py）。署名の終わりの「.」は読み上げ用なので見ない */
+(function () {
+  const lp = path.join(ROOT, 'charla/dialogs/list.js');
+  if (!fs.existsSync(lp)) return;
+  const LW = load(['charla/dialogs/list.js']);
+  const S = (LW.CHARLA_SERIES || []).find(s => s.id === 'ojala-cartas');
+  if (!S) return;
+  const norm = t => String(t).replace(/[{}\[\]]/g, '').replace(/\s+/g, ' ').replace(/,\s*/g, ', ').trim().replace(/\.$/, '');
+  const app = {};
+  OQ.lessons.forEach(L => {
+    const ls = L.steps.filter(s => s.t === 'letter');
+    ls.forEach((s, k) => { app[ls.length > 1 ? L.id + 'abc'[k] : L.id] = [s.to].concat(s.body.map(b => b[0]), [s.sign]).map(norm); });
+  });
+  S.dialogs.forEach(d => {
+    const f = path.join(ROOT, 'charla/dialogs/ojala-cartas', d.id, 'dialog.json');
+    if (!fs.existsSync(f)) { err('手紙の音声 ' + d.lesson + '：' + d.id + '/dialog.json がない'); return; }
+    const au = JSON.parse(fs.readFileSync(f, 'utf8')).lines.map(l => norm(l.text));
+    const ap = app[d.lesson];
+    if (!ap) err('手紙の音声 ' + d.lesson + '：アプリにその手紙がない');
+    else if (JSON.stringify(ap) !== JSON.stringify(au)) err('手紙の音声 ' + d.lesson + '：文がアプリとちがう → 音声を作り直す（build.py ' + d.lesson + '）\n   アプリ：' + ap.join(' | ') + '\n   音声　：' + au.join(' | '));
+  });
+  Object.keys(app).forEach(k => { if (!S.dialogs.some(d => d.lesson === k)) warn('手紙 ' + k + '：読み上げ音声がない'); });
+})();
+
 const kinds = {}; OQ.questions.forEach(q => { kinds[q.k] = (kinds[q.k] || 0) + 1; });
 console.log('\nレッスン ' + OQ.lessons.length + '・問題 ' + OQ.questions.length + '（' + Object.keys(perL).map(k => 'L' + k + ':' + perL[k]).join(' ') + '）・種類 ' + JSON.stringify(kinds) + '・カード ' + OQ.cards.length + '・工房の動詞 ' + (OQ.verbs || []).length);
 console.log('スペイン語の文 ' + texts.length + '・使った見出し語 ' + used.size + '／単語帳 ' + DICT.words.length);

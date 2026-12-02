@@ -330,8 +330,8 @@
    * ========================================================= */
   var KIND = { pick: ['🎯', '空いている所に入るのは？'], form: ['🖋', '接続法の形にしよう'], mood: ['🔏', 'どちらの封蝋？'], ng: ['🚫', '入らないのは？'],
     ja: ['💬', '意味は？'], bug: ['🐛', 'まちがい探し'], build: ['🧩', 'ならべて文を作ろう'], listen: ['🎧', '聞こえた文はどれ？'] };
-  /* 封蝋の2色：青＝本当のこと（直説法）・赤＝頭の中のこと（接続法） */
-  var MOOD = ['青：本当のこと（いつもの形）', '赤：頭の中のこと（接続法）'];   // 選択肢の左に小さな封蝋（CSS の .seals）
+  /* 封蝋の2色：青＝直説法（事実として述べる）・赤＝接続法（事実として述べない） */
+  var MOOD = ['青：直説法（事実として述べる）', '赤：接続法（事実として述べない）'];   // 選択肢の左に小さな封蝋（CSS の .seals）
   var PTAG = { yo: 'yo（私）', 'tú': 'tú（君）', 'él': 'él・ella・usted', nosotros: 'nosotros（私たち）', vosotros: 'vosotros（君たち）', ellos: 'ellos・ustedes' };
   function fullOf(q) {
     if (q.k === 'pick') return q.s.replace('___', '{' + q.o[q.a] + '}');
@@ -919,7 +919,7 @@
       sealOk = false; miss(run, c); stamp(c, i, true);
       var res = $('.qres', c);
       /* 見せたいのは「届いた先の誤解の返事」。パロマの吹き出しで隠さず、返事の下に一言だけ添えて、返事が見える位置までボードを送る */
-      res.innerHTML = '<div class="misreply"><b>届いた先で……</b><p>' + ja(st.mis) + '</p><p class="mis-fix">' + (want ? 'que のあとは、頭の中のこと → <i class="wx red"></i>赤' : 'que のあとは、本当のこと → 🔵 青') + '</p></div>';
+      res.innerHTML = '<div class="misreply"><b>届いた先で……</b><p>' + ja(st.mis) + '</p><p class="mis-fix">' + (want ? 'que のあとは、事実として述べない → <i class="wx red"></i>赤（接続法）' : 'que のあとは、事実として述べる → 🔵 青（直説法）') + '</p></div>';
       glossAll(res);
       later(function () {
         var r = res.getBoundingClientRect(), B = boardEl.getBoundingClientRect();
@@ -1454,7 +1454,7 @@
       var up = addXp(zRun.xp + 20); zRun.xp += 20; save();
       var acc = zRun.ok / Math.max(1, zRun.ok + zRun.ng), g = workGrow; workGrow = null;
       showResult({ title: acc === 1 ? 'Perfecto' : 'Taller, hecho', sub: '🖋 形の工房 ' + list.length + '問', stars: acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1, run: zRun, up: up,
-        note: 'まちがえた動詞は、別の人の形でもう1問ふえている。yo の形 → o を反対の母音 → 人ごとの語尾、を毎回たどれたかな。', retry: { label: '🖋 もう6問', fn: workGo },
+        note: 'まちがえた動詞は、別の人の形でもう1問ふえている。yo の形 → -o をとって e／a → 人ごとの語尾、を毎回たどれたかな。', retry: { label: '🖋 もう6問', fn: workGo },
         next: g ? { label: '⚓ 港町へもどる（町がにぎわう！）', fn: function () { home({ grow: g }); } } : null, noHome: !!g });
     }
     one();
@@ -1600,7 +1600,7 @@
   var TOPICS = [
     { id: 'wish', ti: '願いの que と形（-ar は e・-er・-ir は a）', L: [1, 2], n: 4 },
     { id: 'feel', ti: '気持ちの que と例外の形（vaya・sea・esté・haya）', L: [3], n: 3 },
-    { id: 'doubt', ti: '疑い・必要（no creo que・es necesario que）と本当のこと', L: [4], n: 4 },
+    { id: 'doubt', ti: '疑い・必要（no creo que・es necesario que）と直説法', L: [4], n: 4 },
     { id: 'yet', ti: 'まだのこと・目的（cuando・antes de que・para que）', L: [5], n: 3 },
     { id: 'who', ti: 'さがしている人（busco…que・no hay nadie que）', L: [6], n: 3 },
     { id: 'tell', ti: '伝える／頼む（dile que viene・dile que venga）', L: [7], n: 3 }
