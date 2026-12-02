@@ -112,7 +112,7 @@ OQ.chart = {
       { id: 'habit',   L: 7, mood: 'ind', ti: 'いつものこと', ex: 'cuando（いつも）', why: 'いつも起きている事実', eg: 'Cuando {termino}, miro el mar.' }
     ] },
     { ti: '④ 文の頭（独立文）', rows: [
-      { id: 'ojala', L: 3, mood: 'sub', ti: '願望', ex: 'ojalá（que なし）', why: 'まだ実現していない', eg: 'Ojalá {venga}.' },
+      { id: 'ojala', L: 3, mood: 'sub', ti: '願望', ex: 'ojalá（que はなくてよい）', why: 'まだ実現していない', eg: 'Ojalá {venga}.' },
       { id: 'maybe', L: 5, mood: 'sub', ti: 'たぶん', ex: 'quizá・tal vez', why: '本当だと言い切らない', eg: 'Quizá {llueva}.' }
     ] }
   ]

@@ -1506,11 +1506,11 @@
     /* つづりの書きかえ（-car・-gar・-zar） */
     function hSpell() {
       var t = /car$/.test(v.inf) ? 'car' : /gar$/.test(v.inf) ? 'gar' : 'zar', stem = v.yo.slice(0, -1), naive = stem + 'e';
-      hand(t === 'gar' ? 'このままだと <b>' + esc(naive) + '</b> の「ge」は「ヘ」と読める。「グ」の音を残すには？'
-        : t === 'car' ? 'このままだと <b>' + esc(naive) + '</b> の「ce」は「セ」と読める。「ク」の音を残すには？'
+      hand(t === 'gar' ? 'このままだと <b>' + esc(naive) + '</b> の「ge」は「ヘ」と読める。g の音（ゲ）を残すには？'
+        : t === 'car' ? 'このままだと <b>' + esc(naive) + '</b> の「ce」は「セ」と読める。k の音（ケ）を残すには？'
         : 'z は e の前で書きかえるきまり。<b>' + esc(naive) + '</b> はどう書く？',
         [{ label: F[0], ok: true }, { label: naive }],
-        t === 'gar' ? '「グ」の音を残すため、g のあとに u を入れる。' : t === 'car' ? '「ク」の音を残すため、c を qu に書きかえる。' : 'z は e の前では c と書く。',
+        t === 'gar' ? 'g の音（ゲ）を残すため、g のあとに u を入れる。' : t === 'car' ? 'k の音（ケ）を残すため、c を qu に書きかえる。' : 'z は e の前では c と書く。',
         function () { setW('^' + F[0] + '^'); later(function () { if (alive()) h2(); }, 450); });
     }
     /* 手1 */

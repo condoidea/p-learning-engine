@@ -65,19 +65,19 @@ OQ.questions = [
   { id: 'l2-07', L: 2, k: 'form', v: 'tener', p: 'ellos', o: ['tienen', 'tengan', 'tengáis'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`tengo` → `tenga`、ellos は語尾 -n で `{tengan}`。' },
   { id: 'l2-08', L: 2, k: 'form', v: 'decir', p: 'tú', o: ['dices', 'digas', 'diga'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`digo` → `diga`、tú は語尾 -s で `{digas}`。' },
   { id: 'l2-09', L: 2, k: 'form', v: 'hacer', p: 'yo', o: ['hago', 'haga', 'hace'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`hago` → `{haga}`。yo は él と同じ形。' },
-  { id: 'l2-10', L: 2, k: 'form', v: 'salir', p: 'vosotros', o: ['salís', 'salgáis', 'salgan'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`salgo` → `salga`、vosotros は語尾 -éis で `{salgáis}`。`salís` は直説法。' },
+  { id: 'l2-10', L: 2, k: 'form', v: 'salir', p: 'vosotros', o: ['salís', 'salgáis', 'salgan'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`salgo` → `salga`、vosotros は語尾 -áis で `{salgáis}`。`salís` は直説法。' },
   { id: 'l2-11', L: 2, k: 'form', v: 'conocer', p: 'él', o: ['conoce', 'conozca', 'conozco'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`conozco` → `{conozca}`。él は語尾なし。' },
   { id: 'l2-17', L: 2, k: 'bug', s: 'Espero que mi hermano tiene trabajo.', a: 'tiene', ok: 'Espero que mi hermano tenga trabajo.', ja: '兄に仕事があるといいな。', why: '`espero que`（〜だといい）は願望。que 以下はまだ実現していないことなので、接続法。\n形：`tiene`（直説法）→ `tengo` の o → a で `{tenga}`。' },
   { id: 'l2-21', L: 2, k: 'pick', s: 'Quiero que tú ___ la verdad.', o: ['dices', 'digas', 'diga', 'decir'], a: 1, ja: '君に本当のことを言ってほしい。', why: '`quiero que`（〜してほしい）は願望。que 以下はまだ実現していないことなので、接続法。\n形：`digo` → `diga`、tú は語尾 -s で `{digas}`。' },
-  { id: 'l3-10', L: 2, k: 'form', v: 'buscar', p: 'tú', o: ['buscas', 'busques', 'busces'], a: 1, why: '-car の動詞は、e の前で c を qu に書きかえて「カ」の音を残す。\n`busco` → `busque`、tú は語尾 -s で `{busques}`。c のままだと「セ」の音になる。' },
-  { id: 'l3-11', L: 2, k: 'form', v: 'llegar', p: 'él', o: ['llega', 'llegue', 'llege'], a: 1, why: '-gar の動詞は、e の前で g のあとに u を入れて「グ」の音を残す。\n`llego` → `{llegue}`。' },
+  { id: 'l3-10', L: 2, k: 'form', v: 'buscar', p: 'tú', o: ['buscas', 'busques', 'busces'], a: 1, why: '-car の動詞は、e の前で c を qu に書きかえて k の音（ケ）を残す。\n`busco` → `busque`、tú は語尾 -s で `{busques}`。c のままだと「セ」の音になる。' },
+  { id: 'l3-11', L: 2, k: 'form', v: 'llegar', p: 'él', o: ['llega', 'llegue', 'llege'], a: 1, why: '-gar の動詞は、e の前で g のあとに u を入れて g の音（ゲ）を残す。\n`llego` → `{llegue}`。' },
   { id: 'l3-17', L: 2, k: 'bug', s: 'Espero que llegas pronto.', a: 'llegas', ok: 'Espero que llegues pronto.', ja: '早く着くといいな。', why: '`espero que`（〜だといい）は願望。que 以下はまだ実現していないことなので、接続法。\n形：`llegas`（直説法）→ `llego` から、g のあとに u を入れて `{llegues}`。' },
   { id: 'l3-21', L: 2, k: 'pick', s: 'Quiero que el concierto ___ a las ocho.', o: ['empieza', 'empiece', 'empieze'], a: 1, ja: 'コンサートを8時に始めてほしい。', why: '`quiero que`（〜してほしい）は願望。que 以下はまだ実現していないことなので、接続法。\n形：`empiezo` → e の前では z を c に書きかえて `{empiece}`。' },
   { id: 'l3-22', L: 2, k: 'form', v: 'poder', p: 'nosotros', o: ['podamos', 'puedamos', 'podemos'], a: 0, why: 'なぜ：母音が ue に変わるのは、強く読む音節だけ。nosotros は語尾を強く読むので、-er 動詞の poder は pod- のまま。\n形：`{podamos}`。`podemos` は直説法。' },
   { id: 'l5-17', L: 2, k: 'form', v: 'volver', p: 'tú', o: ['vuelves', 'vuelvas', 'volvas'], a: 1, why: '接続法の形は、原形ではなく yo の形から作る。\n`vuelvo` → `vuelva`、tú は語尾 -s で `{vuelvas}`。原形の volv- からは作らない。' },
-  { id: 'l7-14', L: 2, k: 'bug', s: 'Esperamos que venís a la boda.', a: 'venís', ok: 'Esperamos que vengáis a la boda.', ja: 'みんなが結婚式に来てくれるといいな。', why: '`esperamos que`（〜だといい）は願望。que 以下はまだ実現していないことなので、接続法。\n形：`venís`（直説法）→ `vengo` → `venga`、vosotros は語尾 -éis で `{vengáis}`。' },
+  { id: 'l7-14', L: 2, k: 'bug', s: 'Esperamos que venís a la boda.', a: 'venís', ok: 'Esperamos que vengáis a la boda.', ja: 'みんなが結婚式に来てくれるといいな。', why: '`esperamos que`（〜だといい）は願望。que 以下はまだ実現していないことなので、接続法。\n形：`venís`（直説法）→ `vengo` → `venga`、vosotros は語尾 -áis で `{vengáis}`。' },
   { id: 'l7-16', L: 2, k: 'form', v: 'traer', p: 'él', o: ['trae', 'traiga', 'traigo'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`traigo` → `{traiga}`。él は語尾なし（usted も同じ）。' },
-  { id: 'l7-17', L: 2, k: 'form', v: 'venir', p: 'vosotros', o: ['venís', 'vengáis', 'vengan'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`vengo` → `venga`、vosotros は語尾 -éis で `{vengáis}`。' },
+  { id: 'l7-17', L: 2, k: 'form', v: 'venir', p: 'vosotros', o: ['venís', 'vengáis', 'vengan'], a: 1, why: '-er・-ir の動詞は、yo の形の o を a にする。\n`vengo` → `venga`、vosotros は語尾 -áis で `{vengáis}`。' },
 
   /* ================= L3 不規則な6つ・ojalá ================= */
   { id: 'l2-02', L: 3, k: 'pick', s: 'Ojalá ___ buen tiempo mañana.', o: ['hace', 'haga', 'hago'], a: 1, ja: '明日、いい天気だといいなあ。', why: '`ojalá`（〜だといいなあ）は願望を表す。あとの内容はまだ実現していないので、接続法（que はいらない）。\n形：`hago` の o → a で `{haga}`（él の形）。`hace` は直説法。' },
@@ -94,7 +94,7 @@ OQ.questions = [
   { id: 'l3-12', L: 3, k: 'form', v: 'estar', p: 'ellos', o: ['están', 'estén', 'esten'], a: 1, why: 'estar は例外の動詞で、接続法は `esté`（´ つき）が土台になる。\nellos は語尾 -n で `{estén}`（´ を忘れない）。' },
   { id: 'l3-20', L: 3, k: 'pick', s: 'Ojalá ___ una carta de Félix.', o: ['llega', 'llegue', 'llege', 'llegará'], a: 1, ja: 'フェリクスから手紙が届くといいなあ。', why: '`ojalá`（〜だといいなあ）は願望を表す。あとの内容はまだ実現していないので、接続法（que はいらない）。\n形：`llego` → g のあとに u を入れて `{llegue}`。' },
   { id: 'l3-23', L: 3, k: 'form', v: 'dar', p: 'tú', o: ['des', 'dés', 'das'], a: 0, why: 'dar の接続法で ´ がつくのは `dé` だけ。\ntú は ´ なしで `{des}`。`das` は直説法。' },
-  { id: 'l7-18', L: 3, k: 'pick', s: 'Quiero que vosotros ___ felices.', o: ['sois', 'seáis', 'sean'], a: 1, ja: '君たちに幸せになってほしい。', why: '`quiero que`（〜してほしい）は願望。que 以下はまだ実現していないことなので、接続法。\n形：ser は例外で `sea`、vosotros は語尾 -is（e に ´）で `{seáis}`。' },
+  { id: 'l7-18', L: 3, k: 'pick', s: 'Quiero que vosotros ___ felices.', o: ['sois', 'seáis', 'sean'], a: 1, ja: '君たちに幸せになってほしい。', why: '`quiero que`（〜してほしい）は願望。que 以下はまだ実現していないことなので、接続法。\n形：ser は例外で `sea`、vosotros は語尾 -áis で `{seáis}`。' },
 
   /* ================= L4 願望・依頼の que（pedir・decir の2通り）・主語が同じなら原形 ================= */
   { id: 'l2-04', L: 4, k: 'pick', s: 'Quiero ___ a mi madre.', o: ['ver', 'vea', 'veo'], a: 0, ja: '（私は）母に会いたい。', why: '自分がしたいことは、que を使わず原形。（que ＋接続法は「ほかの人に〜してほしい」）\n`Quiero {ver}` と書く。' },
@@ -146,7 +146,7 @@ OQ.questions = [
   { id: 'l4-21', L: 5, k: 'pick', s: 'Es posible que la harina ___ tarde.', o: ['llega', 'llegue', 'llegues'], a: 1, ja: '小麦粉は遅れて届くかもしれない。', why: '`es posible que`（〜かもしれない）は、本当だと言い切っていないので、接続法。\n形：`llego` → `{llegue}`（g のあとに u）。主語は la harina（él の形）。' },
   { id: 'l4-22', L: 5, k: 'pick', s: 'Quizá ___ mañana.', o: ['llueve', 'llueva', 'llueves'], a: 1, ja: '明日は雨かもしれない。', why: '`quizá`（たぶん）は、本当だと言い切っていないので、接続法。\n形：`llueve` → `{llueva}`。`llueve` は直説法、`llueves` は tú の形。' },
   { id: 'l4-23', L: 5, k: 'pick', s: 'Tal vez ___ hoy el barco.', o: ['viene', 'venga', 'vengas'], a: 1, ja: 'たぶん今日、船が来る。', why: '`tal vez`（たぶん）は、本当だと言い切っていないので、接続法。\n形：主語は el barco（él の形）なので `{venga}`。`viene` は直説法、`vengas` は tú の形。' },
-  { id: 'l7-21', L: 5, k: 'mood', s: 'Me alegro de que ___ a la boda.', v: 'venir', full: 'Me alegro de que {vengáis} a la boda.', a: 1, ja: '（君たちが）結婚式に来てくれてうれしい。', why: '🔴 `me alegro de que`（〜がうれしい）は感情の表現。que 以下は事実でも、気持ちの理由として述べるので、接続法。\n形：`vengo` → `venga`、vosotros は語尾 -éis で `{vengáis}`。' },
+  { id: 'l7-21', L: 5, k: 'mood', s: 'Me alegro de que ___ a la boda.', v: 'venir', full: 'Me alegro de que {vengáis} a la boda.', a: 1, ja: '（君たちが）結婚式に来てくれてうれしい。', why: '🔴 `me alegro de que`（〜がうれしい）は感情の表現。que 以下は事実でも、気持ちの理由として述べるので、接続法。\n形：`vengo` → `venga`、vosotros は語尾 -áis で `{vengáis}`。' },
 
   /* ================= L6 人を説明する que（関係節） ================= */
   { id: 'l6-01', L: 6, k: 'pick', s: 'Busco una persona que ___ inglés.', o: ['habla', 'hable', 'hablo'], a: 1, ja: '英語を話す人をさがしている。', why: 'さがしている人（いるか分からない人）を説明する que なので、接続法。\n形：`hablo` の o → e で `{hable}`。' },
@@ -166,7 +166,7 @@ OQ.questions = [
   { id: 'l6-15', L: 6, k: 'bug', s: 'Tengo un amigo que hable inglés.', a: 'hable', ok: 'Tengo un amigo que habla inglés.', ja: '英語を話す友だちがいる。', why: '実際にいる人を説明する que なので、直説法。\n形：`hable`（接続法）ではなく、直説法 `{habla}`。' },
   { id: 'l6-16', L: 6, k: 'build', s: 'No hay nadie que cante.', d: ['canta'], ja: '歌う人はだれもいない。' },
   { id: 'l6-17', L: 6, k: 'build', s: 'Busco una casa que sea grande.', d: ['es'], ja: '大きい家をさがしている。' },
-  { id: 'l6-19', L: 6, k: 'pick', s: 'No conozco a nadie que ___ en el puerto.', o: ['trabaja', 'trabaje', 'trabajes'], a: 1, ja: '港で働いている人を、だれも知らない。', why: 'いない人（`no hay nadie que`）を説明する que なので、接続法。\n形：`trabajo` の o → e で `{trabaje}`。' },
+  { id: 'l6-19', L: 6, k: 'pick', s: 'No conozco a nadie que ___ en el puerto.', o: ['trabaja', 'trabaje', 'trabajes'], a: 1, ja: '港で働いている人を、だれも知らない。', why: '`no conozco a nadie que`（〜する人をだれも知らない）は、いない人を説明する que なので、接続法。\n形：`trabajo` の o → e で `{trabaje}`。' },
   { id: 'l6-20', L: 6, k: 'pick', s: 'Aquí hay un chico que ___ leer.', o: ['sabe', 'sepa', 'sepas'], a: 0, ja: 'ここに字が読める男の子がいる。', why: '実際にいる人を説明する que なので、直説法。\n形：él の直説法は `{sabe}`。' },
 
   /* ================= L7 時・目的（cuando・antes de que・para que） ================= */
