@@ -1886,6 +1886,7 @@
       (vq ? '<button class="' + (vq.length ? 'next' : 'ghost') + '" id="dkVerb">🔍 動詞の活用チェック' + (vq.length ? '（確かめる動詞 ' + vq.length + '語）' : '（確かめる動詞はありません）') + '</button>' : '') +
       builtin.map(function (b) { return item(b.id, b.brand + '　' + b.title, 'アプリに入っている単語（' + b.sub + '・' + b.words + '語）', ENTRY + '?deck=' + b.id); }).join('') +
       list.map(function (d) { return item(d.id, d.brand + '　' + d.title, /^charla/.test(d.id) ? '💬 会話アプリ CHARLA で調べた語・' + d.words + '語（ダイアログごとの区間）' : (d.book ? '📗 ' + d.book + '・' : '') + d.words + '語（この端末に読み込んだデッキ）', ENTRY + '?deck=' + encodeURIComponent(d.id)); }).join('') +
+      (APP === 'es' && !PLAZA ? '<button class="ghost" id="dkExp">📤 登録済みの単語を書き出す（確認用）</button>' : '') +
       (PLAZA ? '<div class="deck-imp"><p class="u-cap"><b>＋ 自分で作ったデッキを読み込む</b></p>' +
         '<p class="note">AI に作ってもらったデッキ（.json のファイル、または文字）を、この端末に読み込みます。端末の中だけに保存されます。<br>作り方は、上の「❓ つかい方・デッキの作り方」に。</p>'
       : '<div class="deck-imp"><p class="u-cap"><b>＋ 参考書のデッキを読み込む</b></p>' +
@@ -1896,6 +1897,7 @@
     $('#dkFile', box).addEventListener('click', function () { $('#deckFile').click(); });
     if ($('#dkHelp', box)) $('#dkHelp', box).addEventListener('click', function () { PlazaHelp.open(box, function () { openDecks(); }); });
     if ($('#dkVerb', box)) $('#dkVerb', box).addEventListener('click', openVerbCheck);
+    if ($('#dkExp', box)) $('#dkExp', box).addEventListener('click', openExport);
     $$('.dk-with', box).forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.dataset.with, l = withs.filter(function (x) { return x !== id; });
@@ -2150,6 +2152,91 @@
     });
     $('#vkBack', box).addEventListener('click', function () { openDecks(); });
     $('#sheet .sh').scrollTop = 0;
+  }
+
+  /* =========================================================
+   * 📤 登録済みの単語を書き出す（スペイン語の単語アプリだけ）
+   *  この端末にあるスペイン語のデッキ（アプリに入っているもの・読み込んだもの・CHARLA で調べた語）の全語を、
+   *  「デッキ・区間・語・品詞・意味・状態」の表（タブ区切り）にして、コピーまたはファイルに保存する。
+   *  用途：AI に貼って、初級の語彙一覧とくらべて足りない分野を確かめる。
+   *  状態は、それぞれのデッキの進み具合（vocab.<id>.v1）の単語カードから：
+   *    未＝まだ会っていない　B・S・G・H＝ランク（出会った・顔なじみ・仲間・相棒）　卒＝卒業　＋知＝顔見知りチェックで「知ってた」
+   * ========================================================= */
+  function exportDecksEs(done) {
+    var decks = [], own = [], wait = 0;
+    var builtin = (VocabDecks.builtin || []).filter(function (b) { return b.app === 'es'; });
+    var mine = VocabDecks.list().filter(function (d) { return (d.lang || 'es') === 'es'; });
+    var v = ((document.querySelector('script[src*="vocab/js/decks.js"]') || {}).src || '').match(/\?v=[^&]+/);
+    function fin() { if (--wait <= 0) done(decks.concat(own)); }
+    wait = builtin.length + 1;
+    builtin.forEach(function (b, i) {
+      /* アプリに入っているデッキはファイルを読み直す（いっしょに出しているときも、元の形で） */
+      var keep = window.VOCAB_DECK, sc = document.createElement('script');
+      sc.src = b.src + (v ? v[0] : '');
+      sc.onload = function () { if (window.VOCAB_DECK && window.VOCAB_DECK !== keep) decks[i] = window.VOCAB_DECK; window.VOCAB_DECK = keep; sc.remove(); fin(); };
+      sc.onerror = function () { sc.remove(); fin(); };
+      document.head.appendChild(sc);
+    });
+    mine.forEach(function (d) { var x = VocabDecks.get(d.id); if (x && x.words) own.push(x); });
+    fin();
+  }
+  function exportText(decks) {
+    var R = V.RANKS, rows = [], spell = {}, cnt = { all: 0, met: 0, grad: 0 };
+    decks = decks.filter(Boolean);
+    decks.forEach(function (dk) {
+      var P = null; try { P = JSON.parse(localStorage.getItem(VocabDecks.progressKey(dk.id)) || 'null'); } catch (e) { /* 読めない記録は「未」 */ }
+      var cards = (P && P.cards) || {}, sec = {};
+      (dk.sections || []).forEach(function (s) { sec[s.id] = s.name; });
+      var name = dk.title || dk.brand || dk.id;
+      dk.words.forEach(function (w) {
+        var c = cards[w.id], st = !c ? '未' : c.grad ? '卒' : (R[c.lv || 0] || R[0]).mark;
+        if (c && c.known) st += '＋知';
+        cnt.all++; if (c) cnt.met++; if (c && c.grad) cnt.grad++;
+        spell[String(w.w).toLowerCase()] = 1;
+        rows.push([name, sec[w.s] || w.s, w.w, POS[w.pos] || w.pos, w.ja].map(function (t) { return String(t == null ? '' : t).replace(/[\t\r\n]+/g, ' '); }).concat(st).join('\t'));
+      });
+    });
+    var d = new Date(), ymd = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    return {
+      ymd: ymd.replace(/-/g, ''), decks: decks.length, cnt: cnt, kinds: Object.keys(spell).length,
+      text: '# ¡VAMOS! スペイン語の単語アプリ：登録済みの単語（' + ymd + ' 書き出し）\n' +
+        '# デッキ ' + decks.length + '・のべ ' + cnt.all + '語（つづりの種類 ' + Object.keys(spell).length + '）・会った語 ' + cnt.met + '・卒業 ' + cnt.grad + '\n' +
+        '# 状態：未＝まだ会っていない／B＝出会った／S＝顔なじみ／G＝仲間／H＝相棒／卒＝卒業／＋知＝顔見知りチェックで「知ってた」\n' +
+        ['デッキ', '区間', '語', '品詞', '意味', '状態'].join('\t') + '\n' + rows.join('\n') + '\n'
+    };
+  }
+  function openExport() {
+    var box = $('#sheetBody');
+    box.innerHTML = '<p class="u-title">📤 登録済みの単語を書き出す</p><p class="note">読みこみ中…</p>';
+    $('#sheet .sh').scrollTop = 0;
+    exportDecksEs(function (decks) {
+      var X = exportText(decks), c = X.cnt;
+      box.innerHTML = '<p class="u-title">📤 登録済みの単語を書き出す</p>' +
+        '<p class="note">この端末にあるスペイン語のデッキ（CHARLA で調べた語も）の全部の語を、表にしました。AI に貼って、足りない分野を確かめるのに使えます。</p>' +
+        '<div class="ex-sum"><p><b>' + X.decks + '</b> デッキ・のべ <b>' + c.all + '</b> 語<small>（つづりの種類 ' + X.kinds + '）</small></p>' +
+        '<p>会った語 <b>' + c.met + '</b>・まだ <b>' + (c.all - c.met) + '</b>・卒業 <b>' + c.grad + '</b></p></div>' +
+        '<button class="next" id="exCopy">📋 コピーする</button>' +
+        '<button class="ghost" id="exSave">💾 ファイルに保存（.tsv）</button>' +
+        '<p class="ex-msg" id="exMsg" aria-live="polite"></p>' +
+        '<details><summary>中身を見る（コピーがうまくいかないとき、ここから選んでコピー）</summary><textarea id="exText" rows="8" readonly></textarea></details>' +
+        '<button class="ghost" id="exBack">← デッキへ</button>';
+      $('#exText', box).value = X.text;
+      var say = function (t) { $('#exMsg', box).textContent = t; };
+      $('#exCopy', box).addEventListener('click', function () {
+        var fb = function () { var t = $('#exText', box); t.parentNode.open = true; t.focus(); t.select(); say('自動でコピーできませんでした。下の枠が選ばれた状態なので、そのままコピーしてください'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(X.text).then(function () { say('✔ コピーしました（' + c.all + '語）'); }, fb);
+        else fb();
+      });
+      $('#exSave', box).addEventListener('click', function () {
+        try {
+          var url = URL.createObjectURL(new Blob(['﻿' + X.text], { type: 'text/tab-separated-values;charset=utf-8' })), a = document.createElement('a');
+          a.href = url; a.download = 'vamos-words-' + X.ymd + '.tsv'; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          say('✔ 保存しました（vamos-words-' + X.ymd + '.tsv）');
+        } catch (e) { say('保存できませんでした。「コピーする」を使ってください'); }
+      });
+      $('#exBack', box).addEventListener('click', function () { openDecks(); });
+    });
   }
 
   /* =========================================================
