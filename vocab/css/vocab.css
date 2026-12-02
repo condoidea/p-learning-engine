@@ -862,3 +862,7 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 .rd-fix p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; }
 .rd-up { color: var(--accent2); }
 #hRoad { margin-top: 10px; }   /* おまかせのボタンの下（ふだん使うのはおまかせなので、その近くに） */
+/* 活用・手がかりの問題：手がかりの言葉を太く／まちがえたときの1行 */
+.cue-w { font-weight: 900; color: var(--accent2); }
+.cue-why { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--line-strong); font-size: 14px; line-height: 1.6; text-align: left; }
+.cue-why .tbadge { white-space: nowrap; }

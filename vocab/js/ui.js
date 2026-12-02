@@ -569,10 +569,28 @@
   }
   function stage(html) { document.body.classList.remove('hot-typing'); var s = $('#stage'); s.innerHTML = html; tw(s.firstElementChild, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }); return s; }
 
-  /* ---- 選択肢 ---- */
+  /* ---- 選択肢 ----
+   *  意味が重なる語（「すぐに・ただちに」と「すぐに・まもなく」）は、はずれに出さない（どちらも正解に見えてしまう）。
+   *  訳を「・、/」で区切った言葉（かっこはそのまま）どうしが同じか、どちらも2文字以上で片方がもう片方の頭にあれば重なりとみなす（2026-12-02 依頼者「この選択肢むずかしい」） */
+  var GLOSS = {};
+  function glossOf(ja) {
+    if (GLOSS[ja]) return GLOSS[ja];
+    /* かっこの中は区切らない：「知っている（人・場所）」と「知っている（情報）」は別の意味（conocer / saber の見分けは練習したい） */
+    var out = [], cur = '', d = 0;
+    Array.from(String(ja || '').replace(/[〜~～\s]/g, '')).forEach(function (ch) {
+      if (/[（(]/.test(ch)) d++; else if (/[）)]/.test(ch)) d = Math.max(0, d - 1);
+      if (!d && /[・、,，\/／;；]/.test(ch)) { out.push(cur); cur = ''; } else cur += ch;
+    });
+    out.push(cur);
+    return (GLOSS[ja] = out.filter(Boolean));
+  }
+  function meanClash(a, b) {
+    var A = glossOf(a.ja), B = glossOf(b.ja);
+    return A.some(function (x) { return B.some(function (y) { return x === y || (x.length >= 2 && y.length >= 2 && (x.indexOf(y) === 0 || y.indexOf(x) === 0)); }); });
+  }
   function others(w, n, key) {
     var val = function (x) { return key === 'head' ? V.head(x) : key === 'form' ? formOf(x) : key === 'def' ? x.def : x.ja; };
-    var fit = function (x) { return x !== w && !sameSpell(x, w) && (key === 'ja' || x.ja !== w.ja) && (key !== 'def' || x.def) && (key !== 'form' || hasCloze(x)); };
+    var fit = function (x) { return x !== w && !sameSpell(x, w) && (key === 'ja' || x.ja !== w.ja) && (key !== 'def' || x.def) && (key !== 'form' || hasCloze(x)) && !meanClash(x, w); };
     var mine = val(w), seen = {}; seen[mine] = 1;
     var same = shuffle(D.words.filter(function (x) { return fit(x) && x.pos === w.pos; }));
     /* 穴埋め（form）：同じ品詞のなかで、名詞なら同じ性・語尾（とくに動詞は活用の語尾）が近い形を先に。文法でははずれと分からせず、意味から選ばせる */
@@ -1236,7 +1254,9 @@
       isRight = function (i) { return ps[i] === p; };
     } else {
       var cue = pick(CU.cues[t]); if (t === 'subj' && p === 0) cue = ['Ojalá que', '〜だといいな'];
-      var sent = t === 'imp' ? cue[0] + ' <span class="blank">？</span>!' : cue[0] + ' (' + pronOf(p, t) + ') <span class="blank">？</span>.';
+      var cw = '<b class="cue-w">' + esc(cue[0]) + '</b>';   /* 手がかりの言葉を太く（どこを見て時制を決めるか） */
+      var sent = t === 'imp' ? cw + ' <span class="blank">？</span>!' : cw + ' (' + pronOf(p, t) + ') <span class="blank">？</span>.';
+      var why = CU.cueWhy && CU.cueWhy[t];
       var ts = shuffle(['pres', 'pret', 'impf', 'fut', 'subj', 'perf', 'cond'].filter(function (x) { return x !== t; }));
       list = shuffle([right].concat(uniq(ts.map(function (x) { return Conj.form(w.w, x, p); })).filter(function (x) { return x !== right; }).slice(0, 3)));
       html = '<div class="q-card cj cue"><div class="q-ex">' + sent + '</div><small class="q-exja">' + esc(cue[0].replace(/[¡,]/g, '')) + '＝' + esc(cue[1]) + '　／　' + esc(w.w) + '（' + esc(w.ja) + '）' + (t === 'imp' ? '　／　' + pronOf(p, t) + 'に' : '') + '</small></div>' +
@@ -1252,6 +1272,8 @@
         $$('.ch', s).forEach(function (x) { x.disabled = true; if (isRight(+x.dataset.i)) x.classList.add('right'); });
         if (!ok) b.classList.add('wrong');
         var bl = $('.blank', s); if (bl) { bl.textContent = right; bl.classList.add('filled'); }
+        /* 手がかりの問題でまちがえたら：その言葉が表す時 → 時制（見る順：言葉 → 根拠 → 時制の名前） */
+        if (!ok && why) $('.q-card', s).insertAdjacentHTML('beforeend', '<p class="cue-why"><b>' + esc(cue[0].replace(/[¡,]/g, '')) + '</b>：' + esc(why) + ' → ' + tBadge(t) + '</p>');
         Speech.say(right);
         feedback(ok, b, $('.q-card', s));
         done(ok, s);
@@ -3421,7 +3443,9 @@
     push: function (stage) { startPush(stage || 0); return !!PSH; },
     /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
-    wildQ: function () { return isDebug() ? wildQueue() : null; },   /* ?debug：ひと区切りの並び（活用は半分まで） */
+    wildQ: function () { return isDebug() ? wildQueue() : null; },
+    choices: function (id, key, n) { return isDebug() && V.word(id) ? others(V.word(id), n || 6, key || 'ja') : null; },   /* ?debug：はずれの選択肢 */
+    cueQ: function (verbId, t) { if (!isDebug() || !V.word(verbId)) return false; go('play'); askConj({ w: V.word(verbId), t: t || 'pret', p: 0 }, 'cue', {}, function () {}); return true; },   /* ?debug：手がかりの問題を1問 */   /* ?debug：ひと区切りの並び（活用は半分まで） */
     nudge: function (k) { if (!isDebug()) return false; S.nudge = k === 'push' ? { bingo: 1 } : {}; S.bngN = 0; S.pshN = 0; return nudgeKind(); },   /* ?debug：おすすめの記録を消す */
     pushP: function (p) { if (!isDebug() || !PSH) return false; PSH.p = p; pshPlace(); return PSH.p; },
     /* ふれあいイベントを、条件を無視して始める（?debug のときだけ）。kind：'anniv' | 'intro' | 'ask' */
