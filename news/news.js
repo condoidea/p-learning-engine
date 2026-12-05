@@ -14,6 +14,7 @@
  *   ・until（あれば）の日付をすぎていない
  *   ・after（あれば）のお知らせを、この端末のどこかのアプリで、もう出している
  *   ・app（あれば）＝お知らせ先のアプリそのもの（単語アプリはデッキつき）では出さない
+ *   ・here のお知らせは逆に、お知らせ先のアプリ（url）の中でだけ出す（デッキごとに1回）
  *  同時に出せるのは1件だけ（ITEMS の上にあるものから）。閉じるのは「閉じる」ボタンだけ。
  *
  *  「開いたか」の記録：このファイルを読み込んだアプリは、開いたときに le.news.visited.<ファイル名> を残す
@@ -36,10 +37,26 @@
    *  href     「▶」のリンク先（なければ url）。単語アプリのデッキは 'vocab.html?deck=…'
    *  app      お知らせ先のアプリの見分け（'vocab.html#juku-1009' の形）。そのアプリでは出さない
    *  after    このお知らせ（id）を出したあとでだけ出す
+   *  here     アプリの中で、そのアプリの新しいものを知らせる（url のアプリの中でだけ出す。ほかのアプリでは出さない）
+   *  click    「▶」で、リンクの代わりにお知らせを閉じて、このアプリの中のこの要素（CSS セレクタ）を押す（here といっしょに使う）
    *  face     先生の絵（'molmo' ＝ モルモ先生、'push' ＝ わすれんぼう。なければ絵なし）
    *  tag / title / sub / body / go   表示する文（body は HTML）
    * ========================================================= */
   var ITEMS = [
+    {
+      /* 単語アプリの中（¡VAMOS!・WORD AVENUE などデッキごと）で、あそび場の3つ目のゲームを知らせる（2026-12-05 依頼者） */
+      id: 'vocab-pair',
+      url: 'vocab.html',
+      here: true,
+      feature: true,
+      click: '#alacarte [data-block="play"]',
+      face: 'pair',
+      tag: 'NEW GAME!',
+      title: 'あそび場に<br>新しいゲームができたよ！',
+      sub: '🎈 あそび場・3つ目のゲーム',
+      body: '<b>🔗 つないで！</b><br>左の単語と右の意味、合うものどうしをタップでつなごう。つないだ組は消えて、あいたところに新しい組が入ってくるよ。<br>1回 <b>10・15・20組</b> から選べる。時間制限も、負けもなし。',
+      go: '▶ あそび場をのぞく'
+    },
     {
       id: 'mole',
       url: 'mole.html',
@@ -100,7 +117,8 @@
     return (it.opened || []).some(function (k) { return !!get(k); });
   }
   function due(it) {
-    if (it.url === file || (it.exclude || []).indexOf(file) >= 0) return false;
+    if (it.here ? it.url !== file : it.url === file) return false;
+    if ((it.exclude || []).indexOf(file) >= 0) return false;
     if (it.until && new Date() > new Date(it.until + 'T23:59:59')) return false;
     if (it.app && it.app === appKey) return false;
     if (it.after && !seenAnywhere(it.after)) return false;
@@ -157,7 +175,15 @@
       '<circle cx="40" cy="44" r="5" fill="#2b2438"/><circle cx="62" cy="44" r="5" fill="#2b2438"/>' +
       '<circle cx="41.5" cy="42.5" r="1.6" fill="#fff"/><circle cx="63.5" cy="42.5" r="1.6" fill="#fff"/>' +
       '<path d="M44 55 Q51 51 58 55" fill="none" stroke="#2b2438" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M30 68 l-4 9 M46 70 l0 9 M58 70 l2 9 M72 66 l5 8" stroke="#4f4566" stroke-width="4" stroke-linecap="round"/></svg>'
+      '<path d="M30 68 l-4 9 M46 70 l0 9 M58 70 l2 9 M72 66 l5 8" stroke="#4f4566" stroke-width="4" stroke-linecap="round"/></svg>',
+    /* 単語アプリ「つないで！」：左の札と右の札が、線でつながる */
+    pair: '<svg class="le-news-face" viewBox="0 0 100 80" aria-hidden="true">' +
+      '<rect x="6" y="14" width="34" height="24" rx="7" fill="#fff" stroke="#2fae8a" stroke-width="3"/><rect x="6" y="46" width="34" height="24" rx="7" fill="#fff" stroke="#cfe3dc" stroke-width="3"/>' +
+      '<rect x="60" y="14" width="34" height="24" rx="7" fill="#fff" stroke="#cfe3dc" stroke-width="3"/><rect x="60" y="46" width="34" height="24" rx="7" fill="#fff" stroke="#2fae8a" stroke-width="3"/>' +
+      '<path d="M15 26 h16 M15 58 h16 M69 26 h16 M69 58 h16" stroke="#cfe3dc" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M40 26 C52 26 48 58 60 58" fill="none" stroke="#ff5fa2" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="40" cy="26" r="4" fill="#ff5fa2"/><circle cx="60" cy="58" r="4" fill="#ff5fa2"/>' +
+      '<path d="M50 4 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z" fill="#ffd23f"/></svg>'
   };
 
   function show() {
@@ -180,9 +206,16 @@
     set('le.news.' + item.id + '.seen.' + appKey, String(Date.now()));
     requestAnimationFrame(function () { requestAnimationFrame(function () { bg.classList.add('on'); }); });
     /* 閉じるのは「閉じる」ボタンだけ */
-    bg.querySelector('.le-news-close').addEventListener('click', function () {
+    function close() {
       bg.classList.remove('on');
       setTimeout(function () { bg.remove(); st.remove(); }, 320);
+    }
+    bg.querySelector('.le-news-close').addEventListener('click', close);
+    /* click があるお知らせ：「▶」でこのアプリの中のボタンを押す（見つからなければ、閉じるだけ） */
+    if (item.click) bg.querySelector('.le-news-go').addEventListener('click', function (e) {
+      e.preventDefault(); close();
+      var el = document.querySelector(item.click);
+      if (el) setTimeout(function () { el.click(); }, 200);
     });
     /* 背景のタップは、下の画面に通さない（閉じもしない） */
     bg.addEventListener('click', function (e) { if (e.target === bg) e.stopPropagation(); });
