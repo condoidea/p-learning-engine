@@ -28,7 +28,7 @@
 </script>
 <script src="shared/smooth-fonts.js?v=1"></script>
 <script src="shared/speech-fix.js?v=2"></script>
-<link rel="stylesheet" href="vocab/css/vocab.css?v=61">
+<link rel="stylesheet" href="vocab/css/vocab.css?v=62">
 <link rel="stylesheet" href="vocab/css/skin-espana.css?v=37">
 <link rel="stylesheet" href="vocab/css/skin-avenue.css?v=37">
 </head>
@@ -97,6 +97,12 @@
     <div id="pshHand" class="psh-hand"></div>
   </section>
 
+  <section id="pair" class="screen" hidden>
+    <header class="bng-head"><button class="bng-quit" id="pairQuit" aria-label="やめる">✕</button><b>🔗 つないで！</b><small id="pairCount" class="pair-count"></small></header>
+    <p id="pairLead" class="pair-lead">同じ子の「単語」と「意味」を、1つずつタップ</p>
+    <div id="pairBoard" class="pair-board"></div>
+  </section>
+
   <!-- ============ ボス戦 ============ -->
   <section id="bossScreen" class="screen" hidden></section>
 
@@ -160,7 +166,7 @@
 <script src="engine/js/audio.js?v=39"></script>
 <script src="vocab/js/sound-es.js?v=40"></script>
 <script src="vocab/js/sound-us.js?v=38"></script>
-<script src="vocab/js/ui.js?v=74"></script>
+<script src="vocab/js/ui.js?v=75"></script>
 <script src="shared/perf-meter.js?v=1"></script>
 <script src="news/news.js?v=5"></script>
 </body>

@@ -126,11 +126,11 @@
   var T = D.lang === 'en' ? {
     praise: ['Nice!', 'Great!', 'Awesome!', 'Perfect!', 'Brilliant!', 'Outstanding!'], cap: 'Got it!', evo: ['LEVEL UP!', 'BRAVO!', 'SWEET!'],
     hi: 'Hi!', yes: 'Yes!', newForm: 'NEW FORM!', mark: 'MILESTONE!', titleA: 'Great job!', titleB: 'Nice work!', inLang: '英語では？',
-    bingo: 'BINGO!', push: 'Pushed back!', fest: 'Happy day!', friend: 'Friends!', deco: 'Looking good!', pls: 'Help me!'
+    bingo: 'BINGO!', push: 'Pushed back!', pair: 'All matched!', fest: 'Happy day!', friend: 'Friends!', deco: 'Looking good!', pls: 'Help me!'
   } : {
     praise: ['¡Bien!', '¡Muy bien!', '¡Eso es!', '¡Perfecto!', '¡Olé!', '¡Genial!'], cap: '¡Capturado!', evo: ['¡EVOLUCIÓN!', '¡OLÉ!', '¡ARRIBA!'],
     hi: '¡Hola!', yes: '¡Sí!', newForm: '¡NUEVA FORMA!', mark: '¡LOGRO!', titleA: '¡Muy bien!', titleB: '¡Buen trabajo!', inLang: 'スペイン語では？',
-    bingo: '¡BINGO!', push: '¡FUERA!', fest: '¡Felicidades!', friend: '¡Amigos!', deco: '¡Qué guapo!', pls: '¡Ayúdame!'
+    bingo: '¡BINGO!', push: '¡FUERA!', pair: '¡Todo unido!', fest: '¡Felicidades!', friend: '¡Amigos!', deco: '¡Qué guapo!', pls: '¡Ayúdame!'
   };
   var PRAISE = T.praise;
   if (window.SndPacks && SndPacks[D.sound]) window.Snd = SndPacks[D.sound];
@@ -300,7 +300,7 @@
       { id: 'care', ico: '🤝', name: 'なつかせる', sub: soon ? 'もうすぐしおれる子 ' + soon + '体（しおれる前に会う）' : 'いまは大丈夫', off: !soon },
       { id: 'exfill', ico: '📝', name: '文で使う', sub: exReady() ? '応用：例文の中で単語を使う' : 'もう少し育つと遊べる', off: !exReady(), hide: !D.words.some(hasCloze) },
       { id: 'conj', ico: '🔁', name: '活用', sub: conjSub(), hide: !CU || !D.words.some(function (w) { return w.pos === 'v'; }) },
-      { id: 'play', ico: '🎈', name: 'あそび場', sub: bngReady() ? '🎯 ビンゴ・🛡 おしかえせ' : pshReady() ? '🛡 おしかえせ' : 'あと少し集めると遊べる', off: !bngReady() && !pshReady() },
+      { id: 'play', ico: '🎈', name: 'あそび場', sub: bngReady() ? '🎯 ビンゴ・🛡 おしかえせ・🔗 つないで' : pshReady() ? '🛡 おしかえせ・🔗 つないで' : pairReady() ? '🔗 つないで' : 'あと少し集めると遊べる', off: !bngReady() && !pshReady() && !pairReady() },
       { id: 'dex', ico: '📖', name: '図鑑', sub: got + '枚' }
     ];
     $('#alacarte').innerHTML = tiles.filter(function (t) { return !t.hide; }).map(function (t) {
@@ -2406,7 +2406,7 @@
   function homeTips() {
     var L = [], ev = evtToday(), pet = Object.keys(S.cards).filter(function (id) { return V.word(id) && petOk(id); })[0];
     if (!(S.day.date && S.day.exp)) L.push({ k: 'min', t: '⏱ まずは 5分、やってみる？', lb: '⏱ ここから 5分', el: function () { return $('.omakase [data-min="5"]'); } });
-    if (bngReady() || pshReady()) L.push({ k: 'play', t: '🎈 あそび場で、集めた子と遊べる', lb: '🎈 あそび場は ここ', el: playTile });
+    if (bngReady() || pshReady() || pairReady()) L.push({ k: 'play', t: '🎈 あそび場で、集めた子と遊べる', lb: '🎈 あそび場は ここ', el: playTile });
     if (ev && !ev.done) L.push({ k: 'evt', t: '！ が出ている子を、タッチしてみよう', lb: '！ この子', el: function () { var b = $('#plaza .evt-bub'); return b && b.closest('.p-bud'); } });
     if (pet) L.push({ k: 'pet', t: '🤚 相棒の子は、広場でタッチするとなでられる', lb: '🤚 この子を タッチ', el: function () { return $('#plaza .p-bud[data-id="' + pet + '"]'); } });
     if (!roadInfo()) L.push({ k: 'road', t: '🗺 ロードマップで、いつまでに何語かを決められる', lb: '🗺 ロードマップは ここ', el: function () { return $('#hRoad'); } });
@@ -2749,9 +2749,10 @@
     var box = $('#sheetBody'), ok = bngReady();
     box.innerHTML = '<p class="u-title">🎈 あそび場</p><p class="note bng-note">いつもの流れ（出会い・野生戦）とは別の、あそびの時間。やらなくても、何も失わない</p>' +
       '<div class="bng-game"><b>🎯 思い出しビンゴ</b><p>集めた子9人を、3×3のマスにならべて遊ぶ。呼ばれたものに合うマスをタップ。時間制限も、負けもなし。</p>' +
-      (ok ? '<button class="next" id="bngGo">はじめる ▶</button>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml();
+      (ok ? '<button class="next" id="bngGo">はじめる ▶</button>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml();
     if (ok) $('#bngGo', box).addEventListener('click', function () { closeSheet(); startBingo(true); });
     if ($('#pshGo', box)) $('#pshGo', box).addEventListener('click', function () { closeSheet(); startPush(0); });
+    $$('.pair-n', box).forEach(function (b) { b.addEventListener('click', function () { closeSheet(); startPair(+b.dataset.n); }); });
     $('#sheet').hidden = false;
     tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
   }
@@ -2932,8 +2933,9 @@
     if (window.Snd) Snd.finish();
     go('done');
     var n = B.nLines, lines = [], missIds = Object.keys(ses.miss).filter(function (id) { return V.word(id); });
-    $('#dTitle').textContent = n ? T.bingo : T.titleB;
+    $('#dTitle').textContent = n ? T.bingo : B.pair ? T.pair : T.titleB;
     if (n) lines.push('🎯 そろった列 <b>' + n + '</b>');
+    if (B.pair) lines.push('🔗 つないだ組 <b>' + B.pair.done + '</b>' + (B.pair.done < B.pair.n ? ' / ' + B.pair.n : ''));
     if (ses.ups.length) lines.push('✨ <b>' + ses.ups.length + '枚</b> が進化');
     if (ses.grads.length) lines.push('🎓 <b>' + ses.grads.length + '体</b> が卒業（次は約4か月後に里帰り）');
     if (ses.backs) lines.push('🤝 野生から <b>' + ses.backs + '枚</b> 取り返した');
@@ -2950,11 +2952,152 @@
     $('#dNext').innerHTML = missIds.length
       ? '🔁 まちがえた子（' + missIds.map(function (id) { return '<b>' + esc(V.word(id).w) + '</b>'; }).join('・') + '）は、<b>次の野生戦で、もう一度会える</b>'
       : '🎈 また、ちがう盤であそぼう';
-    $('#dMore').textContent = 'もう1枚 ▶';
+    $('#dMore').textContent = B.pair ? 'もう1回 ▶' : 'もう1枚 ▶';
     niteIds = niteCands();   /* 🌙 おやすみ前の3体：ビンゴでまちがえた語も候補に入る（ses.miss） */
     var nb = $('#dNite'); nb.hidden = !niteIds.length; nb.disabled = false; nb.textContent = '🌙 おやすみ前に、' + niteIds.length + '体だけ顔を見る';
     if (G) G.fromTo('#done .anim, #dCards .mini', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.6)' });
     if (n || nm.length) FX.rain();
+  }
+
+  /* =========================================================
+   * 🎈 あそび場 → 🔗 つないで！（単語と意味のペアさがし）
+   *  ・左に単語5つ、右に意味5つ（ならびはばらばら）。同じ子の単語と意味を1つずつタップ（どちらからでも）。
+   *  ・正解の組は消えて、あいた所に次の組が入る（単語は左のあいた所、意味は右のあいた所＝横にならばない）。
+   *    1回は 10・15・20組から選ぶ（はじめは15組。集めた子が足りない数は選べない。2026-12-05 依頼者）
+   *  ・盤には、意味が重なる組（meanClash）・同じつづりの組を同時に出さない（どちらとも取れてしまうので）
+   *  ・正解＝V.answer(true)（ふだんの復習と同じ計算）。まちがい＝2つがゆれて選び直し。
+   *    最初にタップした側の子を、その回は1度だけ ✕ に数える（V.answer(false)）。とりちがえた相手は V.mixed。正しい相手は光らせない（当てものにしない）
+   *  ・時間制限・負けはなし。途中でやめても答えた分は記録ずみ。終わりに、まちがえた語（とばせる）→ 結果
+   * ========================================================= */
+  var PAIR = null, PAIR_ROWS = 5, PAIR_N = [10, 15, 20];
+  function pairReady() { return bngPick(isDebug(), PAIR_N[0]).length >= PAIR_N[0]; }
+  function pairOpenHtml() {
+    var have = bngPick(isDebug(), PAIR_N[PAIR_N.length - 1]).length, last = S.pairLen || 15;
+    return '<div class="bng-game"><b>🔗 つないで！</b><p>単語と意味を、1組ずつつなぐ。つないだ組は消えて、次の組が入ってくる。時間制限も、負けもなし。</p>' +
+      (have >= PAIR_N[0] ? '<div class="pair-ns">' + PAIR_N.map(function (n) {
+        return '<button class="' + (n === last && have >= n ? 'next' : 'ghost') + ' pair-n" data-n="' + n + '"' + (have < n ? ' disabled' : '') + '>' + n + '組</button>';
+      }).join('') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>';
+  }
+  function startPair(n) {
+    var words = bngPick(isDebug(), n);
+    if (words.length < PAIR_N[0]) { toast('あと少し集めると、遊べるよ', ''); return; }
+    if (window.Sfx) Sfx.unlock();
+    S.pairLen = n; S.pairN = (S.pairN || 0) + 1; V.save();
+    sndKey();
+    ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'つないで', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', pair: true };
+    PAIR = { n: words.length, queue: shuffle(words), L: [], R: [], sel: null, busy: false, done: 0, missed: {}, stamped: [] };
+    for (var i = 0; i < PAIR_ROWS; i++) { PAIR.L.push(null); PAIR.R.push(null); }
+    /* はじめの5組：左右それぞれ、ばらばらの段に */
+    var first = [];
+    for (i = 0; i < PAIR_ROWS; i++) { var w = pairNext(first); if (w) first.push(w); }
+    var ls = shuffle(first.slice()), rs = shuffle(first.slice());
+    for (var tr = 0; tr < 30 && rs.some(function (w, k) { return w === ls[k]; }); tr++) rs = shuffle(first.slice());   /* はじめから横ならびの組を作らない */
+    for (i = 0; i < first.length; i++) { PAIR.L[i] = ls[i]; PAIR.R[i] = rs[i]; }
+    go('pair');
+    var html = '';
+    for (i = 0; i < PAIR_ROWS; i++) html += pairTile('L', i) + pairTile('R', i);
+    $('#pairBoard').innerHTML = html;
+    pairFit($('#pairBoard'));
+    pairCount();
+    if (G) G.fromTo('#pairBoard .pair-t', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.03, ease: 'power2.out' });
+  }
+  /* 次に入れる子：盤の子と、意味・つづりが重ならない子を先に */
+  function pairNext(onBoard) {
+    var P = PAIR; if (!P.queue.length) return null;
+    var k = P.queue.findIndex(function (w) { return !onBoard.some(function (o) { return o.ja === w.ja || sameSpell(o, w) || meanClash(o, w); }); });
+    return P.queue.splice(k < 0 ? 0 : k, 1)[0];
+  }
+  function pairOnBoard() { var P = PAIR, a = []; P.L.forEach(function (w) { if (w) a.push(w); }); return a; }
+  function pairTile(side, i) {
+    var w = PAIR[side][i];
+    if (!w) return '<span class="pair-t gone" data-side="' + side + '" data-i="' + i + '"></span>';
+    return side === 'L'
+      ? '<button class="pair-t es' + gcls(w) + '" data-side="L" data-i="' + i + '"><span class="pair-x">' + headHtml(w) + '</span></button>'
+      : '<button class="pair-t" data-side="R" data-i="' + i + '"><span class="pair-x">' + jaHtml(w.ja) + '</span></button>';
+  }
+  function pairEl(side, i) { return $('#pairBoard .pair-t[data-side="' + side + '"][data-i="' + i + '"]'); }
+  function pairFit(root) { $$('.pair-x', root).forEach(function (t) { fitEl(t, [16, 15, 14, 13, 12], [2, 3]); }); }
+  function pairCount() { var P = PAIR; $('#pairCount').textContent = P.done + ' / ' + P.n; }
+  function pairTap(side, i) {
+    var P = PAIR; if (!P || P.busy || !P[side][i]) return;
+    var el = pairEl(side, i);
+    if (!P.sel || P.sel.side === side) {   /* 1つ目（同じ側をもう一度タップしたら、選び直し） */
+      if (P.sel) pairEl(P.sel.side, P.sel.i).classList.remove('sel');
+      if (P.sel && P.sel.side === side && P.sel.i === i) { P.sel = null; return; }
+      P.sel = { side: side, i: i }; el.classList.add('sel');
+      if (side === 'L') Speech.say(V.head(P.L[i]));
+      return;
+    }
+    var a = P.sel, wa = P[a.side][a.i], wb = P[side][i], ea = pairEl(a.side, a.i);
+    P.sel = null;
+    if (wa === wb) pairRight(a, { side: side, i: i }, wa); else pairWrong(ea, el, wa, wb);
+  }
+  function pairRight(a, b, w) {
+    var P = PAIR; P.busy = true;
+    var r = V.answer(w.id, true, a.side === 'L' ? 'es2ja' : 'ja2es');
+    ses.ok++; ses.combo++; ses.exp += r.exp; P.done++;
+    if (P.stamped.indexOf(w.id) < 0) P.stamped.push(w.id);
+    if (r.up && ses.ups.indexOf(w.id) < 0) ses.ups.push(w.id);
+    if (r.back) { ses.backs++; ses.backIds.push(w.id); }
+    if (r.grad) ses.grads.push(w.id);
+    if (r.hotGrad) ses.hotGrad++;
+    if (r.back || r.relearn) ses.saved[w.id] = 1;
+    if (r.relearn) ses.fixed++;
+    var lt = pairEl('L', a.side === 'L' ? a.i : b.i), rt = pairEl('R', a.side === 'R' ? a.i : b.i), li = +lt.dataset.i, ri = +rt.dataset.i;
+    lt.classList.remove('sel'); rt.classList.remove('sel'); lt.classList.add('ok'); rt.classList.add('ok');
+    if (window.Snd) (Snd.stamp || Snd.ok)(ses.combo);
+    FX.burst(rt, null, 8);
+    if (a.side === 'R') Speech.say(V.head(w));   /* 意味から選んだときは、ここで語を読む（単語から選んだときは、1つ目のタップで読んでいる） */
+    pairCount();
+    setTimeout(function () {
+      if (PAIR !== P) return;
+      P.L[li] = null; P.R[ri] = null;
+      var nw = pairNext(pairOnBoard()), redo = [['L', li], ['R', ri]];
+      if (nw) {
+        P.L[li] = nw; P.R[ri] = nw;
+        /* 同じ段に横ならびになったら、意味を別の段の意味と入れかえる（見ただけで組が分からないように） */
+        if (li === ri) {
+          var js = []; P.R.forEach(function (w, j) { if (w && j !== ri) js.push(j); });
+          if (js.length) { var j = pick(js), t = P.R[j]; P.R[j] = P.R[ri]; P.R[ri] = t; redo.push(['R', j]); }
+        }
+      }
+      redo.forEach(function (x) {
+        var old = pairEl(x[0], x[1]); old.outerHTML = pairTile(x[0], x[1]);
+        var ne = pairEl(x[0], x[1]); pairFit(ne); if (nw) ne.classList.add('in');
+      });
+      P.busy = false;
+      if (P.done >= P.n) pairAllDone();
+    }, 420);
+  }
+  function pairWrong(ea, eb, wa, wb) {
+    var P = PAIR;
+    if (!P.missed[wa.id]) {   /* 最初にタップした側の子を、その回は1度だけ数える */
+      P.missed[wa.id] = 1;
+      if (V.hot(wa.id)) ses.hotSeen[wa.id] = 1;
+      var r = V.answer(wa.id, false, ea.dataset.side === 'L' ? 'es2ja' : 'ja2es');
+      ses.ng++; ses.miss[wa.id] = 1;
+      if (r.hotNew) { ses.hotNew++; ses.hotSeen[wa.id] = 1; }
+    }
+    ses.combo = 0;
+    V.mixed(wa.id, wb.id);
+    (ses.mix = ses.mix || {})[wa.id] = wb.id;
+    if (window.Snd) Snd.ng();
+    [ea, eb].forEach(function (e) { e.classList.remove('sel', 'shake'); void e.offsetWidth; e.classList.add('shake'); });
+  }
+  function pairAllDone() {
+    var P = PAIR; if (!P) return;
+    P.busy = true;
+    if (window.Snd) (Snd.clear ? Snd.clear() : Snd.levelUp(2));
+    FX.slam(T.pair, P.n + '組 つないだ');
+    setTimeout(function () { if (PAIR === P) pairEnd(); }, 1500);
+  }
+  function pairEnd() {
+    var P = PAIR; if (!P) return go('home');
+    PAIR = null;
+    if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }
+    if (window.Snd && Snd.key) Snd.key(0);
+    if (!ses.ok && !ses.ng) return go('home');
+    missReview(function () { bngResult({ nLines: 0, stamped: P.stamped, pair: P }); });
   }
 
   /* =========================================================
@@ -3474,7 +3617,7 @@
     });
     $('#quit').addEventListener('click', function () { if (window.speechSynthesis) speechSynthesis.cancel(); finish(); });
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); }); });
-    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (againOk()) return startAgain(); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
+    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (ses && ses.pair) return startPair(S.pairLen || 15); if (againOk()) return startAgain(); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
     $('#hRange').addEventListener('click', openRange);
     $('#hRoad').addEventListener('click', openRoad);
     $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el(), TIP.lb); var b = todaysBoss(); if (b && !b.won) startBoss(); });
@@ -3504,6 +3647,8 @@
     });
     $('#bngQuit').addEventListener('click', function () { bngEnd(); });
     $('#pshQuit').addEventListener('click', function () { pshEnd(); });
+    $('#pairQuit').addEventListener('click', function () { pairEnd(); });
+    $('#pairBoard').addEventListener('click', function (e) { var b = e.target.closest('button.pair-t'); if (b) pairTap(b.dataset.side, +b.dataset.i); });
     $('#pshHand').addEventListener('click', function (e) { var b = e.target.closest('.psh-ally'); if (b && !b.classList.contains('gone')) pshTap(+b.dataset.i); });
     window.addEventListener('resize', function () { if (PSH) { pshMeasure(); pshPlace(); } });
     $('#bngBoard').addEventListener('click', function (e) { var c = e.target.closest('.bng-cell'); if (c) bngTap(+c.dataset.i); });
@@ -3543,6 +3688,8 @@
     push: function (stage) { startPush(stage || 0); return !!PSH; },
     /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
+    pair: function (n) { if (!isDebug()) return false; startPair(n || 10); return !!PAIR; },   /* ?debug：🔗 つないで（足りない分は図鑑にない語で） */
+    pairAns: function () { return PAIR ? { L: PAIR.L.map(function (w) { return w && w.id; }), R: PAIR.R.map(function (w) { return w && w.id; }), done: PAIR.done } : null; },
     wildQ: function () { return isDebug() ? wildQueue() : null; },
     choices: function (id, key, n) { return isDebug() && V.word(id) ? others(V.word(id), n || 6, key || 'ja') : null; },   /* ?debug：はずれの選択肢 */
     cueQ: function (verbId, t) { if (!isDebug() || !V.word(verbId)) return false; go('play'); askConj({ w: V.word(verbId), t: t || 'pret', p: 0 }, 'cue', {}, function () {}); return true; },   /* ?debug：手がかりの問題を1問 */   /* ?debug：ひと区切りの並び（活用は半分まで） */

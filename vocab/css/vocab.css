@@ -876,3 +876,26 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 .cue-why .tbadge { white-space: nowrap; }
 /* CHARLA の語：答えのあとの訳に添える、スペイン語のかっこ書き */
 .jx { display: inline-block; margin-left: 2px; font-size: .8em; font-weight: 600; color: var(--muted); }
+
+/* 🔗 つないで！（左＝単語・右＝意味。動きは transform と opacity だけ） */
+#pair { display: flex; flex-direction: column; gap: 8px; }
+.pair-count { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pair-lead { margin: 0; font-size: 15px; color: var(--muted); text-align: center; }
+.pair-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(60px, auto); gap: 8px; }
+.pair-t { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 6px 8px; border-radius: 14px; border: 2px solid var(--line-strong); background: var(--card);
+  box-shadow: 0 3px 0 var(--line-strong); color: var(--ink); text-align: center; transition: transform .15s ease-out; }
+.pair-t:active { transform: translateY(2px); }
+.pair-x { display: block; max-width: 100%; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.pair-t.es .pair-x { font-family: var(--f-es); font-weight: 600; font-size: 19px; }
+.pair-t.es .pair-x .art { font-size: inherit; }
+.pair-t.sel { border-color: var(--accent2); background: var(--sel-bg); box-shadow: 0 3px 0 var(--accent2); transform: translateY(-2px); }
+.pair-t.ok { border-color: var(--ok); background: var(--ok-bg); box-shadow: 0 3px 0 var(--ok); animation: pair-out .42s ease-in forwards; }
+.pair-t.shake { animation: bng-shake .38s ease-in-out; }
+.pair-t.in { animation: pair-in .35s ease-out; }
+.pair-t.gone { visibility: hidden; border: 0; box-shadow: none; }
+@keyframes pair-out { 0% { opacity: 1; transform: scale(1.04); } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.92); } }
+@keyframes pair-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pair-t.ok, .pair-t.in { animation: none; } }
+.pair-ns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pair-ns button { min-height: 44px; padding: 8px 4px; font-size: 16px; }
+.pair-ns button:disabled { opacity: .45; }
