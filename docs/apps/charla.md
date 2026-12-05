@@ -71,6 +71,7 @@ TTS で作ったスペイン語の会話（音声＋台本）を、学習向け�
 - **意味は文の中で確かめる**：notes を作ったら、全セリフの全語を「いま出る意味」と並べて（訳と一緒に）、その文で合っているかを1語ずつ見直す。共通単語帳から来た語も。
 - `words` にない語は共通単語帳（`shared/es-words.js`）で引く（機能語など）。どちらにもない語はチェックでエラー。
 - `phrases`：言い回し。語の並び（間は空白）が台本と一致したら1つの塊になる。長いものが先。**基本は語ごと**：言い回しにするのは①語の意味から想像しにくいもの（tomar el pelo・menos mal・dar a＝面する・hay que）②その形でよく使う決まった組（qué tal・por favor・el mes que viene）③複合名詞・固有名（tren bala・saque de esquina）だけ。**間に数・期間が入る型**も、語からは意味が想像しにくいので言い回しにする（hace catorce años que＝〜して14年になる・hace un mes・llevo veinte años・tardé tres horas en・a los diez años・dentro de quince años）。`t` は台本どおりの並び（数ごと）、`w` は型（`hace ＋期間＋que`・`hace ＋期間`・`llevar ＋期間`・`tardar ＋期間＋en`・`a los ＋数＋años`・`dentro de ＋期間`）→ 数がちがっても1枚のカード（依頼者 2026-11-28）。よく使う決まった組（por la mañana・ahora mismo・algún día・hacer calor/frío・olvidársele）も言い回し。文法の型（habías comprado・con el que・tan…como・ir a＋不定詞・soler＋不定詞）や自由な組み合わせ（por internet・esta vez）は分けて、型の説明は中心の語の `note` に。言い回しは塊ごと記録され単語アプリのカードになるので、多いと「セットで覚えるべきでないカード」がふえる（依頼者の指摘 2026-11-27）。活用した形（me di cuenta・tienes razón）は `"w": "darse cuenta"` のように**もとの形**を書く → 記録・カードはもとの形で1枚にまとまる（バルーンに「もとの形」、カードのメモに「会話では …」）。
+- **`ja` にスペイン語を書かない**（「くたくただ（estar hecho/a polvo）」「〜しなければならない（tener que ＋ 不定詞）」の形にしない）。`ja` は単語アプリの問題・選択肢になるので、答えが見えてしまう。型・例・もとの形は `note` に書く。単語アプリは、すでに入っている語のかっこ書きのスペイン語を、問うときだけ外して答えのあとに小さく出す（2026-12-05。依頼者の指摘）。
 - `names`：人名・地名（意味を出さない）。
 - 点線（`key`）は**覚えたい語だけ**に。多すぎると目が散る（原則20）。
 - `sceneJa` は単語アプリの手がかり（ctx）にも使うので、**語の意味を書かない**（「夕方」と書くと tarde の答えがばれる → チェックが警告）。
