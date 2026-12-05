@@ -2186,6 +2186,7 @@
     fin();
   }
   function exportText(decks) {
+    if (V.flush) V.flush();   /* 保存はまとめて書くので、読む前に書いておく */
     var R = V.RANKS, rows = [], spell = {}, cnt = { all: 0, met: 0, grad: 0 };
     decks = decks.filter(Boolean);
     decks.forEach(function (dk) {
@@ -3025,7 +3026,6 @@
       if (P.sel && P.sel.i === i) return;
       if (P.sel) pairEl(P.sel.side, P.sel.i).classList.remove('sel');
       P.sel = { side: side, i: i }; el.classList.add('sel');
-      if (side === 'L') P.sayW = P.L[i];   /* 読み上げは指を離したとき（click）に。iPhone は指を置いた瞬間の読み上げを許さない */
       return;
     }
     var a = P.sel, wa = P[a.side][a.i], wb = P[side][i], ea = pairEl(a.side, a.i);
@@ -3037,22 +3037,25 @@
    *  そのあいだも、ほかのカードは押せる（消えていく2枚だけ押せない） */
   var PAIR_OK = 250, PAIR_OUT = 450, PAIR_GAP = 250;
   function pairRight(a, b, w) {
-    var P = PAIR;
-    var r = V.answer(w.id, true, a.side === 'L' ? 'es2ja' : 'ja2es');
-    ses.ok++; ses.combo++; ses.exp += r.exp; P.done++;
+    var P = PAIR, ty = a.side === 'L' ? 'es2ja' : 'ja2es';
+    ses.ok++; ses.combo++; P.done++;
     if (P.stamped.indexOf(w.id) < 0) P.stamped.push(w.id);
-    if (r.up && ses.ups.indexOf(w.id) < 0) ses.ups.push(w.id);
-    if (r.back) { ses.backs++; ses.backIds.push(w.id); }
-    if (r.grad) ses.grads.push(w.id);
-    if (r.hotGrad) ses.hotGrad++;
-    if (r.back || r.relearn) ses.saved[w.id] = 1;
-    if (r.relearn) ses.fixed++;
+    pairLater(function () {   /* 記録は、画面が変わってから */
+      var r = V.answer(w.id, true, ty);
+      ses.exp += r.exp;
+      if (r.up && ses.ups.indexOf(w.id) < 0) ses.ups.push(w.id);
+      if (r.back) { ses.backs++; ses.backIds.push(w.id); }
+      if (r.grad) ses.grads.push(w.id);
+      if (r.hotGrad) ses.hotGrad++;
+      if (r.back || r.relearn) ses.saved[w.id] = 1;
+      if (r.relearn) ses.fixed++;
+    });
     var lt = pairEl('L', a.side === 'L' ? a.i : b.i), rt = pairEl('R', a.side === 'R' ? a.i : b.i), li = +lt.dataset.i, ri = +rt.dataset.i;
     P.L[li] = null; P.R[ri] = null;   /* この2枚は、もう押せない */
     lt.classList.remove('sel'); rt.classList.remove('sel'); lt.classList.add('ok'); rt.classList.add('ok');
     if (window.Snd) (Snd.stamp || Snd.ok)(ses.combo);
     FX.burst(rt, null, 8);
-    P.sayW = a.side === 'R' ? w : null;   /* 意味から選んだときは、指を離したときに語を読む（単語から選んだときは、1つ目のタップで読んでいる） */
+    P.sayW = w;   /* つないだ語を、指を離したときに読む（iPhone は指を置いた瞬間の読み上げを許さない）。1つ目のタップでは読まない（読み上げを始めると iPhone は一瞬止まり、2つ目のタップがもったりする） */
     pairCount();
     var last = P.done >= P.n;
     setTimeout(function () { if (PAIR === P) { lt.classList.remove('in', 'shake'); rt.classList.remove('in', 'shake'); lt.classList.add('out-l'); rt.classList.add('out-r'); } }, PAIR_OK);   /* 入ってきたときの印（in）が残っていると、消える動きが上書きされていた */
@@ -3080,20 +3083,28 @@
     }, PAIR_OK + PAIR_OUT + PAIR_GAP);
   }
   function pairWrong(ea, eb, wa, wb) {
-    var P = PAIR;
-    if (!P.missed[wa.id]) {   /* 最初にタップした側の子を、その回は1度だけ数える */
-      P.missed[wa.id] = 1;
-      if (V.hot(wa.id)) ses.hotSeen[wa.id] = 1;
-      var r = V.answer(wa.id, false, ea.dataset.side === 'L' ? 'es2ja' : 'ja2es');
-      ses.ng++; ses.miss[wa.id] = 1;
-      if (r.hotNew) { ses.hotNew++; ses.hotSeen[wa.id] = 1; }
-    }
-    ses.combo = 0;
-    V.mixed(wa.id, wb.id);
-    (ses.mix = ses.mix || {})[wa.id] = wb.id;
+    var P = PAIR, ty = ea.dataset.side === 'L' ? 'es2ja' : 'ja2es', first = !P.missed[wa.id];
     if (window.Snd) Snd.ng();
     [ea, eb].forEach(function (e) { e.classList.remove('sel', 'shake'); void e.offsetWidth; e.classList.add('shake'); });
+    ses.combo = 0;
+    if (first) { P.missed[wa.id] = 1; ses.ng++; ses.miss[wa.id] = 1; }   /* 最初にタップした側の子を、その回は1度だけ数える */
+    (ses.mix = ses.mix || {})[wa.id] = wb.id;
+    pairLater(function () {   /* 記録は、画面が変わってから */
+      if (first) {
+        if (V.hot(wa.id)) ses.hotSeen[wa.id] = 1;
+        var r = V.answer(wa.id, false, ty);
+        if (r.hotNew) { ses.hotNew++; ses.hotSeen[wa.id] = 1; }
+      }
+      V.mixed(wa.id, wb.id);
+    });
   }
+  /* タップの手ごたえ（色・音）を先に出し、記録（V.answer）は次の描画のあとに。終わるときは残りを先に済ませる */
+  var pairJobs = [];
+  function pairLater(fn) {
+    pairJobs.push(fn);
+    if (pairJobs.length === 1) setTimeout(pairRun, 40);   /* 40ms＝色が変わった画面が出たあと（requestAnimationFrame は画面が隠れていると動かないので使わない） */
+  }
+  function pairRun() { var j = pairJobs; pairJobs = []; j.forEach(function (f) { f(); }); }
   function pairAllDone() {
     var P = PAIR; if (!P) return;
     P.busy = true;
@@ -3103,6 +3114,7 @@
   }
   function pairEnd() {
     var P = PAIR; if (!P) return go('home');
+    pairRun(); if (V.flush) V.flush();
     PAIR = null;
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }
     if (window.Snd && Snd.key) Snd.key(0);
@@ -3667,9 +3679,10 @@
       pairPtr = Date.now(); pairTap(b.dataset.side, +b.dataset.i);
     });
     $('#pairBoard').addEventListener('click', function (e) {
-      var b = e.target.closest('button.pair-t'); if (!b || !PAIR) return;
-      if (Date.now() - pairPtr > 1000) pairTap(b.dataset.side, +b.dataset.i);
-      if (PAIR && PAIR.sayW) { Speech.say(V.head(PAIR.sayW)); PAIR.sayW = null; }
+      if (!PAIR) return;
+      var b = e.target.closest('button.pair-t');
+      if (b && Date.now() - pairPtr > 1000) pairTap(b.dataset.side, +b.dataset.i);
+      if (PAIR && PAIR.sayW) { Speech.say(V.head(PAIR.sayW)); PAIR.sayW = null; }   /* つないだカードは押せなくなっているので、指を離した先が盤のどこでも読む */
     });
     $('#pshHand').addEventListener('click', function (e) { var b = e.target.closest('.psh-ally'); if (b && !b.classList.contains('gone')) pshTap(+b.dataset.i); });
     window.addEventListener('resize', function () { if (PSH) { pshMeasure(); pshPlace(); } });

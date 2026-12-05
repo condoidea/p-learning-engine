@@ -127,7 +127,15 @@
   Object.keys(S.cards).forEach(function (k) { var c = S.cards[k], l = rankS(c); if (l > (c.lv || 0)) c.lv = l; });   /* 記憶の強さのランク（前からの記録にも） */
   /* 久しぶりに開いたか（最後に答えてから何日か）。開いた時点で決める */
   var AWAY = S.lastSeen ? (Date.now() - S.lastSeen) / (24 * 3600e3) : 0;
-  function save() {
+  /* 保存はまとめて（0.5秒に1回まで）。答えるたびに大きな記録を書くと、あそび場のタップがもったりする（2026-12-05）。
+   *  画面を離れるとき（隠れる・閉じる）は、すぐ書く */
+  var saveT = 0;
+  function save() { if (!saveT) saveT = setTimeout(saveNow, 500); }
+  function flush() { if (saveT) { clearTimeout(saveT); saveNow(); } }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
+  window.addEventListener('pagehide', flush);
+  function saveNow() {
+    saveT = 0;
     try {
       if (!EXS.length) { localStorage.setItem(KEY, JSON.stringify(S)); return; }
       /* 主のデッキには、主の単語の分だけ */
@@ -477,7 +485,8 @@
     caughtCount: function () { return Object.keys(S.cards).filter(function (id) { return W[id]; }).length; },
     /* 次の進化まで */
     toNext: function (id) { var c = card(id); if (!c || c.lv >= 3) return null; return { now: c.exp - RANKS[c.lv].need, need: RANKS[c.lv + 1].need - RANKS[c.lv].need }; },
-    reset: function () { try { localStorage.removeItem(KEY); } catch (e) { /* */ } location.reload(); }
+    flush: flush,
+    reset: function () { clearTimeout(saveT); saveT = 0; try { localStorage.removeItem(KEY); } catch (e) { /* */ } location.reload(); }
   };
   window.V = V;
   /* 共通の効果音（engine/js/audio.js）に、音のオン・オフを伝える */
