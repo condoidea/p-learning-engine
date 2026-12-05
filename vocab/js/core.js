@@ -209,6 +209,15 @@
   var STK_OV = null;   /* テスト用：?debug のとき VUI.streak(dates) が日付の列を差しかえる（保存はしない） */
 
   var W = {}; D.words.forEach(function (w, i) { w.i = i; W[w.id] = w; });
+  /* 💬 会話アプリ CHARLA から足した語（区間 id が charla-）の訳に、スペイン語のかっこ書き（「くたくただ（estar hecho/a polvo）」）があると、
+   *  問題の訳・選択肢に答えが見えてしまう。問うときの訳（w.ja）からは外し、外した分は w.jx に（答えのあとの「＝ 訳」に小さく出す）。
+   *  デッキのデータは変えない（スペイン語のデッキだけ。英語のアプリには関係しない。2026-12-05 依頼者） */
+  if ((D.lang || 'es') === 'es') D.words.forEach(function (w) {
+    if (String(w.s).indexOf('charla-') !== 0 || !w.ja) return;
+    var jx = [], t = String(w.ja).replace(/[（(][^（）()]*[A-Za-zñÑáéíóúüÁÉÍÓÚ][^（）()]*[）)]/g, function (m) { jx.push(m.slice(1, -1).trim()); return ''; });
+    t = t.replace(/・{2,}/g, '・').replace(/^[・、\s]+|[・、\s]+$/g, '').trim();
+    if (jx.length && t) { w.ja = t; w.jx = jx.join('／'); }
+  });
   /* 動詞のくせ（cj）がデッキに書かれていれば、活用エンジンに足す */
   if (window.Conj) D.words.forEach(function (w) { if (w.pos === 'v' && w.cj) Conj.addIrr(w.w, w.cj); });
   var SEC = {}; D.sections.forEach(function (s) { SEC[s.id] = s; });

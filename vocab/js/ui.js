@@ -663,7 +663,7 @@
         if (type === 'def2w') {
           Speech.say(V.head(w));
           $('.q-card', s).insertAdjacentHTML('beforeend', '<div class="def-after">' + (w.defJa ? '<p class="def-ja">📖 訳：' + esc(w.defJa) + '</p>' : '') +
-            '<p class="def-ans">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b></p></div>');
+            '<p class="def-ans">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '</p></div>');
         }
         if (type === 'ja2es' || type === 'cloze') Speech.say(type === 'cloze' ? right : V.head(w));   /* 文は自動で読まない（精度が低い）。答えたあとに、その語だけ */
         feedback(ok, b, card);
@@ -820,6 +820,8 @@
       return '<b>' + esc(x.ja) + '</b>' + (x.ref ? '（' + esc(x.ref) + '）' : '') + (V.card(x.id) ? '' : '<small class="muted">（まだ出会っていない）</small>');
     }).join('、') + '</p>';
   }
+  /* 答えのあとだけ：CHARLA の語の訳から外したスペイン語のかっこ書き（core.js の w.jx） */
+  function jxHtml(w) { return w && w.jx ? '<small class="jx">（' + esc(w.jx) + '）</small>' : ''; }
   function homoHtml(w) { return SPELL[String(w.w).toLowerCase()] > 1 ? '<small class="homo">📌 意味がいくつかある語（そのうちの1つ）</small>' : ''; }
   /* 使い方の型（例 contento de ＋ 動詞の原形） */
   /* 女性形（ingeniero → la ingeniera）も同じ場所に */
@@ -932,7 +934,7 @@
           if (ok) FX.burst(x, 'petal', 16);
           moveTrack(s, w, 0.11, 'happy', ok ? T.yes : '');
           var head = ok ? '🎯 予想的中！' : c.t === 'trap' && opts[+x.dataset.i] === c.lure ? '😆 ひっかかった！ 英語とはちがう意味' : '💡 正解は…';
-          after(s, '<p class="reveal-h">' + head + '</p><div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + useHtml(w) + '</div>' + memoHtml(w), meetOne);
+          after(s, '<p class="reveal-h">' + head + '</p><div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + useHtml(w) + '</div>' + memoHtml(w), meetOne);
           if (ses.met.indexOf(w.id) < 0) ses.met.push(w.id);
         });
       });
@@ -959,7 +961,7 @@
               setTimeout(function () { bondMoment({ w: w, kind: 'meet', next: (V.memory(w.id) || {}).next }, one); }, 650);
             }
             else { moveTrack(s, w, close[w.id], 'happy'); if (hold) after(s, '', one); else setTimeout(one, 900); }
-          } else { close[w.id] = Math.max(0.04, close[w.id] - 0.04); moveTrack(s, w, close[w.id], 'meh'); q.push(it); total++; after(s, s._mix || '<div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b></div>', one); }
+          } else { close[w.id] = Math.max(0.04, close[w.id] - 0.04); moveTrack(s, w, close[w.id], 'meh'); q.push(it); total++; after(s, s._mix || '<div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '</div>', one); }
         });
       }
       stage('<div class="interlude"><p class="big-t">🌱 ' + words.length + '語と出会った！</p><p>見分けられたら「出会った」の距離まで近づいて、図鑑に入るよ。<br>もっと近づく（顔なじみ・仲間）のは、日を空けて思い出せたとき</p><button class="next go">見分ける ▶</button></div>');
@@ -1052,7 +1054,7 @@
   }
   /* まちがえたときの答え合わせ：とりちがえた相手（なければ意味）・例文・✍ 自分のメモ・💡 メモ。3回目のまちがい（手ごわい子になった瞬間）だけ、覚え方を書く欄を足す */
   function missAfter(s, w, r, extra, cb) {
-    after(s, (s._mix || '<div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b></div>') + memoHtml(w, false, s._exq) + (r.hotNew ? hotBoxHtml(w) : '') + (extra || ''), cb);
+    after(s, (s._mix || '<div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '</div>') + memoHtml(w, false, s._exq) + (r.hotNew ? hotBoxHtml(w) : '') + (extra || ''), cb);
     if (r.hotNew) { ses.hotNew++; bindHot(s, w); }
   }
   /* しおれた子と順に会い、思い出せなかった子には、ブロックの最後にもう一度会う（1回だけ）。
@@ -1614,7 +1616,7 @@
           V.bonus(id, 1.15);   /* ひと晩こえて思い出せた：いつもの成長に、少しボーナス */
           ses.exp += r.exp;
           if (r.up) levelFx(w, r.up);
-          after(s, '<div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b></div>', one, r.up ? 0 : 1100);
+          after(s, '<div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '</div>', one, r.up ? 0 : 1100);
         } else {
           missAfter(s, w, r, '', one);   /* まちがえても罰なし（ふつうのまちがいとして数えるだけ） */
         }
@@ -2886,7 +2888,7 @@
     el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
     good.classList.add('hint');
     B.queue.splice(Math.min(B.queue.length, 2), 0, w);   /* あとでもう一度。正しいマスは開いたまま */
-    bngCall('<p class="bng-ng">✕ このマスは <b>' + esc(V.head(o)) + '</b> ＝ <b>' + esc(o.ja) + '</b></p><p class="bng-ok">○ 正解のマスは ここ（<b>' + esc(V.head(w)) + '</b> ＝ <b>' + esc(w.ja) + '</b>）</p><button class="next bng-next">つぎへ ▶</button>', 'fbk');
+    bngCall('<p class="bng-ng">✕ このマスは <b>' + esc(V.head(o)) + '</b> ＝ <b>' + esc(o.ja) + '</b></p><p class="bng-ok">○ 正解のマスは ここ（<b>' + esc(V.head(w)) + '</b> ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '）</p><button class="next bng-next">つぎへ ▶</button>', 'fbk');
     $('.bng-next').addEventListener('click', bngNext);
   }
   /* 全部うまった：盤ぜんぶの子がならぶ */
@@ -3401,7 +3403,7 @@
       put('<div class="evt-sc">' + evStage([w]) + '<p class="evt-sub">いま、この子の意味を 思い出せる？<small>（まちがえても 大丈夫）</small></p><div class="evt-word">' + headHtml(w) + sayBtn(V.head(w), 'inl') + '</div>' + choiceHtml(list.map(esc)) + '<div class="evt-after"></div></div>');
       wire(ri, function (ok) {
         V.answer(w.id, ok, 'es2ja');
-        after('<p class="evt-line">' + (ok ? '○ ' : '') + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b></p>', function () { finish(ok ? 'ちゃんと 思い出せたね。ここから また、いっしょに。' : 'また会えば、きっと もっと仲良くなれる。'); }, ok ? 900 : 0);
+        after('<p class="evt-line">' + (ok ? '○ ' : '') + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '</p>', function () { finish(ok ? 'ちゃんと 思い出せたね。ここから また、いっしょに。' : 'また会えば、きっと もっと仲良くなれる。'); }, ok ? 900 : 0);
       });
     }
 
