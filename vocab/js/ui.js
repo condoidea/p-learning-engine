@@ -3021,11 +3021,11 @@
   function pairTap(side, i) {
     var P = PAIR; if (!P || P.busy || !P[side][i]) return;
     var el = pairEl(side, i);
-    if (!P.sel || P.sel.side === side) {   /* 1つ目（同じ側をもう一度タップしたら、選び直し） */
+    if (!P.sel || P.sel.side === side) {   /* 1つ目（同じ側の別のカードをタップしたら、選び直し。同じカードをもう一度タップしても外さない＝2度押しで外れないように） */
+      if (P.sel && P.sel.i === i) return;
       if (P.sel) pairEl(P.sel.side, P.sel.i).classList.remove('sel');
-      if (P.sel && P.sel.side === side && P.sel.i === i) { P.sel = null; return; }
       P.sel = { side: side, i: i }; el.classList.add('sel');
-      if (side === 'L') Speech.say(V.head(P.L[i]));
+      if (side === 'L') P.sayW = P.L[i];   /* 読み上げは指を離したとき（click）に。iPhone は指を置いた瞬間の読み上げを許さない */
       return;
     }
     var a = P.sel, wa = P[a.side][a.i], wb = P[side][i], ea = pairEl(a.side, a.i);
@@ -3052,10 +3052,10 @@
     lt.classList.remove('sel'); rt.classList.remove('sel'); lt.classList.add('ok'); rt.classList.add('ok');
     if (window.Snd) (Snd.stamp || Snd.ok)(ses.combo);
     FX.burst(rt, null, 8);
-    if (a.side === 'R') Speech.say(V.head(w));   /* 意味から選んだときは、ここで語を読む（単語から選んだときは、1つ目のタップで読んでいる） */
+    P.sayW = a.side === 'R' ? w : null;   /* 意味から選んだときは、指を離したときに語を読む（単語から選んだときは、1つ目のタップで読んでいる） */
     pairCount();
     var last = P.done >= P.n;
-    setTimeout(function () { if (PAIR === P) { lt.classList.add('out-l'); rt.classList.add('out-r'); } }, PAIR_OK);
+    setTimeout(function () { if (PAIR === P) { lt.classList.remove('in', 'shake'); rt.classList.remove('in', 'shake'); lt.classList.add('out-l'); rt.classList.add('out-r'); } }, PAIR_OK);   /* 入ってきたときの印（in）が残っていると、消える動きが上書きされていた */
     setTimeout(function () {
       if (PAIR !== P) return;
       [['L', li], ['R', ri]].forEach(function (x) { var e = pairEl(x[0], x[1]); if (e && !P[x[0]][x[1]]) e.outerHTML = pairTile(x[0], x[1]); });   /* 空き */
@@ -3075,6 +3075,7 @@
       redo.forEach(function (x) {
         var old = pairEl(x[0], x[1]); old.outerHTML = pairTile(x[0], x[1]);
         var ne = pairEl(x[0], x[1]); pairFit(ne); ne.classList.add('in');
+        ne.addEventListener('animationend', function () { ne.classList.remove('in'); }, { once: true });
       });
     }, PAIR_OK + PAIR_OUT + PAIR_GAP);
   }
@@ -3657,7 +3658,19 @@
     $('#bngQuit').addEventListener('click', function () { bngEnd(); });
     $('#pshQuit').addEventListener('click', function () { pshEnd(); });
     $('#pairQuit').addEventListener('click', function () { pairEnd(); });
-    $('#pairBoard').addEventListener('click', function (e) { var b = e.target.closest('button.pair-t'); if (b) pairTap(b.dataset.side, +b.dataset.i); });
+    /* 🔗 つないで：指を置いた瞬間（pointerdown）に反応する（離したときの click だと遅く感じて、誤タップのもとになる）。
+     *  click は、読み上げ（iPhone は指を離したときしか読ませない）と、キーボードで押したときだけ */
+    var pairPtr = 0;
+    $('#pairBoard').addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      var b = e.target.closest('button.pair-t'); if (!b) return;
+      pairPtr = Date.now(); pairTap(b.dataset.side, +b.dataset.i);
+    });
+    $('#pairBoard').addEventListener('click', function (e) {
+      var b = e.target.closest('button.pair-t'); if (!b || !PAIR) return;
+      if (Date.now() - pairPtr > 1000) pairTap(b.dataset.side, +b.dataset.i);
+      if (PAIR && PAIR.sayW) { Speech.say(V.head(PAIR.sayW)); PAIR.sayW = null; }
+    });
     $('#pshHand').addEventListener('click', function (e) { var b = e.target.closest('.psh-ally'); if (b && !b.classList.contains('gone')) pshTap(+b.dataset.i); });
     window.addEventListener('resize', function () { if (PSH) { pshMeasure(); pshPlace(); } });
     $('#bngBoard').addEventListener('click', function (e) { var c = e.target.closest('.bng-cell'); if (c) bngTap(+c.dataset.i); });

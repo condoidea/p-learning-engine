@@ -883,22 +883,21 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 .pair-lead { margin: 0; font-size: 15px; color: var(--muted); text-align: center; }
 .pair-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(60px, auto); gap: 8px; }
 .pair-t { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 6px 8px; border-radius: 14px; border: 2px solid var(--line-strong); background: var(--card);
-  box-shadow: 0 3px 0 var(--line-strong); color: var(--ink); text-align: center; transition: transform .15s ease-out; }
-.pair-t:active { transform: translateY(2px); }
+  box-shadow: 0 3px 0 var(--line-strong); color: var(--ink); text-align: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 .pair-x { display: block; max-width: 100%; font-size: 17px; font-weight: 700; line-height: 1.3; }
 .pair-t.es .pair-x { font-family: var(--f-es); font-weight: 600; font-size: 19px; }
 .pair-t.es .pair-x .art { font-size: inherit; }
 .pair-t.sel { border-color: var(--accent2); background: var(--sel-bg); box-shadow: 0 3px 0 var(--accent2); transform: translateY(-2px); }
 .pair-t.ok { border-color: var(--ok); background: var(--ok-bg); box-shadow: 0 3px 0 var(--ok); pointer-events: none; }
-.pair-t.out-l { animation: pair-out-l .45s ease-in forwards; }   /* 単語は左へ、意味は右へ消えていく */
-.pair-t.out-r { animation: pair-out-r .45s ease-in forwards; }
 .pair-t.shake { animation: bng-shake .38s ease-in-out; }
 .pair-t.in { animation: pair-in .45s ease-out both; }
+.pair-t.ok.out-l { animation: pair-out-l .45s ease-in forwards; }   /* 単語は左へ、意味は右へ消えていく（in・shake より後・強く） */
+.pair-t.ok.out-r { animation: pair-out-r .45s ease-in forwards; }
 .pair-t.gone { visibility: hidden; border: 0; box-shadow: none; }
 @keyframes pair-out-l { to { opacity: 0; transform: translateX(-40px); } }
 @keyframes pair-out-r { to { opacity: 0; transform: translateX(40px); } }
 @keyframes pair-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .pair-t.out-l, .pair-t.out-r { animation: none; opacity: 0; } .pair-t.in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pair-t.ok.out-l, .pair-t.ok.out-r { animation: none; opacity: 0; } .pair-t.in { animation: none; } }
 .pair-ns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .pair-ns button { min-height: 44px; padding: 8px 4px; font-size: 16px; }
 .pair-ns button:disabled { opacity: .45; }
