@@ -3032,8 +3032,12 @@
     P.sel = null;
     if (wa === wb) pairRight(a, { side: side, i: i }, wa); else pairWrong(ea, el, wa, wb);
   }
+  /* 正解の組：緑になって（0.25秒）→ 単語は左へ・意味は右へ消えていき（0.45秒）→ 少し空いて（0.25秒）→ 新しい組がふわっと入る（0.45秒）。
+   *  一瞬で入れかわると、入れかわったことに気づかず「同じ所を続けて押している」感じになる（2026-12-05 依頼者）。
+   *  そのあいだも、ほかのカードは押せる（消えていく2枚だけ押せない） */
+  var PAIR_OK = 250, PAIR_OUT = 450, PAIR_GAP = 250;
   function pairRight(a, b, w) {
-    var P = PAIR; P.busy = true;
+    var P = PAIR;
     var r = V.answer(w.id, true, a.side === 'L' ? 'es2ja' : 'ja2es');
     ses.ok++; ses.combo++; ses.exp += r.exp; P.done++;
     if (P.stamped.indexOf(w.id) < 0) P.stamped.push(w.id);
@@ -3044,30 +3048,35 @@
     if (r.back || r.relearn) ses.saved[w.id] = 1;
     if (r.relearn) ses.fixed++;
     var lt = pairEl('L', a.side === 'L' ? a.i : b.i), rt = pairEl('R', a.side === 'R' ? a.i : b.i), li = +lt.dataset.i, ri = +rt.dataset.i;
+    P.L[li] = null; P.R[ri] = null;   /* この2枚は、もう押せない */
     lt.classList.remove('sel'); rt.classList.remove('sel'); lt.classList.add('ok'); rt.classList.add('ok');
     if (window.Snd) (Snd.stamp || Snd.ok)(ses.combo);
     FX.burst(rt, null, 8);
     if (a.side === 'R') Speech.say(V.head(w));   /* 意味から選んだときは、ここで語を読む（単語から選んだときは、1つ目のタップで読んでいる） */
     pairCount();
+    var last = P.done >= P.n;
+    setTimeout(function () { if (PAIR === P) { lt.classList.add('out-l'); rt.classList.add('out-r'); } }, PAIR_OK);
     setTimeout(function () {
       if (PAIR !== P) return;
-      P.L[li] = null; P.R[ri] = null;
-      var nw = pairNext(pairOnBoard()), redo = [['L', li], ['R', ri]];
-      if (nw) {
-        P.L[li] = nw; P.R[ri] = nw;
-        /* 同じ段に横ならびになったら、意味を別の段の意味と入れかえる（見ただけで組が分からないように） */
-        if (li === ri) {
-          var js = []; P.R.forEach(function (w, j) { if (w && j !== ri) js.push(j); });
-          if (js.length) { var j = pick(js), t = P.R[j]; P.R[j] = P.R[ri]; P.R[ri] = t; redo.push(['R', j]); }
-        }
+      [['L', li], ['R', ri]].forEach(function (x) { var e = pairEl(x[0], x[1]); if (e && !P[x[0]][x[1]]) e.outerHTML = pairTile(x[0], x[1]); });   /* 空き */
+      if (last) pairAllDone();
+    }, PAIR_OK + PAIR_OUT);
+    if (last) return;
+    setTimeout(function () {
+      if (PAIR !== P) return;
+      var nw = pairNext(pairOnBoard()); if (!nw) return;
+      var redo = [['L', li], ['R', ri]];
+      P.L[li] = nw; P.R[ri] = nw;
+      /* 同じ段に横ならびになったら、意味を別の段の意味と入れかえる（見ただけで組が分からないように。いま選んでいるカードは動かさない） */
+      if (li === ri) {
+        var js = []; P.R.forEach(function (o, j) { if (o && j !== ri && !(P.sel && P.sel.side === 'R' && P.sel.i === j)) js.push(j); });
+        if (js.length) { var j = pick(js), t = P.R[j]; P.R[j] = P.R[ri]; P.R[ri] = t; redo.push(['R', j]); }
       }
       redo.forEach(function (x) {
         var old = pairEl(x[0], x[1]); old.outerHTML = pairTile(x[0], x[1]);
-        var ne = pairEl(x[0], x[1]); pairFit(ne); if (nw) ne.classList.add('in');
+        var ne = pairEl(x[0], x[1]); pairFit(ne); ne.classList.add('in');
       });
-      P.busy = false;
-      if (P.done >= P.n) pairAllDone();
-    }, 420);
+    }, PAIR_OK + PAIR_OUT + PAIR_GAP);
   }
   function pairWrong(ea, eb, wa, wb) {
     var P = PAIR;

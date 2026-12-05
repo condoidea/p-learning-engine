@@ -889,13 +889,16 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 .pair-t.es .pair-x { font-family: var(--f-es); font-weight: 600; font-size: 19px; }
 .pair-t.es .pair-x .art { font-size: inherit; }
 .pair-t.sel { border-color: var(--accent2); background: var(--sel-bg); box-shadow: 0 3px 0 var(--accent2); transform: translateY(-2px); }
-.pair-t.ok { border-color: var(--ok); background: var(--ok-bg); box-shadow: 0 3px 0 var(--ok); animation: pair-out .42s ease-in forwards; }
+.pair-t.ok { border-color: var(--ok); background: var(--ok-bg); box-shadow: 0 3px 0 var(--ok); pointer-events: none; }
+.pair-t.out-l { animation: pair-out-l .45s ease-in forwards; }   /* 単語は左へ、意味は右へ消えていく */
+.pair-t.out-r { animation: pair-out-r .45s ease-in forwards; }
 .pair-t.shake { animation: bng-shake .38s ease-in-out; }
-.pair-t.in { animation: pair-in .35s ease-out; }
+.pair-t.in { animation: pair-in .45s ease-out both; }
 .pair-t.gone { visibility: hidden; border: 0; box-shadow: none; }
-@keyframes pair-out { 0% { opacity: 1; transform: scale(1.04); } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.92); } }
-@keyframes pair-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .pair-t.ok, .pair-t.in { animation: none; } }
+@keyframes pair-out-l { to { opacity: 0; transform: translateX(-40px); } }
+@keyframes pair-out-r { to { opacity: 0; transform: translateX(40px); } }
+@keyframes pair-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pair-t.out-l, .pair-t.out-r { animation: none; opacity: 0; } .pair-t.in { animation: none; } }
 .pair-ns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .pair-ns button { min-height: 44px; padding: 8px 4px; font-size: 16px; }
 .pair-ns button:disabled { opacity: .45; }
