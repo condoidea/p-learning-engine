@@ -2590,7 +2590,7 @@
       soon ? '🔮 明日、<b>' + soon + '枚</b> がしおれ始めそう。そのときに思い出せると、大きく育つ' : '🔮 いまはみんな元気。明日また会おう';
     if (V.faceList().length) ntxt += '<br>👀 顔見知りチェックは あと ' + V.faceList().length + '語';
     $('#dNext').innerHTML = ntxt;
-    $('#dMore').textContent = againOk() ? (ses.again.type === 'wild' ? 'もうひと区切り ▶' : BNAME[ses.again.type] + 'を もう1セット ▶') : wilt ? 'もうひと区切り ▶' : 'もう5分 ▶';
+    $('#dMore').textContent = againOk() ? (ses.again.type === 'wild' ? 'もうひと区切り ▶' : BNAME[ses.again.type] + 'を もう1セット ▶') : minOk() ? ses.min + '分を もう1回 ▶' : wilt ? 'もうひと区切り ▶' : 'もう5分 ▶';
     niteIds = niteCands();   /* 🌙 おやすみ前の3体（控えめなボタン。1語もなければ出さない） */
     var nb = $('#dNite'); nb.hidden = !niteIds.length; nb.disabled = false; nb.textContent = '🌙 おやすみ前に、' + niteIds.length + '体だけ顔を見る';
     if (G) G.fromTo('#done .anim, #dCards .mini', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.6)' });
@@ -2605,6 +2605,14 @@
     return !!(left && left());
   }
   function startAgain() { var a = ses.again; start([Object.assign({}, a)], ses.label, a); }
+  /* おまかせ（1・5・10分）：結果の画面の「続ける」は、同じ分数でもう1回組み直す（その時の気分の設定で）。
+   *  それまでは、野生が残っていると野生戦だけの「ひと区切り」になっていた（2026-12-05 依頼者「10分・しっかりで続けると、野生戦だけになってない？」） */
+  function startMin(m) {
+    var plan = makePlan(m);
+    start(plan, m + '分');
+    if (plan.length && ses) ses.min = m;
+  }
+  function minOk() { return !!(ses && ses.min && makePlan(ses.min).length); }
 
   /* =========================================================
    * 🏅 あしあと（節目のお祝い）
@@ -3626,7 +3634,7 @@
     }
     document.title = D.brand + '｜' + D.title;
     document.documentElement.dataset.skin = D.skin || 'espana';
-    $$('[data-min]').forEach(function (b) { b.addEventListener('click', function () { start(makePlan(+b.dataset.min), b.dataset.min + '分'); }); });
+    $$('[data-min]').forEach(function (b) { b.addEventListener('click', function () { startMin(+b.dataset.min); }); });
     $$('.mood button').forEach(function (b) { b.addEventListener('click', function () { S.settings.mood = b.dataset.mood; V.save(); renderHome(); if (window.Snd) Snd.tap(); }); });
     $('#alacarte').addEventListener('click', function (e) {
       var t = e.target.closest('.tile'); if (!t || t.disabled) return;
@@ -3639,7 +3647,7 @@
     });
     $('#quit').addEventListener('click', function () { if (window.speechSynthesis) speechSynthesis.cancel(); finish(); });
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); }); });
-    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (ses && ses.pair) return startPair(S.pairLen || 15); if (againOk()) return startAgain(); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
+    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (ses && ses.pair) return startPair(S.pairLen || 15); if (againOk()) return startAgain(); if (minOk()) return startMin(ses.min); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
     $('#hRange').addEventListener('click', openRange);
     $('#hRoad').addEventListener('click', openRoad);
     $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el(), TIP.lb); var b = todaysBoss(); if (b && !b.won) startBoss(); });
