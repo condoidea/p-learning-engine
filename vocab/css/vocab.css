@@ -897,10 +897,8 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 @keyframes pair-out-l { to { opacity: 0; transform: translateX(-40px); } }
 @keyframes pair-out-r { to { opacity: 0; transform: translateX(40px); } }
 @keyframes pair-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
-/* 「動きを減らす」設定（Windows のアニメーション効果オフなど）：横には動かさず、消える・入るのは色の濃さだけで */
-@media (prefers-reduced-motion: reduce) { .pair-t.ok.out-l, .pair-t.ok.out-r { animation: pair-fade-out .4s ease-in forwards; } .pair-t.in { animation: pair-fade-in .4s ease-out both; } }
-@keyframes pair-fade-out { to { opacity: 0; } }
-@keyframes pair-fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* 「動きを減らす」設定（Windows のアニメーション効果オフなど）でも、左右に消える動きはそのまま出す。
+ *  自分のタップの結果を示す短い動き（40px・0.45秒）で、入れかわりに気づくための手がかりだから（2026-12-05 依頼者「PC では左右の移動が再現されない」） */
 .pair-ns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .pair-ns button { min-height: 44px; padding: 8px 4px; font-size: 16px; }
 .pair-ns button:disabled { opacity: .45; }
