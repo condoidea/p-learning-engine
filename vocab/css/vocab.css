@@ -55,6 +55,7 @@ button:disabled { cursor: default; }
 .settings { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; color: var(--muted); font-size: 13px; }
 .settings label { display: inline-flex; align-items: center; gap: 4px; }
 .settings label[hidden] { display: none; }
+.settings label.off { opacity: .45; }   /* 🔇 音なしモードの間は、効果音・読み上げのスイッチを薄く（押せない） */
 
 /* ---- 学習中 ---- */
 .p-head { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 6px 0 10px; background: var(--bg); }

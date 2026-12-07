@@ -34,9 +34,11 @@
     }
     if (syn) { find(); if ('onvoiceschanged' in syn) syn.onvoiceschanged = function () { find(); refreshSpeak(); }; }
     return {
-      ok: function () { return !!(syn && (voice || find())); },
+      can: function () { return !!(syn && (voice || find())); },   /* この端末で読み上げられるか */
+      /* いま読み上げを使うか。🔇 音なしモード・読み上げオフのときは使わない（🔊 ボタンも、音だけが手がかりの「聞こえた単語の意味は？」も出さない） */
+      ok: function () { return !S.settings.quiet && !!S.settings.speak && !!(syn && (voice || find())); },
       say: function (text, slow) {
-        if (!S.settings.speak || !syn || !(voice || find())) return;
+        if (S.settings.quiet || !S.settings.speak || !syn || !(voice || find())) return;
         try {
           syn.cancel();
           /* 男女同形の名詞は「el/la estudiante」と出すが、続けて読むと聞き分けられないので「el estudiante, la estudiante」と読む */
@@ -48,6 +50,13 @@
       }
     };
   })();
+  /* 🔇 音なしモード（音を出せない場所で）：効果音も読み上げも出さず、音だけが手がかりの問題（聞き取り・ビンゴの音だけのマス）を出さない。
+   *  効果音・読み上げのふだんの設定はそのまま残し、モードを切ると元にもどる（2026-12-07 依頼者「音が出せない時でも勉強できるモード」） */
+  function quietUi() {
+    var q = !!S.settings.quiet, t = $('#tgQuiet'); if (!t) return;
+    t.checked = q;
+    ['#tgSound', '#tgSpeak'].forEach(function (k) { var e = $(k); e.disabled = q; e.closest('label').classList.toggle('off', q); });
+  }
   function refreshSpeak() { $$('.say').forEach(function (b) { b.hidden = !Speech.ok(); }); }
   function sayBtn(text, cls) { return '<button class="say ' + (cls || '') + '" data-say="' + esc(text) + '" aria-label="読み上げ"' + (Speech.ok() ? '' : ' hidden') + '>🔊</button>'; }
   document.addEventListener('click', function (e) {
@@ -323,7 +332,8 @@
     $('#hWild').textContent = '👋 おかえり！ みんな待ってたよ。まずは ' + Math.min(wild, chunkSize()) + '体だけ、会いに行こう';
     $('#tgSound').checked = S.settings.sound;
     $('#tgSpeak').checked = S.settings.speak;
-    $('#tgSpeakRow').hidden = !Speech.ok();
+    $('#tgSpeakRow').hidden = !Speech.can();
+    quietUi();
     if (G) G.fromTo('#home .anim', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: 'power3.out' });
     maybeNudge();
   }
@@ -3705,7 +3715,12 @@
     $('#hStk').addEventListener('click', openStreak);
     $('#sheet').addEventListener('click', function (e) { if (e.target.id === 'sheet' || e.target.closest('.sh-close')) closeSheet(); });
     $('#tgSound').addEventListener('change', function (e) { S.settings.sound = e.target.checked; V.save(); });
-    $('#tgSpeak').addEventListener('change', function (e) { S.settings.speak = e.target.checked; V.save(); });
+    $('#tgSpeak').addEventListener('change', function (e) { S.settings.speak = e.target.checked; V.save(); refreshSpeak(); });
+    if ($('#tgQuiet')) $('#tgQuiet').addEventListener('change', function (e) {
+      S.settings.quiet = e.target.checked; V.save();
+      if (S.settings.quiet && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (x) { /* 読み上げを止められない */ } }
+      quietUi(); refreshSpeak();
+    });
     $('#xReset').addEventListener('click', function () { if (confirm('このデッキの記録（図鑑・経験値）をすべて消します。よろしいですか？')) V.reset(); });
     if (!S.marks) newMarks(true);
     go('home');

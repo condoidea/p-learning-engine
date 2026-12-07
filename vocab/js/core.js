@@ -490,5 +490,5 @@
   };
   window.V = V;
   /* 共通の効果音（engine/js/audio.js）に、音のオン・オフを伝える */
-  window.SfxOn = function () { return S.settings.sound; };
+  window.SfxOn = function () { return S.settings.sound && !S.settings.quiet; };   /* 🔇 音なしモードでは鳴らさない */
 })();
