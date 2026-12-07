@@ -2980,7 +2980,7 @@
 
   /* =========================================================
    * 🎈 あそび場 → 🔗 つないで！（単語と意味のペアさがし）
-   *  ・左に単語5つ、右に意味5つ（ならびはばらばら）。同じ子の単語と意味を1つずつタップ（どちらからでも）。
+   *  ・左に単語5つ、右に意味7つ（5つ＋どの単語とも組にならない「おとり」2つ。ならびはばらばら）。同じ子の単語と意味を1つずつタップ（どちらからでも）。
    *  ・正解の組は消えて、あいた所に次の組が入る（単語は左のあいた所、意味は右のあいた所＝横にならばない）。
    *    1回は 10・15・20組から選ぶ（はじめは15組。集めた子が足りない数は選べない。2026-12-05 依頼者）
    *  ・盤には、意味が重なる組（meanClash）・同じつづりの組を同時に出さない（どちらとも取れてしまうので）
@@ -2992,7 +2992,7 @@
   function pairReady() { return bngPick(isDebug(), PAIR_N[0]).length >= PAIR_N[0]; }
   function pairOpenHtml() {
     var have = bngPick(isDebug(), PAIR_N[PAIR_N.length - 1]).length, last = S.pairLen || 15;
-    return '<div class="bng-game"><b>🔗 つないで！</b><p>単語と意味を、1組ずつつなぐ。つないだ所には、新しい子が入ってくる。相手がまだ来ていない子が、左右に1枚ずつまじっている。時間制限も、負けもなし。</p>' +
+    return '<div class="bng-game"><b>🔗 つないで！</b><p>単語と意味を、1組ずつつなぐ。意味のほうには、どの単語とも組にならない「おとり」が2つまじっている。5組つなぎ終えると、次の5組。時間制限も、負けもなし。</p>' +
       (have >= PAIR_N[0] ? '<div class="pair-ns">' + PAIR_N.map(function (n) {
         return '<button class="' + (n === last && have >= n ? 'next' : 'ghost') + ' pair-n" data-n="' + n + '"' + (have < n ? ' disabled' : '') + '>' + n + '組</button>';
       }).join('') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>';
@@ -3004,40 +3004,42 @@
     S.pairLen = n; S.pairN = (S.pairN || 0) + 1; V.save();
     sndKey();
     ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'つないで', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', pair: true };
-    PAIR = { n: words.length, queue: shuffle(words), L: [], R: [], sel: null, busy: false, done: 0, missed: {}, stamped: [] };
+    PAIR = { n: words.length, all: words.slice(), queue: shuffle(words), L: [], R: [], decoy: [], sel: null, busy: false, done: 0, missed: {}, stamped: [] };
     go('pair');
-    pairBoard0();
+    pairDeal(false);
     pairCount();
     if (G) G.fromTo('#pairBoard .pair-t', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.03, ease: 'power2.out' });
   }
-  /* ずらし補充（2026-12-07 依頼者）
-   *  盤にはいつも「相手がまだ来ていない子」が左右に1枚ずつ（P.dL＝意味がまだない単語、P.dR＝単語がまだない意味）。ほかの4組はつなげる。
-   *  1組つなぐたびに、空いた2か所へ：片方には待っていた子の相手を、もう片方には新しい「相手待ち」の子を入れる（左右を交互に）。
-   *  ・空いた所へ同じ組を入れると、新しく入った2枚が必ず組になり、位置で答えが分かってしまう（「同じ位置の組み合わせが正解になる」）
-   *  ・5組ずつ配ると、残りが減るほど消去法で簡単になる（「どんどん選択肢が減っていくから簡単すぎる」）
-   *  新しく入った2枚は決して組にならず、最後の数組まで消去法で決まらない。新しい子が尽きたら、待っている子の相手を入れて終わりに向かう */
-  function pairBoard0() {
-    var P = PAIR, cur = [], i;
-    for (i = 0; i < PAIR_ROWS + 1; i++) { var w = pairNext(cur); if (w) cur.push(w); }
-    var both = cur.slice(0, PAIR_ROWS - 1);
-    P.dL = cur[PAIR_ROWS - 1] || null; P.dR = cur[PAIR_ROWS] || null; P.flip = Math.random() < 0.5;
-    var ls = shuffle(both.concat(P.dL ? [P.dL] : [])), rs = shuffle(both.concat(P.dR ? [P.dR] : []));
-    for (var tr = 0; tr < 30 && rs.some(function (x, k) { return x === ls[k]; }); tr++) rs = shuffle(rs);   /* はじめから横ならびの組を作らない */
-    P.L = []; P.R = [];
-    for (i = 0; i < PAIR_ROWS; i++) { P.L.push(ls[i] || null); P.R.push(rs[i] || null); }
-    var html = '';
-    for (i = 0; i < PAIR_ROWS; i++) html += pairTile('L', i) + pairTile('R', i);
-    $('#pairBoard').innerHTML = html;
-    pairFit($('#pairBoard'));
+  /* 5組ずつ配る＋意味の側に「おとり」を2つ（2026-12-07 依頼者）
+   *  ・1組ごとに空いた所へ補充すると、新しく入った2枚が必ず組になり、位置で答えが分かる（「同じ位置の組み合わせが正解になる」）
+   *  ・5組ずつ配るだけだと、残りが減るほど消去法で簡単になる（「どんどん選択肢が減っていくから簡単すぎる」）
+   *  ・ずらし補充（相手待ちの子をまぜる）は、知っている単語なのに答えられない「変な感じ」があった
+   *  → 学校の「語群から選べ」と同じ形に：左の5語には必ず相手がいて、右の意味は7つ（2つはどの単語とも組にならない）。最後の1語も3つから選ぶ */
+  var PAIR_DECOY = 2;
+  function pairDecoys(cur) {
+    var P = PAIR, pos = {}, out = [];
+    cur.forEach(function (w) { pos[w.pos] = 1; });
+    var clash = function (o, x) { return o.ja === x.ja || sameSpell(o, x) || meanClash(o, x); };
+    var pool = D.words.filter(function (x) { return x.ja && P.all.indexOf(x) < 0 && !V.isCj(x.id) && !cur.some(function (o) { return clash(o, x); }); });
+    /* 出会ったことのある、同じ品詞の子を先に（見たことのない語や品詞ちがいだと、おとりと見抜きやすい） */
+    [function (x) { return S.cards[x.id] && pos[x.pos]; }, function (x) { return pos[x.pos]; }, function () { return true; }].forEach(function (f) {
+      shuffle(pool.filter(f)).forEach(function (x) { if (out.length < PAIR_DECOY && out.indexOf(x) < 0 && !out.some(function (o) { return clash(o, x); })) out.push(x); });
+    });
+    return out;
   }
-  /* 空いた2か所に入れる子 { L: 単語の子, R: 意味の子 }（どちらも null のことがある＝終わりぎわ） */
-  function pairFill() {
-    var P = PAIR, nw = pairNext(pairOnBoard()), f = { L: null, R: null };
-    if (!nw) { f.L = P.dR; f.R = P.dL; P.dL = P.dR = null; }   /* 新しい子が尽きた：待っている子の相手を入れる */
-    else if (P.dR && (P.flip || !P.dL)) { f.L = P.dR; f.R = nw; P.dR = nw; }   /* 右で待っていた意味に単語を。右には新しい相手待ち */
-    else { f.R = P.dL; f.L = nw; P.dL = nw; }   /* 左で待っていた単語に意味を。左には新しい相手待ち */
-    P.flip = !P.flip;
-    return f;
+  function pairDeal(anim) {
+    var P = PAIR, cur = [], i;
+    P.sel = null;
+    for (i = 0; i < PAIR_ROWS; i++) { var w = pairNext(cur); if (w) cur.push(w); }
+    P.decoy = pairDecoys(cur);
+    P.L = shuffle(cur.slice()); P.R = shuffle(cur.concat(P.decoy));
+    var html = '<div class="pair-col">';
+    for (i = 0; i < P.L.length; i++) html += pairTile('L', i);
+    html += '</div><div class="pair-col r">';
+    for (i = 0; i < P.R.length; i++) html += pairTile('R', i);
+    $('#pairBoard').innerHTML = html + '</div>';
+    pairFit($('#pairBoard'));
+    if (anim) $$('#pairBoard button.pair-t').forEach(function (e) { e.classList.add('in'); e.addEventListener('animationend', function () { e.classList.remove('in'); }, { once: true }); });
   }
   /* 次に入れる子：盤の子と、意味・つづりが重ならない子を先に */
   function pairNext(onBoard) {
@@ -3069,7 +3071,7 @@
     P.sel = null;
     if (wa === wb) pairRight(a, { side: side, i: i }, wa); else pairWrong(ea, el, wa, wb);
   }
-  /* 正解の組：緑になって（0.25秒）→ 単語は左へ・意味は右へ消えていき（0.45秒）→ 少し空いて（0.25秒）→ 新しい2枚がふわっと入る（0.45秒。ずらし補充なので、この2枚は組ではない）。
+  /* 正解の組：緑になって（0.25秒）→ 単語は左へ・意味は右へ消えていき（0.45秒）。5組つなぎ終えたら、おとりも消えて、少し空いて（0.25秒）→ 次の5組がふわっと入る（0.45秒）。
    *  一瞬で入れかわると、入れかわったことに気づかず「同じ所を続けて押している」感じになる（2026-12-05 依頼者）。
    *  そのあいだも、ほかのカードは押せる（消えていく2枚だけ押せない） */
   var PAIR_OK = 250, PAIR_OUT = 450, PAIR_GAP = 250;
@@ -3101,20 +3103,13 @@
       [['L', li], ['R', ri]].forEach(function (x) { var e = pairEl(x[0], x[1]); if (e && !P[x[0]][x[1]]) e.outerHTML = pairTile(x[0], x[1]); });   /* 空き */
       if (last) pairAllDone();
     }, PAIR_OK + PAIR_OUT);
+    if (P.L.some(Boolean)) return;   /* 盤に単語が残っていれば、そのまま（補充しない） */
+    setTimeout(function () { if (PAIR === P) $$('#pairBoard .pair-t[data-side="R"]:not(.ok):not(.gone)').forEach(function (e) { e.classList.add('decoy-out'); }); }, PAIR_OK);   /* 5組つなぎ終えたら、おとりも消える */
     if (last) return;
-    setTimeout(function () {   /* ずらし補充（pairFill）：新しく入る2枚は、組にならない */
-      if (PAIR !== P) return;
-      var f = pairFill();
-      [['L', li, f.L], ['R', ri, f.R]].forEach(function (x) {
-        if (!x[2] || P[x[0]][x[1]]) return;
-        P[x[0]][x[1]] = x[2];
-        var old = pairEl(x[0], x[1]); old.outerHTML = pairTile(x[0], x[1]);
-        var ne = pairEl(x[0], x[1]); pairFit(ne); ne.classList.add('in');
-        ne.addEventListener('animationend', function () { ne.classList.remove('in'); }, { once: true });
-      });
-    }, PAIR_OK + PAIR_OUT + PAIR_GAP);
+    setTimeout(function () { if (PAIR === P) pairDeal(true); }, PAIR_OK + PAIR_OUT + PAIR_GAP);   /* 次の5組 */
   }
   function pairWrong(ea, eb, wa, wb) {
+    if (PAIR.decoy.indexOf(wa) >= 0) { var te = ea; ea = eb; eb = te; var tw = wa; wa = wb; wb = tw; }   /* おとりの意味から選んだときは、つないだ単語の子のまちがいとして数える（おとりの子は、この回の子ではない） */
     var P = PAIR, ty = ea.dataset.side === 'L' ? 'es2ja' : 'ja2es', first = !P.missed[wa.id];
     if (window.Snd) Snd.ng();
     [ea, eb].forEach(function (e) { e.classList.remove('sel', 'shake'); void e.offsetWidth; e.classList.add('shake'); });
