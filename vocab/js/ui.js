@@ -151,7 +151,12 @@
     $$('.screen').forEach(function (s) { s.hidden = s.id !== id; });
     window.scrollTo(0, 0);
     if (id === 'home') renderHome();
-    if (id === 'dex') renderDex();
+    if (id === 'dex') {
+      marksOnOpen();
+      var cele = mkPop > 0;
+      renderDex();
+      if (cele && window.Snd && Snd.levelUp) setTimeout(function () { Snd.levelUp(2); }, 150);   /* 新しいあしあと：音はチップが出るのに合わせて1回 */
+    }
     if (id === 'conj') renderConjMenu();
   }
 
@@ -2638,6 +2643,14 @@
     steps('day', '📅', V.cameDays(), [3, 7, 14, 30, 50, 100, 200, 365], function (n) { return '通算 ' + n + '日 会いに来た'; });
     steps('stk', '🔥', V.streak().n, [7, 14, 30, 60, 100], function (n) { return 'つづいて ' + n + '日'; });   /* 休んでも続く連続記録。「あと○日」は出さない */
     steps('boss', '🏆', (S.bossWins || []).length, [1, 5, 10, 30], function (n) { return n === 1 ? 'はじめてのボス撃破' : 'ボス撃破 ' + n + '体'; });
+    /* あとから足した遊び・できごと（2026-12-07 依頼者「追加された要素から新しい足あとを」）。すでに届いていた分は、次に図鑑を開いたときにまとめて祝う */
+    steps('bng', '🎯', S.bngN || 0, [1, 10, 30, 100], function (n) { return 'ビンゴで ' + n + '回 遊んだ'; });
+    steps('psh', '🛡', S.pshN || 0, [1, 10, 30, 100], function (n) { return 'おしかえせで ' + n + '回 遊んだ'; });
+    steps('pair', '🔗', S.pairN || 0, [1, 10, 30, 100], function (n) { return 'つないで！で ' + n + '回 遊んだ'; });
+    var ev = S.evt || {}, hs = ev.hearts || {};
+    steps('evt', '💬', (ev.log || []).length, [1, 10, 30, 100], function (n) { return 'ふれあい ' + n + '回'; });
+    steps('deco', '🎀', Object.keys(hs).filter(function (k) { return hs[k] >= 3; }).length, [1, 5, 10, 30], function (n) { return 'かざりの子 ' + n + '体'; });
+    if (CU) steps('cj', '🔁', Object.keys(S.cards).filter(function (id) { return id.indexOf('cj:') === 0; }).length, [10, 50, 100, 300, 500], function (n) { return '活用 ' + n + '形を覚えた'; });
     D.sections.forEach(function (sec) {
       var ws = D.words.filter(function (w) { return w.s === sec.id; });
       if (ws.length >= 5) out.push({ id: 'sec:' + sec.id, ico: '🗺', text: '「' + sec.name + '」をぜんぶ図鑑に', ok: ws.every(function (w) { return V.card(w.id); }) });
@@ -2652,10 +2665,45 @@
     if (got.length || first) V.save();
     return first || silent ? [] : got;
   }
+  /* 図鑑のあしあと：最近の6つ（新しいものが先）だけ。ぜんぶは「すべて見る」で、種類ごとに（2026-12-07 依頼者「増えすぎて見えづらい」）。
+   *  図鑑を開いたとき、前に開いたあとに届いたあしあと（S.marksSeen より新しい）に NEW をつけ、そこだけをポンと出して祝う（動くのはそこだけ） */
+  var MK_NEW = {}, mkPop = 0, MK_SHOW = 6;
+  function marksOnOpen() {
+    var first = !S.marks;
+    if (S.marksSeen == null) S.marksSeen = Date.now() - 1;   /* はじめて：いまから届く分だけ祝う */
+    newMarks(true);
+    MK_NEW = {}; mkPop = 0;
+    if (!first) Object.keys(S.marks).forEach(function (id) { if (S.marks[id] > S.marksSeen) { MK_NEW[id] = 1; mkPop++; } });
+    S.marksSeen = Date.now(); V.save();
+    if (mkPop && dexTab === 'conj') dexTab = 'words';   /* あしあとは単語のタブに出る */
+  }
+  function marksGot() { return markDefs().filter(function (m) { return S.marks && S.marks[m.id]; }); }
+  function mkChip(m, i, pop) {
+    var nw = MK_NEW[m.id];
+    return '<span class="mk' + (nw ? ' new' + (pop ? ' pop' : '') : '') + '"' + (nw && pop ? ' style="animation-delay:' + (0.15 + i * 0.12).toFixed(2) + 's"' : '') + '>' + m.ico + ' ' + esc(m.text) + (nw ? '<i class="mk-nw">NEW</i>' : '') + '</span>';
+  }
   function marksHtml() {
-    var got = markDefs().filter(function (m) { return S.marks && S.marks[m.id]; }).sort(function (a, b) { return S.marks[a.id] - S.marks[b.id]; });
+    var got = marksGot().sort(function (a, b) { return S.marks[b.id] - S.marks[a.id]; });
     if (!got.length) return '';
-    return '<div class="marks"><p class="u-cap">🏅 あしあと<small>届いた節目。減らない・なくならない</small></p><div class="mk-list">' + got.map(function (m) { return '<span class="mk">' + m.ico + ' ' + esc(m.text) + '</span>'; }).join('') + '</div></div>';
+    var n = 0; Object.keys(MK_NEW).forEach(function () { n++; });
+    var show = got.slice(0, Math.max(MK_SHOW, n)), pop = mkPop > 0;
+    mkPop = 0;   /* ポンと出すのは、開いたときの1回だけ（タブを切りかえても、もう動かさない） */
+    return '<div class="marks"><p class="u-cap">🏅 あしあと<small>届いた節目。減らない・なくならない</small></p>' +
+      (n ? '<p class="mk-cele">🎉 新しいあしあと <b>' + n + '個</b></p>' : '') +
+      '<div class="mk-list">' + show.map(function (m, i) { return mkChip(m, i, pop); }).join('') + '</div>' +
+      (got.length > show.length ? '<button class="ghost mk-all" id="mkAll">すべて見る（' + got.length + '個）›</button>' : '') + '</div>';
+  }
+  var MK_GROUPS = [['📖 図鑑・定着・卒業', /^(dex|set|grad)\d/], ['📅 会いに来た日', /^(day|stk)\d/], ['🔁 活用', /^cj\d/], ['🎈 あそび場・ボス', /^(boss|bng|psh|pair)\d/], ['💬 ふれあい', /^(evt|deco)\d/], ['🗺 区間をぜんぶ図鑑に', /^sec:/]];
+  function openMarks() {
+    var got = marksGot().sort(function (a, b) { return S.marks[a.id] - S.marks[b.id]; });
+    $('#sheetBody').innerHTML = '<p class="u-title">🏅 あしあと　' + got.length + '個</p><p class="note">届いた節目。減らない・なくならない</p>' + MK_GROUPS.map(function (g) {
+      var ms = got.filter(function (m) { return g[1].test(m.id); }); if (!ms.length) return '';
+      return '<div class="mk-group"><p class="mk-gh">' + g[0] + '<small>' + ms.length + '</small></p><div class="mk-list">' + ms.map(function (m) {
+        return g[1].source.indexOf('sec') >= 0 ? '<span class="mk' + (MK_NEW[m.id] ? ' new' : '') + '">' + esc(m.text.replace('をぜんぶ図鑑に', '')) + (MK_NEW[m.id] ? '<i class="mk-nw">NEW</i>' : '') + '</span>' : mkChip(m, 0, false);
+      }).join('') + '</div></div>';
+    }).join('');
+    $('#sheet').hidden = false;
+    tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
   }
 
   /* =========================================================
@@ -3721,6 +3769,7 @@
       var c = e.target.closest('.cjc'); if (c) openCjSheet(c.dataset.cj);
     });
     $$('.x-tabs button').forEach(function (b) { b.addEventListener('click', function () { dexTab = b.dataset.tab; renderDex(); }); });
+    $('#xBody').addEventListener('click', function (e) { if (e.target.closest('#mkAll')) openMarks(); });
     $('#cjList').addEventListener('click', function (e) { var u = e.target.closest('.cunit'); if (u) { var b = { type: 'conj', unit: u.dataset.unit, n: 4 }; start([Object.assign({}, b)], '', b); } });
     $('#dCards').addEventListener('click', function (e) { var m = e.target.closest('.mini'); if (m) openSheet(m.dataset.id); });
     $('#hStk').addEventListener('click', openStreak);

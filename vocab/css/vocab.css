@@ -603,6 +603,18 @@ mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 4
 .marks .u-cap { margin: 0 0 8px; }
 .marks .u-cap small { margin-left: 8px; color: var(--muted); font-weight: 500; font-size: 12px; }
 .mk-list { display: flex; flex-wrap: wrap; gap: 6px; }
+/* 新しいあしあと（図鑑を開いたとき）：NEW の札、開いたときだけポンと出る */
+.mk.new { border-color: var(--accent2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent2) 25%, transparent); }
+.mk-nw { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--accent2); color: #fff; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .05em; vertical-align: 1px; }
+.mk.pop { animation: mk-pop .55s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+@keyframes mk-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mk.pop { animation: mk-fade .4s ease-out backwards; } }
+@keyframes mk-fade { from { opacity: 0; } to { opacity: 1; } }
+.mk-cele { margin: -2px 0 8px; font-size: 14px; font-weight: 700; color: var(--accent2); }
+.mk-all { display: block; margin: 10px auto 0; padding: 6px 16px; font-size: 13px; }
+.mk-group { margin: 14px 0 0; }
+.mk-gh { margin: 0 0 6px; font-weight: 800; font-size: 14px; }
+.mk-gh small { margin-left: 6px; color: var(--muted); font-weight: 600; }
 .mk { padding: 4px 10px; border-radius: 999px; background: var(--sel-bg); font-size: 13px; font-weight: 700; line-height: 1.5; }
 
 /* ---- 活用のテンポ（cjq-）：正解は短い1行で0.6秒ほどで次へ／お手本は問題の画面の小さなボタンから ---- */
