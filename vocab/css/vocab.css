@@ -714,6 +714,7 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 .bng-pip.demo { position: static; display: inline-flex; transform: none; vertical-align: middle; margin: 0 2px; }
 .bng-cell.crack { border-color: var(--accent); background: linear-gradient(135deg, transparent 47%, rgba(0, 0, 0, .14) 48%, rgba(0, 0, 0, .14) 50%, transparent 51%) , linear-gradient(60deg, transparent 62%, rgba(0, 0, 0, .1) 63%, rgba(0, 0, 0, .1) 64.5%, transparent 65.5%), var(--card); }
 .bng-cell.hit1 .bng-pip i.on { animation: bng-pop .4s ease-out; }
+.bng-cell.hit1 .bng-t { animation: bng-pop .4s ease-out; }   /* 入れかわった新しい子 */
 .hard-go { border-color: #ff7a45; color: #d9480f; }
 .bng-st { display: block; width: 30px; flex: none; }
 .bng-w { display: block; max-width: 100%; font-family: var(--f-es); font-weight: 800; font-size: 15px; line-height: 1.3; }

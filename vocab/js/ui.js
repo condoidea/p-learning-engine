@@ -2854,20 +2854,22 @@
   /* =========================================================
    * 🔥 ハード（ビンゴ・おしかえせ。2026-12-08 依頼者と決定）
    *  ・ビンゴ：3×3 で、1マスに2回当てるとスタンプ（5×5 は選ぶマスが多すぎて難しすぎた。2026-12-08 依頼者）。フリーのマスはなし。
-   *    盤＝語・呼び出し＝意味（思い出す向き）。同じ語は続けて呼ばない。1回当てたマスは「ひび」が入り、上の ◆◇ が1つ光る（あと1回が見て分かる）。
+   *    1回当てると、そのマスの語は新しい子に入れかわる（18語。同じ語を2回答えるのは、お気楽さが減り、時間あたりに育つカードも減る。2026-12-08 依頼者）。
+   *    盤＝語・呼び出し＝意味（思い出す向き）。1回当てたマスは「ひび」が入り、上の ◆◇ が1つ光る（あと1回が見て分かる）。
    *    盤に、前にとりちがえた子どうし（V.mixOf）を先にならべる（見分けの練習）。1列そろっても止めず、ぜんぶうめるまでのタイムを記録（S.bngBest・自己ベスト）。
-   *    記憶の記録は、その語の1回目の正解だけ（2回目は数えない）。時間制限・負けはなし
+   *    時間制限・負けはなし
    *  ・おしかえせ：今と同じ3ステージで、クリアすれば終わり（エンドレスにはしない：最後は必ず負けて終わる形は好まない）。
    *    3ステージとも「意味 → 語」。少し速い。手札は8人で、とりちがえた子どうしが手札にそろいやすい
    *  ・どちらも、まちがえても記憶の記録は下げない（ボスと同じ。急いでのまちがいは、忘れたとは限らない）。
    *    まちがえた語は、そのあと正解しても記録しない（とりちがえた相手の記録と、終わりの「まちがえた語」には出る）
    * ========================================================= */
   function hardBtn(id, ok, label) { return ok ? '<button class="ghost hard-go" id="' + id + '">🔥 ' + label + '</button>' : ''; }
-  /* ハードの盤 9語：とりちがえた子どうしを先に（6語まで）、残りはふだんの盤と同じ選び方で */
+  /* ハードの18語（はじめの盤9＋入れかわる9）：とりちがえた子どうしを先に（6語まで）、残りはふだんの盤と同じ選び方で */
+  var BNG_HARD_N = 18;
   function bngHardPick() {
-    var base = bngPick(isDebug(), 30), out = [], sp = {}, jj = {};
+    var base = bngPick(isDebug(), 40), out = [], sp = {}, jj = {};
     function ok(w) { return w && !sp[String(w.w).toLowerCase()] && !jj[String(w.ja)]; }
-    function add(w) { if (out.length >= 9 || !ok(w)) return false; sp[String(w.w).toLowerCase()] = jj[String(w.ja)] = 1; out.push(w); return true; }
+    function add(w) { if (out.length >= BNG_HARD_N || !ok(w)) return false; sp[String(w.w).toLowerCase()] = jj[String(w.ja)] = 1; out.push(w); return true; }
     base.forEach(function (w) {
       if (out.length >= 6 || out.indexOf(w) >= 0) return;
       var m = V.mixOf(w.id).filter(function (x) { return base.indexOf(x) >= 0 && out.indexOf(x) < 0 && x !== w && ok(x) && x.ja !== w.ja; })[0];
@@ -2876,22 +2878,13 @@
     base.forEach(function (w) { if (out.indexOf(w) < 0) add(w); });
     return out;
   }
-  /* 呼ぶ順：9語を2回ずつ。同じ語が続かないように */
-  function bngTwice(ws) {
-    var q = [];
-    for (var t = 0; t < 60; t++) {
-      q = shuffle(ws.concat(ws));
-      if (q.every(function (w, k) { return k === 0 || q[k - 1] !== w; })) break;
-    }
-    return q;
-  }
   function mmss(ms) { var t = Math.round(ms / 1000); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
 
   function openPlay() {
     var box = $('#sheetBody'), ok = bngReady();
     box.innerHTML = '<p class="u-title">🎈 あそび場</p><p class="note bng-note">いつもの流れ（出会い・野生戦）とは別の、あそびの時間。やらなくても、何も失わない</p>' +
       '<div class="bng-game"><b>🎯 思い出しビンゴ</b><p>集めた子9人を、3×3のマスにならべて遊ぶ。呼ばれたものに合うマスをタップ。時間制限も、負けもなし。</p>' +
-      (ok ? '<div class="bng-btns"><button class="next" id="bngGo">はじめる ▶</button>' + hardBtn('bngHard', bngHardPick().length >= 9, 'ハード（1マスに2回）') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml();
+      (ok ? '<div class="bng-btns"><button class="next" id="bngGo">はじめる ▶</button>' + hardBtn('bngHard', bngHardPick().length >= BNG_HARD_N, 'ハード（1マスに2回）') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml();
     if (ok) $('#bngGo', box).addEventListener('click', function () { closeSheet(); startBingo(true); });
     if ($('#bngHard', box)) $('#bngHard', box).addEventListener('click', function () { closeSheet(); startBingo(true, null, true); });
     if ($('#pshGo', box)) $('#pshGo', box).addEventListener('click', function () { closeSheet(); startPush(0); });
@@ -2941,12 +2934,13 @@
   function startBingo(force, fixed, hard) {
     var NN = 9;
     var words = hard ? bngHardPick() : fixed && fixed.length >= 9 ? fixed : bngPick(force && isDebug());
-    if (words.length < NN) { toast('あと少し集めると、遊べるよ', ''); return; }
+    if (words.length < (hard ? BNG_HARD_N : NN)) { toast('あと少し集めると、遊べるよ', ''); return; }
     if (window.Sfx) Sfx.unlock();
     S.bngN = (S.bngN || 0) + 1; V.save();   /* 遊ぶたびに、盤と呼び出しの向きを入れかえる */
     sndKey();
     ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'ビンゴ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', bingo: true, hard: !!hard };
-    BNG = { dir: hard ? 'B' : S.bngN % 2 ? 'A' : 'B', words: shuffle(words), filled: [], free: -1, queue: [], cur: null, cell: -1, phase: 'free', busy: false, missed: {}, lines: {}, nLines: 0, asked: !!hard, stamped: [], audio: false,
+    words = shuffle(words);
+    BNG = { dir: hard ? 'B' : S.bngN % 2 ? 'A' : 'B', words: words.slice(0, NN), pool: words.slice(NN), filled: [], free: -1, queue: [], cur: null, cell: -1, phase: 'free', busy: false, missed: {}, lines: {}, nLines: 0, asked: !!hard, stamped: [], audio: false,
       hard: !!hard, hits: {}, t0: 0, ms: 0 };
     for (var i = 0; i < NN; i++) BNG.filled.push(false);
     go('bingo');
@@ -2956,7 +2950,7 @@
     bngClock();
     if (hard) {   /* はじめに、2回当てるとスタンプ、を見せてから（タイムは「はじめる」から） */
       BNG.phase = 'intro';
-      bngCall('<p class="bng-lead">🔥 ハード：1マスに 2回 当てる</p><p class="bng-sub">1回目で ひびが入って <span class="bng-pip demo"><i class="on"></i><i></i></span>、2回目で スタンプ</p><button class="next" id="bngHardGo">はじめる ▶</button>', 'fbk');
+      bngCall('<p class="bng-lead">🔥 ハード：1マスに 2回 当てる</p><p class="bng-sub">1回当てると ひびが入って <span class="bng-pip demo"><i class="on"></i><i></i></span>、新しい子に入れかわる。もう1回当てると スタンプ</p><button class="next" id="bngHardGo">はじめる ▶</button>', 'fbk');
       $('#bngHardGo').addEventListener('click', function () { BNG.phase = 'free'; bngFree(-1); });
       return;
     }
@@ -2967,7 +2961,7 @@
     var B = BNG; if (!B || B.phase !== 'free') return;
     B.phase = 'play';
     if (i >= 0) { B.free = i; B.filled[i] = true; bngSetCell(i, 'pop'); }
-    B.queue = B.hard ? bngTwice(B.words) : shuffle(B.words.filter(function (w, k) { return k !== i; }));
+    B.queue = B.hard ? shuffle(B.words.slice()) : shuffle(B.words.filter(function (w, k) { return k !== i; }));
     bngLater(function () { if (B.hard) B.t0 = Date.now(); bngNext(); }, i >= 0 ? 600 : 0);
     B.busy = true;
   }
@@ -2986,7 +2980,7 @@
   }
   function bngNext() {
     var B = BNG; if (!B) return;
-    if (B.hard) while (B.queue.length && B.filled[B.words.indexOf(B.queue[0])]) B.queue.shift();   /* もう埋まったマスの語は呼ばない */
+    if (B.hard) while (B.queue.length && (B.words.indexOf(B.queue[0]) < 0 || B.filled[B.words.indexOf(B.queue[0])])) B.queue.shift();   /* もう盤にいない語・埋まったマスの語は呼ばない */
     if (!B.queue.length) return bngAllDone();
     $$('#bngBoard .bng-cell').forEach(function (c) { c.classList.remove('hint', 'shake', 'hop'); });
     var w = B.queue.shift(), k = V.card(w.id);
@@ -3019,18 +3013,21 @@
   }
   function bngRight(i) {
     var B = BNG, w = B.cur, ty = bngType();
-    var first = !B.hard || !B.hits[i];
-    if (B.hard && !B.hits[i]) {   /* ハードの1回目：ひびが入るだけ */
+    if (B.stamped.indexOf(w.id) < 0) B.stamped.push(w.id);
+    if (!(B.hard && B.missed[w.id])) bngRecord(w, ty);   /* ハードでまちがえた語は、あとの正解も記録しない */
+    if (B.hard && !B.hits[i] && B.pool.length) {   /* ハードの1回目：ひびが入って、新しい子に入れかわる */
       B.hits[i] = 1;
-      if (!B.missed[w.id]) bngRecord(w, ty);
+      var nw = B.pool.shift();
+      B.words[i] = nw;
+      B.queue.splice(Math.floor(Math.random() * (B.queue.length + 1)), 0, nw);
       ses.combo++;
       var c1 = bngSetCell(i, 'hit1');
       if (window.Snd) Snd.ok(ses.combo);
+      if (B.dir === 'B') Speech.say(V.head(w));
       FX.burst(c1, null, 6);
       return bngLater(bngNext, 650);
     }
-    B.filled[i] = true; if (B.stamped.indexOf(w.id) < 0) B.stamped.push(w.id);
-    if (first && !(B.hard && B.missed[w.id])) bngRecord(w, ty);
+    B.filled[i] = true;
     if (B.hard) B.hits[i] = 2;
     ses.combo++;
     var el = bngSetCell(i, 'pop');

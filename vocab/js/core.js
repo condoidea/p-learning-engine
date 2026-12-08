@@ -95,7 +95,7 @@
    *  2026-12-08 依頼者「卒業した子が出るまでの時間が長すぎ。多くなくていいので、ある程度の割合で出したい」で 30日 → 7日、野生戦にも1体。
    *  ゲームで思い出せても、記憶の計算・里帰りの予定は変えない。まちがえたら、PEEK_MISS 日後に里帰りを早める
    *  （そこで野生戦として確かめ、またまちがえたら卒業取り消し。ゲームの1回だけで取り消さない＝出しすぎない） */
-  var PEEK = 7, PEEK_MISS = 3;
+  var PEEK = 7, PEEK_MIN = 1, PEEK_MISS = 3;   /* 1週間会っていない子がいなければ、1日以上あいた子でもよい（2026-12-08 依頼者） */
   var DUE = Math.log(1 / FRESH) / Math.LN2;   // s のうち、しおれ始めるまでの割合（約0.415）
   var RELEARN = 6;                  // まちがえてからこの時間（h）以内の正解は「覚え直し」（強さは伸ばさない）
   var HOT_MISS = 3, HOT_OK = 2;     // 🌶 手ごわい子：通算3回まちがえたらなる／そのあと2回続けて正解で卒業（単語のカードだけ）
@@ -476,8 +476,14 @@
     /* あそび場に出してよい卒業した子（前に会ってから PEEK 日以上。久しぶりの順） */
     peekList: function () {
       var now = Date.now(), at = function (c) { return Math.max(c.ok, c.gp || 0); };
-      return Object.keys(S.cards).filter(function (id) { var c = S.cards[id]; return c.grad && W[id] && inRange(W[id]) && homeAt(c) > now && now - at(c) >= PEEK * DAY; })
+      var all = Object.keys(S.cards).filter(function (id) { var c = S.cards[id]; return c.grad && W[id] && inRange(W[id]) && homeAt(c) > now && now - at(c) >= PEEK_MIN * DAY; })
         .sort(function (a, b) { return at(S.cards[a]) - at(S.cards[b]); });
+      /* ① 卒業してから一度も確かめていない子を先に（短い期間にたくさん学ぶと、たまたま当たり続けて卒業した子がいる。2026-12-08 依頼者）
+         ② 1週間会っていない子。③ いなければ、もっと最近の子（1日以上あいた子）。それぞれ久しぶりの順 */
+      var fresh = all.filter(function (id) { var c = S.cards[id]; return !(c.gp > c.ok); });
+      var rest = all.filter(function (id) { return fresh.indexOf(id) < 0; });
+      var due = rest.filter(function (id) { return now - at(S.cards[id]) >= PEEK * DAY; });
+      return fresh.concat(due.length ? due : rest);
     },
     home: function (id) { var c = card(id); return !!(c && c.grad && homeAt(c) <= Date.now()); },   /* いま里帰り中か */
     gradCount: function () { return Object.keys(S.cards).filter(function (id) { return W[id] && S.cards[id].grad; }).length; },
