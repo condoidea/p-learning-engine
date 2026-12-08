@@ -50,8 +50,10 @@
     var h = hv(v); HM[k] = { s: v, h: h }; return h;
   }
   /* 書きかえのあったキー（アプリの setItem・removeItem、ほかのタブの書きかえ）。null ＝ ぜんぶ見直す。
-   *  5秒ごとの見回りは、書きかえのあったキーだけを見る（2026-12-08 依頼者「全体的に動作の遅さを感じる」。
-   *  それまでは5秒ごとに、全アプリの記録をぜんぶ読んで指紋を計算していた） */
+   *  見回り・取りこみ・閉じるときは、書きかえのあったキーと、まだ上げていないキーだけを見る（2026-12-08 依頼者
+   *  「全体的に動作の遅さを感じる」「あまり使ってないアプリも含めて全アプリの記録を総なめしてるの？」）。
+   *  全アプリの記録の見直しは、開いて3秒たってから、少しずつ（sweep）。このファイルを通らずに書かれた記録
+   *  （クラウド保存のないアプリなど）を拾うための念のため */
   var touched = null;
   function touch(k) { if (touched && k != null) touched[k] = 1; else touched = null; }
 
@@ -119,25 +121,49 @@
 
   /* ---------- 同期 ---------- */
   /* 前回そろえたときから変わったキーに、変わった時刻（最初に気づいた時刻）を付ける */
-  function scan(full) {
+  function mark(k, now) {
+    var m = meta.keys[k], h = hk(k, lsGet(k)), changed = false;
+    if (!m) { meta.keys[k] = m = { h: null, t: null }; changed = true; }
+    if (m.h !== h) { if (!m.d) { m.d = now; changed = true; } }
+    else if (m.d) { delete m.d; changed = true; }
+    return changed;
+  }
+  function pending() { return Object.keys(meta.keys).filter(function (k) { return meta.keys[k].d; }); }
+  function scan() {
     var now = Date.now(), seen = {}, changed = false;
-    var keys = full || !touched ? localKeys().concat(Object.keys(meta.keys))
-      : Object.keys(touched).filter(tracked).concat(Object.keys(meta.keys).filter(function (k) { return meta.keys[k].d; }));
+    var keys = !touched ? localKeys().concat(Object.keys(meta.keys))
+      : Object.keys(touched).filter(tracked).concat(pending());
     touched = {};
     keys.forEach(function (k) {
       if (seen[k]) return; seen[k] = 1;
-      var m = meta.keys[k], h = hk(k, lsGet(k));
-      if (!m) { meta.keys[k] = m = { h: null, t: null }; changed = true; }
-      if (m.h !== h) { if (!m.d) { m.d = now; changed = true; } }
-      else if (m.d) { delete m.d; changed = true; }
+      if (mark(k, now)) changed = true;
     });
     if (changed) saveMeta();
-    return Object.keys(meta.keys).filter(function (k) { return meta.keys[k].d; });
+    return pending();
+  }
+  /* 全アプリの記録を少しずつ見直す（1回 8ms まで。あいだを 40ms あける）。変わっていたら上げる */
+  var sweepT = 0;
+  function sweep() {
+    clearTimeout(sweepT);
+    if (!meta) return;
+    var keys = localKeys().concat(Object.keys(meta.keys)), i = 0, seen = {}, changed = false;
+    (function step() {
+      if (!meta) return;
+      var t0 = Date.now();
+      while (i < keys.length && Date.now() - t0 < 8) {
+        var k = keys[i++];
+        if (seen[k]) continue; seen[k] = 1;
+        if (mark(k, t0)) changed = true;
+      }
+      if (i < keys.length) { sweepT = setTimeout(step, 40); return; }
+      if (changed) saveMeta();
+      if (pending().length && !document.hidden) { lastPush = Date.now(); queue(function () { return push(false); }).then(reloadIfNeeded); }
+    })();
   }
   var firstPulled = false;
   /* クラウドの変化を取りこむ。取りこんだキーの一覧を返す */
   function pull() {
-    scan(true);   /* 取りこむ前は、ぜんぶ見直す（開いたとき・もどってきたとき） */
+    scan();
     return rowsSince(meta.lastPull).then(function (rows) {
       var applied = [], losers = [];
       rows.forEach(function (r) {
@@ -211,7 +237,9 @@
     Storage.prototype.removeItem = function (k) { if (this === LS) touch(String(k)); return oRem.apply(this, arguments); };
     Storage.prototype.clear = function () { if (this === LS) touch(null); return oClr.apply(this, arguments); };
     window.addEventListener('storage', function (e) { touch(e.key); });   /* ほかのタブの書きかえ */
-    syncNow().then(reloadIfNeeded);
+    touched = {};
+    function open() { syncNow().then(reloadIfNeeded); clearTimeout(sweepT); sweepT = setTimeout(sweep, 3000); }
+    open();
     setInterval(function () {
       if (document.hidden || Date.now() - lastPush < 15000) return;
       if (scan().length) { lastPush = Date.now(); queue(function () { return push(false); }).then(reloadIfNeeded); }
@@ -220,7 +248,7 @@
     function leave() { hiddenAt = Date.now(); if (scan().length) { lastPush = Date.now(); queue(function () { return push(true); }); } }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) leave();
-      else if (Date.now() - hiddenAt > 20000) syncNow().then(reloadIfNeeded);
+      else if (Date.now() - hiddenAt > 20000) open();
     });
     window.addEventListener('pagehide', leave);
   }
