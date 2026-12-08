@@ -42,6 +42,18 @@
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
     return (h >>> 0).toString(36) + '.' + s.length;
   }
+  /* キーごとの指紋を覚えておく：中身が前と同じ文字列なら、数えなおさない（文字列の比較はブラウザの中で速い。1文字ずつの計算は iPhone で重い） */
+  var HM = {};
+  function hk(k, v) {
+    var m = HM[k];
+    if (m && m.s === v) return m.h;
+    var h = hv(v); HM[k] = { s: v, h: h }; return h;
+  }
+  /* 書きかえのあったキー（アプリの setItem・removeItem、ほかのタブの書きかえ）。null ＝ ぜんぶ見直す。
+   *  5秒ごとの見回りは、書きかえのあったキーだけを見る（2026-12-08 依頼者「全体的に動作の遅さを感じる」。
+   *  それまでは5秒ごとに、全アプリの記録をぜんぶ読んで指紋を計算していた） */
+  var touched = null;
+  function touch(k) { if (touched && k != null) touched[k] = 1; else touched = null; }
 
   /* 上の値を書きかえずに試すとき：localStorage 'cloud.conf' = {"url":"…","anon":"…"} */
   var conf = readJSON('cloud.conf');
@@ -107,11 +119,14 @@
 
   /* ---------- 同期 ---------- */
   /* 前回そろえたときから変わったキーに、変わった時刻（最初に気づいた時刻）を付ける */
-  function scan() {
+  function scan(full) {
     var now = Date.now(), seen = {}, changed = false;
-    localKeys().concat(Object.keys(meta.keys)).forEach(function (k) {
+    var keys = full || !touched ? localKeys().concat(Object.keys(meta.keys))
+      : Object.keys(touched).filter(tracked).concat(Object.keys(meta.keys).filter(function (k) { return meta.keys[k].d; }));
+    touched = {};
+    keys.forEach(function (k) {
       if (seen[k]) return; seen[k] = 1;
-      var m = meta.keys[k], h = hv(lsGet(k));
+      var m = meta.keys[k], h = hk(k, lsGet(k));
       if (!m) { meta.keys[k] = m = { h: null, t: null }; changed = true; }
       if (m.h !== h) { if (!m.d) { m.d = now; changed = true; } }
       else if (m.d) { delete m.d; changed = true; }
@@ -122,7 +137,7 @@
   var firstPulled = false;
   /* クラウドの変化を取りこむ。取りこんだキーの一覧を返す */
   function pull() {
-    scan();
+    scan(true);   /* 取りこむ前は、ぜんぶ見直す（開いたとき・もどってきたとき） */
     return rowsSince(meta.lastPull).then(function (rows) {
       var applied = [], losers = [];
       rows.forEach(function (r) {
@@ -130,7 +145,7 @@
         if (!tracked(r.key)) return;
         var m = meta.keys[r.key] || (meta.keys[r.key] = { h: null, t: null });
         if (m.t === r.updated_at) return;
-        var v = lsGet(r.key), h = hv(v), rh = hv(r.value);
+        var v = lsGet(r.key), h = hk(r.key, v), rh = hv(r.value);
         if (h === rh) { meta.keys[r.key] = { h: rh, t: r.updated_at }; return; }
         var localDirty = h !== m.h;
         /* ページを開いた直後にアプリが書いた分は「古い記録を読んだうえでの変化」なので、クラウドを優先 */
@@ -156,10 +171,10 @@
     var conflict = false;
     return dirty.reduce(function (p, k) {
       return p.then(function () {
-        var v = lsGet(k), h = hv(v), m = meta.keys[k];
+        var v = lsGet(k), h = hk(k, v), m = meta.keys[k];
         return put(k, v, m.t, keepalive).then(function (t) {
           if (t == null) { conflict = true; return; }
-          meta.keys[k] = hv(lsGet(k)) === h ? { h: h, t: t } : { h: h, t: t, d: m.d };
+          meta.keys[k] = hk(k, lsGet(k)) === h ? { h: h, t: t } : { h: h, t: t, d: m.d };
           saveMeta();
         });
       });
@@ -190,6 +205,12 @@
     /* アプリが読んだキーを覚える */
     var orig = Storage.prototype.getItem;
     Storage.prototype.getItem = function (k) { if (this === LS) readKeys[k] = 1; return orig.apply(this, arguments); };
+    /* 書きかえたキーを覚える（見回りはそのキーだけ） */
+    var oSet = Storage.prototype.setItem, oRem = Storage.prototype.removeItem, oClr = Storage.prototype.clear;
+    Storage.prototype.setItem = function (k) { if (this === LS) touch(String(k)); return oSet.apply(this, arguments); };
+    Storage.prototype.removeItem = function (k) { if (this === LS) touch(String(k)); return oRem.apply(this, arguments); };
+    Storage.prototype.clear = function () { if (this === LS) touch(null); return oClr.apply(this, arguments); };
+    window.addEventListener('storage', function (e) { touch(e.key); });   /* ほかのタブの書きかえ */
     syncNow().then(reloadIfNeeded);
     setInterval(function () {
       if (document.hidden || Date.now() - lastPush < 15000) return;

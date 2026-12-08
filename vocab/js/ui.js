@@ -24,7 +24,12 @@
    * 読み上げ（標準の音声合成。学ぶ言語の声を自動で選ぶ。声がなければ出さない）
    * ========================================================= */
   var Speech = (function () {
-    var syn = window.speechSynthesis, voice = null;
+    var syn = window.speechSynthesis, voice = null, sayT = 0;
+    /* iPhone は、最初の読み上げを指でふれたときにしか始めさせない。読み上げを少し遅らせて始めるので、最初にふれたときに空の読み上げで許可をもらっておく */
+    if (syn) document.addEventListener('pointerdown', function unlock() {
+      document.removeEventListener('pointerdown', unlock, true);
+      try { if (!syn.speaking) { var u = new SpeechSynthesisUtterance(''); u.volume = 0; syn.speak(u); } } catch (e) { /* 読み上げできない */ }
+    }, true);
     function find() {
       if (!syn) return null;
       var vs = syn.getVoices() || [], L = D.lang || 'es', VL = (D.voice || (L === 'en' ? 'en-US' : 'es-ES')).toLowerCase();
@@ -37,16 +42,21 @@
       can: function () { return !!(syn && (voice || find())); },   /* この端末で読み上げられるか */
       /* いま読み上げを使うか。🔇 音なしモード・読み上げオフのときは使わない（🔊 ボタンも、音だけが手がかりの「聞こえた単語の意味は？」も出さない） */
       ok: function () { return !S.settings.quiet && !!S.settings.speak && !!(syn && (voice || find())); },
+      /* 読み上げは、タップの手ごたえ（色・音）が画面に出たあとに始める（30ms 後）。止めるのは、話している・待っているときだけ。
+       *  iPhone の読み上げは、始める・止める瞬間に画面を一瞬止めることがあり、タップのたびに止めて話すと重く感じる（2026-12-08 依頼者「iPhone で読み上げが入る時に重くなる」。AI の推論・実機で確かめる） */
       say: function (text, slow) {
         if (S.settings.quiet || !S.settings.speak || !syn || !(voice || find())) return;
-        try {
-          syn.cancel();
-          /* 男女同形の名詞は「el/la estudiante」と出すが、続けて読むと聞き分けられないので「el estudiante, la estudiante」と読む */
-          var t = String(text).replace(/[{}]/g, '').replace(/\b(el|los)\/(la|las) (\S+)/g, '$1 $3, $2 $3');
-          var u = new SpeechSynthesisUtterance(t);
-          u.voice = voice; u.lang = voice.lang; u.rate = slow ? 0.7 : 0.9;
-          syn.speak(u);
-        } catch (e) { /* 読み上げできない */ }
+        /* 男女同形の名詞は「el/la estudiante」と出すが、続けて読むと聞き分けられないので「el estudiante, la estudiante」と読む */
+        var t = String(text).replace(/[{}]/g, '').replace(/\b(el|los)\/(la|las) (\S+)/g, '$1 $3, $2 $3');
+        clearTimeout(sayT);
+        sayT = setTimeout(function () {
+          try {
+            if (syn.speaking || syn.pending) syn.cancel();
+            var u = new SpeechSynthesisUtterance(t);
+            u.voice = voice; u.lang = voice.lang; u.rate = slow ? 0.7 : 0.9;
+            syn.speak(u);
+          } catch (e) { /* 読み上げできない */ }
+        }, 30);
       }
     };
   })();
@@ -662,7 +672,7 @@
       right = formOf(w); list = shuffle([right].concat(others(w, 3, 'form').map(cs))).map(esc);
     }
     var s = stage('<div class="q">' + (opt.track || '') + prompt + choiceHtml(list, type === 'w2def' ? 'one defs' : type === 'ja2es' || type === 'cloze' || type === 'def2w' ? 'es' : '') + '<div class="after"></div></div>');
-    if (type === 'es2ja' || type === 'listen' || type === 'w2def') setTimeout(function () { Speech.say(V.head(w)); }, 250);
+    if (type === 'es2ja' || type === 'listen' || type === 'w2def') setTimeout(function () { Speech.say(V.head(w)); }, 360);   /* 問題が出る動き（0.35秒）が終わってから読む（読み上げの始まりで動きがかくつかないように） */
     var answered = false, ri = list.indexOf(esc(right));
     s._mix = ''; s._exq = type === 'cloze';
     if (type === 'cloze' && window.VUI) VUI.cur = { id: w.id, type: 'cloze', right: right };
