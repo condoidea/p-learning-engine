@@ -2344,8 +2344,12 @@
    *  ・ボスの体は、もうすぐしおれる子・しおれた子・弱い子 12語でできている（＝大きな「なつかせる」）
    *  ・90秒。正解するとパーツが砕けて単語キャラを助け出す。3連続でクリティカル（＋3秒）。まちがえると反撃（−5秒）
    *  ・正解はふだんの復習と同じに数える。勝ったら正解した語に長持ち＋15%のおまけ。まちがいでは記憶を下げない
+   *  ・まわりのパーツの字は「？」でふせ、砕けた瞬間に語を見せる。今の問いのパーツも光らせない
+   *    （2026-12-08 依頼者「答えばれてる」：光るパーツ＝答え、まわりに残っている語＝答え、で選べてしまっていた）
+   *  ・🔥 怒りモード（2026-12-08 依頼者と決定）：その日のボスを倒したあと、その日のうちだけ再戦できる。
+   *    60秒・16語（ボスの12語＋手ごわい子）。問いは「意味 → 単語」だけ（読み上げは使わない）。勝つと S.bossRage が1つ増える
    * ========================================================= */
-  var BOSS_N = 12, BOSS_SEC = 90;
+  var BOSS_N = 12, BOSS_SEC = 90, RAGE_N = 16, RAGE_SEC = 60;
   var BOSS_NAMES = D.lang === 'en'
     ? [['忘却の魔物', 'オブリビオン'], ['霧の魔物', 'フォッグ'], ['居眠りの魔物', 'ドーズ'], ['迷子の魔物', 'ロスト']]
     : [['忘却の魔物', 'オルビード'], ['霧の魔物', 'ニエブラ'], ['眠りの魔物', 'スエーニョ'], ['迷子の魔物', 'ペルディード']];
@@ -2455,8 +2459,10 @@
     TIP = null;
     box.hidden = false;
     box.className = 'boss-alert anim' + (b.won ? ' won' : '');
-    box.innerHTML = b.won
-      ? '<span class="ba-ico">🏆</span><span><b>' + esc(b.title + ' ' + b.name) + ' を倒した！</b><small>今日のボスは撃破ずみ。また数日後に…</small></span>'
+    box.innerHTML = b.won && b.rageWon
+      ? '<span class="ba-ico">🏆</span><span><b>' + esc(b.title + ' ' + b.name) + ' を倒した！</b><small>怒りモードも撃破ずみ。また数日後に…</small></span>'
+      : b.won
+      ? '<span class="ba-ico">🏆</span><span><b>' + esc(b.title + ' ' + b.name) + ' を倒した！</b><small>今日のうちなら、怒りモードで再戦できる（60秒・' + RAGE_N + '語）</small></span><span class="ba-go rage">🔥 再戦 ▶</span>'
       : '<span class="ba-ico">⚠</span><span><b>緊急事態！ ' + esc(b.title) + '「' + esc(b.name) + '」が現れた</b><small>あなたの単語 ' + b.ids.length + '語でできた体を、90秒で砕け（約2分）</small></span><span class="ba-go">挑む ▶</span>';
   }
 
@@ -2470,29 +2476,36 @@
       '<ellipse class="boss-pupil" cx="76" cy="103" rx="5" ry="8" fill="#1a0f33"/><ellipse class="boss-pupil" cx="128" cy="103" rx="5" ry="8" fill="#1a0f33"/>' +
       '<path d="M70 142 q30 22 60 0 l-8 8 l-8 -6 l-7 7 l-7 -7 l-7 7 l-7 -7 l-8 6z" fill="#ff8fa3" stroke="#1a0f33" stroke-width="3" stroke-linejoin="round"/></svg>';
   }
-  function startBoss() {
-    var b = todaysBoss(); if (!b || b.won) return;
+  function startBoss(rage) {
+    var b = todaysBoss(); if (!b || (rage ? !b.won || b.rageWon : b.won)) return;
     if (window.Sfx) Sfx.unlock();
-    b.tries++; V.save();
-    var words = b.ids.map(function (id) { return V.word(id); }).filter(Boolean);
-    var queue = shuffle(words.slice()), broken = {}, okIds = [], combo = 0, left = BOSS_SEC * 1000, last = Date.now(), over = false, cur = null;
+    if (rage && !b.rids) {   /* 怒りモードの体：ボスの12語＋手ごわい子 */
+      b.rids = b.ids.slice();
+      bossPool().forEach(function (id) { if (b.rids.length < RAGE_N && b.rids.indexOf(id) < 0) b.rids.push(id); });
+    }
+    if (rage) b.rtries = (b.rtries || 0) + 1; else b.tries++;
+    V.save();
+    var SEC = rage ? RAGE_SEC : BOSS_SEC;
+    var words = (rage ? b.rids : b.ids).map(function (id) { return V.word(id); }).filter(Boolean);
+    var queue = shuffle(words.slice()), broken = {}, okIds = [], combo = 0, left = SEC * 1000, last = Date.now(), over = false, cur = null;
     go('bossScreen');
     var scr = $('#bossScreen');
-    scr.innerHTML = '<header class="bs-head"><button class="bs-quit" aria-label="やめる">✕</button><div class="bs-time"><i></i><b>90</b></div><span class="bs-hp"></span></header>' +
+    scr.classList.toggle('rage', !!rage);
+    scr.innerHTML = '<header class="bs-head"><button class="bs-quit" aria-label="やめる">✕</button><div class="bs-time"><i></i><b>' + SEC + '</b></div><span class="bs-hp"></span></header>' +
       '<div class="bs-arena"><div class="bs-boss">' + bossSvg() + '</div>' +
-      words.map(function (w, i) { var a = i / words.length * 6.283 - 1.57; return '<span class="bs-part" data-id="' + w.id + '" style="left:' + (50 + Math.cos(a) * 42).toFixed(1) + '%;top:' + (50 + Math.sin(a) * 40).toFixed(1) + '%">' + esc(w.w) + '</span>'; }).join('') +
+      words.map(function (w, i) { var a = i / words.length * 6.283 - 1.57; return '<span class="bs-part" data-id="' + w.id + '" style="left:' + (50 + Math.cos(a) * 42).toFixed(1) + '%;top:' + (50 + Math.sin(a) * 40).toFixed(1) + '%">？</span>'; }).join('') +
       '</div><div class="bs-q"></div><div class="bs-saved"></div>';
-    function hp() { $('.bs-hp', scr).innerHTML = esc(b.name) + '<br>残り ' + (words.length - Object.keys(broken).length) + ' / ' + words.length; }
+    function hp() { $('.bs-hp', scr).innerHTML = (rage ? '🔥 ' : '') + esc(b.name) + '<br>残り ' + (words.length - Object.keys(broken).length) + ' / ' + words.length; }
     hp();
     if (window.Snd) Snd.appear();
     if (G) G.fromTo($('.bs-boss', scr), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.8)' });
-    FX.slam('BOSS BATTLE', b.title + '「' + b.name + '」を 90秒で砕け！');
+    FX.slam(rage ? 'RAGE BATTLE' : 'BOSS BATTLE', rage ? '怒りの「' + b.name + '」を ' + SEC + '秒で砕け！' : b.title + '「' + b.name + '」を ' + SEC + '秒で砕け！');
     var tick = setInterval(function () {
       if (over) return;
       var t = Date.now(); left -= t - last; last = t;
       var sec = Math.max(0, Math.ceil(left / 1000));
       $('.bs-time b', scr).textContent = sec;
-      $('.bs-time i', scr).style.width = Math.max(0, left / (BOSS_SEC * 10)) + '%';
+      $('.bs-time i', scr).style.width = Math.max(0, Math.min(100, left / (SEC * 10))) + '%';
       $('.bs-time', scr).classList.toggle('low', sec <= 15);
       if (left <= 0) end(false);
     }, 100);
@@ -2501,10 +2514,9 @@
       if (over) return;
       cur = queue.shift();
       if (!cur) return end(true);
-      $$('.bs-part', scr).forEach(function (p) { p.classList.toggle('target', p.dataset.id === cur.id); });
-      var w = cur, types = ['es2ja', 'ja2es'];
-      if (Speech.ok()) types.push('listen');
-      if (w.def) types.push('def2w');
+      var w = cur, types = rage ? ['ja2es'] : ['es2ja', 'ja2es'];
+      if (!rage && Speech.ok()) types.push('listen');
+      if (!rage && w.def) types.push('def2w');
       var t = pick(types), right, list, prompt;
       if (t === 'ja2es') { prompt = '<div class="bs-p ja">' + esc(w.ja) + '</div><p class="q-ask">' + T.inLang + '</p>'; right = V.head(w); list = shuffle([right].concat(others(w, 3, 'head'))); }
       else if (t === 'def2w') { prompt = '<div class="bs-p"><span class="q-def">' + glossify(w.def) + '</span></div><p class="q-ask">この説明の単語は？</p>'; right = V.head(w); list = shuffle([right].concat(others(w, 3, 'head'))); }
@@ -2529,7 +2541,8 @@
       broken[w.id] = 1; okIds.push(w.id);
       V.answer(w.id, true);   /* ふだんの復習と同じに数える */
       var part = $('.bs-part[data-id="' + w.id + '"]', scr);
-      part.classList.add('broken');
+      part.textContent = w.w; part.classList.add('open');   /* 砕ける前に、その子の語を見せる */
+      setTimeout(function () { part.classList.add('broken'); }, 500);
       if (window.Snd) Snd.ok(combo);
       FX.burst(part, 'tile', 18);
       if (G) G.fromTo($('.bs-boss', scr), { x: -8 }, { x: 0, duration: 0.4, ease: 'elastic.out(1.2,0.3)' });
@@ -2549,9 +2562,12 @@
     function end(won, quit) {
       if (over) return; over = true; clearInterval(tick);
       if (won) {
-        b.won = true;
         okIds.forEach(function (id) { V.bonus(id, 1.15); });   /* 勝ったおまけ：長持ち＋15% */
-        S.bossWins = (S.bossWins || []).concat([{ name: b.title + ' ' + b.name, day: b.day, words: okIds.length }]);
+        if (rage) { b.rageWon = true; S.bossRage = (S.bossRage || 0) + 1; }
+        else {
+          b.won = true;
+          S.bossWins = (S.bossWins || []).concat([{ name: b.title + ' ' + b.name, day: b.day, words: okIds.length }]);
+        }
       }
       V.save();
       var nm = newMarks();
@@ -2559,10 +2575,10 @@
       el.id = 'bond'; el.className = 'bond ' + (won ? 'k-grad' : 'k-back');
       el.innerHTML = '<div class="bond-glow"></div><div class="bs-end-boss">' + bossSvg() + '</div>' +
         '<p class="bond-eye">' + (won ? '🏆 撃破！' : quit ? 'ボスは去っていった' : '⏱ 時間切れ…') + '</p>' +
-        '<div class="bond-ja">' + esc(b.title) + '「' + esc(b.name) + '」' + (won ? 'を倒した' : '「また来るぞ…」') + '</div>' +
+        '<div class="bond-ja">' + (rage ? '怒りの' : esc(b.title)) + '「' + esc(b.name) + '」' + (won ? 'を倒した' : '「また来るぞ…」') + '</div>' +
         '<p class="bond-line">' + (okIds.length ? '助け出した単語 <b>' + okIds.length + '語</b>' + (won ? '。長持ちに＋15%のおまけ' : '。助けた子は、ちゃんと長持ちになった') : '記憶はそのまま。何も失っていない') + '</p>' +
         '<div class="bs-end-saved">' + okIds.map(function (id) { return '<span>' + cs(V.word(id), { mood: 'happy' }) + '<small>' + esc(V.word(id).w) + '</small></span>'; }).join('') + '</div>' +
-        (won ? '<p class="bond-mem">ボス図鑑 ' + S.bossWins.length + '体目</p>' : '<p class="bond-mem">今日のうちなら、何度でも挑める</p>') +
+        (won ? '<p class="bond-mem">' + (rage ? '🔥 怒りモード撃破 ' + S.bossRage + '回目' : 'ボス図鑑 ' + S.bossWins.length + '体目') + '</p>' : '<p class="bond-mem">今日のうちなら、何度でも挑める</p>') +
         nm.map(function (m) { return '<p class="bond-mem">🏅 あしあと　' + m.ico + ' ' + esc(m.text) + '</p>'; }).join('') + '<p class="bond-go">タップでホームへ</p>';
       document.body.appendChild(el);
       if (window.Snd) (won ? Snd.levelUp(3) : Snd.finish());
@@ -2653,6 +2669,9 @@
     steps('day', '📅', V.cameDays(), [3, 7, 14, 30, 50, 100, 200, 365], function (n) { return '通算 ' + n + '日 会いに来た'; });
     steps('stk', '🔥', V.streak().n, [7, 14, 30, 60, 100], function (n) { return 'つづいて ' + n + '日'; });   /* 休んでも続く連続記録。「あと○日」は出さない */
     steps('boss', '🏆', (S.bossWins || []).length, [1, 5, 10, 30], function (n) { return n === 1 ? 'はじめてのボス撃破' : 'ボス撃破 ' + n + '体'; });
+    steps('rage', '🔥', S.bossRage || 0, [1, 5, 10], function (n) { return n === 1 ? '怒りのボスを倒した' : '怒りのボス撃破 ' + n + '回'; });
+    steps('bngH', '🎯', S.bngHard || 0, [1, 5, 10, 30], function (n) { return 'ビンゴ・ハード ' + n + '回 ぜんぶうめた'; });
+    steps('pshH', '🛡', S.pshHard || 0, [1, 5, 10, 30], function (n) { return 'おしかえせ・ハード ' + n + '回 クリア'; });
     /* あとから足した遊び・できごと（2026-12-07 依頼者「追加された要素から新しい足あとを」）。すでに届いていた分は、次に図鑑を開いたときにまとめて祝う */
     steps('bng', '🎯', S.bngN || 0, [1, 10, 30, 100], function (n) { return 'ビンゴで ' + n + '回 遊んだ'; });
     steps('psh', '🛡', S.pshN || 0, [1, 10, 30, 100], function (n) { return 'おしかえせで ' + n + '回 遊んだ'; });
@@ -2703,7 +2722,7 @@
       '<div class="mk-list">' + show.map(function (m, i) { return mkChip(m, i, pop); }).join('') + '</div>' +
       (got.length > show.length ? '<button class="ghost mk-all" id="mkAll">すべて見る（' + got.length + '個）›</button>' : '') + '</div>';
   }
-  var MK_GROUPS = [['📖 図鑑・定着・卒業', /^(dex|set|grad)\d/], ['📅 会いに来た日', /^(day|stk)\d/], ['🔁 活用', /^cj\d/], ['🎈 あそび場・ボス', /^(boss|bng|psh|pair)\d/], ['💬 ふれあい', /^(evt|deco)\d/], ['🗺 区間をぜんぶ図鑑に', /^sec:/]];
+  var MK_GROUPS = [['📖 図鑑・定着・卒業', /^(dex|set|grad)\d/], ['📅 会いに来た日', /^(day|stk)\d/], ['🔁 活用', /^cj\d/], ['🎈 あそび場・ボス', /^(boss|rage|bng|psh|pair|bngH|pshH)\d/], ['💬 ふれあい', /^(evt|deco)\d/], ['🗺 区間をぜんぶ図鑑に', /^sec:/]];
   function openMarks() {
     var got = marksGot().sort(function (a, b) { return S.marks[a.id] - S.marks[b.id]; });
     $('#sheetBody').innerHTML = '<p class="u-title">🏅 あしあと　' + got.length + '個</p><p class="note">届いた節目。減らない・なくならない</p>' + MK_GROUPS.map(function (g) {
@@ -2821,14 +2840,50 @@
     return out;
   }
   function bngReady() { return bngPick(isDebug()).length >= 9; }
+  /* =========================================================
+   * 🔥 ハード（ビンゴ・おしかえせ。2026-12-08 依頼者と決定）
+   *  ・ビンゴ：5×5、真ん中がフリー（ふつうのビンゴと同じ）。盤＝語・呼び出し＝意味（思い出す向き。語は短いので 5×5 に入る）。
+   *    盤に、前にとりちがえた子どうし（V.mixOf）を先にならべる（見分けの練習）。1列そろっても止めず、ぜんぶうめるまでのタイムを記録（S.bngBest・自己ベスト）。
+   *    時間制限・負けはなし
+   *  ・おしかえせ：今と同じ3ステージで、クリアすれば終わり（エンドレスにはしない：最後は必ず負けて終わる形は好まない）。
+   *    3ステージとも「意味 → 語」。少し速い。手札は8人で、とりちがえた子どうしが手札にそろいやすい
+   *  ・どちらも、まちがえても記憶の記録は下げない（ボスと同じ。急いでのまちがいは、忘れたとは限らない）。
+   *    まちがえた語は、そのあと正解しても記録しない（とりちがえた相手の記録と、終わりの「まちがえた語」には出る）
+   * ========================================================= */
+  function hardBtn(id, ok, label) { return ok ? '<button class="ghost hard-go" id="' + id + '">🔥 ' + label + '</button>' : ''; }
+  /* ハードの盤 25語：とりちがえた子どうしを先に（12語まで）、残りはふだんの盤と同じ選び方で */
+  function bngHardPick() {
+    var base = bngPick(isDebug(), 40), out = [], sp = {}, jj = {};
+    function ok(w) { return w && !sp[String(w.w).toLowerCase()] && !jj[String(w.ja)]; }
+    function add(w) { if (out.length >= 25 || !ok(w)) return false; sp[String(w.w).toLowerCase()] = jj[String(w.ja)] = 1; out.push(w); return true; }
+    base.forEach(function (w) {
+      if (out.length >= 12 || out.indexOf(w) >= 0) return;
+      var m = V.mixOf(w.id).filter(function (x) { return base.indexOf(x) >= 0 && out.indexOf(x) < 0 && x !== w && ok(x) && x.ja !== w.ja; })[0];
+      if (m && ok(w)) { add(w); add(m); }
+    });
+    base.forEach(function (w) { if (out.indexOf(w) < 0) add(w); });
+    return out;
+  }
+  function bngLines(n) {
+    var L = [], d1 = [], d2 = [];
+    for (var r = 0; r < n; r++) {
+      var row = [], col = [];
+      for (var c = 0; c < n; c++) { row.push(r * n + c); col.push(c * n + r); }
+      L.push(row, col); d1.push(r * n + r); d2.push(r * n + n - 1 - r);
+    }
+    return L.concat([d1, d2]);
+  }
+  function mmss(ms) { var t = Math.round(ms / 1000); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
 
   function openPlay() {
     var box = $('#sheetBody'), ok = bngReady();
     box.innerHTML = '<p class="u-title">🎈 あそび場</p><p class="note bng-note">いつもの流れ（出会い・野生戦）とは別の、あそびの時間。やらなくても、何も失わない</p>' +
       '<div class="bng-game"><b>🎯 思い出しビンゴ</b><p>集めた子9人を、3×3のマスにならべて遊ぶ。呼ばれたものに合うマスをタップ。時間制限も、負けもなし。</p>' +
-      (ok ? '<button class="next" id="bngGo">はじめる ▶</button>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml();
+      (ok ? '<div class="bng-btns"><button class="next" id="bngGo">はじめる ▶</button>' + hardBtn('bngHard', bngHardPick().length >= 25, 'ハード 5×5') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml();
     if (ok) $('#bngGo', box).addEventListener('click', function () { closeSheet(); startBingo(true); });
+    if ($('#bngHard', box)) $('#bngHard', box).addEventListener('click', function () { closeSheet(); startBingo(true, null, true); });
     if ($('#pshGo', box)) $('#pshGo', box).addEventListener('click', function () { closeSheet(); startPush(0); });
+    if ($('#pshHard', box)) $('#pshHard', box).addEventListener('click', function () { closeSheet(); startPush(0, true); });
     $$('.pair-n', box).forEach(function (b) { b.addEventListener('click', function () { closeSheet(); startPair(+b.dataset.n); }); });
     $('#sheet').hidden = false;
     tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
@@ -2870,18 +2925,23 @@
 
   /* あそび場は、遊ぶたびに音の調を変える（同じ音のくり返しで飽きないように。終わったら元の調） */
   function sndKey() { if (window.Snd && Snd.key) Snd.key([-3, -2, 0, 2, 3, 5][Math.floor(Math.random() * 6)]); }
-  function startBingo(force, fixed) {
-    var words = fixed && fixed.length >= 9 ? fixed : bngPick(force && isDebug());
-    if (words.length < 9) { toast('あと少し集めると、遊べるよ', ''); return; }
+  function startBingo(force, fixed, hard) {
+    var NN = hard ? 25 : 9;
+    var words = hard ? bngHardPick() : fixed && fixed.length >= 9 ? fixed : bngPick(force && isDebug());
+    if (words.length < NN) { toast('あと少し集めると、遊べるよ', ''); return; }
     if (window.Sfx) Sfx.unlock();
     S.bngN = (S.bngN || 0) + 1; V.save();   /* 遊ぶたびに、盤と呼び出しの向きを入れかえる */
     sndKey();
-    ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'ビンゴ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', bingo: true };
-    BNG = { dir: S.bngN % 2 ? 'A' : 'B', words: shuffle(words), filled: [], free: -1, queue: [], cur: null, cell: -1, phase: 'free', busy: false, missed: {}, lines: {}, nLines: 0, asked: false, stamped: [], audio: false };
-    for (var i = 0; i < 9; i++) BNG.filled.push(false);
+    ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'ビンゴ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', bingo: true, hard: !!hard };
+    BNG = { dir: hard ? 'B' : S.bngN % 2 ? 'A' : 'B', words: shuffle(words), filled: [], free: -1, queue: [], cur: null, cell: -1, phase: 'free', busy: false, missed: {}, lines: {}, nLines: 0, asked: !!hard, stamped: [], audio: false,
+      hard: !!hard, L: hard ? bngLines(5) : BNG_LINES, t0: 0, ms: 0 };
+    for (var i = 0; i < NN; i++) BNG.filled.push(false);
     go('bingo');
+    $('#bngBoard').classList.toggle('h5', !!hard);
     $('#bngBoard').innerHTML = BNG.words.map(function (w, k) { return bngCell(k); }).join('');
     fitCells($('#bngBoard'));
+    bngClock();
+    if (hard) return bngFree(12);   /* 真ん中がフリー */
     bngCall('<p class="bng-lead">🎯 まず、フリーのマスを1つ えらぼう</p><p class="bng-sub">自信のない子を、先に外せる（そのマスは はじめからうまる）</p><button class="ghost bng-skip" id="bngSkip">えらばずに はじめる</button>', 'fbk');
     $('#bngSkip').addEventListener('click', function () { bngFree(-1); });
   }
@@ -2890,8 +2950,21 @@
     B.phase = 'play';
     if (i >= 0) { B.free = i; B.filled[i] = true; bngSetCell(i, 'pop'); }
     B.queue = shuffle(B.words.filter(function (w, k) { return k !== i; }));
-    bngLater(bngNext, i >= 0 ? 600 : 0);
+    bngLater(function () { if (B.hard) B.t0 = Date.now(); bngNext(); }, i >= 0 ? 600 : 0);
     B.busy = true;
+  }
+  /* ハードのタイム（見出しの右に。1秒ごと） */
+  function bngClock() {
+    var B = BNG, h = $('#bingo .bng-head'), el = $('#bngTime');
+    if (!el) { el = document.createElement('small'); el.id = 'bngTime'; el.className = 'psh-stage'; h.appendChild(el); }
+    el.hidden = !B.hard;
+    if (!B.hard) return;
+    el.textContent = '🔥 ハード　⏱ 0:00';
+    (function tick() {
+      if (BNG !== B || B.phase === 'end') return;
+      if (B.t0) el.textContent = '🔥 ハード　⏱ ' + mmss(Date.now() - B.t0);
+      setTimeout(tick, 500);
+    })();
   }
   function bngNext() {
     var B = BNG; if (!B) return;
@@ -2917,20 +2990,23 @@
   function bngRight(i) {
     var B = BNG, w = B.cur, ty = bngType();
     B.filled[i] = true; if (B.stamped.indexOf(w.id) < 0) B.stamped.push(w.id);
-    var r = V.answer(w.id, true, ty);
-    ses.ok++; ses.combo++; ses.exp += r.exp;
-    if (r.up && ses.ups.indexOf(w.id) < 0) ses.ups.push(w.id);
-    if (r.back) { ses.backs++; ses.backIds.push(w.id); }
-    if (r.grad) ses.grads.push(w.id);
-    if (r.hotGrad) ses.hotGrad++;
-    if (r.back || r.relearn) ses.saved[w.id] = 1;
-    if (r.relearn) ses.fixed++;
+    if (!(B.hard && B.missed[w.id])) {   /* ハードでまちがえた語は、あとの正解も記録しない */
+      var r = V.answer(w.id, true, ty);
+      ses.ok++; ses.exp += r.exp;
+      if (r.up && ses.ups.indexOf(w.id) < 0) ses.ups.push(w.id);
+      if (r.back) { ses.backs++; ses.backIds.push(w.id); }
+      if (r.grad) ses.grads.push(w.id);
+      if (r.hotGrad) ses.hotGrad++;
+      if (r.back || r.relearn) ses.saved[w.id] = 1;
+      if (r.relearn) ses.fixed++;
+    }
+    ses.combo++;
     var el = bngSetCell(i, 'pop');
     if (window.Snd) (Snd.stamp || Snd.ok)(ses.combo);
     FX.burst(el, null, 10);
     if (B.dir === 'B') Speech.say(V.head(w));
     var nl = [];
-    BNG_LINES.forEach(function (l, k) { if (!B.lines[k] && l.every(function (c) { return B.filled[c]; })) { B.lines[k] = 1; B.nLines++; nl.push(l); } });
+    B.L.forEach(function (l, k) { if (!B.lines[k] && l.every(function (c) { return B.filled[c]; })) { B.lines[k] = 1; B.nLines++; nl.push(l); } });
     if (B.filled.every(Boolean)) { if (nl.length) bngBingo(nl); return bngLater(bngAllDone, nl.length ? 1700 : 700); }
     if (!nl.length) return bngLater(bngNext, 700);
     bngBingo(nl);
@@ -2955,9 +3031,8 @@
     if (!B.missed[w.id]) {   /* その語につき、1回のゲームで最初の1度だけ数える */
       B.missed[w.id] = 1;
       if (V.hot(w.id)) ses.hotSeen[w.id] = 1;
-      var r = V.answer(w.id, false, ty);
       ses.ng++; ses.combo = 0; ses.miss[w.id] = 1;
-      if (r.hotNew) { ses.hotNew++; ses.hotSeen[w.id] = 1; }
+      if (!B.hard) { var r = V.answer(w.id, false, ty); if (r.hotNew) { ses.hotNew++; ses.hotSeen[w.id] = 1; } }   /* ハードは記憶を下げない */
     }
     V.mixed(w.id, o.id);   /* とりちがえた相手。次からその語の選択肢に入る */
     (ses.mix = ses.mix || {})[w.id] = o.id;   /* 終わりの「まちがえた語」で見せる */
@@ -2972,6 +3047,15 @@
   /* 全部うまった：盤ぜんぶの子がならぶ */
   function bngAllDone() {
     var B = BNG; if (!B) return;
+    if (B.hard && B.phase !== 'end') {
+      B.ms = Date.now() - B.t0;
+      S.bngHard = (S.bngHard || 0) + 1;
+      B.best = !S.bngBest || B.ms < S.bngBest;
+      B.prev = S.bngBest || 0;
+      if (B.best) S.bngBest = B.ms;
+      V.save();
+      $('#bngTime').textContent = '🔥 ハード　⏱ ' + mmss(B.ms);
+    }
     B.phase = 'end'; B.busy = true;
     $$('#bngBoard .bng-cell').forEach(function (c, k) { c.style.setProperty('--d', (k * 0.07).toFixed(2) + 's'); c.classList.add('hop-all'); });
     bngCall('<p class="bng-lead">🎉 ぜんぶ ならんだ！</p><button class="next" id="bngRes">けっかへ ▶</button>', 'fbk');
@@ -3011,7 +3095,8 @@
     go('done');
     var n = B.nLines, lines = [], missIds = Object.keys(ses.miss).filter(function (id) { return V.word(id); });
     $('#dTitle').textContent = n ? T.bingo : B.pair ? T.pair : T.titleB;
-    if (n) lines.push('🎯 そろった列 <b>' + n + '</b>');
+    if (B.hard && B.ms) lines.push('🔥 ハード　⏱ <b>' + mmss(B.ms) + '</b>' + (B.best ? (B.prev ? '　自己ベスト！（前は ' + mmss(B.prev) + '）' : '　はじめての記録') : '　（自己ベスト ' + mmss(S.bngBest) + '）'));
+    if (n) lines.push('🎯 そろった列 <b>' + n + '</b>' + (B.hard ? ' / 12' : ''));
     if (B.pair) lines.push('🔗 つないだ組 <b>' + B.pair.done + '</b>' + (B.pair.done < B.pair.n ? ' / ' + B.pair.n : ''));
     if (ses.ups.length) lines.push('✨ <b>' + ses.ups.length + '枚</b> が進化');
     if (ses.grads.length) lines.push('🎓 <b>' + ses.grads.length + '体</b> が卒業（次は約4か月後に里帰り）');
@@ -3033,7 +3118,7 @@
     niteIds = niteCands();   /* 🌙 おやすみ前の3体：ビンゴでまちがえた語も候補に入る（ses.miss） */
     var nb = $('#dNite'); nb.hidden = !niteIds.length; nb.disabled = false; nb.textContent = '🌙 おやすみ前に、' + niteIds.length + '体だけ顔を見る';
     if (G) G.fromTo('#done .anim, #dCards .mini', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.6)' });
-    if (n || nm.length) FX.rain();
+    if (n || nm.length || B.best) FX.rain();
   }
 
   /* =========================================================
@@ -3236,12 +3321,19 @@
     { dir: 'B', sec: 38, kb: 0.105, pinch: 1.5 },
     { dir: 'A', sec: 32, kb: 0.1, pinch: 1.6 }
   ];
-  var PSH_START = 0.35, PSH_NG = 0.08, PSH_HAND = 6, PSH_PINCH = 0.45;
+  /* ハード：3ステージとも「意味 → 語」。少し速い（実機で遊んでから調整する） */
+  var PSH_HARD = [
+    { dir: 'B', sec: 34, kb: 0.1, pinch: 1.5 },
+    { dir: 'B', sec: 29, kb: 0.095, pinch: 1.55 },
+    { dir: 'B', sec: 25, kb: 0.09, pinch: 1.6 }
+  ];
+  var PSH_START = 0.35, PSH_NG = 0.08, PSH_HAND = 6, PSH_HAND_H = 8, PSH_PINCH = 0.45;
+  function pshSt(P) { return (P.hard ? PSH_HARD : PSH_ST)[P.st]; }
   function pshKb(P) {
-    var S0 = PSH_ST[P.st], c = Math.min(P.combo, 4);
+    var S0 = pshSt(P), c = Math.min(P.combo, 4);
     return S0.kb * (1 + 0.3 * c) * (1 + S0.pinch * Math.max(0, (P.p - PSH_PINCH) / (1 - PSH_PINCH)));
   }
-  function pshPick() { return bngPick(isDebug(), 18); }
+  function pshPick(hard) { return bngPick(isDebug(), hard ? 24 : 18); }
   function pshReady() { return pshPick().length >= PSH_HAND + 1; }
   function pshLater(fn, ms) { var P = PSH; setTimeout(function () { if (PSH === P) fn(); }, ms); }
   /* もやもや（わすれんぼう）：このアプリの敵キャラ。単語キャラとは別の、灰むらさきの雲 */
@@ -3256,26 +3348,29 @@
   function pshOpenHtml() {
     var ok = pshReady();
     return '<div class="bng-game"><b>🛡 おしかえせ！</b><p>上から、わすれんぼうがプラカードを持って下りてくる。合う味方をタップすると、体当たりで押し返す。下の線まで来られても、何も失わない（もう一回できる）。</p>' +
-      (ok ? '<button class="next" id="pshGo">はじめる ▶</button>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>';
+      (ok ? '<div class="bng-btns"><button class="next" id="pshGo">はじめる ▶</button>' + hardBtn('pshHard', pshPick(true).length >= PSH_HAND_H + 4, 'ハード') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>';
   }
 
-  function startPush(stage) {
-    var pool = pshPick();
-    if (pool.length < PSH_HAND + 1) { toast('あと少し集めると、遊べるよ', ''); return; }
-    if (window.Sfx) Sfx.unlock();
+  function startPush(stage, hard) {
     var keep = PSH && stage ? PSH : null;
+    hard = keep ? keep.hard : !!hard;
+    var pool = pshPick(hard), HAND = hard ? PSH_HAND_H : PSH_HAND;
+    if (pool.length < HAND + 1) { toast('あと少し集めると、遊べるよ', ''); return; }
+    if (window.Sfx) Sfx.unlock();
     if (!keep) { S.pshN = (S.pshN || 0) + 1; V.save(); }
     sndKey();
-    if (!keep) ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'おしかえせ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', push: true };
+    if (!keep) ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'おしかえせ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', push: true, hard: hard };
     var st = stage || 0;
-    PSH = { st: st, pool: shuffle(pool), hand: [], age: {}, round: 0, cur: null, phase: 'ask', p: PSH_START, combo: 0, missed: keep ? keep.missed : {}, wrongNow: false,
+    PSH = { st: st, hard: hard, pool: shuffle(pool), hand: [], age: {}, round: 0, cur: null, phase: 'ask', p: PSH_START, combo: 0, missed: keep ? keep.missed : {}, wrongNow: false,
       redo: [], stamped: keep ? keep.stamped : [], cleared: keep ? keep.cleared : 0, last: 0, raf: 0, kb: null, travel: 0 };
     go('push');
-    $('#pshStage').textContent = 'ステージ ' + (st + 1) + ' / ' + PSH_ST.length;
+    $('#pshStage').textContent = hard ? '🔥 ハード ' + (st + 1) + '/' + PSH_ST.length : 'ステージ ' + (st + 1) + ' / ' + PSH_ST.length;   /* 見出しが折り返さない長さに */
+    $('#pshHand').classList.toggle('h8', hard);
+    pshPanel('');
     $('#pshMe').innerHTML = Chara.me({ mood: 'happy' });
     $('#pshFoe').innerHTML = '<div class="psh-sign"><div class="psh-card" id="pshCard"></div><i class="psh-pole"></i></div>' + pshFoeSvg();
     $('#pshFoe').className = 'psh-foe';
-    for (var i = 0; i < PSH_HAND; i++) PSH.hand.push(pshDraw());
+    for (var i = 0; i < HAND; i++) PSH.hand.push(pshDraw());
     pshDrawHand();
     pshMeasure();
     pshPlace();
@@ -3288,13 +3383,18 @@
     var P = PSH, inHand = function (w) { return P.hand.indexOf(w) >= 0; };
     var r = P.redo.filter(function (x) { return !inHand(x.w); })[0];
     if (r) { r.inAt = P.round; return r.w; }
-    if (!P.pool.length) P.pool = shuffle(pshPick().filter(function (w) { return !inHand(w) && w !== P.cur; }));
-    var w = P.pool.shift() || pshPick().filter(function (x) { return !inHand(x); })[0];
+    if (!P.pool.length) P.pool = shuffle(pshPick(P.hard).filter(function (w) { return !inHand(w) && w !== P.cur; }));
+    if (P.hard && Math.random() < 0.6) {   /* ハード：手札の子ととりちがえたことのある子を、山から先に */
+      var mp = null;
+      P.hand.some(function (h) { mp = h && V.mixOf(h.id).filter(function (x) { return P.pool.indexOf(x) >= 0 && x.ja !== h.ja; })[0]; return !!mp; });
+      if (mp) { P.pool.splice(P.pool.indexOf(mp), 1); P.age[mp.id] = P.round; return mp; }
+    }
+    var w = P.pool.shift() || pshPick(P.hard).filter(function (x) { return !inHand(x); })[0];
     P.age[w.id] = P.round;
     return w;
   }
   function pshHandHtml(w, i) {
-    var A = PSH_ST[PSH.st].dir === 'A';
+    var A = pshSt(PSH).dir === 'A';
     return '<button class="psh-ally' + (A ? '' : ' es') + gcls(w) + '" data-i="' + i + '"><span class="psh-ch">' + cs(w, { mood: 'happy' }) + '</span><span class="psh-t">' + (A ? jaHtml(w.ja) : headHtml(w)) + '</span></button>';
   }
   function pshDrawHand() {
@@ -3306,7 +3406,7 @@
   function pshAsk() {
     var P = PSH; P.round++; P.wrongNow = false; P.phase = 'ask';
     $$('#pshHand .psh-ally').forEach(function (b) { b.classList.remove('hint', 'shake'); });
-    pshMsg('<p class="psh-lead">' + (PSH_ST[P.st].dir === 'A' ? 'プラカードの単語の <b>意味</b> の子をタップ' : 'プラカードの意味の <b>単語</b> の子をタップ') + '</p>');
+    pshMsg('<p class="psh-lead">' + (pshSt(P).dir === 'A' ? 'プラカードの単語の <b>意味</b> の子をタップ' : 'プラカードの意味の <b>単語</b> の子をタップ') + '</p>');
     var due = P.redo.filter(function (x) { return P.hand.indexOf(x.w) >= 0 && P.round - (x.inAt || 0) >= 2; })[0];
     var w;
     if (due) { w = due.w; P.redo.splice(P.redo.indexOf(due), 1); }
@@ -3315,11 +3415,11 @@
       w = pick(old);
     }
     P.cur = w;
-    var A = PSH_ST[P.st].dir === 'A';
+    var A = pshSt(P).dir === 'A';
     $('#pshCard').className = 'psh-card' + (A ? ' es' + gcls(w) : '');
     $('#pshCard').innerHTML = A ? '<span class="psh-word">' + headHtml(w) + '</span>' : '<span class="psh-ja">' + jaHtml(w.ja) + '</span>';
     pshFitCard();
-    if (window.VUI) VUI.cur = { id: w.id, push: true, ally: P.hand.indexOf(w), dir: PSH_ST[P.st].dir };
+    if (window.VUI) VUI.cur = { id: w.id, push: true, ally: P.hand.indexOf(w), dir: pshSt(P).dir };
     if (A) pshLater(function () { if (PSH.cur === w) Speech.say(V.head(w)); }, 200);
   }
   function pshFitCard() {
@@ -3327,6 +3427,12 @@
     $$('#pshCard .psh-ja').forEach(function (t) { fitEl(t, [20, 18, 16, 15], [2, 3]); });
   }
   function pshMsg(html) { $('#pshMsg').innerHTML = html; }
+  /* クリア・やり直しの案内は、場の上に重ねて出す（下の欄の高さを変えない＝場が縮まない。2026-12-08 依頼者「文字の長さでレイアウトが変わらないように」） */
+  function pshPanel(html) {
+    var f = $('#pshField'), o = $('#pshOver');
+    if (!o) { o = document.createElement('div'); o.id = 'pshOver'; o.className = 'psh-over'; f.appendChild(o); }
+    o.innerHTML = html; o.hidden = !html;
+  }
 
   /* ---- 動き：もやもやの位置 p（0＝上の陣地、1＝守る線）。歩くのは問いを出しているあいだだけ ---- */
   function pshMeasure() {
@@ -3348,7 +3454,7 @@
       P.p = P.kb.from + (P.kb.to - P.kb.from) * e;
       if (k >= 1) P.kb = null;
     } else if (P.phase === 'ask' && !document.hidden) {
-      P.p += dt / PSH_ST[P.st].sec;
+      P.p += dt / pshSt(P).sec;
     }
     if (P.p >= 1 && P.phase === 'ask') { P.p = 1; pshPlace(); return pshLose(); }
     pshPlace();
@@ -3362,9 +3468,9 @@
     if (w === P.cur) pshRight(i); else pshWrong(i);
   }
   function pshRight(i) {
-    var P = PSH, w = P.cur, ty = PSH_ST[P.st].dir === 'A' ? 'es2ja' : 'ja2es';
+    var P = PSH, w = P.cur, ty = pshSt(P).dir === 'A' ? 'es2ja' : 'ja2es';
     P.phase = 'hit';
-    if (!P.wrongNow) {   /* まちがえたあとの正解は記録しない（その語は、あとでもう一度出る） */
+    if (!P.wrongNow && !(P.hard && P.missed[w.id])) {   /* ハードでまちがえた語は、あとの正解も記録しない */   /* まちがえたあとの正解は記録しない（その語は、あとでもう一度出る） */
       var r = V.answer(w.id, true, ty);
       ses.ok++; ses.combo++; ses.exp += r.exp;
       if (r.up && ses.ups.indexOf(w.id) < 0) ses.ups.push(w.id);
@@ -3419,13 +3525,12 @@
     pshLater(pshAsk, 1100);
   }
   function pshWrong(i) {
-    var P = PSH, w = P.cur, o = P.hand[i], ty = PSH_ST[P.st].dir === 'A' ? 'es2ja' : 'ja2es';
+    var P = PSH, w = P.cur, o = P.hand[i], ty = pshSt(P).dir === 'A' ? 'es2ja' : 'ja2es';
     if (!P.missed[w.id]) {   /* その語につき、1回のゲームで最初の1度だけ数える */
       P.missed[w.id] = 1;
       if (V.hot(w.id)) ses.hotSeen[w.id] = 1;
-      var r = V.answer(w.id, false, ty);
       ses.ng++; ses.combo = 0; ses.miss[w.id] = 1;
-      if (r.hotNew) { ses.hotNew++; ses.hotSeen[w.id] = 1; }
+      if (!P.hard) { var r = V.answer(w.id, false, ty); if (r.hotNew) { ses.hotNew++; ses.hotSeen[w.id] = 1; } }   /* ハードは記憶を下げない */
     }
     if (!P.wrongNow) { P.wrongNow = true; P.redo.push({ w: w, inAt: 0 }); P.combo = Math.floor(P.combo / 2); }
     V.mixed(w.id, o.id);
@@ -3440,14 +3545,15 @@
   function pshWin() {
     var P = PSH; if (!P) return;
     P.phase = 'win'; P.cleared = Math.max(P.cleared, P.st + 1);
+    if (P.hard && P.st + 1 === PSH_HARD.length) { S.pshHard = (S.pshHard || 0) + 1; V.save(); }
     var foe = $('#pshFoe');
     foe.classList.add('flee');
     if (window.Snd) (Snd.clear ? Snd.clear() : Snd.levelUp(2));
     FX.slam(T.push, 'ステージ ' + (P.st + 1) + ' クリア');
     var more = P.st + 1 < PSH_ST.length;
     pshLater(function () {
-      pshMsg('<p class="psh-lead">🛡 おしかえした！</p><div class="bng-btns">' + (more ? '<button class="next" id="pshNext">ステージ ' + (P.st + 2) + ' へ ▶</button><button class="ghost" id="pshStop">ここで終わる</button>' : '<button class="next" id="pshStop">けっかへ ▶</button>') + '</div>');
-      if (more) $('#pshNext').addEventListener('click', function () { cancelAnimationFrame(P.raf); startPush(P.st + 1); });
+      pshMsg(''); pshPanel('<p class="psh-lead">🛡 おしかえした！</p><div class="bng-btns">' + (more ? '<button class="next" id="pshNext">ステージ ' + (P.st + 2) + ' へ ▶</button><button class="ghost" id="pshStop">ここで終わる</button>' : '<button class="next" id="pshStop">けっかへ ▶</button>') + '</div>');
+      if (more) $('#pshNext').addEventListener('click', function () { cancelAnimationFrame(P.raf); startPush(P.st + 1, P.hard); });
       $('#pshStop').addEventListener('click', pshEnd);
     }, 900);
   }
@@ -3456,8 +3562,8 @@
     var P = PSH; P.phase = 'lose';
     $('#pshMe').classList.add('shake');
     if (window.Snd) Snd.flip();
-    pshMsg('<p class="psh-lead">とおされちゃった…</p><p class="bng-sub">答えた分は、ちゃんと記録されているよ</p><div class="bng-btns"><button class="next" id="pshAgain">もう一回（ステージ ' + (P.st + 1) + '）▶</button><button class="ghost" id="pshStop">ここで終わる</button></div>');
-    $('#pshAgain').addEventListener('click', function () { $('#pshMe').classList.remove('shake'); startPush(P.st); });
+    pshMsg(''); pshPanel('<p class="psh-lead">とおされちゃった…</p><p class="bng-sub">答えた分は、ちゃんと記録されているよ</p><div class="bng-btns"><button class="next" id="pshAgain">もう一回（ステージ ' + (P.st + 1) + '）▶</button><button class="ghost" id="pshStop">ここで終わる</button></div>');
+    $('#pshAgain').addEventListener('click', function () { $('#pshMe').classList.remove('shake'); startPush(P.st, P.hard); });
     $('#pshStop').addEventListener('click', pshEnd);
   }
   function pshEnd() {
@@ -3475,7 +3581,7 @@
     go('done');
     var n = P.cleared, lines = [], missIds = Object.keys(ses.miss).filter(function (id) { return V.word(id); });
     $('#dTitle').textContent = n ? T.push : T.titleB;
-    lines.push(n ? '🛡 おしかえした ステージ <b>' + n + '</b> / ' + PSH_ST.length : '🛡 またこんど、おしかえそう');
+    lines.push((P.hard ? '🔥 ハード　' : '') + (n ? '🛡 おしかえした ステージ <b>' + n + '</b> / ' + PSH_ST.length : '🛡 またこんど、おしかえそう'));
     if (ses.ups.length) lines.push('✨ <b>' + ses.ups.length + '枚</b> が進化');
     if (ses.grads.length) lines.push('🎓 <b>' + ses.grads.length + '体</b> が卒業（次は約4か月後に里帰り）');
     if (ses.backs) lines.push('🤝 野生から <b>' + ses.backs + '枚</b> 取り返した');
@@ -3726,10 +3832,10 @@
     });
     $('#quit').addEventListener('click', function () { if (window.speechSynthesis) speechSynthesis.cancel(); finish(); });
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); }); });
-    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true); if (ses && ses.push) return startPush(0); if (ses && ses.pair) return startPair(S.pairLen || 15); if (againOk()) return startAgain(); if (minOk()) return startMin(ses.min); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
+    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true, null, ses.hard); if (ses && ses.push) return startPush(0, ses.hard); if (ses && ses.pair) return startPair(S.pairLen || 15); if (againOk()) return startAgain(); if (minOk()) return startMin(ses.min); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
     $('#hRange').addEventListener('click', openRange);
     $('#hRoad').addEventListener('click', openRoad);
-    $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el(), TIP.lb); var b = todaysBoss(); if (b && !b.won) startBoss(); });
+    $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el(), TIP.lb); var b = todaysBoss(); if (b && !b.won) startBoss(); else if (b && !b.rageWon) startBoss(true); });
     $('#hDeck').addEventListener('click', function () { openDecks(); });
     $('#hMorningGo').addEventListener('click', startMorning);
     $('#hMorningLater').addEventListener('click', function () { if (S.nite) S.nite.seen = null; V.save(); renderMorning(); });
@@ -3813,7 +3919,9 @@
     bingo: function (ids) { startBingo(true, isDebug() && ids && ids.length >= 9 ? ids.map(function (id) { return V.word(id); }).filter(Boolean).slice(0, 9) : null); return !!BNG; },   /* ids：盤の語を指定（?debug のときだけ） */
     /* おしかえせ！を始める（?debug のときは、集めた語が足りなくても遊べる）。VUI.cur ＝ { id, push, ally：正しい味方の番号, dir }。
      *  VUI.pushP(p)：もやもやの位置を変える（?debug のときだけ。0＝クリアの線、1＝守る線） */
-    push: function (stage) { startPush(stage || 0); return !!PSH; },
+    push: function (stage, hard) { startPush(stage || 0, hard); return !!PSH; },
+    bingoHard: function () { startBingo(true, null, true); return !!BNG; },
+    rage: function () { startBoss(true); return true; },
     /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
     pair: function (n) { if (!isDebug()) return false; startPair(n || 10); return !!PAIR; },   /* ?debug：🔗 つないで（足りない分は図鑑にない語で） */
