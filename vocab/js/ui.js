@@ -1110,7 +1110,7 @@
   /* 記憶がどれだけ長持ちになったか（しおれるまでの日数：前 → いま） */
   function memLine(m0, m1) {
     if (!m1) return '';
-    if (m1.grad) return '<p class="mem-line">🎓 卒業：ふだんの野生戦には出ない（数か月に一度、里帰り）</p>';
+    if (m1.grad) return '<p class="mem-line">🎓 卒業：ときどき顔を見せに来る（あそび場と、野生戦に1体ずつ。数か月に一度は里帰り）</p>';
     if (!m0) return '<p class="mem-line">🌱 次にしおれるまで：<b>' + daysText(Math.max(0, m1.next)) + '</b></p>';
     return '<p class="mem-line">🌱 長持ち：' + daysText(m0.s * 0.415) + ' → <b>' + daysText(m1.next) + '</b></p>';
   }
@@ -1121,6 +1121,9 @@
   }
   function blockWild(b, next) {
     var list = wildQueue().slice(0, b.n || chunkSize());
+    /* 🎓 卒業した子を1体だけ、途中にまぜる（前に会ってから1週間以上の子。思い出せても記憶の計算は変えない。core.js の PEEK） */
+    var gp = list.length >= 4 && V.peekList().filter(function (id) { return list.indexOf(id) < 0; })[0];
+    if (gp) list.splice(1 + Math.floor(Math.random() * (list.length - 1)), 0, gp);
     runFights(list, function (i, n) { return '⚔ ' + i + ' / ' + n; }, null, function () { S.day.chunks = (S.day.chunks || 0) + 1; ses.chunk = true; V.save(); next(); });
   }
   /* =========================================================
@@ -2836,7 +2839,7 @@
       if (sp[k] || jj[j]) return;
       sp[k] = jj[j] = 1; out.push(w);
     }
-    /* 🎓 卒業した子：約1か月ぶりの子を、盤の2割まで（9語なら2・18語なら4）先に入れる */
+    /* 🎓 卒業した子：1週間以上会っていない子を、盤の2割まで（9語なら2・18語なら4）先に入れる */
     V.peekList().slice(0, Math.max(1, Math.round(N * 0.2))).forEach(function (id) { add(V.word(id)); });
     var have = Object.keys(S.cards).filter(function (id) { var w = V.word(id); return w && V.inRange(w) && !V.grad(id); });
     var pri = {};
