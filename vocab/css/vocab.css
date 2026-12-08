@@ -72,7 +72,8 @@ button:disabled { cursor: default; }
 .q { display: flex; flex-direction: column; gap: 10px; }
 .qtag { position: absolute; top: 8px; left: 12px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .wild-badge { position: absolute; top: 8px; right: 12px; font-size: 12px; font-weight: 700; }
-.q-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 150px; padding: 30px 14px 16px;
+/* 問いのカードは高めに取っておく（語2行・意味3行・例文2行＋訳、聞き取りの答えの語まで入る。問いごとに選択肢の位置が上下しないように） */
+.q-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 204px; padding: 30px 14px 16px;
   border-radius: 22px; border: 4px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--rk, linear-gradient(var(--line-strong), var(--line-strong))) border-box; box-shadow: var(--shadow); text-align: center; }
 .q-card.big { min-height: 170px; }
 .q-word { font-family: var(--f-es); font-weight: 800; font-size: clamp(30px, 10vw, 44px); line-height: 1.15; overflow-wrap: anywhere; }
@@ -89,6 +90,7 @@ button:disabled { cursor: default; }
 .blank { display: inline-block; min-width: 3em; padding: 0 6px; border-bottom: 3px solid var(--accent); color: var(--accent); }
 .blank.filled { border-color: var(--ok); color: var(--ok); }
 .q-word.reveal { font-size: 30px; margin-top: 6px; }
+.q-word.reveal.ph { visibility: hidden; }
 .q-ask { margin: 2px 0 0; font-weight: 900; text-align: center; }
 .q-ask small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
 .say { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--sel-bg); font-size: 18px; }
@@ -101,8 +103,10 @@ button:disabled { cursor: default; }
 .listen { flex-wrap: wrap; }
 
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ch { min-height: 58px; padding: 10px 8px; border-radius: 16px; background: var(--card); border: 2px solid var(--line-strong); font-weight: 700; font-size: 16px; line-height: 1.35; box-shadow: 0 3px 0 var(--line-strong); transition: transform .08s; }
+.ch { min-height: 68px; padding: 10px 8px; border-radius: 16px; background: var(--card); border: 2px solid var(--line-strong); font-weight: 700; font-size: 16px; line-height: 1.35; box-shadow: 0 3px 0 var(--line-strong); transition: transform .08s; }
 .choices.es .ch { font-family: var(--f-es); font-size: 19px; font-weight: 600; }
+.ch-t { display: block; line-height: 1.3; }   /* 2行まで（入らなければ fitCh が字を小さく） */
+.ch-t.bng-brk { overflow-wrap: anywhere; }
 .ch:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line-strong); }
 .ch.right { border-color: var(--ok); background: var(--ok-bg); box-shadow: 0 3px 0 var(--ok); }
 .ch.wrong { border-color: var(--ng); background: var(--ng-bg); box-shadow: 0 3px 0 var(--ng); }
@@ -386,7 +390,8 @@ mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 4
 .choices.one { grid-template-columns: 1fr; }
 .choices.defs .ch { font-family: var(--f-text, var(--f-es)); font-style: normal; font-weight: 400; font-size: 16px; line-height: 1.45; text-align: left; padding: 10px 14px; }
 
-.def-after { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-strong); text-align: left; width: 100%; }
+.q > .def-after { padding: 10px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.def-after { margin-top: 0; padding-top: 8px; border-top: 1px dashed var(--line-strong); text-align: left; width: 100%; }
 .def-ja { display: block; margin: 0 0 4px; font-size: 14px; line-height: 1.6; color: var(--ink); }
 .memo .def-ja { margin-top: 4px; color: var(--muted); }
 .def-ans { margin: 0; font-family: var(--f-es); font-size: 18px; text-align: center; }
@@ -573,7 +578,7 @@ mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 4
 .bs-part.broken { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(25deg); }
 .bs-name { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; color: #e7dcff; font-size: 12px; font-weight: 700; }
 .bs-q { display: flex; flex-direction: column; gap: 8px; }
-.bs-p { min-height: 64px; display: flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-family: var(--f-es); font-weight: 800; font-size: 26px; text-align: center; }
+.bs-p { min-height: 96px; display: flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-family: var(--f-es); font-weight: 800; font-size: 26px; text-align: center; }
 .bs-p .art { margin-right: .3em; }   /* flex の中では冠詞と単語の間の空白が消えるので */
 .bs-p.ja { font-family: var(--f-ja); font-size: 22px; }
 .bs-p .q-def { font-size: 17px; font-weight: 400; }
@@ -702,13 +707,13 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 .bng-brk { overflow-wrap: anywhere; }   /* 12px でも入らない長い語だけ、最後の手段で折る */
 .bng-cell.done { border-color: var(--ok); background: var(--ok-bg); box-shadow: 0 3px 0 var(--ok); gap: 0; }
 .bng-cell.free { border-style: dashed; }
-/* 🔥 ハード 5×5：マスを小さく。うまったマスは「子＋語」だけ（意味は結果で） */
-.bng-board.h5 { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(60px, auto); gap: 5px; }
-.bng-board.h5 .bng-cell { min-height: 60px; padding: 4px 2px; border-radius: 12px; }
-.bng-board.h5 .bng-cell.es .bng-t { font-size: 15px; }
-.bng-board.h5 .bng-cell.done .bng-j { display: none; }
-.bng-board.h5 .bng-st { width: 24px; }
-.bng-board.h5 .bng-w { font-size: 12px; }
+/* 🔥 ハード（1マスに2回）：上の ◆◇ が当てた回数。1回目でひびが入る（マスの大きさは変えない） */
+.bng-pip { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; pointer-events: none; }
+.bng-pip i { width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px; border: 2px solid var(--line-strong); background: var(--card); }
+.bng-pip i.on { border-color: var(--accent); background: var(--accent); }
+.bng-pip.demo { position: static; display: inline-flex; transform: none; vertical-align: middle; margin: 0 2px; }
+.bng-cell.crack { border-color: var(--accent); background: linear-gradient(135deg, transparent 47%, rgba(0, 0, 0, .14) 48%, rgba(0, 0, 0, .14) 50%, transparent 51%) , linear-gradient(60deg, transparent 62%, rgba(0, 0, 0, .1) 63%, rgba(0, 0, 0, .1) 64.5%, transparent 65.5%), var(--card); }
+.bng-cell.hit1 .bng-pip i.on { animation: bng-pop .4s ease-out; }
 .hard-go { border-color: #ff7a45; color: #d9480f; }
 .bng-st { display: block; width: 30px; flex: none; }
 .bng-w { display: block; max-width: 100%; font-family: var(--f-es); font-weight: 800; font-size: 15px; line-height: 1.3; }

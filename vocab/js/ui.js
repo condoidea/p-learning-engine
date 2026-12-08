@@ -595,7 +595,7 @@
     if (!b) return finish();
     ({ face: blockFace, meet: blockMeet, wild: blockWild, rescue: blockRescue, conj: blockConj, learn: blockLearn, care: blockCare, morning: blockMorning, exfill: blockEx })[b.type](b, nextBlock);
   }
-  function stage(html) { document.body.classList.remove('hot-typing'); var s = $('#stage'); s.innerHTML = html; tw(s.firstElementChild, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }); return s; }
+  function stage(html) { document.body.classList.remove('hot-typing'); var s = $('#stage'); s.innerHTML = html; fitCh(s); if (scrollY) window.scrollTo(0, 0);   /* 問いはいつも同じ位置から（前の説明でスクロールした分が残って、選択肢の位置が問いごとにずれないように） */ tw(s.firstElementChild, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }); return s; }
 
   /* ---- 選択肢 ----
    *  意味が重なる語（「すぐに・ただちに」と「すぐに・まもなく」）は、はずれに出さない（どちらも正解に見えてしまう）。
@@ -638,7 +638,14 @@
     return out;
   }
   function formOf(w) { var m = /\{([^}]+)\}/.exec(w.ex[0]); return m ? m[1] : w.w; }
-  function choiceHtml(list, cls) { return '<div class="choices ' + (cls || '') + '">' + list.map(function (c, i) { return '<button class="ch" data-i="' + i + '">' + c + '</button>'; }).join('') + '</div>'; }
+  function choiceHtml(list, cls) { return '<div class="choices ' + (cls || '') + '">' + list.map(function (c, i) { return '<button class="ch" data-i="' + i + '"><span class="ch-t">' + c + '</span></button>'; }).join('') + '</div>'; }
+  /* 選択肢の字：2行に入らなければ、その選択肢だけ字を小さく（行が増えて、ボタンや下の段の位置が動かないように。
+   *  2026-12-08 依頼者「文字の長さでレイアウトが変わらないように、余裕を持ったレイアウトを」）。それでも入らないときだけ伸びる */
+  function fitCh(root) {
+    $$('.choices:not(.defs) .ch-t', root).forEach(function (t) {
+      fitEl(t, t.closest('.choices').classList.contains('es') ? [17, 16, 15, 14] : [15, 14, 13], [2, 2]);
+    });
+  }
 
   /* ---- 1問（いろいろな問い方）。done(ok) ---- */
   function ask(w, type, opt, done) {
@@ -659,7 +666,7 @@
       prompt = '<div class="q-card' + gcls(w) + rankCls(w.id) + '">' + tag + '<div class="q-word">' + headHtml(w) + '</div>' + useHtml(w) + sayBtn(V.head(w)) + '</div><p class="q-ask">意味は？</p>';
       right = w.ja; list = shuffle([right].concat(others(w, 3, 'ja'))).map(esc);
     } else if (type === 'listen') {
-      prompt = '<div class="q-card listen' + rankCls(w.id) + '">' + tag + '<button class="big-say" data-say="' + esc(V.head(w)) + '">🔊</button><button class="say slow" data-say="' + esc(V.head(w)) + '">🐢</button>' + homoHtml(w) + '</div><p class="q-ask">聞こえた単語の意味は？</p>';
+      prompt = '<div class="q-card listen' + rankCls(w.id) + '">' + tag + '<button class="big-say" data-say="' + esc(V.head(w)) + '">🔊</button><button class="say slow" data-say="' + esc(V.head(w)) + '">🐢</button>' + homoHtml(w) + '<div class="q-word reveal ph">　</div></div><p class="q-ask">聞こえた単語の意味は？</p>';   /* 答えの語が出る場所を、はじめから取っておく（答えたあとにカードが伸びて、選択肢が下へずれないように） */
       right = w.ja; list = shuffle([right].concat(others(w, 3, 'ja'))).map(esc);
     } else if (type === 'ja2es') {
       prompt = '<div class="q-card ja' + rankCls(w.id) + '">' + tag + '<div class="q-ja">' + esc(w.ja) + '</div><small class="pos">' + POS[w.pos] + '</small></div><p class="q-ask">' + T.inLang + '</p>';
@@ -683,11 +690,11 @@
         $$('.ch', s).forEach(function (x) { x.disabled = true; if (+x.dataset.i === ri) x.classList.add('right'); });
         if (!ok) { b.classList.add('wrong'); s._mix = mixHtml(w, type, list[+b.dataset.i]); }
         var card = $('.q-card', s);
-        if (type === 'listen') card.insertAdjacentHTML('beforeend', '<div class="q-word reveal' + gcls(w) + '">' + headHtml(w) + '</div>');
+        if (type === 'listen') { var ph = $('.reveal.ph', card); if (ph) ph.outerHTML = '<div class="q-word reveal' + gcls(w) + '">' + headHtml(w) + '</div>'; }
         if (type === 'cloze') { var bl = $('.blank', s); if (bl) { bl.textContent = right; bl.classList.add('filled'); } $('.q-ex', s).insertAdjacentHTML('beforeend', ' ' + sayBtn(right, 'inl')); }   /* 🔊 はその語だけ（例文の全文は読まない） */
         if (type === 'def2w') {
           Speech.say(V.head(w));
-          $('.q-card', s).insertAdjacentHTML('beforeend', '<div class="def-after">' + (w.defJa ? '<p class="def-ja">📖 訳：' + esc(w.defJa) + '</p>' : '') +
+          $('.choices', s).insertAdjacentHTML('afterend', '<div class="def-after">' + (w.defJa ? '<p class="def-ja">📖 訳：' + esc(w.defJa) + '</p>' : '') +
             '<p class="def-ans">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '</p></div>');
         }
         if (type === 'ja2es' || type === 'cloze') Speech.say(type === 'cloze' ? right : V.head(w));   /* 文は自動で読まない（精度が低い）。答えたあとに、その語だけ */
@@ -2524,6 +2531,7 @@
       else { prompt = '<div class="bs-p">' + headHtml(w) + homoHtml(w) + '</div><p class="q-ask">意味は？</p>'; right = w.ja; list = shuffle([right].concat(others(w, 3, 'ja'))); }
       var q = $('.bs-q', scr);
       q.innerHTML = prompt + choiceHtml(list.map(esc), t === 'ja2es' || t === 'def2w' ? 'es' : '');
+      fitCh(q);
       if (t === 'listen' || t === 'es2ja') Speech.say(V.head(w));
       var done = false;
       $$('.ch', q).forEach(function (btn) {
@@ -2842,36 +2850,37 @@
   function bngReady() { return bngPick(isDebug()).length >= 9; }
   /* =========================================================
    * 🔥 ハード（ビンゴ・おしかえせ。2026-12-08 依頼者と決定）
-   *  ・ビンゴ：5×5、真ん中がフリー（ふつうのビンゴと同じ）。盤＝語・呼び出し＝意味（思い出す向き。語は短いので 5×5 に入る）。
+   *  ・ビンゴ：3×3 で、1マスに2回当てるとスタンプ（5×5 は選ぶマスが多すぎて難しすぎた。2026-12-08 依頼者）。フリーのマスはなし。
+   *    盤＝語・呼び出し＝意味（思い出す向き）。同じ語は続けて呼ばない。1回当てたマスは「ひび」が入り、上の ◆◇ が1つ光る（あと1回が見て分かる）。
    *    盤に、前にとりちがえた子どうし（V.mixOf）を先にならべる（見分けの練習）。1列そろっても止めず、ぜんぶうめるまでのタイムを記録（S.bngBest・自己ベスト）。
-   *    時間制限・負けはなし
+   *    記憶の記録は、その語の1回目の正解だけ（2回目は数えない）。時間制限・負けはなし
    *  ・おしかえせ：今と同じ3ステージで、クリアすれば終わり（エンドレスにはしない：最後は必ず負けて終わる形は好まない）。
    *    3ステージとも「意味 → 語」。少し速い。手札は8人で、とりちがえた子どうしが手札にそろいやすい
    *  ・どちらも、まちがえても記憶の記録は下げない（ボスと同じ。急いでのまちがいは、忘れたとは限らない）。
    *    まちがえた語は、そのあと正解しても記録しない（とりちがえた相手の記録と、終わりの「まちがえた語」には出る）
    * ========================================================= */
   function hardBtn(id, ok, label) { return ok ? '<button class="ghost hard-go" id="' + id + '">🔥 ' + label + '</button>' : ''; }
-  /* ハードの盤 25語：とりちがえた子どうしを先に（12語まで）、残りはふだんの盤と同じ選び方で */
+  /* ハードの盤 9語：とりちがえた子どうしを先に（6語まで）、残りはふだんの盤と同じ選び方で */
   function bngHardPick() {
-    var base = bngPick(isDebug(), 40), out = [], sp = {}, jj = {};
+    var base = bngPick(isDebug(), 30), out = [], sp = {}, jj = {};
     function ok(w) { return w && !sp[String(w.w).toLowerCase()] && !jj[String(w.ja)]; }
-    function add(w) { if (out.length >= 25 || !ok(w)) return false; sp[String(w.w).toLowerCase()] = jj[String(w.ja)] = 1; out.push(w); return true; }
+    function add(w) { if (out.length >= 9 || !ok(w)) return false; sp[String(w.w).toLowerCase()] = jj[String(w.ja)] = 1; out.push(w); return true; }
     base.forEach(function (w) {
-      if (out.length >= 12 || out.indexOf(w) >= 0) return;
+      if (out.length >= 6 || out.indexOf(w) >= 0) return;
       var m = V.mixOf(w.id).filter(function (x) { return base.indexOf(x) >= 0 && out.indexOf(x) < 0 && x !== w && ok(x) && x.ja !== w.ja; })[0];
       if (m && ok(w)) { add(w); add(m); }
     });
     base.forEach(function (w) { if (out.indexOf(w) < 0) add(w); });
     return out;
   }
-  function bngLines(n) {
-    var L = [], d1 = [], d2 = [];
-    for (var r = 0; r < n; r++) {
-      var row = [], col = [];
-      for (var c = 0; c < n; c++) { row.push(r * n + c); col.push(c * n + r); }
-      L.push(row, col); d1.push(r * n + r); d2.push(r * n + n - 1 - r);
+  /* 呼ぶ順：9語を2回ずつ。同じ語が続かないように */
+  function bngTwice(ws) {
+    var q = [];
+    for (var t = 0; t < 60; t++) {
+      q = shuffle(ws.concat(ws));
+      if (q.every(function (w, k) { return k === 0 || q[k - 1] !== w; })) break;
     }
-    return L.concat([d1, d2]);
+    return q;
   }
   function mmss(ms) { var t = Math.round(ms / 1000); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
 
@@ -2879,7 +2888,7 @@
     var box = $('#sheetBody'), ok = bngReady();
     box.innerHTML = '<p class="u-title">🎈 あそび場</p><p class="note bng-note">いつもの流れ（出会い・野生戦）とは別の、あそびの時間。やらなくても、何も失わない</p>' +
       '<div class="bng-game"><b>🎯 思い出しビンゴ</b><p>集めた子9人を、3×3のマスにならべて遊ぶ。呼ばれたものに合うマスをタップ。時間制限も、負けもなし。</p>' +
-      (ok ? '<div class="bng-btns"><button class="next" id="bngGo">はじめる ▶</button>' + hardBtn('bngHard', bngHardPick().length >= 25, 'ハード 5×5') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml();
+      (ok ? '<div class="bng-btns"><button class="next" id="bngGo">はじめる ▶</button>' + hardBtn('bngHard', bngHardPick().length >= 9, 'ハード（1マスに2回）') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml();
     if (ok) $('#bngGo', box).addEventListener('click', function () { closeSheet(); startBingo(true); });
     if ($('#bngHard', box)) $('#bngHard', box).addEventListener('click', function () { closeSheet(); startBingo(true, null, true); });
     if ($('#pshGo', box)) $('#pshGo', box).addEventListener('click', function () { closeSheet(); startPush(0); });
@@ -2913,7 +2922,8 @@
   function bngCell(i) {
     var B = BNG, w = B.words[i], A = B.dir === 'A';
     if (B.filled[i]) return '<button class="bng-cell done' + (B.free === i ? ' free' : '') + gcls(w) + '" data-i="' + i + '" aria-label="' + esc(w.w) + '"><span class="bng-st">' + cs(w, { mood: 'happy' }) + '</span><span class="bng-w">' + headHtml(w) + '</span><span class="bng-j">' + jaHtml(w.ja) + '</span></button>';
-    return '<button class="bng-cell' + (A ? '' : ' es') + '" data-i="' + i + '"><span class="bng-t">' + (A ? jaHtml(w.ja) : headHtml(w)) + '</span></button>';
+    var h = B.hard ? B.hits[i] || 0 : -1;   /* ハード：上の ◆◇（当てた回数）。1回当てたマスは、ひびが入る */
+    return '<button class="bng-cell' + (A ? '' : ' es') + (h === 1 ? ' crack' : '') + '" data-i="' + i + '">' + (h >= 0 ? '<span class="bng-pip"><i' + (h ? ' class="on"' : '') + '></i><i></i></span>' : '') + '<span class="bng-t">' + (A ? jaHtml(w.ja) : headHtml(w)) + '</span></button>';
   }
   function bngSetCell(i, cls) {
     var old = cellEl(i); old.outerHTML = bngCell(i);
@@ -2926,7 +2936,7 @@
   /* あそび場は、遊ぶたびに音の調を変える（同じ音のくり返しで飽きないように。終わったら元の調） */
   function sndKey() { if (window.Snd && Snd.key) Snd.key([-3, -2, 0, 2, 3, 5][Math.floor(Math.random() * 6)]); }
   function startBingo(force, fixed, hard) {
-    var NN = hard ? 25 : 9;
+    var NN = 9;
     var words = hard ? bngHardPick() : fixed && fixed.length >= 9 ? fixed : bngPick(force && isDebug());
     if (words.length < NN) { toast('あと少し集めると、遊べるよ', ''); return; }
     if (window.Sfx) Sfx.unlock();
@@ -2934,14 +2944,19 @@
     sndKey();
     ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'ビンゴ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', bingo: true, hard: !!hard };
     BNG = { dir: hard ? 'B' : S.bngN % 2 ? 'A' : 'B', words: shuffle(words), filled: [], free: -1, queue: [], cur: null, cell: -1, phase: 'free', busy: false, missed: {}, lines: {}, nLines: 0, asked: !!hard, stamped: [], audio: false,
-      hard: !!hard, L: hard ? bngLines(5) : BNG_LINES, t0: 0, ms: 0 };
+      hard: !!hard, hits: {}, t0: 0, ms: 0 };
     for (var i = 0; i < NN; i++) BNG.filled.push(false);
     go('bingo');
-    $('#bngBoard').classList.toggle('h5', !!hard);
+    $('#bngBoard').classList.toggle('h2', !!hard);
     $('#bngBoard').innerHTML = BNG.words.map(function (w, k) { return bngCell(k); }).join('');
     fitCells($('#bngBoard'));
     bngClock();
-    if (hard) return bngFree(12);   /* 真ん中がフリー */
+    if (hard) {   /* はじめに、2回当てるとスタンプ、を見せてから（タイムは「はじめる」から） */
+      BNG.phase = 'intro';
+      bngCall('<p class="bng-lead">🔥 ハード：1マスに 2回 当てる</p><p class="bng-sub">1回目で ひびが入って <span class="bng-pip demo"><i class="on"></i><i></i></span>、2回目で スタンプ</p><button class="next" id="bngHardGo">はじめる ▶</button>', 'fbk');
+      $('#bngHardGo').addEventListener('click', function () { BNG.phase = 'free'; bngFree(-1); });
+      return;
+    }
     bngCall('<p class="bng-lead">🎯 まず、フリーのマスを1つ えらぼう</p><p class="bng-sub">自信のない子を、先に外せる（そのマスは はじめからうまる）</p><button class="ghost bng-skip" id="bngSkip">えらばずに はじめる</button>', 'fbk');
     $('#bngSkip').addEventListener('click', function () { bngFree(-1); });
   }
@@ -2949,7 +2964,7 @@
     var B = BNG; if (!B || B.phase !== 'free') return;
     B.phase = 'play';
     if (i >= 0) { B.free = i; B.filled[i] = true; bngSetCell(i, 'pop'); }
-    B.queue = shuffle(B.words.filter(function (w, k) { return k !== i; }));
+    B.queue = B.hard ? bngTwice(B.words) : shuffle(B.words.filter(function (w, k) { return k !== i; }));
     bngLater(function () { if (B.hard) B.t0 = Date.now(); bngNext(); }, i >= 0 ? 600 : 0);
     B.busy = true;
   }
@@ -2968,6 +2983,7 @@
   }
   function bngNext() {
     var B = BNG; if (!B) return;
+    if (B.hard) while (B.queue.length && B.filled[B.words.indexOf(B.queue[0])]) B.queue.shift();   /* もう埋まったマスの語は呼ばない */
     if (!B.queue.length) return bngAllDone();
     $$('#bngBoard .bng-cell').forEach(function (c) { c.classList.remove('hint', 'shake', 'hop'); });
     var w = B.queue.shift(), k = V.card(w.id);
@@ -2979,6 +2995,17 @@
     else bngCall('<span class="bng-lab">この単語の意味は？</span><div class="bng-word' + gcls(w) + '">' + headHtml(w) + '</div>' + homoHtml(w) + sayBtn(V.head(w)));
     if (B.dir === 'A') setTimeout(function () { if (BNG === B && B.cur === w) Speech.say(V.head(w)); }, 250);
   }
+  /* 正解の記録（ふだんの復習と同じ計算） */
+  function bngRecord(w, ty) {
+    var r = V.answer(w.id, true, ty);
+    ses.ok++; ses.exp += r.exp;
+    if (r.up && ses.ups.indexOf(w.id) < 0) ses.ups.push(w.id);
+    if (r.back) { ses.backs++; ses.backIds.push(w.id); }
+    if (r.grad) ses.grads.push(w.id);
+    if (r.hotGrad) ses.hotGrad++;
+    if (r.back || r.relearn) ses.saved[w.id] = 1;
+    if (r.relearn) ses.fixed++;
+  }
   function bngType() { return BNG.audio ? 'listen' : BNG.dir === 'A' ? 'es2ja' : 'ja2es'; }
   function bngTap(i) {
     var B = BNG; if (!B || B.busy) return;
@@ -2989,24 +3016,26 @@
   }
   function bngRight(i) {
     var B = BNG, w = B.cur, ty = bngType();
-    B.filled[i] = true; if (B.stamped.indexOf(w.id) < 0) B.stamped.push(w.id);
-    if (!(B.hard && B.missed[w.id])) {   /* ハードでまちがえた語は、あとの正解も記録しない */
-      var r = V.answer(w.id, true, ty);
-      ses.ok++; ses.exp += r.exp;
-      if (r.up && ses.ups.indexOf(w.id) < 0) ses.ups.push(w.id);
-      if (r.back) { ses.backs++; ses.backIds.push(w.id); }
-      if (r.grad) ses.grads.push(w.id);
-      if (r.hotGrad) ses.hotGrad++;
-      if (r.back || r.relearn) ses.saved[w.id] = 1;
-      if (r.relearn) ses.fixed++;
+    var first = !B.hard || !B.hits[i];
+    if (B.hard && !B.hits[i]) {   /* ハードの1回目：ひびが入るだけ */
+      B.hits[i] = 1;
+      if (!B.missed[w.id]) bngRecord(w, ty);
+      ses.combo++;
+      var c1 = bngSetCell(i, 'hit1');
+      if (window.Snd) Snd.ok(ses.combo);
+      FX.burst(c1, null, 6);
+      return bngLater(bngNext, 650);
     }
+    B.filled[i] = true; if (B.stamped.indexOf(w.id) < 0) B.stamped.push(w.id);
+    if (first && !(B.hard && B.missed[w.id])) bngRecord(w, ty);
+    if (B.hard) B.hits[i] = 2;
     ses.combo++;
     var el = bngSetCell(i, 'pop');
     if (window.Snd) (Snd.stamp || Snd.ok)(ses.combo);
     FX.burst(el, null, 10);
     if (B.dir === 'B') Speech.say(V.head(w));
     var nl = [];
-    B.L.forEach(function (l, k) { if (!B.lines[k] && l.every(function (c) { return B.filled[c]; })) { B.lines[k] = 1; B.nLines++; nl.push(l); } });
+    BNG_LINES.forEach(function (l, k) { if (!B.lines[k] && l.every(function (c) { return B.filled[c]; })) { B.lines[k] = 1; B.nLines++; nl.push(l); } });
     if (B.filled.every(Boolean)) { if (nl.length) bngBingo(nl); return bngLater(bngAllDone, nl.length ? 1700 : 700); }
     if (!nl.length) return bngLater(bngNext, 700);
     bngBingo(nl);
@@ -3096,7 +3125,7 @@
     var n = B.nLines, lines = [], missIds = Object.keys(ses.miss).filter(function (id) { return V.word(id); });
     $('#dTitle').textContent = n ? T.bingo : B.pair ? T.pair : T.titleB;
     if (B.hard && B.ms) lines.push('🔥 ハード　⏱ <b>' + mmss(B.ms) + '</b>' + (B.best ? (B.prev ? '　自己ベスト！（前は ' + mmss(B.prev) + '）' : '　はじめての記録') : '　（自己ベスト ' + mmss(S.bngBest) + '）'));
-    if (n) lines.push('🎯 そろった列 <b>' + n + '</b>' + (B.hard ? ' / 12' : ''));
+    if (n) lines.push('🎯 そろった列 <b>' + n + '</b>' + (B.hard ? ' / 8' : ''));
     if (B.pair) lines.push('🔗 つないだ組 <b>' + B.pair.done + '</b>' + (B.pair.done < B.pair.n ? ' / ' + B.pair.n : ''));
     if (ses.ups.length) lines.push('✨ <b>' + ses.ups.length + '枚</b> が進化');
     if (ses.grads.length) lines.push('🎓 <b>' + ses.grads.length + '体</b> が卒業（次は約4か月後に里帰り）');
@@ -3688,7 +3717,7 @@
     var box = $('.evt-in', el);
     function alive() { return !!el.parentNode; }
     function later(fn, ms) { setTimeout(function () { if (alive()) fn(); }, ms); }
-    function put(html) { box.classList.remove('evt-ans'); box.innerHTML = html; el.scrollTop = 0; tw(box, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }); return box; }
+    function put(html) { box.classList.remove('evt-ans'); box.innerHTML = html; fitCh(box); el.scrollTop = 0; tw(box, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }); return box; }
     function close() { if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } } el.remove(); go('home'); }
     $('.evt-x', el).addEventListener('click', close);
     /* 選択肢をつなぐ（まちがえても罰なし：色をつけるだけ） */
