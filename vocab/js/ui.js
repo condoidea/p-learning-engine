@@ -2357,7 +2357,7 @@
    *  ・まわりのパーツの字は「？」でふせ、砕けた瞬間に語を見せる。今の問いのパーツも光らせない
    *    （2026-12-08 依頼者「答えばれてる」：光るパーツ＝答え、まわりに残っている語＝答え、で選べてしまっていた）
    *  ・🔥 怒りモード（2026-12-08 依頼者と決定）：その日のボスを倒したあと、その日のうちだけ再戦できる。
-   *    60秒・16語（ボスの12語＋手ごわい子）。問いは「意味 → 単語」だけ（読み上げは使わない）。勝つと S.bossRage が1つ増える
+   *    60秒・16語（ボスの12語＋手ごわい子）。問いの形はふだんのボスと同じ（2026-12-10 依頼者「出題形式はノーマルと同じで」）。勝つと S.bossRage が1つ増える
    * ========================================================= */
   var BOSS_N = 12, BOSS_SEC = 90, RAGE_N = 16, RAGE_SEC = 60;
   var BOSS_NAMES = D.lang === 'en'
@@ -2524,9 +2524,9 @@
       if (over) return;
       cur = queue.shift();
       if (!cur) return end(true);
-      var w = cur, types = rage ? ['ja2es'] : ['es2ja', 'ja2es'];
-      if (!rage && Speech.ok()) types.push('listen');
-      if (!rage && w.def) types.push('def2w');
+      var w = cur, types = ['es2ja', 'ja2es'];
+      if (Speech.ok()) types.push('listen');
+      if (w.def) types.push('def2w');
       var t = pick(types), right, list, prompt;
       if (t === 'ja2es') { prompt = '<div class="bs-p ja">' + esc(w.ja) + '</div><p class="q-ask">' + T.inLang + '</p>'; right = V.head(w); list = shuffle([right].concat(others(w, 3, 'head'))); }
       else if (t === 'def2w') { prompt = '<div class="bs-p"><span class="q-def">' + glossify(w.def) + '</span></div><p class="q-ask">この説明の単語は？</p>'; right = V.head(w); list = shuffle([right].concat(others(w, 3, 'head'))); }
@@ -2855,7 +2855,7 @@
    * 🔥 ハード（ビンゴ・おしかえせ。2026-12-08 依頼者と決定）
    *  ・ビンゴ：3×3 で、1マスに2回当てるとスタンプ（5×5 は選ぶマスが多すぎて難しすぎた。2026-12-08 依頼者）。フリーのマスはなし。
    *    1回当てると、そのマスの語は新しい子に入れかわる（18語。同じ語を2回答えるのは、お気楽さが減り、時間あたりに育つカードも減る。2026-12-08 依頼者）。
-   *    向きはふだんと同じく遊ぶたびに交互（盤＝語・呼び出し＝意味／盤＝意味・呼び出し＝語。2026-12-10 依頼者）。音だけの呼び出しはしない。1回当てたマスは枠が赤くなり、上の ◆◇ が1つ光る（あと1回が見て分かる）。
+   *    向きはふだんと同じく遊ぶたびに交互（盤＝語・呼び出し＝意味／盤＝意味・呼び出し＝語。2026-12-10 依頼者）。呼び出しの形もふだんと同じ（ときどき音だけ。2026-12-10 依頼者）。1回当てたマスは枠が赤くなり、上の ◆◇ が1つ光る（あと1回が見て分かる）。
    *    盤に、前にとりちがえた子どうし（V.mixOf）を先にならべる（見分けの練習）。1列そろっても止めず、ぜんぶうめるまでのタイムを記録（S.bngBest・自己ベスト）。
    *    時間制限・負けはなし
    *  ・おしかえせ：今と同じ3ステージで、クリアすれば終わり（エンドレスにはしない：最後は必ず負けて終わる形は好まない）。
@@ -2985,7 +2985,7 @@
     $$('#bngBoard .bng-cell').forEach(function (c) { c.classList.remove('hint', 'shake', 'hop'); });
     var w = B.queue.shift(), k = V.card(w.id);
     B.cur = w; B.cell = B.words.indexOf(w); B.busy = false;
-    B.audio = !B.hard && B.dir === 'A' && !!k && k.lv >= 1 && Speech.ok() && Math.random() < 0.4;   /* ランクが高めの子は、ときどき音だけ（listen と同じ）。読み上げが使えない端末では必ずつづり */
+    B.audio = B.dir === 'A' && !!k && k.lv >= 1 && Speech.ok() && Math.random() < 0.4;   /* ランクが高めの子は、ときどき音だけ（listen と同じ）。読み上げが使えない端末では必ずつづり */
     if (window.VUI) VUI.cur = { id: w.id, cell: B.cell, dir: B.dir, audio: B.audio };
     if (B.dir === 'B') bngCall('<span class="bng-lab">' + T.inLang + '</span><div class="bng-ja">' + jaHtml(w.ja) + '</div><small class="pos">' + POS[w.pos] + '</small>');
     else if (B.audio) bngCall('<button class="big-say" data-say="' + esc(V.head(w)) + '" aria-label="読み上げ">🔊</button><button class="say slow" data-say="' + esc(V.head(w)) + '" aria-label="ゆっくり読み上げ">🐢</button><span class="bng-lab">聞こえた単語の意味は？</span>', 'listen');
