@@ -712,7 +712,7 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 .bng-pip i { width: 10px; height: 10px; transform: rotate(45deg); border-radius: 2px; border: 2px solid var(--line-strong); background: var(--card); }
 .bng-pip i.on { border-color: var(--accent); background: var(--accent); }
 .bng-pip.demo { position: static; display: inline-flex; transform: none; vertical-align: middle; margin: 0 2px; }
-.bng-cell.crack { border-color: var(--accent); background: linear-gradient(135deg, transparent 47%, rgba(0, 0, 0, .14) 48%, rgba(0, 0, 0, .14) 50%, transparent 51%) , linear-gradient(60deg, transparent 62%, rgba(0, 0, 0, .1) 63%, rgba(0, 0, 0, .1) 64.5%, transparent 65.5%), var(--card); }
+.bng-cell.crack { border-color: var(--accent); }   /* 1回当てたマス：枠の色と ◆◇ だけ（斜線は語が見づらいのでやめた。2026-12-10 依頼者） */
 .bng-cell.hit1 .bng-pip i.on { animation: bng-pop .4s ease-out; }
 .bng-cell.hit1 .bng-t { animation: bng-pop .4s ease-out; }   /* 入れかわった新しい子 */
 .hard-go { border-color: #ff7a45; color: #d9480f; }
