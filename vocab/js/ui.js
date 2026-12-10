@@ -1917,12 +1917,12 @@
     var item = function (id, name, sub, href) {
       var on = withs.indexOf(id) >= 0;
       var a = '<a class="deck-item' + (id === cur ? ' cur' : on ? ' with' : '') + '" href="' + href + '">' + (id === cur ? '<span class="dcur">✔ いま使っている' + (withs.length ? '（＋ ほか' + withs.length + '）' : '') + '</span>' : on ? '<span class="dcur">＋ いっしょに出している</span>' : '') + '<b>' + esc(name) + '</b><small>' + esc(sub) + '</small></a>';   /* 札は見出しの上の行（長い名前と重ならないように） */
-      return id === cur || PLAZA ? a : '<div class="deck-row">' + a + '<button class="dk-with' + (on ? ' on' : '') + '" data-with="' + esc(id) + '" aria-pressed="' + on + '">' + (on ? '✔' : '＋') + '<small>いっしょに</small></button></div>';
+      return id === cur ? a : '<div class="deck-row">' + a + '<button class="dk-with' + (on ? ' on' : '') + '" data-with="' + esc(id) + '" aria-pressed="' + on + '">' + (on ? '✔' : '＋') + '<small>いっしょに</small></button></div>';
     };
     var vq = myDeck() ? verbIssues(V.D0) : null;
     box.innerHTML = '<p class="u-title">📚 デッキ</p>' +
       (window.PlazaHelp ? '<button class="ghost hp-open" id="dkHelp">❓ つかい方・デッキの作り方</button>' : '') +
-      (PLAZA ? '' : '<p class="note dk-wnote">右の「＋ いっしょに」で、ほかのデッキの単語も同時に出せます（進み具合は、それぞれのデッキに記録）</p>') +
+      '<p class="note dk-wnote">右の「＋ いっしょに」で、ほかのデッキの単語も同時に出せます（進み具合は、それぞれのデッキに記録）</p>' +
       (vq ? '<button class="' + (vq.length ? 'next' : 'ghost') + '" id="dkVerb">🔍 動詞の活用チェック' + (vq.length ? '（確かめる動詞 ' + vq.length + '語）' : '（確かめる動詞はありません）') + '</button>' : '') +
       builtin.map(function (b) { return item(b.id, b.brand + '　' + b.title, 'アプリに入っている単語（' + b.sub + '・' + b.words + '語）', ENTRY + '?deck=' + b.id); }).join('') +
       list.map(function (d) { return item(d.id, d.brand + '　' + d.title, /^charla/.test(d.id) ? '💬 会話アプリ CHARLA で調べた語・' + d.words + '語（ダイアログごとの区間）' : (d.book ? '📗 ' + d.book + '・' : '') + d.words + '語（この端末に読み込んだデッキ）', ENTRY + '?deck=' + encodeURIComponent(d.id)); }).join('') +

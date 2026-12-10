@@ -118,7 +118,7 @@ window.LE_COURSES = [
     color: '#8fb8de', color2: '#e0a83b', words: 440
   },
   /* WORD PLAZA（plaza.html）：甥や姪に渡す英単語アプリ。エンジンは単語アプリと同じだが、ほかのアプリとはつながない
-   *  （コース一覧へのリンク・お知らせ・クラウド保存なし）。保存領域は plaza.〜 で別。ここ（目次）にだけ載せる。
+   *  （コース一覧へのリンク・お知らせなし。クラウド保存はログインした端末だけ）。保存領域は plaza.〜 で別。ここ（目次）にだけ載せる。
    *  進み具合はサンプルのデッキの分（自分で読み込んだデッキは plaza.decks.v1 にあり、この一覧には並べない） */
   {
     id: 'plaza', kind: 'vocab', entry: 'plaza.html', storageKey: 'plaza.plaza-sample.v1',
