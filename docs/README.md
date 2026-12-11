@@ -10,6 +10,7 @@
 | 新しいエンジンのコースを作る・直す | 原則.md ＋ engine/コースの作り方.md ＋ engine/学習設計.md ＋ engine/部品と落とし穴.md |
 | 画面が崩れる・iPhone だけ重い・はみ出す | engine/部品と落とし穴.md の「画面づくりの落とし穴」（独立アプリにも効く） |
 | 読み上げが出ない（とくに iPhone の消音モード） | 未解決の課題.md ＋ engine/部品と落とし穴.md の「読み上げ（speechSynthesis）と iPhone」 |
+| ¿CUÁNTO?（数字・日付・時刻）を直す | 原則.md ＋ apps/numeros.md |
 | ¡MANDA!・¡OJALÁ!・¡PROTESTO!・¿QUIÉN FUE?・¿QUÉ SERÁ?・¡QUE FUSIÓN! を直す | 原則.md ＋ 語学アプリの型.md ＋ apps/manda.md・ojala.md・protesto.md・quien.md・futuro.md・relativo.md |
 | モル教室・ユーキ・クエストを直す | 原則.md ＋ apps/mole.md・yuki.md |
 | 単語アプリ（vocab.html）を直す | vocab/設計.md（履歴は必要な v だけ） |
@@ -47,6 +48,7 @@
 | apps/protesto.md | 6 | ¡PROTESTO!（比較）の経緯 |
 | apps/quien.md | 5 | ¿QUIÉN FUE?（受身と se）の経緯 |
 | apps/futuro.md | 5 | ¿QUÉ SERÁ?（時制）の経緯 |
+| apps/numeros.md | 2 | ¿CUÁNTO?（数字・日付・時刻の一夜漬け）の範囲・ひっかけの作り・チェッカー |
 | apps/pega.md | 1 | ¡PEGA!（語尾のジェムで戦う）の作り・決めたこと・外れた理由 |
 | vocab/設計.md | 20 | 単語アプリのいまの仕様（頭に早見・根拠メモ） |
 | vocab/履歴.md | 13 | 単語アプリの v1〜v11 の経緯（頭に目次。細目は削った） |

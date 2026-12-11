@@ -84,6 +84,13 @@ window.LE_COURSES = [
     desc: '知っている語（武器）に語尾のジェムをはめて、空所のある文（敵）を斬る！ -mente・-dad・-ción・-dor・-oso・-ista・-ero・-ería を1章ずつ。ボス戦・戦利品の鑑定・ジェムの進化つき。西検4級。',
     color: '#5fdc94', color2: '#c9a0ff', lessons: 8
   },
+  /* ¿CUÁNTO?（numeros/）：数字・日付・時刻の一夜漬け。物語なしの独立アプリ。lessons[id].done＝説明＋練習10問を終えた（7つ） */
+  {
+    id: 'numeros', entry: 'numeros.html', storageKey: 'numeros.v1',
+    title: 'スペイン語 数字・日付・時刻', brand: '¿CUÁNTO?', icon: '🔢',
+    desc: '西検4級の数字（100万まで）を、くり返して一夜漬け。un／una・cien と ciento・-cientas・mil・un millón de のひっかけを4択と並べかえで。まちがえたら、すぐもう一度。おまけに日付と時刻。西検形式20問つき。',
+    color: '#1f7a5a', color2: '#b8901c', lessons: 7
+  },
   /* CHARLA（charla/）：会話の音声と台本のプレーヤー（道具）。lessons[ダイアログ].done＝最後まで聞いた。lessons はダイアログの数（charla/dialogs/list.js と合わせる） */
   {
     id: 'charla', entry: 'charla.html', storageKey: 'charla.v1',

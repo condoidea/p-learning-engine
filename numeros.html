@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script src="shared/cloud.js?v=4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:manipulation}</style><script>document.addEventListener('gesturestart',function(e){e.preventDefault()})</script>
+<title>¿CUÁNTO?｜スペイン語の数字・日付・時刻</title>
+<meta name="theme-color" content="#f3efe4">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="shared/speech-fix.js?v=2"></script>
+<link rel="stylesheet" href="numeros/css/numeros.css?v=1">
+</head>
+<body>
+<div id="app">
+  <section id="home" class="screen"></section>
+  <section id="note" class="screen" hidden></section>
+  <section id="play" class="screen fix" hidden>
+    <header class="pbar">
+      <button class="x" id="pQuit" aria-label="やめる">✕</button>
+      <div class="prog"><i id="pProg"></i></div>
+      <div class="combo" id="pCombo"></div>
+      <div class="pcount" id="pCount"></div>
+    </header>
+    <p class="ask" id="pAsk"></p>
+    <div class="card" id="pCard"></div>
+    <div class="opts" id="pOpts"></div>
+  </section>
+  <section id="done" class="screen" hidden></section>
+</div>
+<div class="sheet" id="sheet" data-overlay-ok hidden></div>
+<div id="modal" hidden><div class="mbox"><button class="mclose" aria-label="閉じる">✕</button><div id="mbody"></div></div></div>
+
+<script src="numeros/js/core.js?v=1"></script>
+<script src="numeros/js/app.js?v=1"></script>
+<script src="news/news.js?v=10"></script>
+</body>
+</html>
