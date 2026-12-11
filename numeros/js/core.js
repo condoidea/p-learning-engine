@@ -29,7 +29,7 @@
     { pl: 'kilómetros', sg: 'kilómetro', g: 'm', ja: 'キロメートル' },
     { pl: 'coches', sg: 'coche', g: 'm', ja: '車' },
     { pl: 'dólares', sg: 'dólar', g: 'm', ja: 'ドル' },
-    { pl: 'habitantes', sg: 'habitante', g: 'm', ja: '住民' },
+    { pl: 'árboles', sg: 'árbol', g: 'm', ja: '木' },
     { pl: 'personas', sg: 'persona', g: 'f', ja: '人' },
     { pl: 'casas', sg: 'casa', g: 'f', ja: '家' },
     { pl: 'páginas', sg: 'página', g: 'f', ja: 'ページ' },
@@ -111,9 +111,11 @@
 
   var FAULTS = [
     { k: 'gflip', tag: 'gen', ok: function (n, g) { return gflipOk(n, g); },
-      why: function (n, g, nn) { return g === 'f'
-        ? '<b>' + nn + '</b> は女性名詞。前の 200〜900 は <b>-cientas</b>、1 は <b>una</b>'
-        : '<b>' + nn + '</b> は男性名詞。前の 200〜900 は <b>-cientos</b>、1 は <b>un</b>'; } },
+      why: function (n, g, nn) {
+        var p = [], f = g === 'f';
+        if (hasGenderedHundreds(n)) p.push('200〜900 は <b>' + (f ? '-cientas' : '-cientos') + '</b>');
+        if (n % 10 === 1 && n % 100 !== 11) p.push('1 は <b>' + (f ? 'una' : 'un') + '</b>');
+        return '<b>' + nn + '</b> は' + (f ? '女性' : '男性') + '名詞。前の ' + p.join('、'); } },
     { k: 'yH', tag: 'y', why: function () { return '<b>y</b> を入れるのは 十の位と一の位のあいだだけ。<b>ciento・-cientos</b> のあとには入れない'; } },
     { k: 'noY', tag: 'y', why: function () { return '31〜99 は 十の位 <b>y</b> 一の位（treinta <b>y</b> uno）'; } },
     { k: 'yM', tag: 'y', ok: function (n) { return n % 1000 !== 1; }, why: function () { return '<b>mil</b> のあとに <b>y</b> は入れない'; } },
@@ -122,7 +124,7 @@
     { k: 'c100', tag: 'cien', why: function () { return 'ちょうど 100 は <b>cien</b>（100 000 も <b>cien mil</b>）'; } },
     { k: 'cien1', tag: 'cien', why: function () { return '101〜199 は <b>ciento</b> ＋ 残り。<b>cien</b> はちょうど 100 のときだけ'; } },
     { k: 'irr', tag: 'irr', why: function () { return '500 <b>quinientos</b>・700 <b>setecientos</b>・900 <b>novecientos</b> は形が変わる'; } },
-    { k: 'noAcc', tag: 'acc', why: function () { return '´ がつく：<b>dieciséis・veintidós・veintitrés・veintiséis・veintiún</b>'; } },
+    { k: 'noAcc', tag: 'acc', why: function (n) { return n === 1000000 ? '<b>millón</b> は ´ がつく（複数の millones にはつかない）' : '´ がつく：<b>dieciséis・veintidós・veintitrés・veintiséis・veintiún</b>'; } },
     { k: 'noApo', tag: 'un', why: function () { return '名詞と <b>mil</b> の前の 1 は <b>un</b>（veintiún・treinta y un）'; } },
     { k: 'millDe', tag: 'millon', why: function () { return '名詞の前は <b>un millón de</b>'; } },
     { k: 'unoMill', tag: 'millon', why: function () { return '1 000 000 は <b>un millón</b>'; } }
@@ -187,7 +189,7 @@
     function add(s, why, tag) { if (seen[s]) return; seen[s] = 1; out.push({ text: s, why: why, tag: tag, conf: tag === 'conf' }); }
     if (y % 100) add(spellYear(y, { split: true }), '年もふつうの数と同じに読む（2けたずつに分けない）', 'year');
     add(spellYear(y, { unMil: true }), '1000 は <b>mil</b>。<b>un</b> はつけない', 'mil');
-    add(spellYear(y, { yM: true }), '<b>mil</b> のあとに <b>y</b> は入れない', 'y');
+    if (y % 1000 !== 1) add(spellYear(y, { yM: true }), '<b>mil</b> のあとに <b>y</b> は入れない', 'y');
     add(spellYear(y, { yH: true }), '<b>y</b> を入れるのは 十の位と一の位のあいだだけ', 'y');
     add(spellYear(y, { irr: true }), '900 は <b>novecientos</b>', 'irr');
     add(spellYear(y, { noAcc: true }), '´ がつく：<b>dieciséis・veintidós・veintitrés・veintiséis</b>', 'acc');
@@ -246,14 +248,14 @@
     seen[right] = 1;
     function add(f, why) { var s = spellTime(h, m, ctx, f); if (seen[s]) return; seen[s] = 1; out.push({ text: s, why: why, tag: 'time', conf: !!f.hour }); }
     var hw = m > 30 ? h % 12 + 1 : h;
-    if (ctx === 'now') add({ verb: true }, '1時台は <b>Es la una</b>、2時からは <b>Son las</b>（時間が複数）');
+    if (ctx === 'now') add({ verb: true }, '<b>una</b> のときだけ <b>Es la una</b>。ほかは <b>Son las</b>（時間が複数）');
     add({ art: true }, hw === 1 ? '1時は <b>la una</b>（1つなので la）' : '2時からは <b>las</b>（las dos・las tres）');
     if (m > 30) add({ menosHour: true }, '<b>menos</b> は「次の時刻の〜分前」。' + h + ':' + pad(m) + ' は ' + (h % 12 + 1) + '時の ' + (60 - m) + '分前');
     if (m && m < 30) add({ flipDir: true }, '<b>menos ' + MINW[m] + '</b> は「' + m + '分前」。' + h + ':' + pad(m) + ' は <b>y ' + MINW[m] + '</b>');
     if (ctx === 'at') add({ en: true }, '「〜時に」は <b>a la・a las</b>');
     var hc = { 1: 2, 2: 3, 3: 2, 4: 5, 5: 4, 6: 7, 7: 6, 8: 9, 9: 8, 10: 11, 11: 10, 12: 11 }[h];
     add({ hour: hc }, 'それは <b>' + hc + ':' + pad(m) + '</b>');
-    if (m === 30) { add({ medio: true }, '30分は <b>y media</b>'); add({ cuarto: true }, '<b>cuarto</b> は15分、<b>media</b> は30分'); }
+    if (m === 30) { add({ medio: true }, '30分は <b>y media</b>（hora「時間」が女性名詞なので media）'); add({ cuarto: true }, '<b>cuarto</b> は15分、<b>media</b> は30分'); }
     return out;
   }
   function pad(m) { return m < 10 ? '0' + m : String(m); }
@@ -425,18 +427,18 @@
   /* ---------- 説明（文法書の順・箇条書き） ---------- */
   /* レッスン：notes（見出し・表・箇条）と、ノートのあとの確かめ（check：問題の作り方） */
   var LESSONS = [
-    { id: 'L1', title: '0〜29', sub: '1語ずつ覚える・´ のつく4つ・un／una', steps: [
+    { id: 'L1', title: '0〜29', sub: '1語ずつ覚える・´ のつく数・un／una', steps: [
       { note: { h: '0〜15 は1つずつ覚える',
         table: [['0', 'cero'], ['1', 'uno'], ['2', 'dos'], ['3', 'tres'], ['4', 'cuatro'], ['5', 'cinco'], ['6', 'seis'], ['7', 'siete'], ['8', 'ocho'], ['9', 'nueve'], ['10', 'diez'], ['11', 'once'], ['12', 'doce'], ['13', 'trece'], ['14', 'catorce'], ['15', 'quince']],
         pts: ['0〜15 は、それぞれ形がちがう。そのまま覚える', '11〜15 は <b>-ce</b> で終わる：once・doce・trece・catorce・quince'] },
         check: function () { return numQ(ri(1, 15), 'pick', false); } },
       { note: { h: '16〜29 は1語につなげる',
         table: [['16', 'dieciséis'], ['17', 'diecisiete'], ['18', 'dieciocho'], ['19', 'diecinueve'], ['20', 'veinte'], ['21', 'veintiuno'], ['22', 'veintidós'], ['23', 'veintitrés'], ['26', 'veintiséis'], ['28', 'veintiocho']],
-        pts: ['16〜19 は <b>dieci</b> ＋ 一の位（diecisiete）', '21〜29 は <b>veinti</b> ＋ 一の位（veinticuatro）', '´ がつくのは4つだけ：<b>dieciséis・veintidós・veintitrés・veintiséis</b>', 'なぜ ´：つないで1語になると、最後の音節を強く読む。-s で終わり、最後を強く読む語には ´ をつけるきまり', '1語のときの dos・tres・seis は1音節なので ´ はいらない'] },
+        pts: ['16〜19 は <b>dieci</b> ＋ 一の位（diecisiete）', '21〜29 は <b>veinti</b> ＋ 一の位（veinticuatro）', '16〜29 で ´ がつくのは4つ：<b>dieciséis・veintidós・veintitrés・veintiséis</b>（このあと出る veintiún も）', 'なぜ ´：dos・tres・seis は強く読むところが変わらないので、つないだ語では最後の音節を強く読む', '最後を強く読み、母音・-n・-s で終わる語には ´ をつけるきまり（diecisiete・veintiocho は後ろから2番目を強く読むので ´ なし）', '1語のときの dos・tres・seis は1音節なので ´ はいらない'] },
         check: function () { return numQ(pickOne([16, 22, 23, 26, 17, 24, 28]), 'pick', false); } },
       { note: { h: '名詞の前の 1 は un・una',
         table: [['数えるとき', 'uno・veintiuno'], ['男性名詞の前', 'un libro・veintiún libros'], ['女性名詞の前', 'una casa・veintiuna casas']],
-        pts: ['数えるだけのときは <b>uno</b>', '男性名詞の前では <b>un</b>：un euro・<b>veintiún</b> euros（´ がつく）', '女性名詞の前では <b>una</b>：una persona・veintiuna personas', 'なぜ veintiún に ´：最後の音節を強く読み、-n で終わる語には ´ をつけるきまり', '1 で終わる数のほかは、名詞の性で形が変わらない（ここまでの範囲では）'] },
+        pts: ['数えるだけのときは <b>uno</b>', '男性名詞の前では <b>un</b>：un euro・<b>veintiún</b> euros（´ がつく）', '女性名詞の前では <b>una</b>：una persona・veintiuna personas', 'なぜ veintiún に ´：uno の o が落ちて最後の音節を強く読む語になり、-n で終わるので ´（16〜29 と同じきまり）', '1 で終わる数のほかは、名詞の性で形が変わらない（ここまでの範囲では）'] },
         check: function () { return numQ(pickOne([1, 21]), 'pick', true); } }
     ] },
     { id: 'L2', title: '30〜99', sub: '十の位 y 一の位', steps: [
@@ -466,21 +468,21 @@
     { id: 'L4', title: '1 000〜999 999', sub: 'mil・cien mil・mil の前も性に合わせる', steps: [
       { note: { h: 'mil（1000）',
         table: [['1000', 'mil'], ['1001', 'mil uno'], ['1500', 'mil quinientos'], ['2000', 'dos mil'], ['2024', 'dos mil veinticuatro']],
-        pts: ['1000 は <b>mil</b>（un mil とは言わない）', '2000 は <b>dos mil</b>。mil は複数にしない（dos miles はまちがい）', '<b>mil</b> のあとにも <b>y</b> は入れない：mil quinientos'] },
+        pts: ['1000 は <b>mil</b>（un mil とは言わない）', '2000 は <b>dos mil</b>。mil は複数にしない（dos miles はまちがい。名詞の miles de「何千もの」は別）', '<b>mil</b> のあとにも <b>y</b> は入れない：mil quinientos'] },
         check: function () { return numQ(pickOne([1000, ri(1001, 1999), ri(2, 9) * 1000]), 'pick', false); } },
       { note: { h: '大きな数は「mil の前」＋ mil ＋「残り」',
         table: [['25 000', 'veinticinco mil'], ['100 000', 'cien mil'], ['550 000', 'quinientos cincuenta mil'], ['348 120', 'trescientos cuarenta y ocho mil ciento veinte']],
-        pts: ['千の位から上を、ふつうの数のように読んで <b>mil</b> をつける', '100 000 は <b>cien mil</b>。ちょうど 100 なので cien（ciento mil ではない）', 'mil の前の 1 も <b>un</b>：veintiún mil euros・treinta y un mil', '書き方：3けたごとに空きや点を入れる（550 000・550.000）。読み方は同じ'] },
+        pts: ['千の位から上を、ふつうの数のように読んで <b>mil</b> をつける', '100 000 は <b>cien mil</b>。ちょうど 100 なので cien（ciento mil ではない）', 'mil の前の 1 も <b>un</b>：veintiún mil euros・treinta y un mil', '書き方：5けた以上は3けたごとに空き（550 000。スペインでは 550.000 も）。4けた（2024）は空けない'] },
         check: function () { return numQ(pickOne([100000, ri(10, 99) * 1000, ri(101, 999) * 1000]), 'pick', false); } },
       { note: { h: 'mil の前の 200〜900 も名詞に合わせる',
         table: [['男性名詞', 'quinientos cincuenta mil yenes'], ['女性名詞', 'doscientas mil personas']],
-        pts: ['mil の前の 200〜900 も、あとの名詞の性に合わせる', '<b>quinientos</b> cincuenta mil yenes（yen は男性名詞）', '<b>doscientas</b> mil personas（persona は女性名詞）', 'mil そのものは変わらない'] },
+        pts: ['mil の前の 200〜900 も、あとの名詞の性に合わせる', '<b>quinientos</b> cincuenta mil yenes（yen は男性名詞）', '<b>doscientas</b> mil personas（persona は女性名詞）', 'mil そのものは変わらない', '話しことばでは男性形（doscientos mil personas）も聞くが、試験では -cientas'] },
         check: function () { return numQ(ri(2, 9) * 100000 + ri(1, 9) * 10000, 'pick', true); } }
     ] },
     { id: 'L5', title: '100万・年', sub: 'un millón de・年の読み方', steps: [
       { note: { h: 'un millón（100万）',
         table: [['1 000 000', 'un millón'], ['100万の人', 'un millón de personas']],
-        pts: ['1 000 000 は <b>un millón</b>（uno millón ではない）', 'millón は名詞。あとに名詞が来るときは <b>de</b>：un millón <b>de</b> euros', '参考：200万は dos <b>millones</b>（millón は複数になる。mil はならない）'] },
+        pts: ['1 000 000 は <b>un millón</b>（uno millón ではない）', '<b>millón</b> は最後を強く読み -n で終わるので ´ がつく', 'millón は名詞。あとに名詞が来るときは <b>de</b>：un millón <b>de</b> euros', '参考：200万は dos <b>millones</b>（millón は複数になる。´ はつかない。mil は複数にならない）'] },
         check: function () { return numQ(1000000, 'pick', true); } },
       { note: { h: '年はふつうの数と同じ',
         table: [['1998年', 'mil novecientos noventa y ocho'], ['2026年', 'dos mil veintiséis'], ['1492年', 'mil cuatrocientos noventa y dos']],
@@ -494,17 +496,17 @@
         check: function () { return dateQ(); } },
       { note: { h: '日付は el ＋ 日 ＋ de ＋ 月',
         table: [['3月5日', 'el cinco de marzo'], ['5月1日', 'el uno de mayo（el primero de mayo）'], ['2026年12月13日', 'el trece de diciembre de dos mil veintiséis']],
-        pts: ['日付は <b>el ＋ 日 ＋ de ＋ 月</b>（日が先）', '年をつけるときは、もう一度 <b>de</b>：… de dos mil veintiséis', '1日は <b>el uno</b>。<b>el primero</b>（1番目の）も使う', '「今日は〜日です」：Hoy es el cinco de marzo.'] },
+        pts: ['日付は <b>el ＋ 日 ＋ de ＋ 月</b>（日が先。話しことばでは el を省くことも）', '年をつけるときは、もう一度 <b>de</b>：… de dos mil veintiséis', '1日は <b>el uno</b>。<b>el primero</b>（1番目の）も使う（中南米で多い。primero は1日だけ）', '「今日は〜日です」：Hoy es el cinco de marzo.'] },
         check: function () { return dateQ(); } }
     ] },
     { id: 'L7', title: '時刻', sub: 'おまけ：Es la una・Son las…・y／menos', steps: [
       { note: { h: '〜時です',
         table: [['1:00', 'Es la una.'], ['2:00', 'Son las dos.'], ['3:00', 'Son las tres.']],
-        pts: ['時刻は、hora（時間・女性名詞）を省いた形なので <b>la・las</b>', '1時は1つなので <b>Es la una</b>', '2時からは複数なので <b>Son las dos・Son las tres</b>', '「何時ですか」は ¿Qué hora es?'] },
+        pts: ['時刻は、hora（時間・女性名詞）を省いた形なので <b>la・las</b>', '1時は1つなので <b>Es la una</b>', '2時からは複数なので <b>Son las dos・Son las tres</b>', '「何時ですか」は ¿Qué hora es?', '午後3時は las tres <b>de la tarde</b>（朝 de la mañana・夜 de la noche）。ちょうどは <b>en punto</b>'] },
         check: function () { return (function () { var h = pickOne([1, 2, 3, 7, 11]); var q = { type: 'time', h: h, mi: 0, ctx: 'now', digits: h + ':00', right: spellTime(h, 0, 'now'), tags: ['time'] }; q.say = q.right; return pickQ(q, timeTraps(h, 0, 'now')); })(); } },
       { note: { h: '〜分過ぎ・〜分前',
         table: [['3:10', 'Son las tres y diez.'], ['3:15', 'Son las tres y cuarto.'], ['3:30', 'Son las tres y media.'], ['3:45', 'Son las cuatro menos cuarto.'], ['3:50', 'Son las cuatro menos diez.']],
-        pts: ['30分までは <b>y</b>（〜分過ぎ）：las tres y diez', '15分は <b>cuarto</b>（4分の1）、30分は <b>media</b>（半分）', '30分を過ぎたら、次の時刻から <b>menos</b>（〜分前）：3:50 は las cuatro menos diez', '3:45 は las <b>cuatro</b> menos cuarto（時は次の時刻にする）'] },
+        pts: ['30分までは <b>y</b>（〜分過ぎ）：las tres y diez', '15分は <b>cuarto</b>（4分の1）、30分は <b>media</b>（半分）', '30分を過ぎたら、ふつうは次の時刻から <b>menos</b>（〜分前）：3:50 は las cuatro menos diez', '3:45 は las <b>cuatro</b> menos cuarto（時は次の時刻にする）'] },
         check: function () { return timeQ(); } },
       { note: { h: '〜時に',
         table: [['1:00 に', 'a la una'], ['8:30 に', 'a las ocho y media']],
@@ -526,7 +528,7 @@
     year: { name: '年', rule: '年もふつうの数と同じに読む：mil novecientos noventa y ocho', lesson: 'L5' },
     date: { name: '日付', rule: 'el ＋ 日 ＋ de ＋ 月（月は小文字）：el cinco de marzo', lesson: 'L6' },
     time: { name: '時刻', rule: 'Es la una／Son las dos。30分までは y、過ぎたら次の時刻 menos：las cuatro menos cuarto', lesson: 'L7' },
-    conf: { name: '読みちがえ', rule: 'sesenta（60）は seis の s、setenta（70）は siete の t', lesson: 'L2' }
+    conf: { name: '読みちがえ', rule: '数字をけたごとに見る。sesenta（60）と setenta（70）、mil と diez mil など', lesson: 'L2' }
   };
 
   var NQ = {
