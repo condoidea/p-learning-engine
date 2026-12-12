@@ -4,9 +4,9 @@
   "title": "L13-02 La boda en Sevilla",
   "scene": "Lunes por la mañana, en una oficina de Madrid. Ana vuelve al trabajo después de la boda de su hermana en Sevilla y se lo cuenta a su compañero Kenji, un japonés que trabaja en España. Conversación natural entre compañeros, de tú.",
   "accent": "es-ES",
-  "createdAt": "2026-11-23T08:26:55.392Z",
+  "createdAt": "2026-12-12T14:45:03.994Z",
   "audio": "audio.mp3",
-  "durationMs": 81892,
+  "durationMs": 82242,
   "speakers": [
     {
       "id": "ANA",
@@ -66,55 +66,55 @@
       "text": "Se construyó en el siglo quince. Mis abuelos también se casaron allí, en mil novecientos cuarenta, justo después de la guerra.",
       "direction": "",
       "startMs": 29934,
-      "endMs": 39104
+      "endMs": 39454
     },
     {
       "index": 6,
       "speaker": "KENJI",
       "text": "¡Qué bonito! ¿Y la fiesta? ¿Cuánto duró?",
       "direction": "",
-      "startMs": 40170,
-      "endMs": 44480
+      "startMs": 40520,
+      "endMs": 44830
     },
     {
       "index": 7,
       "speaker": "ANA",
       "text": "Duró hasta las cuatro de la mañana. Anteanoche casi no dormí.",
       "direction": "",
-      "startMs": 45646,
-      "endMs": 51116
+      "startMs": 45996,
+      "endMs": 51466
     },
     {
       "index": 8,
       "speaker": "KENJI",
       "text": "Por eso pediste permiso para no venir el viernes, ¿no?",
       "direction": "",
-      "startMs": 52004,
-      "endMs": 56224
+      "startMs": 52354,
+      "endMs": 56574
     },
     {
       "index": 9,
       "speaker": "ANA",
       "text": "Sí. El jefe me dio permiso enseguida. Ah, mira, te compré un regalo en Sevilla.",
       "direction": "",
-      "startMs": 57318,
-      "endMs": 64736
+      "startMs": 57668,
+      "endMs": 65086
     },
     {
       "index": 10,
       "speaker": "KENJI",
       "text": "¡Un monedero! Muchas gracias. Justo el mes pasado perdí el mío. Oye, ¿y esta moneda?",
       "direction": "",
-      "startMs": 65751,
-      "endMs": 74601
+      "startMs": 66101,
+      "endMs": 74951
     },
     {
       "index": 11,
       "speaker": "ANA",
       "text": "Es para la suerte. En España, un monedero nunca se regala vacío.",
       "direction": "riéndose",
-      "startMs": 75762,
-      "endMs": 80892
+      "startMs": 76112,
+      "endMs": 81242
     }
   ]
 }

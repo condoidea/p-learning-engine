@@ -4,9 +4,9 @@
   "title": "04 Pepito lo cuenta todo",
   "scene": "Piso de don Ramón, el vecino de Diego. Don Ramón se ha ido unos días a Valencia y Lucía y Diego cuidan a su loro, Pepito. Diego esconde un secreto. Conversación natural, con humor y un final emocionante.",
   "accent": "es-ES",
-  "createdAt": "2026-11-19T08:02:23.390Z",
+  "createdAt": "2026-12-12T14:44:58.905Z",
   "audio": "audio.mp3",
-  "durationMs": 295704,
+  "durationMs": 297592,
   "speakers": [
     {
       "id": "LUCIA",
@@ -26,327 +26,327 @@
       "text": "Diego, don Ramón se ha ido a Valencia y nos ha dejado una nota larguísima con instrucciones para cuidar a Pepito. ¿La has leído?",
       "direction": "",
       "startMs": 400,
-      "endMs": 10173
+      "endMs": 10273
     },
     {
       "index": 1,
       "speaker": "DIEGO",
       "text": "No, todavía no. Léemela tú, por favor.",
       "direction": "",
-      "startMs": 11329,
-      "endMs": 15229
+      "startMs": 11429,
+      "endMs": 15419
     },
     {
       "index": 2,
       "speaker": "LUCIA",
       "text": "A ver: «Queridos vecinos: muchas gracias por cuidar a mi loro esta semana». Qué majo. Dice que quiere que le demos de comer dos veces al día, por la mañana y por la noche.",
       "direction": "",
-      "startMs": 16033,
-      "endMs": 29946
+      "startMs": 16226,
+      "endMs": 30226
     },
     {
       "index": 3,
       "speaker": "DIEGO",
       "text": "Muy bien. ¿Qué come?",
       "direction": "",
-      "startMs": 30887,
-      "endMs": 32917
+      "startMs": 31167,
+      "endMs": 33287
     },
     {
       "index": 4,
       "speaker": "LUCIA",
       "text": "Fruta y semillas. Y dice que no le demos chocolate nunca, porque le hace daño.",
       "direction": "",
-      "startMs": 33884,
-      "endMs": 40904
+      "startMs": 34258,
+      "endMs": 41368
     },
     {
       "index": 5,
       "speaker": "DIEGO",
       "text": "Vale. Nada de chocolate. ¿Algo más?",
       "direction": "",
-      "startMs": 41866,
-      "endMs": 45666
+      "startMs": 42334,
+      "endMs": 46224
     },
     {
       "index": 6,
       "speaker": "LUCIA",
       "text": "Sí. Es importante que siempre tenga agua fresca. Y prefiere que no pongamos la radio cerca de él, porque aprende las canciones y luego las canta a las tres de la mañana.",
       "direction": "",
-      "startMs": 46834,
-      "endMs": 60341
+      "startMs": 47395,
+      "endMs": 60996
     },
     {
       "index": 7,
       "speaker": "DIEGO",
       "text": "Qué loro tan listo.",
       "direction": "riéndose",
-      "startMs": 61385,
-      "endMs": 66075
+      "startMs": 62040,
+      "endMs": 66820
     },
     {
       "index": 8,
       "speaker": "LUCIA",
       "text": "Espera, hay más. Escucha esto: «Cuidado: Pepito repite todo lo que oye. Os recomiendo que no habléis de cosas secretas delante de él».",
       "direction": "",
-      "startMs": 66932,
-      "endMs": 80002
+      "startMs": 67681,
+      "endMs": 79223
     },
     {
       "index": 9,
       "speaker": "DIEGO",
       "text": "¿Todo… todo lo que oye?",
       "direction": "nervioso",
-      "startMs": 80977,
-      "endMs": 83447
+      "startMs": 80198,
+      "endMs": 82758
     },
     {
       "index": 10,
       "speaker": "LUCIA",
       "text": "Eso pone. ¿Por qué? Te has puesto pálido.",
       "direction": "",
-      "startMs": 84514,
-      "endMs": 89031
+      "startMs": 83829,
+      "endMs": 88447
     },
     {
       "index": 11,
       "speaker": "DIEGO",
       "text": "Por nada, por nada. Es que… ayer, cuando don Ramón me dio la llave, me quedé un rato solo con Pepito. Y estuve hablando con él.",
       "direction": "",
-      "startMs": 89823,
-      "endMs": 101223
+      "startMs": 89243,
+      "endMs": 100733
     },
     {
       "index": 12,
       "speaker": "LUCIA",
       "text": "¿Hablaste con un loro? ¿De qué?",
       "direction": "",
-      "startMs": 102195,
-      "endMs": 105048
+      "startMs": 101705,
+      "endMs": 104656
     },
     {
       "index": 13,
       "speaker": "DIEGO",
       "text": "De… cosas. Cosas mías. Oye, ¿por qué no vamos a dar un paseo? Hace muy buen día.",
       "direction": "",
-      "startMs": 106095,
-      "endMs": 113065
+      "startMs": 105707,
+      "endMs": 112767
     },
     {
       "index": 14,
       "speaker": "LUCIA",
       "text": "¿Ahora? Acabamos de llegar. Primero tenemos que darle la fruta. Pásame el plátano, por favor.",
       "direction": "",
-      "startMs": 114018,
-      "endMs": 121727
+      "startMs": 113724,
+      "endMs": 121538
     },
     {
       "index": 15,
       "speaker": "DIEGO",
       "text": "Toma… Pero dáselo rápido, y vámonos.",
       "direction": "",
-      "startMs": 122718,
-      "endMs": 125719
+      "startMs": 122529,
+      "endMs": 125621
     },
     {
       "index": 16,
       "speaker": "LUCIA",
       "text": "Diego, estás rarísimo. ¡Oye, mira! Pepito está moviendo las alas. Creo que va a decir algo.",
       "direction": "",
-      "startMs": 126511,
-      "endMs": 135470
+      "startMs": 126417,
+      "endMs": 135479
     },
     {
       "index": 17,
       "speaker": "DIEGO",
       "text": "¡No! ¡Pepito, cállate! ¡Ni una palabra!",
       "direction": "desesperado",
-      "startMs": 136419,
-      "endMs": 139599
+      "startMs": 136428,
+      "endMs": 139698
     },
     {
       "index": 18,
       "speaker": "LUCIA",
       "text": "Shh… Escucha. Está diciendo… «Lucía… ¿quieres… casarte… conmigo?».",
       "direction": "",
-      "startMs": 140480,
-      "endMs": 149500
+      "startMs": 140583,
+      "endMs": 149693
     },
     {
       "index": 19,
       "speaker": "DIEGO",
       "text": "Ay, madre mía…",
       "direction": "en voz muy baja",
-      "startMs": 150475,
-      "endMs": 151745
+      "startMs": 150668,
+      "endMs": 152028
     },
     {
       "index": 20,
       "speaker": "LUCIA",
       "text": "Diego. ¿Qué acaba de decir este loro?",
       "direction": "despacio",
-      "startMs": 152446,
-      "endMs": 156186
+      "startMs": 152732,
+      "endMs": 156562
     },
     {
       "index": 21,
       "speaker": "DIEGO",
       "text": "Lucía, no es lo que piensas. Bueno… sí. Es exactamente lo que piensas.",
       "direction": "",
-      "startMs": 157190,
-      "endMs": 164000
+      "startMs": 157569,
+      "endMs": 164469
     },
     {
       "index": 22,
       "speaker": "LUCIA",
       "text": "¿Has estado practicando… con un loro?",
       "direction": "",
-      "startMs": 165005,
-      "endMs": 168275
+      "startMs": 165477,
+      "endMs": 168837
     },
     {
       "index": 23,
       "speaker": "DIEGO",
       "text": "Toda la semana he practicado delante del espejo. Y ayer, delante de Pepito… unas veinte veces. Ahora él lo dice mejor que yo. Mi plan era decírtelo el domingo, en el parque del Retiro, con flores, con música… Todo perfecto.",
       "direction": "",
-      "startMs": 169346,
-      "endMs": 188126
+      "startMs": 169912,
+      "endMs": 188702
     },
     {
       "index": 24,
       "speaker": "LUCIA",
       "text": "¿Y el anillo? Porque supongo que hay un anillo.",
       "direction": "",
-      "startMs": 189174,
-      "endMs": 193424
+      "startMs": 189750,
+      "endMs": 194101
     },
     {
       "index": 25,
       "speaker": "DIEGO",
       "text": "Claro que hay un anillo. Lo tengo aquí, en el bolsillo… Espera. No está. Ayer lo saqué para practicar, y pensaba que lo había guardado…",
       "direction": "",
-      "startMs": 194262,
-      "endMs": 206212
+      "startMs": 194943,
+      "endMs": 206983
     },
     {
       "index": 26,
       "speaker": "LUCIA",
       "text": "Pues aquí, encima de la mesa, no hay nada.",
       "direction": "",
-      "startMs": 207185,
-      "endMs": 210905
+      "startMs": 207956,
+      "endMs": 211766
     },
     {
       "index": 27,
       "speaker": "DIEGO",
       "text": "Ay, no. ¿Dónde estará?",
       "direction": "",
-      "startMs": 211775,
-      "endMs": 214935
+      "startMs": 212640,
+      "endMs": 215890
     },
     {
       "index": 28,
       "speaker": "LUCIA",
       "text": "¿Te acuerdas? Tu abuela dijo que perderías algo importante.",
       "direction": "",
-      "startMs": 215996,
-      "endMs": 220897
+      "startMs": 216955,
+      "endMs": 221953
     },
     {
       "index": 29,
       "speaker": "DIEGO",
       "text": "¡No me lo recuerdes!",
       "direction": "",
-      "startMs": 221849,
-      "endMs": 223749
+      "startMs": 222909,
+      "endMs": 224899
     },
     {
       "index": 30,
       "speaker": "LUCIA",
       "text": "Diego… mira dentro de la jaula. Hay algo que brilla debajo de las semillas.",
       "direction": "",
-      "startMs": 224566,
-      "endMs": 231044
+      "startMs": 225719,
+      "endMs": 232298
     },
     {
       "index": 31,
       "speaker": "DIEGO",
       "text": "¡Pepito! ¡Devuélvemelo ahora mismo!",
       "direction": "",
-      "startMs": 232054,
-      "endMs": 235024
+      "startMs": 233312,
+      "endMs": 236332
     },
     {
       "index": 32,
       "speaker": "LUCIA",
       "text": "Déjalo. Ya se lo quito yo. Aquí está. Es precioso.",
       "direction": "riéndose",
-      "startMs": 235910,
-      "endMs": 241800
+      "startMs": 237220,
+      "endMs": 243200
     },
     {
       "index": 33,
       "speaker": "DIEGO",
       "text": "Bueno… ya no hay música, ni flores, ni parque. Pero… Lucía, ¿quieres…?",
       "direction": "",
-      "startMs": 242680,
-      "endMs": 252960
+      "startMs": 244084,
+      "endMs": 254364
     },
     {
       "index": 34,
       "speaker": "LUCIA",
       "text": "Espera. Quiero que me lo preguntes tú. Tú, no el loro. Y mirándome a los ojos.",
       "direction": "",
-      "startMs": 254192,
-      "endMs": 263288
+      "startMs": 255596,
+      "endMs": 264786
     },
     {
       "index": 35,
       "speaker": "DIEGO",
       "text": "Vale. Lucía… ¿quieres casarte conmigo?",
       "direction": "serio y emocionado",
-      "startMs": 264376,
-      "endMs": 270386
+      "startMs": 265874,
+      "endMs": 271974
     },
     {
       "index": 36,
       "speaker": "LUCIA",
       "text": "Mmm… Me lo pensaré.",
       "direction": "fingiendo dudar",
-      "startMs": 271579,
-      "endMs": 273959
+      "startMs": 273171,
+      "endMs": 275551
     },
     {
       "index": 37,
       "speaker": "DIEGO",
       "text": "¡¿Cómo que te lo pensarás?!",
       "direction": "",
-      "startMs": 274832,
-      "endMs": 276578
+      "startMs": 276424,
+      "endMs": 278269
     },
     {
       "index": 38,
       "speaker": "LUCIA",
       "text": "¡Es broma! ¡Claro que sí, tonto!",
       "direction": "riéndose",
-      "startMs": 277356,
-      "endMs": 280606
+      "startMs": 279051,
+      "endMs": 282391
     },
     {
       "index": 39,
       "speaker": "DIEGO",
       "text": "¿Has oído? Ahora Pepito está diciendo «¡Claro que sí, tonto!». Genial. Lo va a repetir toda la semana.",
       "direction": "",
-      "startMs": 281468,
-      "endMs": 289718
+      "startMs": 283257,
+      "endMs": 291507
     },
     {
       "index": 40,
       "speaker": "LUCIA",
       "text": "Pues que lo repita. Es la mejor frase que ha aprendido.",
       "direction": "",
-      "startMs": 290694,
-      "endMs": 294704
+      "startMs": 292483,
+      "endMs": 296592
     }
   ]
 }

@@ -4,9 +4,9 @@
   "title": "L11-02 En una tienda de deportes",
   "scene": "Lucía y su amigo Pablo compran ropa y botas en una tienda de deportes antes de una excursión a la montaña. Conversación natural entre amigos, con humor.",
   "accent": "es-ES",
-  "createdAt": "2026-11-23T01:51:38.606Z",
+  "createdAt": "2026-12-12T14:45:03.310Z",
   "audio": "audio.mp3",
-  "durationMs": 114187,
+  "durationMs": 113873,
   "speakers": [
     {
       "id": "LUCIA",
@@ -63,103 +63,103 @@
       "text": "¡Uf! ¿No tiene unas más baratas?",
       "direction": "",
       "startMs": 25217,
-      "endMs": 28657
+      "endMs": 28567
     },
     {
       "index": 5,
       "speaker": "DEPENDIENTE",
       "text": "Estas cuestan noventa euros. No son tan buenas como las negras, pero son más ligeras.",
       "direction": "",
-      "startMs": 29726,
-      "endMs": 36376
+      "startMs": 29632,
+      "endMs": 36282
     },
     {
       "index": 6,
       "speaker": "PABLO",
       "text": "Lucía, vamos a caminar seis horas. Para las piernas, unas buenas botas son muy importantes.",
       "direction": "",
-      "startMs": 37408,
-      "endMs": 44918
+      "startMs": 37314,
+      "endMs": 44824
     },
     {
       "index": 7,
       "speaker": "LUCIA",
       "text": "Tienes razón. Me llevo las negras. ¿Y esta chaqueta? ¿Te gusta?",
       "direction": "",
-      "startMs": 45962,
-      "endMs": 51432
+      "startMs": 45868,
+      "endMs": 51338
     },
     {
       "index": 8,
       "speaker": "PABLO",
       "text": "Es muy delgada. No es apropiada para la montaña. Allí hace mucho más frío que aquí.",
       "direction": "",
-      "startMs": 52570,
-      "endMs": 60560
+      "startMs": 52476,
+      "endMs": 60466
     },
     {
       "index": 9,
       "speaker": "LUCIA",
       "text": "¿Y esta? ¿Qué tal me queda?",
       "direction": "",
-      "startMs": 61535,
-      "endMs": 64193
+      "startMs": 61441,
+      "endMs": 64099
     },
     {
       "index": 10,
       "speaker": "PABLO",
       "text": "Pareces un muñeco de nieve.",
       "direction": "riéndose",
-      "startMs": 65267,
-      "endMs": 68257
+      "startMs": 65173,
+      "endMs": 68163
     },
     {
       "index": 11,
       "speaker": "LUCIA",
       "text": "¡Qué tonto eres! Pero es muy calentita. Me la llevo también.",
       "direction": "",
-      "startMs": 68988,
-      "endMs": 76008
+      "startMs": 68894,
+      "endMs": 75914
     },
     {
       "index": 12,
       "speaker": "PABLO",
       "text": "Oye, ¿por qué gastas tanto dinero de repente? Antes siempre comprabas lo más barato.",
       "direction": "",
-      "startMs": 76960,
-      "endMs": 83711
+      "startMs": 76866,
+      "endMs": 83617
     },
     {
       "index": 13,
       "speaker": "LUCIA",
       "text": "Porque ahora tengo un cargo nuevo en la empresa. Gano más que antes.",
       "direction": "",
-      "startMs": 84664,
-      "endMs": 90066
+      "startMs": 84570,
+      "endMs": 89972
     },
     {
       "index": 14,
       "speaker": "PABLO",
       "text": "¿En la empresa de petróleo? Ese sector paga muy bien.",
       "direction": "",
-      "startMs": 90956,
-      "endMs": 95506
+      "startMs": 90862,
+      "endMs": 95412
     },
     {
       "index": 15,
       "speaker": "LUCIA",
       "text": "Sí, pero trabajo mucho más que antes. Por eso necesito la montaña. La vida en la ciudad es muy estresante.",
       "direction": "",
-      "startMs": 96379,
-      "endMs": 106039
+      "startMs": 96285,
+      "endMs": 105725
     },
     {
       "index": 16,
       "speaker": "PABLO",
       "text": "Te entiendo. Desde arriba, la vista es maravillosa. No hay nada mejor.",
       "direction": "",
-      "startMs": 107011,
-      "endMs": 113187
+      "startMs": 106697,
+      "endMs": 112873
     }
   ]
 }
