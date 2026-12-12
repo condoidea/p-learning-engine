@@ -4,9 +4,9 @@
   "title": "L12-01 Mañana empieza el curso",
   "scene": "Por la noche, en un piso compartido en España. Makoto, un estudiante japonés, se despide de Elena, su compañera de piso, porque quiere acostarse pronto. Conversación tranquila y amistosa.",
   "accent": "es-ES",
-  "createdAt": "2026-11-22T13:47:28.138Z",
+  "createdAt": "2026-12-12T18:01:41.272Z",
   "audio": "audio.mp3",
-  "durationMs": 58316,
+  "durationMs": 58187,
   "speakers": [
     {
       "id": "MAKOTO",
@@ -82,23 +82,23 @@
       "text": "¿A qué hora piensas levantarte?",
       "direction": "",
       "startMs": 25876,
-      "endMs": 28045
+      "endMs": 27921
     },
     {
       "index": 8,
       "speaker": "MAKOTO",
       "text": "Voy a levantarme a las siete. Me ducho, desayuno, me limpio los dientes y me cambio de ropa. Voy a salir de casa a las ocho y cuarto para llegar a la clase antes de las nueve. Para levantarme a las siete, tengo que acostarme a las once. Pongo el despertador para las siete menos cinco.",
       "direction": "",
-      "startMs": 29051,
-      "endMs": 54451
+      "startMs": 28922,
+      "endMs": 54322
     },
     {
       "index": 9,
       "speaker": "ELENA",
       "text": "¡Eres muy ordenado!",
       "direction": "riéndose",
-      "startMs": 55426,
-      "endMs": 57316
+      "startMs": 55297,
+      "endMs": 57187
     }
   ]
 }

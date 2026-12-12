@@ -4,9 +4,9 @@
   "title": "03 El piso equivocado",
   "scene": "Sábado por la mañana en Madrid. Lucía ayuda a Diego con la mudanza a un piso sin ascensor. Llevan dos horas subiendo cajas y están muy cansados. Conversación natural, con humor.",
   "accent": "es-ES",
-  "createdAt": "2026-12-12T14:44:56.254Z",
+  "createdAt": "2026-12-12T18:01:05.467Z",
   "audio": "audio.mp3",
-  "durationMs": 268619,
+  "durationMs": 266737,
   "speakers": [
     {
       "id": "LUCIA",
@@ -130,199 +130,199 @@
       "text": "¡Diego! ¡El dormitorio es precioso! Me encantan las cortinas. ¿Las has comprado tú?",
       "direction": "desde el dormitorio, sorprendida",
       "startMs": 88414,
-      "endMs": 96174
+      "endMs": 94354
     },
     {
       "index": 14,
       "speaker": "DIEGO",
       "text": "¿Cortinas? No… Cuando vine a verlo la semana pasada, no había cortinas.",
       "direction": "",
-      "startMs": 97398,
-      "endMs": 104118
+      "startMs": 95516,
+      "endMs": 102236
     },
     {
       "index": 15,
       "speaker": "LUCIA",
       "text": "Pues alguien las ha puesto. Y mira, aquí hay una cama y una planta muy grande.",
       "direction": "",
-      "startMs": 105077,
-      "endMs": 113197
+      "startMs": 103195,
+      "endMs": 111315
     },
     {
       "index": 16,
       "speaker": "DIEGO",
       "text": "¿Una cama? Qué raro. El dueño me había dicho que el piso estaría completamente vacío.",
       "direction": "acercándose",
-      "startMs": 114169,
-      "endMs": 122351
+      "startMs": 112287,
+      "endMs": 120469
     },
     {
       "index": 17,
       "speaker": "LUCIA",
       "text": "¿Y esa foto en la pared? Es un señor mayor… con un loro en el hombro.",
       "direction": "",
-      "startMs": 123300,
-      "endMs": 131270
+      "startMs": 121418,
+      "endMs": 129388
     },
     {
       "index": 18,
       "speaker": "DIEGO",
       "text": "¿Una foto? ¿Y ese sofá? ¿Y esa tele? Espera… Lucía, ¿qué pone en la puerta?",
       "direction": "",
-      "startMs": 132324,
-      "endMs": 141174
+      "startMs": 130442,
+      "endMs": 139292
     },
     {
       "index": 19,
       "speaker": "LUCIA",
       "text": "A ver… Tercero B.",
       "direction": "",
-      "startMs": 142399,
-      "endMs": 146359
+      "startMs": 140517,
+      "endMs": 144477
     },
     {
       "index": 20,
       "speaker": "DIEGO",
       "text": "Mi piso es el tercero D.",
       "direction": "en voz baja",
-      "startMs": 147167,
-      "endMs": 149687
+      "startMs": 145285,
+      "endMs": 147805
     },
     {
       "index": 21,
       "speaker": "LUCIA",
       "text": "¡¿Qué?! ¿Me estás tomando el pelo?",
       "direction": "",
-      "startMs": 150392,
-      "endMs": 153191
+      "startMs": 148510,
+      "endMs": 151309
     },
     {
       "index": 22,
       "speaker": "DIEGO",
       "text": "Ojalá. Te lo juro, es el tercero D. Está al otro lado del pasillo.",
       "direction": "",
-      "startMs": 154285,
-      "endMs": 160505
+      "startMs": 152403,
+      "endMs": 158623
     },
     {
       "index": 23,
       "speaker": "LUCIA",
       "text": "Pero ¿cómo hemos entrado? ¡Tú abriste la puerta con tu llave!",
       "direction": "",
-      "startMs": 161444,
-      "endMs": 166295
+      "startMs": 159562,
+      "endMs": 164413
     },
     {
       "index": 24,
       "speaker": "DIEGO",
       "text": "No, no la abrí. Ya estaba abierta. Pensé que el dueño la había dejado abierta para mí.",
       "direction": "",
-      "startMs": 167237,
-      "endMs": 174287
+      "startMs": 165355,
+      "endMs": 172405
     },
     {
       "index": 25,
       "speaker": "LUCIA",
       "text": "O sea, que llevamos dos horas metiendo tus cosas en la casa de otra persona.",
       "direction": "",
-      "startMs": 175237,
-      "endMs": 183967
+      "startMs": 173355,
+      "endMs": 182085
     },
     {
       "index": 26,
       "speaker": "DIEGO",
       "text": "Más o menos… sí. Con tantas cajas, no he mirado nada.",
       "direction": "",
-      "startMs": 184940,
-      "endMs": 189790
+      "startMs": 183058,
+      "endMs": 187908
     },
     {
       "index": 27,
       "speaker": "LUCIA",
       "text": "¡Qué vergüenza! Venga, rápido, hay que sacarlo todo antes de que vuelva el señor del loro.",
       "direction": "",
-      "startMs": 190705,
-      "endMs": 197178
+      "startMs": 188823,
+      "endMs": 195296
     },
     {
       "index": 28,
       "speaker": "DIEGO",
       "text": "Tienes razón. Coge tú las cajas pequeñas y yo cojo las grandes.",
       "direction": "",
-      "startMs": 198122,
-      "endMs": 203092
+      "startMs": 196240,
+      "endMs": 201210
     },
     {
       "index": 29,
       "speaker": "LUCIA",
       "text": "¡Shh! ¡Silencio! Alguien está subiendo la escalera… y está silbando.",
       "direction": "susurrando",
-      "startMs": 204047,
-      "endMs": 211030
+      "startMs": 202165,
+      "endMs": 209148
     },
     {
       "index": 30,
       "speaker": "DIEGO",
       "text": "Ay, no. Ya ha llegado. Es él. Es el señor de la foto. ¡Y trae el loro!",
       "direction": "asustado",
-      "startMs": 212050,
-      "endMs": 219210
+      "startMs": 210168,
+      "endMs": 217328
     },
     {
       "index": 31,
       "speaker": "LUCIA",
       "text": "Bueno, díselo tú. Es tu vecino.",
       "direction": "",
-      "startMs": 220247,
-      "endMs": 223227
+      "startMs": 218365,
+      "endMs": 221345
     },
     {
       "index": 32,
       "speaker": "DIEGO",
       "text": "¿Yo? ¡Ni hablar! Yo me escondo detrás de las cajas. Díselo tú, que a ti se te dan bien estas cosas.",
       "direction": "",
-      "startMs": 224113,
-      "endMs": 231643
+      "startMs": 222231,
+      "endMs": 229761
     },
     {
       "index": 33,
       "speaker": "LUCIA",
       "text": "Diego, ya puedes salir. No está enfadado. Se está riendo.",
       "direction": "aliviada",
-      "startMs": 234588,
-      "endMs": 239726
+      "startMs": 232706,
+      "endMs": 237844
     },
     {
       "index": 34,
       "speaker": "DIEGO",
       "text": "¿Se está riendo? ¿Qué dice?",
       "direction": "",
-      "startMs": 240614,
-      "endMs": 243404
+      "startMs": 238732,
+      "endMs": 241522
     },
     {
       "index": 35,
       "speaker": "LUCIA",
       "text": "Dice que se llama don Ramón, que no pasa nada… y que si le subimos también su sofá nuevo, nos invita a cenar esta noche.",
       "direction": "",
-      "startMs": 244554,
-      "endMs": 254361
+      "startMs": 242672,
+      "endMs": 252479
     },
     {
       "index": 36,
       "speaker": "DIEGO",
       "text": "¿Más escaleras? Bueno, vale. Pero esta vez, antes de entrar, miramos bien la letra de la puerta.",
       "direction": "suspirando",
-      "startMs": 255364,
-      "endMs": 262784
+      "startMs": 253482,
+      "endMs": 260902
     },
     {
       "index": 37,
       "speaker": "LUCIA",
       "text": "La miras tú. Yo ya no me fío de ti.",
       "direction": "",
-      "startMs": 263859,
-      "endMs": 267619
+      "startMs": 261977,
+      "endMs": 265737
     }
   ]
 }

@@ -4,9 +4,9 @@
   "title": "L10-01 El regalo de cumpleaños",
   "scene": "Madrid, en primavera. Makoto, un estudiante japonés, quiere enviar un regalo de cumpleaños a su hermana, que vive en Japón. Le pide ayuda a su amiga Carmen. Después, los dos van a unos grandes almacenes. Conversación natural y alegre entre amigos.",
   "accent": "es-ES",
-  "createdAt": "2026-11-23T04:42:18.701Z",
+  "createdAt": "2026-12-12T18:01:08.455Z",
   "audio": "audio.mp3",
-  "durationMs": 67962,
+  "durationMs": 66766,
   "speakers": [
     {
       "id": "MAKOTO",
@@ -74,23 +74,23 @@
       "text": "Voy a comprársela. Y también quiero esa cartera negra para mí.",
       "direction": "",
       "startMs": 42735,
-      "endMs": 49505
+      "endMs": 48355
     },
     {
       "index": 7,
       "speaker": "CARMEN",
       "text": "¿Cuándo es tu cumpleaños? Voy a regalártela el día de tu cumpleaños.",
       "direction": "",
-      "startMs": 50520,
-      "endMs": 56311
+      "startMs": 49324,
+      "endMs": 55115
     },
     {
       "index": 8,
       "speaker": "MAKOTO",
       "text": "Gracias, no lo voy a olvidar. Pero tengo que esperar casi un año. ¡Mi cumpleaños es el veinte de abril!",
       "direction": "riéndose",
-      "startMs": 57212,
-      "endMs": 66962
+      "startMs": 56016,
+      "endMs": 65766
     }
   ]
 }
