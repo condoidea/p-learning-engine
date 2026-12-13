@@ -2,6 +2,7 @@
  * vocab/word-fix.js — 🧹 なおし表（登録済みの単語の意味を直す・重複をまとめる）
  *  📤 で書き出した一覧を AI などで見直して作った表（タブ区切り）を、端末のデッキに反映する。
  *    1行目  # ¡VAMOS! なおし表（この言葉で始まるファイルだけを、なおし表として読む）
+ *    .json でもよい（端末によっては .tsv を選べないため）：{ "type": "vamos-naoshi", "rows": [[操作, デッキ, 語, …], …] }。列は同じ
  *    列     操作（直す／まとめる）・デッキ（題名）・語・いまの意味・新しい意味・まとめ先（デッキの題名）・理由
  *  直す    ：その語の意味（ja）だけを入れかえる。例文・手がかり・記録はそのまま
  *  まとめる：その語をデッキから消し、まとめ先の同じ語に記録（単語・活用・メモ）を引き継ぐ。育っているほうを残す
@@ -10,11 +11,12 @@
  * ========================================================= */
 (function (root) {
   'use strict';
-  var HEAD = /^\uFEFF?# ¡VAMOS! なおし表/;
+  var HEAD = /^[\uFEFF\s]*# ¡VAMOS! なおし表/;
+  function json(t) { if (!/^[\uFEFF\s]*\{/.test(t)) return null; try { var o = JSON.parse(t.replace(/^\uFEFF/, '')); return o && o.type === 'vamos-naoshi' && Array.isArray(o.rows) ? o.rows : null; } catch (e) { return null; } }
   function copy(o) { return JSON.parse(JSON.stringify(o)); }
   function parse(text) {
-    return text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(function (l) { return l && l.charAt(0) !== '#'; })
-      .map(function (l) { return l.split('\t').map(function (t) { return t.trim(); }); })
+    return (json(text) || text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(function (l) { return l && l.charAt(0) !== '#'; }).map(function (l) { return l.split('\t'); }))
+      .map(function (c) { return c.map(function (t) { return String(t).trim(); }); })
       .filter(function (c) { return (c[0] === '直す' || c[0] === 'まとめる') && c[1] && c[2] && c[3] && (c[0] === '直す' ? c[4] : c[5]); })
       .map(function (c) { return { op: c[0], deck: c[1], w: c[2], ja: c[3], to: c[4], into: c[5] }; });
   }
@@ -60,6 +62,6 @@
     R.rows = rows.length;
     return R;
   }
-  var api = { is: function (t) { return HEAD.test(t); }, parse: parse, plan: plan };
+  var api = { is: function (t) { return HEAD.test(t) || !!json(t); }, parse: parse, plan: plan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.WordFix = api;
 })(this);
