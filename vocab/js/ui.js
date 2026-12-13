@@ -1971,8 +1971,35 @@
     out.words = (out.words || []).concat(old.words.filter(function (w) { return String(w.s).indexOf('charla-') === 0 && !has[w.id]; }));
     return out;
   }
+  /* 🧹 なおし表（word-fix.js）：何語直すかを見せてから反映する */
+  function importFix(text) {
+    var run = function () {
+      if (V.flush) V.flush();   /* 読む前に、いまの記録を書いておく */
+      return WordFix.plan(text, VocabDecks.list().map(function (d) { return VocabDecks.get(d.id); }).filter(function (d) { return d && d.words && (d.lang || 'es') === 'es'; }),
+        function (id) { try { return JSON.parse(localStorage.getItem(VocabDecks.progressKey(id)) || 'null'); } catch (e) { return null; } });
+    };
+    var R = run();
+    if (!R.fixed && !R.merged) return dkMsg('✔ なおし表に、いま直す語はありません（もう反映ずみか、この端末にないデッキの語です）');
+    dkMsg('<p>🧹 <b>なおし表</b></p><ul class="dk-list"><li>意味を直す：' + R.fixed + '語</li><li>重複をまとめる：' + R.merged + '語</li>' + (R.done ? '<li>当てはまらない行：' + R.done + '（何もしません）</li>' : '') + '</ul>' +
+      '<button class="next" id="dkFix">反映する</button><button class="ghost" id="dkNo">やめる</button><p class="note">例文はそのまま。まとめた語の育ち具合は、残す語に引き継ぎます</p>');
+    $('#dkNo').addEventListener('click', function () { dkMsg(''); });
+    $('#dkFix').addEventListener('click', function () {
+      dkMsg('🧹 直しています…');
+      /* 書いたらすぐ開き直す（画面の中の古い記録で上書きしないように） */
+      setTimeout(function () {
+        try {
+          var X = run();
+          Object.keys(X.progress).forEach(function (id) { localStorage.setItem(VocabDecks.progressKey(id), JSON.stringify(X.progress[id])); });
+          X.decks.forEach(function (d) { VocabDecks.save(d); });
+          sessionStorage.setItem('vocab.fixed', '✔ なおし表を反映しました（意味 ' + X.fixed + '語・まとめた語 ' + X.merged + '語）');
+        } catch (e) { return dkMsg('✖ 保存できませんでした（端末の保存領域がいっぱい、またはプライベートブラウズ）'); }
+        location.reload();
+      }, 300);
+    });
+  }
   function importDeck(text) {
     var N;
+    if (window.WordFix && WordFix.is(text)) return importFix(text);
     /* WORD PLAZA：AI の返事を丸ごと貼っても読めるように、前後の文やコードの囲み（```）は外す */
     if (PLAZA) { var a = text.indexOf('{'), z = text.lastIndexOf('}'); if (a >= 0 && z > a) text = text.slice(a, z + 1); }
     try { N = JSON.parse(text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text); } catch (e) { return dkMsg('✖ JSON として読めません：' + esc(e.message) + (PLAZA ? '<br>AI の返事の { から } までを、まるごとコピーしてね' : '')); }
@@ -3866,6 +3893,7 @@
     $('#hRoad').addEventListener('click', openRoad);
     $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el(), TIP.lb); var b = todaysBoss(); if (b && !b.won) startBoss(); else if (b && !b.rageWon) startBoss(true); });
     $('#hDeck').addEventListener('click', function () { openDecks(); });
+    try { var fx = sessionStorage.getItem('vocab.fixed'); if (fx) { sessionStorage.removeItem('vocab.fixed'); openDecks(esc(fx)); } } catch (e) { /* 保存領域が使えない */ }
     $('#hMorningGo').addEventListener('click', startMorning);
     $('#hMorningLater').addEventListener('click', function () { if (S.nite) S.nite.seen = null; V.save(); renderMorning(); });
     $('#dNite').addEventListener('click', function () { openNite(niteIds); });

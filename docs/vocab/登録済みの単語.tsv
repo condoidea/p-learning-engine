@@ -1,4 +1,4 @@
-# ¡VAMOS! に登録済みの単語（2026-12-13 の書き出しから。1200語）
+# ¡VAMOS! に登録済みの単語（2026-12-13 の書き出しを、なおし表で整理したあとの形。1200語）
 # 使いみち：デッキや区間を足すとき、もう入っている語かどうかを確かめる（1行1語なので検索でよい）
 # 形：語<タブ>意味。品詞ごとに ABC 順。同じ語が複数のデッキにあるときは意味をまとめて1行にした
 # 省いたもの：例文・デッキと区間の名前・学習の状態
@@ -7,13 +7,13 @@
 ## 動詞（203）
 abrir	開ける・開く
 aburrirse	退屈する
-acostarse	寝る（床につく）・横になる
+acostarse	横になる・寝る
 afeitarse	ひげをそる
 agotarse	品切れになる・尽きる
 ahorrar	貯金する・節約する
 alegrarse	喜ぶ
 alojarse	泊まる・宿泊する
-alquilar	賃貸で借りる・貸す・借りる・賃貸する
+alquilar	（料金を払って）借りる・（賃貸で）貸す
 andar	歩く・歩き回る
 apagar	（明かり・火を）消す
 apostar	賭ける
@@ -24,7 +24,7 @@ avisar	知らせる
 ayudar	手伝う・助ける
 bailar	踊る
 bajar	下りる・（乗り物から）降りる
-bañarse	入浴する・体を洗う
+bañarse	入浴する・水浴びする
 beber	飲む
 brillar	光る・輝く
 brindar	乾杯する
@@ -46,7 +46,7 @@ conducir	運転する
 confiar	信頼する・信用する
 conocer	知っている（人・場所）
 contar	話す・語る・数える
-contestar	答える・返答する・返事をする
+contestar	答える・返事をする
 corregir	修正する・直す
 correr	走る
 cortarse	（自分の体を）切る
@@ -55,15 +55,15 @@ creer	思う・信じる
 cruzar	渡る・横切る
 cubrir	覆う
 cuidar	世話をする・気をつける
-dar	あげる・与える
+dar	与える・あげる
 deber	〜すべきだ・借りがある
 decidir	決める
 decir	言う
-dejar	置いていく・貸す・〜させる・残す
+dejar	置いていく・残す・貸す・〜させる
 desarrollarse	発展する・成長する
 desayunar	朝食をとる
 desear	望む
-despertarse	目を覚ます・目が覚める
+despertarse	目が覚める
 detener	逮捕する・止める
 devolver	返す
 discutir	議論する・口論する
@@ -73,7 +73,7 @@ ducharse	シャワーを浴びる
 dudar	疑う
 durar	続く・持続する
 elegir	選ぶ
-empezar	始まる・始める
+empezar	始める・始まる
 encantar	大好きだ
 encender	（明かり・火を）つける
 encontrar	見つける
@@ -103,7 +103,7 @@ guardar	しまう・取っておく・保管する
 gustar	好きだ（〜が気に入る）
 haber	（hay で）〜がある・いる
 hablar	話す
-hacer	する・作る・やる
+hacer	する・作る
 impresionar	感動させる・印象づける
 imprimir	印刷する
 invitar	招待する・おごる
@@ -142,16 +142,16 @@ pedir	頼む・注文する・求める
 peinarse	髪をとかす
 pelear	戦う・けんかする
 pensar	考える・思う・〜するつもりだ
-perder	なくす・負ける・乗り遅れる
+perder	なくす・乗り遅れる・負ける
 perfeccionar	完全にする・磨きをかける
 pertenecer	所属する・〜のものである
 pesar	重さがある・重い
 pintar	（絵を）描く・塗る
-poder	〜できる・できた
+poder	〜できる・（点過去で）できた
 poner	置く・セットする・上映する
 ponerse	（ある状態に）なる
 preferir	（〜のほうを）好む
-preguntar	たずねる・質問する・尋ねる
+preguntar	質問する・たずねる
 preocuparse	心配する
 prestar	貸す
 probarse	試着する
@@ -160,7 +160,7 @@ proponer	提案する
 quedar	（服が）合う・似合う
 quedarse	とどまる・残る
 quemarse	燃える・焼ける
-querer	欲しい・〜したい・ほしい・愛する・〜しようとした
+querer	ほしい・〜したい・愛する・（点過去で）〜しようとした
 quitar	取り除く・取り上げる
 quitarse	脱ぐ・取り外す
 recibir	受け取る
@@ -175,8 +175,8 @@ respetar	尊敬する・尊重する
 responder	答える
 robar	盗む
 romper	壊す・割る
-saber	知っている（情報）・〜できる・知る・消息を知る
-sacar	取り出す・（写真を）撮る・（点を）取る・外に出す
+saber	知っている（情報）・〜できる・（点過去で）知った・消息を知る
+sacar	取り出す・（写真を）撮る・（点を）取る
 salir	出る・出かける
 saludar	挨拶する
 secar	乾かす・ふく
@@ -186,9 +186,9 @@ sentir	感じる・残念に思う
 ser	〜である（性質・身元）
 servir	役に立つ・（料理を）出す
 significar	意味する
-soler	いつも〜する・〜する習慣がある
+soler	たいてい〜する・〜する習慣がある
 solicitar	申請する・申し込む
-subir	上る・運び上げる・上がる・（乗り物に）乗る
+subir	上がる・（乗り物に）乗る・運び上げる
 suponer	推測する・〜だろうと思う
 suspender	（試験に）落ちる・中止する
 tardar	（時間が）かかる
@@ -323,7 +323,7 @@ carnicería	肉屋
 carpeta	ファイル・フォルダー
 carpintero	大工
 carrera	競走・職業経歴・大学の専攻課程
-carretera	道路
+carretera	（町と町をつなぐ）道路
 carta	メニュー・手紙
 cartel	看板・ポスター
 cartera	財布・書類かばん
@@ -404,12 +404,12 @@ docena	ダース（12個）
 dolor	痛み
 domingo	日曜日
 dormitorio	寝室
-dueño	持ち主・大家・所有者・店主
+dueño	持ち主・店主・大家
 efectivo	現金
 ejercicio	練習問題・運動
 empate	引き分け・同点
 empleado	会社員・従業員
-empresa	企業・会社
+empresa	会社・企業
 enchufe	コンセント・プラグ
 enero	1月
 enfermero	看護師
@@ -483,7 +483,7 @@ helado	アイスクリーム
 herida	傷
 hermano	兄弟（兄・弟）
 hielo	氷
-hierba	草・草本
+hierba	草・ハーブ
 hijo	息子
 historia	歴史・物語
 hoja	紙一枚・葉
@@ -523,7 +523,7 @@ junio	6月
 kilo	キログラム
 labio	唇
 lago	湖
-lámpara	ランプ・照明・電灯・電気スタンド
+lámpara	電灯・ランプ・電気スタンド
 lana	羊毛・ウール
 lápiz	鉛筆
 lata	缶
@@ -580,7 +580,7 @@ mermelada	ジャム
 mes	月（1か月）
 mesa	テーブル・机
 metro	地下鉄・メートル
-miedo	恐ろしさ・恐怖
+miedo	恐怖・怖い気持ち
 miel	はちみつ
 miércoles	水曜日
 millón	100万
@@ -610,7 +610,7 @@ niebla	霧
 nieto	孫
 nieve	雪
 niñez	幼少時代・子ども時代
-niño	男の子・子ども
+niño	子ども・男の子
 noche	夜
 norte	北
 nota	成績・メモ・音符
@@ -628,7 +628,7 @@ ojo	目
 ola	波
 olla	鍋
 ordenador	パソコン・コンピューター
-oreja	耳（外耳）
+oreja	耳（外から見える部分）
 orilla	岸・ほとり
 otoño	秋
 oveja	羊
@@ -685,7 +685,7 @@ pintor	画家・塗装工
 pirata	海賊
 piscina	プール
 piso	階・マンション（の一戸）
-pista	競技場のトラック・手がかり
+pista	（競技場の）トラック・コート・手がかり
 pizarra	黒板・ホワイトボード
 plancha	アイロン・鉄板
 planta	工場
@@ -715,7 +715,7 @@ pueblo	町・村
 puente	橋
 puerta	ドア・扉
 puerto	港
-puesto	売店・持ち場・職位
+puesto	（市場などの）屋台・売店・持ち場・職
 queso	チーズ
 quiosco	売店
 ración	（料理の）一皿・1人前
@@ -727,7 +727,7 @@ recepción	受付・フロント
 receta	処方箋・レシピ
 recibo	領収書・受取証
 recuerdo	記念品・思い出
-refresco	清涼飲料・ソフトドリンク・清涼飲料水
+refresco	清涼飲料・ソフトドリンク
 regalo	贈り物
 regla	定規・規則
 reloj	時計
@@ -758,7 +758,7 @@ sello	切手・印章
 semáforo	信号機
 semana	週
 senador	上院議員
-señal	しるし・兆し・合図・標識・信号
+señal	合図・標識・しるし
 señor	男の人・〜さん（男性）
 señora	女の人・〜さん（女性）・奥さん
 septiembre	9月
@@ -848,7 +848,7 @@ vigor	効力・勢い
 vinagre	酢
 vino	ワイン
 violencia	暴力
-vuelo	フライト・飛行・飛行便・飛ぶこと
+vuelo	（飛行機の）便・フライト・飛ぶこと
 vuelta	回転・帰り（帰路）
 zanahoria	ニンジン
 zapatilla	運動靴・室内履き
@@ -879,7 +879,7 @@ barato	安い
 blanco	白い
 blando	柔らかい
 bonito	きれいな・かわいい
-bueno	良い・おいしい・よい
+bueno	よい・おいしい
 cada	それぞれの・毎〜
 caliente	熱い・温かい
 cambiado	変わった・変化した
@@ -914,7 +914,7 @@ enfermo	病気の
 enorme	巨大な・非常に大きい
 escaso	乏しい・少ない
 español	スペインの・スペイン語
-estrecho	密接な・狭い・幅が狭い・きつい
+estrecho	狭い・（服などが）きつい・密接な
 estupendo	すばらしい・最高の
 fácil	簡単な
 famoso	有名な
@@ -927,7 +927,7 @@ frío	冷たい・寒い
 fuerte	強い・丈夫な
 genial	最高の・すばらしい
 gordo	太った
-gracioso	かわいらしい・おもしろい
+gracioso	おもしろい・かわいらしい
 grande	大きい
 gris	灰色の・グレーの
 grueso	厚い・太い
@@ -951,9 +951,9 @@ libre	暇な・空いている・自由な
 ligero	軽い
 limpio	きれいな・清潔な
 liso	滑らかな・無地の
-listo	準備ができた・頭がいい・賢い・準備できた
+listo	準備ができた・賢い
 llano	平らな・平坦な
-lleno	一杯の・満員の・いっぱいの
+lleno	いっぱいの・満員の
 maduro	熟した・成熟した
 majo	感じのいい・いい人
 malo	悪い・まずい
@@ -985,7 +985,7 @@ parecido	似ている
 pasado	この前の・過ぎた
 peor	より悪い
 pequeño	小さい
-perdido	迷った・なくした
+perdido	道に迷った・なくなった
 perezoso	怠け者の・怠惰な
 pesado	重い
 picante	辛い・刺激の強い
@@ -1011,7 +1011,7 @@ rosa	ピンクの
 roto	壊れた・割れた
 rubio	金髪の
 ruidoso	騒がしい
-salado	しょっぱい・塩辛い・塩味の
+salado	塩辛い・塩味の
 sano	健康な・体によい
 seco	乾いた
 segundo	2番目の
@@ -1034,12 +1034,12 @@ treinta	30
 triste	悲しい
 último	最後の
 útil	役に立つ・有用な
-vacío	空いた・空の・からっぽの
+vacío	空の・空いた
 veinte	20
 verde	緑の・（果物が）熟していない
 vuelto	裏返しの
 
-## 副詞（47）
+## 副詞（46）
 abajo	下に・下の階で
 además	そのうえ・さらに
 ahí	そこに
@@ -1073,18 +1073,17 @@ justo	ちょうど・すぐ（justo después de＝〜のすぐ後に）
 lejos	遠くに
 luego	あとで・それから
 mal	悪く・具合が悪く
-mañana	明日
 mucho	たくさん・とても
 muy	とても
 nunca	一度も〜ない・決して〜ない
 poco	少し・あまり〜ない
 pronto	すぐに・まもなく
-quizás	たぶん・おそらく・もしかすると
+quizás	もしかすると・たぶん
 siempre	いつも
 solo	〜だけ・ただ
 también	〜も（また）
 tampoco	〜もまた…ない
-temprano	（時間が）早く・（時刻が）早く
+temprano	（時刻が）早く
 todavía	まだ
 ya	もう・すでに
 
@@ -1129,7 +1128,7 @@ dar una vuelta	ちょっと出かける・ひと回りする
 de cuadros	チェックの・格子柄の
 de manga corta	半袖の
 de manga larga	長袖の
-de parte de	〜の代わりに・〜から
+de parte de	〜から（の）・〜の代理で
 de primero	1皿目に
 de rayas	しま模様の
 de repente	突然・急に
@@ -1145,7 +1144,7 @@ detrás de	〜の後ろに
 diga	（電話で）もしもし
 durante	〜の間（ずっと）
 el lado positivo	いい面
-en punto	（〜時）ちょうど・ちょうど（時刻）
+en punto	（〜時）ちょうど
 en total	全部で・合計で
 encima de	〜の上に
 enfrente de	〜の向かいに
@@ -1208,7 +1207,7 @@ te lo juro	誓うよ、本当だって
 tener ganas de	〜したい気分だ
 todo el mundo	みんな
 todo recto	まっすぐに
-tomar el pelo	からかっている（tomar el pelo a alguien）
+tomar el pelo	からかう（tomar el pelo a alguien）
 tratar de	〜しようとする・努める
 un momento	少々お待ちください・ちょっと
 volver a	また〜する・再び〜する
