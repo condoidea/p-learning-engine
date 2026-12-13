@@ -48,7 +48,7 @@
       if (!(w.s in secs)) err(at, 's「' + w.s + '」が sections にない');
       else secs[w.s]++;
       if (typeof w.w !== 'string' || !w.w) err(at, 'w（つづり）が必須');
-      else if (/[～〜~＋+…()（）]|動詞|原形|不定詞|algo|alguien/.test(w.w)) warn(at, 'w には、そのまま言う形だけを書く（例 "contento de"）。「＋動詞の原形」などの型は use に書く');
+      else if (!/^(algo|alguien|tomar algo|o algo así)$/.test(w.w) && /[～〜~＋+…()（）]|動詞|原形|不定詞|algo|alguien/.test(w.w)) warn(at, 'w には、そのまま言う形だけを書く（例 "contento de"）。「＋動詞の原形」などの型は use に書く');
       if (w.use != null && (typeof w.use !== 'string' || !w.use)) err(at, 'use は文字列（例 "estar contento de ＋ 動詞の原形"）');
       if (POS.indexOf(w.pos) < 0) err(at, 'pos は ' + POS.join('/') + ' のどれか');
       if (ES && w.pos === 'n' && ['m', 'f', 'mf'].indexOf(w.g) < 0) err(at, '名詞は g（m＝男性・f＝女性・mf＝el/la どちらも同じ形）が必須');
