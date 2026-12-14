@@ -59,6 +59,7 @@
   /* ================= ホーム ================= */
   var LV = ['', '習った', '別の文でも正解', '覚えた'];
   function home() {
+    Sky.clear();
     Voice.stop(); Ride.stop(); R = null; show('home');
     var rev = C.due().length || C.weakList().length, news = C.fresh().length, st = C.streak(), any = Object.keys(S.pts).length, full = Object.keys(S.done);
     var lead = !any ? '例文1つが、花火1発。<br>まずは2色、打ち上げましょう。' : rev ? 'おかえりなさい。<br>先日の花火に、もう一度火をつけましょう。' : news ? '次の色の花火が届いています。' : '今日の復習は済んでいます。<br>好きなだけ打ち上げてください。';
@@ -72,8 +73,13 @@
         var c = S.pts[p.id];
         return '<button class="pt lv' + (c ? c.lv : 0) + '" data-p="' + p.id + '" style="--c:' + p.col + '"' + (c ? '' : ' disabled') + '><i></i><span>' + esc(p.name) + '</span><small>' + (c ? LV[c.lv] : 'これから') + '</small></button>';
       }).join('') + '</div>' +
-      '<footer><button id="snd">' + (S.set.snd ? '🔊 音あり' : '🔇 音なし') + '</button>' + (st > 1 ? '<span>' + st + '日つづけて来ています</span>' : '') + '</footer>';
+      '<footer><button id="motion" aria-pressed="' + !!S.set.calm + '">花火：' + (S.set.calm ? '控えめ' : '通常') + '</button><button id="snd">' + (S.set.snd ? '🔊 音あり' : '🔇 音なし') + '</button>' + (st > 1 ? '<span>' + st + '日つづけて来ています</span>' : '') + '</footer>';
     $('go').onclick = start; $('toRide').onclick = ride; $('toBook').onclick = book;
+    $('motion').onclick = function () {
+      S.set.calm = !S.set.calm; C.save();
+      this.textContent = S.set.calm ? '花火：控えめ' : '花火：通常';
+      this.setAttribute('aria-pressed', String(S.set.calm));
+    };
     $('snd').onclick = function () { S.set.snd = S.set.snd ? 0 : 1; C.save(); home(); if (S.set.snd) Snd.next(); };
     each('home', '.pt', function (b) { b.onclick = function () { Snd.tap(); note(b.dataset.p, true); }; });
   }
@@ -196,16 +202,16 @@
       b.classList.add('ok');
       each('deck', '.op', function (x) { if (x !== b) x.classList.add('dim'); });
       R.right++; if (!s.retry) R.combo++; R.best = Math.max(R.best, R.combo);
-      var rare = Math.random() < 0.1, shape = rare ? pick(Sky.RARE) : pick(Sky.SHAPES);
+      var rare = Math.random() < 0.1, shape = rare ? pick(Sky.RARE) : pick(Sky.SOLO);
       var res = C.answer(q, true, { probe: s.probe, retry: s.retry, shape: shape });
       if (R.sents.indexOf(q.s) < 0) R.sents.push(q.s);
       if (res.lv) R.ups.push([q.p, LV[res.lv]]);
       var size = Math.min(1.7, 0.9 + R.combo * 0.06) + (R.fever ? 0.2 : 0), big = res.lv === 3 || (res.full && C.petals(q.s).length > 1);
       combo(); fuse();
-      var air = $('air').getBoundingClientRect(), y = air.top + air.height * 0.5;
-      Sky.shoot({ x0: r.left + r.width / 2, y0: r.top, x: innerWidth * (0.35 + Math.random() * 0.3), y: y, cols: big ? C.petals(q.s).map(col).concat('#fff3c4') : [col(q.p), '#fff3c4'], size: big ? 1.7 : size, shape: res.full || (rare ? shape : null) });
+      var air = $('air').getBoundingClientRect(), y = Math.max(47, air.top + air.height * 0.42);
+      Sky.shoot({ x0: r.left + r.width / 2, y0: r.top, x: innerWidth * (0.35 + Math.random() * 0.3), y: y, cols: big ? C.petals(q.s).map(col).concat('#fff3c4') : [col(q.p), '#fff3c4'], size: big ? 1.7 : size, shape: res.full || shape });
       if (big) { Snd.grand(); slam(res.lv === 3 ? '¡Tuyo!' : '¡Completa!', res.lv === 3 ? 'このツボを覚えた' : 'この文のツボ、全部点灯'); }
-      else Snd.ok(R.combo, size);
+      else Snd.ok(R.combo);
       if (R.fever) { Sky.shoot({ cols: [pick(D.POINTS).col, col(q.p)], size: 0.9, delay: 160 }); }
       if (q.k === 'ear') reveal();
       var fast = R.fever && !big, go = function () { if (R !== run || !R || R.tk !== my) return; R.tk++; Voice.stop(); next(true); };
@@ -213,7 +219,7 @@
       if (fast) wait(800).then(go);
       else {
         var t0 = performance.now();
-        Voice.play(q.s, big ? 0.95 : 0.6).then(function (full) { var d = performance.now() - t0; return wait(Math.max(full ? 250 : 0, (big ? 1500 : 1000) - d)); }).then(go);
+        Voice.play(q.s, big ? 0.95 : 0.74).then(function (full) { var d = performance.now() - t0; return wait(Math.max(full ? 250 : 0, (big ? 1500 : 1000) - d)); }).then(go);
         $('actions').innerHTML = '<button class="cta" id="advance">つぎへ</button>';
         $('advance').onclick = go;
         guard();
@@ -295,9 +301,9 @@
       $('hm').onclick = function () { Snd.tap(); home(); }; $('mo').onclick = start; $('rd').onclick = function () { ride('today'); };
       var show1 = r.sents.slice(0, 14);
       show1.forEach(function (s, i) {
-        var dl = i < show1.length - 4 ? i * 210 : (show1.length - 4) * 210 + 350 + (i % 2) * 80;
+        var solo = Math.max(0, show1.length - 4);
+        var dl = i < solo ? i * 310 : solo * 310 + (solo ? 350 : 0) + (i - solo) * 125;
         Sky.shoot({ x: innerWidth * (0.14 + (i * 0.31) % 0.72), y: innerHeight * (0.1 + (i * 0.17) % 0.2), cols: C.petals(s).map(col).concat('#fff3c4'), size: i < show1.length - 4 ? 1 : 1.6, shape: S.done[s], delay: dl });
-        Snd.boom(i < show1.length - 4 ? 0.8 : 1.5, (dl + 360) / 1000);
       });
     });
   }
@@ -315,7 +321,7 @@
     $('book').querySelector('.x').onclick = home;
     each('book', '.card', function (b) {
       b.onclick = function () {
-        var s = b.dataset.s; Voice.play(s, 0.45); Snd.boom(1, 0.36);
+        var s = b.dataset.s; Voice.play(s, 0.76);
         Sky.shoot({ x: innerWidth / 2 + (Math.random() - 0.5) * 120, y: 130, y0: b.getBoundingClientRect().top, cols: Object.keys(S.lit[s]).map(col).concat('#fff3c4'), size: 1.2, shape: S.done[s] });
       };
     });
