@@ -79,11 +79,11 @@
         ids = uniq(keep.concat(ids)).slice(0, REVIEW);
         return { ids: shuffle(ids), due: ids.filter(function (s) { return d.indexOf(s) >= 0; }).length, extra: ids.length ? C.extra(ids, 3).filter(function (s) { return ids.indexOf(s) < 0; }) : [] };
       },
-      /* カードの用意。full＝全部の語（長い文は10まで）、でなければポイントの5語だけ。
+      /* カードの用意。full＝訳から：動かせる句（pre＝主語、時・場所の句）は最初から置き、残りの語を全部（長い文は10まで）、でなければポイントの5語だけ。
        *  何番目を抜くかは、その文に会った回数 n でずらす（同じ文でも、回ごとに抜く所が変わる） */
       cards: function (sid, full) {
-        var ch = D.SENT[sid].build, idx = ch.map(function (_, i) { return i; }), max = full ? MANY : FEW, n = (S.sn[sid] || {}).n || 0;
-        if (ch.length > max) {
+        var ch = D.SENT[sid].build, idx = ch.map(function (_, i) { return i; }).filter(function (i) { return !full || (D.SENT[sid].pre || []).indexOf(i) < 0; }), max = full ? MANY : FEW, n = (S.sn[sid] || {}).n || 0;
+        if (idx.length > max) {
           var key = idx.filter(function (i) { return why(sid, ch[i][1]); }), rest = idx.filter(function (i) { return key.indexOf(i) < 0; });
           rest = rest.filter(function (i) { return heavy(ch[i]); }).concat(rest.filter(function (i) { return !heavy(ch[i]); }));
           var k = rest.length ? n * 2 % rest.length : 0;

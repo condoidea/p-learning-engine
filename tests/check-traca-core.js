@@ -7,8 +7,10 @@ function cards(C, s, full) {
   A.deepEqual(c.cards.filter(function (x) { return x.at >= 0; }).map(function (x) { return x.t; }).sort(), need, 'カードが足りない ' + s);
   c.cards.forEach(function (x) { if (x.at < 0) A(words.indexOf(x.t.toLowerCase()) < 0, 'まちがいの語が文にある ' + s + ' ' + x.t); });
   A(c.hide.length <= (full ? 10 : 5) && c.cards.length <= 12 && c.hide.length >= Math.min(2, ch.length), s);
+  if (full) A(c.hide.every(function (i) { return D.SENT[s].pre.indexOf(i) < 0; }), '先に置く語がカードに出た ' + s);
   A(c.cards.some(function (x) { return x.at < 0; }), 'まちがいの語がない ' + s);
 }
+Object.keys(D.SENT).forEach(function (s) { var C = make(D, { load: function () { return null; }, save: function () {} }); for (var i = 0; i < 20; i++) { cards(C, s, true); cards(C, s, false); } });
 /* 2・3・4日目まで1日1セットを自分で選んで学習し、毎日復習する人 */
 function run(acc, days, label) {
   var T = t, C = make(D, { load: function () { return null; }, save: function () {} }, function () { return T; }), log = [];

@@ -260,14 +260,14 @@
       slam('¡TRACA!', '訳だけ見て、' + R.set.ids.length + '文を連発'); Snd.fever();
       wait(1000).then(function () { if (R === r && R.tk === my) run(shuffle(r.set.ids).map(function (s) { return { s: s, full: 1, fast: 1, test: old[s] }; }), finish); });
   }
-  /*  s.ear＝音声を聞いて／s.full＝全部の語／s.test＝別の日の復習（記憶に入れる）／s.fast＝まちがえなければ止まらず次へ
-   *  文の中の語を置く順だけがちがうときは、3回まではまちがいに数えない（語順を変えても正しい文があるため） */
+  /*  s.ear＝音声を聞いて／s.full＝訳から（動かせる句は先に置いてある）／s.test＝別の日の復習（記憶に入れる）／s.fast＝まちがえなければ止まらず次へ
+   *  文の中の語を置く順だけがちがうときは、3回まではまちがいに数えない（ほかの語順でも通じることがあるため） */
   function place(s) {
     var run = R, my = ++R.tk, se = D.SENT[s.s], ch = se.build, set = C.cards(s.s, s.full), q = set.hide.slice(), miss = 0, order = 0, over = false, put = 0, cs = cols(s.s), errs = [], hue = Math.floor(Math.random() * 8);
     show('play'); if (s.fast) document.body.classList.add('fever');
     var late = performance.now() - R.shot < 900;
     $('play').style.setProperty('--c', cs[0]);
-    $('ask').innerHTML = s.ear ? '<b>' + (s.extra && !S.va[s.s] ? '初めて聞く文' : 'ディクテーション') + '</b>' : '<b>' + (s.again ? 'もう一度' : '訳から') + '</b>文になるように、順にタップ';
+    $('ask').innerHTML = s.ear ? '<b>' + (s.extra && !S.va[s.s] ? '初めて聞く文' : 'ディクテーション') + '</b>' : '<b>' + (s.again ? 'もう一度' : '訳から') + '</b>あいている所を、順にタップ';
     /* 聞き直しは、いつも画面の下の同じ所。文ができたら、その右が「つぎへ」になる */
     $('pbar').innerHTML = s.ear ? '<button class="pl" id="again">' + ICO.play + 'もう一度</button>' + stepBtn('pRate', '速さ') : '';
     rate();
