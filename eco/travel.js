@@ -40,6 +40,7 @@
   }
 
   // 呼び出し元で1回分を選び、読み込み済みの発話IDと音声Blobの取得関数を渡す。
+  window.ecoClip = makeTrack;
   window.mountEcoTravel = function (root, { utterances, learnedIds, loadAudio, savedIds, onSave, onListen }) {
     const ids = new Set();
     const rows = [];

@@ -19,3 +19,11 @@ lessons.forEach((_,i)=>{
  assert(!set.has(q.replace('___',answer)))
 })
 console.log(lessons.length,more.length)
+require('../eco/scenes')
+require('../eco/clips')
+assert.equal(contrasts.length,more.length)
+more.forEach((s,i)=>assert.notEqual(contrasts[i],s.split('*')[1],s))
+for(const scene of scenes) for(const row of scene.slice(4)){
+ const [id,intro,q,a,b,c,word,why]=row.split('|')
+ assert(clips[id]&&intro&&q&&word&&why&&new Set([a,b,c]).size===3)
+}
