@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="traca/css/traca.css?v=3">
+<link rel="stylesheet" href="traca/css/traca.css?v=5">
 </head>
 <body>
 <div id="night" aria-hidden="true">
@@ -21,6 +21,9 @@
 
 <div id="app">
   <section id="home" class="screen"></section>
+
+  <section id="learn" class="screen fix" hidden></section>
+  <section id="voice" class="screen fix" hidden></section>
 
   <section id="play" class="screen fix" hidden>
     <header class="bar">
@@ -36,6 +39,7 @@
     <div id="actions"></div>
   </section>
 
+  <section id="pick" class="screen fix" hidden></section>
   <section id="note" class="screen fix" hidden></section>
   <section id="done" class="screen" hidden></section>
   <section id="book" class="screen" hidden></section>
@@ -48,11 +52,12 @@
 <script src="shared/es-words.js?v=19"></script>
 <script>window.SfxOn=function(){return !window.TR||!!TR.C.S.set.snd}</script>
 <script src="engine/js/audio.js?v=10"></script>
-<script src="traca/js/data-l15.js?v=1"></script>
-<script src="traca/js/core.js?v=1"></script>
-<script src="traca/js/sky.js?v=3"></script>
-<script src="traca/js/audio.js?v=1"></script>
-<script src="traca/js/app.js?v=3"></script>
+<script src="traca/js/data-l15.js?v=2"></script>
+<script src="traca/js/build-l15.js?v=1"></script>
+<script src="traca/js/core.js?v=3"></script>
+<script src="traca/js/sky.js?v=5"></script>
+<script src="traca/js/audio.js?v=3"></script>
+<script src="traca/js/app.js?v=5"></script>
 <script src="news/news.js?v=10"></script>
 </body>
 </html>

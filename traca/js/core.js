@@ -1,108 +1,127 @@
-/* ¡TRACA! — 記憶と出題（画面なし。tests/check-traca-core.js からも読む）
- *  復習の単位は「ツボ」。文を増やしても復習は増えず、出る文が入れかわる。
- *  強さ s の考え方は単語アプリ（vocab/js/core.js）と同じ：日をあけて思い出せたら ×2.5、まちがえたら ×0.4〔数値は推論〕
- *  lv：1 習った／2 別の文で正解した／3 覚えた＝習った日の翌日以降に、別の文2つで正解した */
+/* ¡TRACA! — 記憶と、1回分の流れ（画面なし。tests/check-traca-core.js からも読む）
+ *  主役は文。5文ほどのセットを、覚える → シャドウイング → ディクテーション（カード） → 訳だけ見て続けて置く。
+ *  覚える文（D.SETS）のほかに、確認用の文がある：同じ文法の「初めて聞く文」をディクテーションに少しだけ出す。覚える対象にも「覚えた」の数にも入れない。
+ *  別の日に、訳だけを見てまちがえずに置けて「覚えた」。その日のうちに何回できても「覚えた」にしない（練習中の成績は当てにならない：L15 L32）。
+ *  強さ s の考え方は単語アプリ（vocab/js/core.js）と同じ：日をあけて思い出せたら ×2.5、まちがえたら ×0.4〔数値は推論〕 */
 (function (root) {
   'use strict';
-  var DAY = 864e5, S0 = 1.2, SKIP = 6, GROW = 2.5, MAX = 240, DUE = 0.7, REVIEW_MAX = 8;
+  var DAY = 864e5, S0 = 1.2, GROW = 2.5, MAX = 240, DUE = 0.7, REVIEW = 8, FEW = 5, MANY = 10;
 
   function make(D, store, clock) {
-    var S = store.load() || {}, QB = {}, PB = {};
-    ['pts', 'q', 'lit', 'done', 'weak', 'save', 'seen', 'lessons'].forEach(function (k) { S[k] = S[k] || {}; });
+    var S = store.load() || {}, PB = {};
+    ['lit', 'done', 'save', 'seen', 'sn', 'va', 'miss'].forEach(function (k) { S[k] = S[k] || {}; });
     S.days = S.days || []; S.set = S.set || { snd: 1 };
-    D.QS.forEach(function (q) { QB[q.id] = q; }); D.POINTS.forEach(function (p) { PB[p.id] = p; });
+    D.POINTS.forEach(function (p) { PB[p.id] = p; });
     function now() { return clock ? clock() : Date.now(); }
     function dn(t) { var d = new Date(t); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); }
-    /* lessons は、コース一覧（courses/registry.js）の進み具合用 */
-    function save() { D.POINTS.forEach(function (p) { if (S.pts[p.id] && S.pts[p.id].lv === 3) S.lessons[p.id] = { done: 1 }; }); store.save(S); }
+    /* lessons は、コース一覧（courses/registry.js）の進み具合用：覚えた文 */
+    function save() { S.lessons = {}; Object.keys(S.sn).forEach(function (s) { if (S.sn[s].lv === 2) S.lessons[s] = { done: 1 }; }); store.save(S); }
     function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function uniq(a) { return a.filter(function (s, i) { return a.indexOf(s) === i; }); }
+    var CORE = [].concat.apply([], D.SETS.map(function (x) { return x.ids; }));
+    function has(s) { return CORE.indexOf(s) >= 0; }
 
-    function learned(p) { return !!S.pts[p]; }
-    function dueDay(p) { var c = S.pts[p]; return Math.max(dn(c.ok) + 1, dn(c.ok + c.s * DUE * DAY)); }
-    function due() { return D.POINTS.filter(function (p) { return learned(p.id) && dueDay(p.id) <= dn(now()); }).map(function (p) { return p.id; }).sort(function (a, b) { return dueDay(a) - dueDay(b); }); }
-    function fresh() { return D.POINTS.filter(function (p) { return !learned(p.id); }).map(function (p) { return p.id; }); }
-    function weakList() { return Object.keys(S.weak).filter(function (id) { return QB[id] && learned(QB[id].p) && S.weak[id] < dn(now()); }); }
-    function petals(sid) { var o = []; D.QS.forEach(function (q) { if (q.s === sid && o.indexOf(q.p) < 0) o.push(q.p); }); return o; }
-
-    /* 使っていない文の中から、いちばん前に出た（まだ出ていない）問題を選ぶ */
-    function choose(p, n, used, f) {
-      var out = [];
-      shuffle(D.QS.filter(function (q) { return q.p === p && f(q); })).sort(function (a, b) { return ((S.q[a.id] || {}).t || 0) - ((S.q[b.id] || {}).t || 0); })
-        .forEach(function (q) { if (out.length < n && !used[q.s]) { used[q.s] = 1; out.push(q); } });
-      return out;
+    function dueOf(c) { return Math.max(dn(c.ok) + 1, dn(c.ok + c.s * DUE * DAY)); }
+    function due() { return Object.keys(S.sn).filter(function (s) { return has(s) && dueOf(S.sn[s]) <= dn(now()); }).sort(function (a, b) { return dueOf(S.sn[a]) - dueOf(S.sn[b]); }); }
+    /* 次のセット：まだ置いていない文が残っている、いちばん前のセット */
+    function nextSet() { return D.SETS.filter(function (x) { return x.ids.some(function (s) { return !S.sn[s]; }); })[0] || null; }
+    /* その文の文法（ツボ）。色と文法メモに使う */
+    function petals(sid) {
+      var o = [];
+      D.QS.forEach(function (q) { if (q.s === sid && o.indexOf(q.p) < 0) o.push(q.p); });
+      D.POINTS.forEach(function (p) { if (o.indexOf(p.id) < 0 && p.see.concat(p.ex).indexOf(sid) >= 0) o.push(p.id); });
+      if (!o.length) D.PAIRS.forEach(function (p) { if (p[0] === sid) o = petals(p[1]); else if (p[1] === sid) o = petals(p[0]); });
+      return o;
     }
-    /* 同じツボが続かないように並べる */
-    function spread(qs) {
-      var rest = shuffle(qs), out = [];
-      while (rest.length) {
-        var last = out.length ? out[out.length - 1].p : '', i = rest.findIndex(function (q) { return q.p !== last; });
-        out.push(rest.splice(i < 0 ? 0 : i, 1)[0]);
-      }
-      return out;
+    function bare(t) { return t.replace(/[.,?!¿¡]/g, ''); }
+    /* 文法の形をまちがえたときの理由（問題データから） */
+    function why(sid, t) {
+      var w = ''; t = bare(t).toLowerCase();
+      D.QS.forEach(function (q) {
+        if (q.s !== sid || q.k === 'ear') return;
+        (q.k === 'two' ? q.bl.map(function (b) { return [b[1], b[2]]; }) : q.opts.slice(1)).forEach(function (o) { if (o[0].toLowerCase() === t) w = w || o[1]; });
+      });
+      return w;
     }
+    /* 動詞など、意味の中心になる語か（短い働きの語は後回し） */
+    function heavy(c) { return bare(c[0]).length > 4; }
 
     var C = {
-      S: S, D: D, QB: QB, PB: PB, save: save, learned: learned, due: due, fresh: fresh, petals: petals, weakList: weakList, spread: spread, choose: choose,
-      /* 1回分の流れ。steps：{t:'q', q} ／ {t:'probe', p}（腕試し）／ {t:'mix', ps}（新しいツボを、別の文で混ぜて） */
-      plan: function (o) {
-        o = o || {};
-        var used = {}, ear = function (q) { return o.sound !== false || q.k !== 'ear'; }, rev = [], d = due();
-        weakList().slice(0, 4).forEach(function (id) { var q = QB[id]; if (ear(q) && !used[q.s]) { used[q.s] = 1; rev.push(q); } });
-        d.forEach(function (p) { if (rev.length < REVIEW_MAX) rev = rev.concat(choose(p, Math.min(2, REVIEW_MAX - rev.length), used, function (q) { return q.r === 'x' && ear(q); })); });
-        var nf = rev.length <= 4 ? 2 : rev.length <= 6 ? 1 : 0, news = fresh().slice(0, nf), FILL = 12 - news.length * 7;
-        /* 問題が少ない日は、弱いツボから足して12問ほどに（早めに会った分は、強さが少しだけ伸びる） */
-        D.POINTS.map(function (p) { return p.id; }).filter(learned).sort(function (a, b) { return S.pts[a].s - S.pts[b].s; })
-          .forEach(function (p) { if (rev.length < FILL) rev = rev.concat(choose(p, Math.min(2, FILL - rev.length), used, function (q) { return q.r === 'x' && ear(q); })); });
-        var steps = spread(rev).map(function (q) { return { t: 'q', q: q }; });
-        news.forEach(function (p) { steps.push({ t: 'probe', p: p }); });
-        if (news.length) steps.push({ t: 'mix', ps: news });
-        return { steps: steps, used: used, news: news, total: rev.length + news.length * 7 };
+      S: S, D: D, PB: PB, save: save, petals: petals, bare: bare, why: why, due: due, nextSet: nextSet,
+      known: function () { return Object.keys(S.sn).filter(function (s) { return has(s) && S.sn[s].lv === 2; }).length; },
+      CORE: CORE,
+      /* 確認用の文を n 個：まちがえた文法を先に、会っていない文を先に。ids＝いま練習している文（その文法から選ぶ） */
+      extra: function (ids, n) {
+        var ps = {}; ids.forEach(function (s) { petals(s).forEach(function (p) { ps[p] = 1; }); });
+        var cnt = {}, pool = shuffle(Object.keys(D.SENT)).filter(function (s) { return !has(s) && petals(s).some(function (p) { return ps[p]; }); });
+        function rank(s) { return Math.max.apply(null, petals(s).map(function (p) { return ps[p] ? S.miss[p] || 0 : 0; })); }
+        pool.sort(function (a, b) { return (S.va[a] || 0) - (S.va[b] || 0) || rank(b) - rank(a); });
+        /* 同じ文法ばかりにならないように1つずつ */
+        return pool.filter(function (s) { var p = petals(s).filter(function (x) { return ps[x]; })[0]; return (cnt[p] = (cnt[p] || 0) + 1) === 1; }).concat(pool).filter(function (s, i, a) { return a.indexOf(s) === i; }).slice(0, n);
       },
-      learn: function (p, skip) { if (!S.pts[p]) S.pts[p] = { s: skip ? SKIP : S0, ok: now(), d0: dn(now()), lv: skip ? 2 : 1, xs: {}, skip: skip ? 1 : 0 }; save(); },
-      /* 答えた。retry＝まちがえたあとの再挑戦、probe＝腕試し（どちらも記憶の強さは変えない）。戻り値：{lv: 上がった段, full: 完成した文の形} */
-      answer: function (q, ok, o) {
-        o = o || {};
-        var t = now(), c = S.pts[q.p], r = {}, e = S.q[q.id] || { c: 0, w: 0 };
-        e.t = t; if (ok) e.c++; else e.w++; S.q[q.id] = e; S.seen[q.s] = dn(t);
-        if (S.days[S.days.length - 1] !== dn(t)) { S.days.push(dn(t)); if (S.days.length > 400) S.days.shift(); }
-        if (ok && !o.retry) {
-          S.lit[q.s] = S.lit[q.s] || {}; S.lit[q.s][q.p] = 1;
-          if (!S.done[q.s] && petals(q.s).every(function (p) { return S.lit[q.s][p]; })) { S.done[q.s] = o.shape || 'peony'; r.full = S.done[q.s]; }
+      /* 確認用の文を置いた */
+      tried: function (sid, ok) { S.va[sid] = now(); S.seen[sid] = dn(now()); petals(sid).forEach(function (p) { S.miss[p] = Math.max(0, (S.miss[p] || 0) + (ok ? -1 : 2)); }); save(); },
+      weakest: function () { return Object.keys(S.sn).filter(has).sort(function (a, b) { return S.sn[a].s - S.sn[b].s || S.sn[a].ok - S.sn[b].ok; }); },
+      /* 1回分：review＝訳だけ見て置く文、set＝新しいセット（復習が多い日は、セットは次の回に） */
+      plan: function () {
+        var rev = uniq(Object.keys(S.save).filter(function (s) { return has(s) && S.sn[s]; }).concat(due())).slice(0, REVIEW), set = rev.length < 6 ? nextSet() : null;
+        /* 覚える文が残っていない日：期限の文が少なければ、弱い文を足して5文に。初めて聞く文を多めにする（毎日同じ文ばかりにしない） */
+        if (!set && rev.length < 5) rev = uniq(rev.concat(C.weakest())).slice(0, 5);
+        return { review: shuffle(rev), set: set, extra: set ? 3 : 5 };
+      },
+      /* カードの用意。full＝全部の語（長い文は10まで）、でなければポイントの5語だけ。
+       *  何番目を抜くかは、その文に会った回数 n でずらす（同じ文でも、回ごとに抜く所が変わる） */
+      cards: function (sid, full) {
+        var ch = D.SENT[sid].build, idx = ch.map(function (_, i) { return i; }), max = full ? MANY : FEW, n = (S.sn[sid] || {}).n || 0;
+        if (ch.length > max) {
+          var key = idx.filter(function (i) { return why(sid, ch[i][1]); }), rest = idx.filter(function (i) { return key.indexOf(i) < 0; });
+          rest = rest.filter(function (i) { return heavy(ch[i]); }).concat(rest.filter(function (i) { return !heavy(ch[i]); }));
+          var k = rest.length ? n * 2 % rest.length : 0;
+          idx = uniq(key.concat(rest.slice(k), rest.slice(0, k))).slice(0, max).sort(function (a, b) { return a - b; });
         }
-        if (o.probe || o.retry || !c) { save(); return r; }
-        if (ok) {
-          delete S.weak[q.id]; if (S.save[q.s]) delete S.save[q.s];
-          var ratio = (t - c.ok) / (c.s * DUE * DAY);
-          if (!(c.lapse && t - c.lapse < 6 * 36e5)) c.s = Math.min(MAX, c.s * (dueDay(q.p) <= dn(t) ? GROW : 1 + (GROW - 1) * 0.5 * Math.max(0, Math.min(1, ratio))));
-          c.ok = t;
-          if (q.r === 'x') {
-            var lv = c.lv;
-            c.lv = Math.max(c.lv, 2);
-            if (dn(t) > c.d0) { c.xs[q.s] = 1; if (Object.keys(c.xs).length >= 2) c.lv = 3; }
-            if (c.lv > lv) r.lv = c.lv;
+        /* まぜる「まちがいの語」：文法の形を先に。文にある語と同じつづりは使わない */
+        var words = ch.map(function (c) { return bare(c[0]).toLowerCase(); }), bad = shuffle(idx).filter(function (i) { return words.indexOf(bare(ch[i][1]).toLowerCase()) < 0; });
+        bad = bad.filter(function (i) { return why(sid, ch[i][1]); }).concat(bad.filter(function (i) { return !why(sid, ch[i][1]); })).slice(0, idx.length > 8 ? 1 : 2);
+        return { hide: idx, cards: shuffle(idx.map(function (i) { return { t: bare(ch[i][0]), at: i }; }).concat(bad.map(function (i) { return { t: bare(ch[i][1]), at: -1 }; }))) };
+      },
+      /* 文を置き終えた。test＝訳だけを見て置いた復習。戻り値 known：いま「覚えた」になった */
+      built: function (sid, ok, o) {
+        o = o || {};
+        var t = now(), c = S.sn[sid], r = {};
+        if (S.days[S.days.length - 1] !== dn(t)) { S.days.push(dn(t)); if (S.days.length > 400) S.days.shift(); }
+        S.seen[sid] = dn(t);
+        if (!c) c = S.sn[sid] = { s: S0, ok: t, lv: 1, n: 0 };
+        c.n = (c.n || 0) + 1;
+        S.lit[sid] = S.lit[sid] || {}; petals(sid).forEach(function (p) { S.lit[sid][p] = 1; });
+        if (!S.done[sid]) S.done[sid] = o.shape || 'peony';
+        if (o.test) {
+          delete S.save[sid];
+          if (!ok) { c.s = Math.max(S0, Math.min(6, c.s * 0.4)); c.ok = t; }
+          else if (dn(t) > dn(c.ok)) {
+            c.s = Math.min(MAX, c.s * (dueOf(c) <= dn(t) ? GROW : 1 + (GROW - 1) * 0.5 * Math.min(1, (t - c.ok) / (c.s * DUE * DAY)))); c.ok = t;
+            if (c.lv < 2) { c.lv = 2; r.known = 1; }
           }
-        } else {
-          S.weak[q.id] = dn(t); c.s = Math.max(S0, Math.min(6, c.s * 0.4)); c.ok = t; c.lapse = t; c.xs = {};
         }
         save(); return r;
       },
+      /* 聞く・シャドウイングで今日ふれた文。すぐあとに訳から置けても「日をあけて思い出せた」には数えない */
+      met: function (ids) { ids.forEach(function (s) { S.seen[s] = dn(now()); }); save(); },
       /* 来た日が続いている数（2日までの休みは続きとみなす） */
       streak: function () { var a = S.days, n = a.length ? 1 : 0; if (!n || dn(now()) - a[a.length - 1] > 3) return 0; for (var i = a.length - 1; i > 0 && a[i] - a[i - 1] <= 3; i--) n++; return n; },
-      /* 移動中モードで流せる文（習ったツボの見本・仲間の文と、もう答えた文だけ） */
+      /* 移動中モードで流せる文（会ったことのある文と、その対になる文） */
       heard: function () {
         var o = {};
-        D.POINTS.forEach(function (p) { if (learned(p.id)) { p.see.concat(p.ex).forEach(function (s) { o[s] = 1; }); D.QS.forEach(function (q) { if (q.p === p.id && (q.r === 'm' || S.q[q.id])) o[q.s] = 1; }); } });
-        D.PAIRS.forEach(function (p) { if (o[p[1]]) o[p[0]] = 1; });
+        Object.keys(S.sn).concat(Object.keys(S.seen)).forEach(function (s) { o[s] = 1; });
+        D.PAIRS.forEach(function (p) { if (o[p[1]]) o[p[0]] = 1; else if (o[p[0]]) o[p[1]] = 1; });
         return Object.keys(D.SENT).filter(function (s) { return o[s]; });
       },
       /* mode：today／weak／all。対になる文は続けてならべる */
       playlist: function (mode) {
-        var h = C.heard(), t = dn(now()), ps = {}, pick = h;
+        var h = C.heard(), t = dn(now()), pick = h;
         if (mode === 'today') pick = h.filter(function (s) { return S.seen[s] === t; });
         if (mode === 'weak') {
-          Object.keys(S.weak).forEach(function (id) { if (QB[id]) ps[QB[id].p] = 1; });
-          D.POINTS.filter(function (p) { return learned(p.id); }).sort(function (a, b) { return S.pts[a.id].s - S.pts[b.id].s; }).slice(0, 2).forEach(function (p) { ps[p.id] = 1; });
-          pick = h.filter(function (s) { return S.save[s] || petals(s).some(function (p) { return ps[p]; }); });
+          var by = h.filter(function (s) { return S.sn[s]; }).sort(function (a, b) { return S.sn[a].s - S.sn[b].s; }).slice(0, 12);
+          pick = h.filter(function (s) { return S.save[s] || by.indexOf(s) >= 0; });
         }
         var out = [], put = {};
         pick.forEach(function (s) {

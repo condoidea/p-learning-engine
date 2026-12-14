@@ -12,6 +12,8 @@
   window.Voice = {
     preload: function (ids) { ids.forEach(function (id) { get(id).catch(function () {}); }); },
     ready: function (id) { return get(id).then(function () { return true; }, function () { return false; }); },
+    /* いま鳴っているか（聞き取りのじゃまをしないように、効果音を軽くするため） */
+    on: function () { return !!cur; },
     stop: function () { tok++; if (cur) { try { cur.stop(); } catch (e) { /* もう止まっている */ } cur = null; } },
     /* 鳴り終わると true、途中で止めた・鳴らせないと false */
     play: function (id, delay) {
@@ -28,7 +30,7 @@
           s.buffer = buf; g.gain.value = 2.6; s.connect(g); g.connect(Sfx.raw.out());
           /* 音が起きられない端末でも、画面が止まらないように */
           var guard = setTimeout(function () { done(my === tok); }, ((delay || 0) + buf.duration + 0.8) * 1000);
-          s.onended = function () { clearTimeout(guard); done(my === tok); };
+          s.onended = function () { if (cur === s) cur = null; clearTimeout(guard); done(my === tok); };
           s.start(ctx.currentTime + (delay || 0)); cur = s;
         });
       }).catch(function () { return false; });

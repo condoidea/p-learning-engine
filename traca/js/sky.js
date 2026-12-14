@@ -125,11 +125,11 @@
       if(t> s.end) return false;
       if(!s.lit){
         s.lit=true;
-        if(!s.small&&!s.calm && age<.1 && !s.group) whistle();
+        if(!s.small&&!s.calm && age<.1 && !s.group && !s.quick) whistle();
       }
       if(t<0) launch(s,age/s.duration);
       else {
-        if(!s.open && !s.small && t<.13 && now-lastBang>105){
+        if(!s.open && !s.small && !s.quick && t<.13 && now-lastBang>105){
           lastBang=now; bang(s);
         }
         s.open=true; burst(s,t);
@@ -141,14 +141,14 @@
   }
   function shoot(o){
     const w=innerWidth,h=innerHeight;
-    const small=!!o.small,calm=reduced(),size=o.size||1;
+    const small=!!o.small,quick=!!o.quick,calm=reduced(),size=o.size||1;
     if(small&&calm) return;
     const x=o.x??rnd(.22,.78)*w,y=o.y??h*.2;
-    const group=document.body.classList.contains('at-done')||document.body.classList.contains('fever');
+    const group=!quick&&document.body.classList.contains('at-done')||!quick&&document.body.classList.contains('fever');
     const k=o.shape||pick(group?SHAPES:solo);
     const r=small?18:Math.min(w*.30,h*.155,140)*Math.sqrt(size)* (group ? .84:1);
-    const shell={x,y,x0:o.x0??x+rnd(-24,24),y0:o.y0??h,k,r,small,calm,group,size,
-      start:performance.now()+(o.delay||0),duration:small||calm?0:group ? .49:.39,
+    const shell={x,y,x0:o.x0??x+rnd(-24,24),y0:o.y0??h,k,r,small,quick,calm,group,size,
+      start:performance.now()+(o.delay||0),duration:small||calm?0:quick ? .15:group ? .49:.39,
       stars:stars(k,o.cols||[gold,ivory],small)};
     shell.end=Math.max(...shell.stars.map(p=>p.life));
     if(shells.length>=16) shells.shift();
@@ -195,6 +195,16 @@
         const k=PENTA[Math.min(combo,6)];
         R.tone(R.hz(k),t,.16,'triangle',.17);
         R.tone(R.hz(k+7),t+.055,.26,'sine',.11);
+      });
+    },
+    /* 組み立ての1語：指がふれた瞬間に鳴り、語が進むほど音が上がる。0.15秒後に小さくはじける */
+    word(i){
+      R.buzz(8);
+      R.play(t=>{
+        const k=[0,2,4,7,9][i%5]+12*Math.floor(Math.min(i,12)/5);
+        R.tone(R.hz(k),t,.14,'triangle',.24); R.tone(R.hz(k+12),t,.1,'sine',.08);
+        if(window.Voice&&Voice.on()) return;   /* 音声を聞いている間は、破裂音を重ねない */
+        R.noise(t+.15,.06,.5,3400,900); R.tone(240,t+.15,.08,'sine',.3,80);
       });
     },
     half: function () { R.buzz(10); R.play(function (t) { R.tone(R.hz(4), t, 0.12, 'triangle', 0.28); }); },

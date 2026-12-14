@@ -2,7 +2,7 @@
  *  音声がある／空所が文に1回だけある／選択肢が重ならない／理由がある／ツボごとに見本・別の文・判断の問題がそろう／
  *  線過去の形が規則と合う */
 'use strict';
-var fs = require('fs'), path = require('path'), D = require('../traca/js/data-l15.js');
+var fs = require('fs'), path = require('path'), D = require('../traca/js/build-l15.js');
 global.window = {};
 require('../shared/es-words.js');
 var EW = window.ES_WORDS, DICT = {}, errs = [], ids = {}, missing = {};
@@ -19,9 +19,21 @@ Object.keys(D.SENT).forEach(function (id) {
   var s = D.SENT[id];
   if (!fs.existsSync(path.join(__dirname, '../traca/audio', id + '.mp3'))) err('音声がない: ' + id);
   if (!s.es || !s.ja) err('文がない: ' + id);
+  /* 組み立ての2択：つなぐと元の文になる・2つが別の語・文の頭と記号の形がそろう（形で答えが分からないように） */
+  var b = s.build || [], mark = function (x) { return x.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, '') + (/^[¿¡]?[A-ZÁÉÍÓÚÑ]/.test(x) ? 'A' : 'a'); };
+  if (b.map(function (c) { return c[0]; }).join(' ') !== s.es) err('組み立てが文と合わない: ' + id);
+  b.forEach(function (c) { if (c.length !== 2 || c[0] === c[1] || mark(c[0]) !== mark(c[1])) err('組み立ての2択: ' + id + ' ' + c.join('|')); });
   words(s.es).forEach(function (w) { if (EW.names.indexOf(w) < 0 && !DICT[w.toLowerCase()]) missing[w] = id; });
 });
 function count(es, w) { return (' ' + words(es).join(' ') + ' ').split(' ' + w + ' ').length - 1; }
+var inSet = [].concat.apply([], D.SETS.map(function (x) { return x.ids; }));
+if (new Set(inSet).size !== inSet.length || inSet.some(function (x) { return !D.SENT[x]; })) err('セットの文が重なる・ない');
+/* 覚える文だけで、どの文法も1回は出る。確認用の文も、文法ごとに3つ以上ある */
+D.POINTS.forEach(function (p) {
+  var ss = p.see.concat(p.ex, D.QS.filter(function (q) { return q.p === p.id; }).map(function (q) { return q.s; })).filter(function (x, i, a) { return a.indexOf(x) === i; });
+  if (!ss.some(function (x) { return inSet.indexOf(x) >= 0; })) err('覚える文にない文法: ' + p.id);
+  if (ss.filter(function (x) { return inSet.indexOf(x) < 0; }).length < 3) err('確認用の文が少ない: ' + p.id);
+});
 D.QS.forEach(function (q) {
   var s = D.SENT[q.s];
   if (ids[q.id]) err('id が重なる: ' + q.id);
