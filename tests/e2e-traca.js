@@ -23,7 +23,11 @@ window.E2E = (function () {
       if (id === 'es' && e.scrollHeight > e.clientHeight + 1) bad.push(tag + ' 縦あふれ es');
       if (i && $(a[i - 1]).getBoundingClientRect().bottom > r.top + 1) bad.push(tag + ' 重なり ' + id);
     });
-    ops().forEach(function (b) { if (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1) bad.push(tag + ' 選択肢あふれ ' + b.textContent); });
+    var actions = $('actions').getBoundingClientRect();
+    if (actions.bottom > H + 1) bad.push(tag + ' 進むボタンのはみ出し');
+    ops().forEach(function (b) {
+      if (b.getBoundingClientRect().bottom > actions.top - 8) bad.push(tag + ' 進むボタンと選択肢の間隔不足');
+      if (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1) bad.push(tag + ' 選択肢あふれ ' + b.textContent); });
     var w = document.querySelector('.why'); if (w && w.scrollHeight > w.clientHeight + 2) bad.push(tag + ' 理由が入りきらない ' + w.textContent);
   }
   return {
@@ -37,7 +41,7 @@ window.E2E = (function () {
         if ($('nx')) { look('誤答'); $('nx').click(); await wait(30); continue; }
         if (document.body.classList.contains('fever')) fever = 1;
         var k = TR.R && TR.R.tk, o = !document.querySelector('#deck .op.ok, #deck .op.ng') && q();
-        if (!o) { if ($('play').onclick) $('play').click(); await wait(40); continue; }
+        if (!o) { if ($('advance')) $('advance').click(); await wait(40); continue; }
         look(o.q.id); var y = $('es').getBoundingClientRect().top; top[Math.round(y)] = 1;
         seen[o.q.id] = (seen[o.q.id] || 0) + 1; n++;
         (Math.random() < acc ? o.right : ops().filter(function (b) { return b !== o.right; })[0]).click();

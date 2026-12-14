@@ -1,4 +1,4 @@
-/* ¡TRACA! — 夜空の花火（canvas 1枚）と、花火・正解の音。外部ライブラリなし
+/* ¡TRACA! — 夜空の花火と、花火・正解の音。Three.js は対応端末のみ
  *  Sky.shoot({x0, x, y, cols, size, shape}) … 打ち上げて開く（開くまで約0.36秒）。shape を省くとおまかせ
  *  Sky.crackle(x, y, col) … 爆竹が1つはじける
  *  Snd … engine/js/audio.js の出口（Sfx.raw）を使う。iPhone の消音モードでも鳴る */
@@ -17,7 +17,22 @@
     if (parts.length > 1400) return;
     parts.push({ x: x, y: y, px: x, py: y, vx: vx, vy: vy, c: c, g: o.g == null ? 0.045 : o.g, d: o.d || 0.962, life: o.life || 60, max: o.life || 60, w: o.w || 2, tw: o.tw });
   }
+  var glow;
+  function prepare() {
+    if (RM || navigator.connection?.saveData || navigator.deviceMemory < 4 || !window.WebGL2RenderingContext) return;
+    var layer = document.createElement('canvas');
+    var gl = layer.getContext('webgl2', { alpha:true, antialias:false, powerPreference:'low-power', failIfMajorPerformanceCaveat:true });
+    if (!gl) return;
+    import('./glow.js?v=1').then(function (m) {
+      glow = m.createGlow(layer, gl);
+      layer.id = 'glow';
+      layer.setAttribute('aria-hidden', 'true');
+      cv.after(layer);
+    }).catch(function () { layer.remove(); });
+  }
+  window.addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(prepare); });
   function boom(s) {
+    if (glow && ['peony','double','kiku'].includes(s.shape)) glow.burst(s);
     var from = parts.length, n = Math.round(46 * s.size), v = 2.6 * Math.sqrt(s.size), cols = s.cols, i, a, sp, k = s.shape;
     function col(j) { return cols[j % cols.length]; }
     add(s.x, s.y, 0, 0, '#ffffff', { life: 9, w: 26 * s.size, g: 0 });
@@ -57,6 +72,7 @@
       cx.globalAlpha = Math.min(1, p.life / p.max * 1.7) * (p.tw && Math.random() < 0.4 ? 0.2 : 1);
       cx.strokeStyle = p.c; cx.lineWidth = p.w; cx.beginPath(); cx.moveTo(p.px, p.py); cx.lineTo(p.x + 0.01, p.y); cx.stroke();
     }
+    if (glow) glow.tick(dt);
     idle = parts.length || shells.length ? 0 : idle + dt;
     if (idle > 45) { raf = 0; cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, W, H); return; }
     raf = requestAnimationFrame(loop);
@@ -73,7 +89,7 @@
       kick();
     },
     crackle: function (x, y, col) { if (RM) return; size(); for (var i = 0; i < 14; i++) { var a = rnd(0, 6.283), v = rnd(1, 3.6); add(x, y, Math.cos(a) * v, Math.sin(a) * v, i % 2 ? col : '#fff3c4', { life: rnd(14, 28), w: 1.8 }); } kick(); },
-    clear: function () { shells = []; parts = []; }
+    clear: function () { shells = []; parts = []; if (glow) glow.clear(); }
   };
 
   /* ---------- 音 ---------- */

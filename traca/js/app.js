@@ -15,7 +15,23 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  // 遷移前からの押しっぱなしと連打を除外。キーボード・支援技術の click は通す。
+  var readyAt = 0, pressed = null;
+  function guard() { readyAt = performance.now() + 320; pressed = null; }
+  document.addEventListener('pointerdown', function (e) {
+    pressed = performance.now() >= readyAt ? e.target.closest('button') : null;
+  }, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('#app button');
+    if (b && e.detail && (performance.now() < readyAt || (window.PointerEvent && pressed !== b))) {
+      e.preventDefault(); e.stopImmediatePropagation();
+    }
+    pressed = null;
+  }, true);
   function show(id) {
+    if (document.body.className && !document.body.classList.contains('at-' + id)) guard();
+    $('actions').replaceChildren();
+    $(id).scrollTop = 0;
     ['home', 'play', 'note', 'done', 'book', 'ride'].forEach(function (s) { $(s).hidden = s !== id; });
     document.body.className = 'at-' + id; $('pop').hidden = true; window.scrollTo(0, 0);
   }
@@ -50,9 +66,9 @@
       var ps = C.petals(s), x = 6 + (i * 37 + 11) % 88, y = 4 + (i * 53 + 7) % 56;
       return '<i style="left:' + x + '%;top:' + y + '%;--a:' + col(ps[0]) + ';--b:' + col(ps[ps.length - 1]) + ';--z:' + (Sky.RARE.indexOf(S.done[s]) >= 0 ? 1.5 : 1) + '"></i>'; }).join('') +
       '<h1>¡TRACA!</h1><p class="lead">' + lead + '</p></div>' +
-      '<button class="go" id="go">打ち上げる<small>約5分</small></button>' +
-      '<div class="pair"><button class="sub" id="toRide">🎧 移動中<small>聞き流す</small></button><button class="sub" id="toBook">🎆 私の夜空<small>' + (Object.keys(S.lit).length || 0) + '発</small></button></div>' +
-      '<h2>第15課　線過去</h2><div class="pts">' + D.POINTS.map(function (p) {
+      '<button class="go" id="go">▶　打ち上げる<small>約5分</small></button>' +
+      '<div class="pair"><button class="sub" id="toRide">🎧 移動中<small>聞き流す</small></button><button class="sub" id="toBook">✳ 私の夜空<small>' + (Object.keys(S.lit).length || 0) + '発</small></button></div>' +
+      '<h2>第15課　線過去<span class="dots" aria-hidden="true">' + D.POINTS.map(function(p){ return C.learned(p.id) ? '●' : '○'; }).join('') + '</span></h2><div class="pts">' + D.POINTS.map(function (p) {
         var c = S.pts[p.id];
         return '<button class="pt lv' + (c ? c.lv : 0) + '" data-p="' + p.id + '" style="--c:' + p.col + '"' + (c ? '' : ' disabled') + '><i></i><span>' + esc(p.name) + '</span><small>' + (c ? LV[c.lv] : 'これから') + '</small></button>';
       }).join('') + '</div>' +
@@ -143,7 +159,7 @@
 
   /* ---------- 問題 ---------- */
   function ask(s) {
-    var q = s.q, se = D.SENT[q.s], my = ++R.tk, locked = false, at = 0, picked = [];
+    var run = R, q = s.q, se = D.SENT[q.s], my = ++R.tk, locked = false, at = 0, picked = [];
     show('play'); if (R.fever) document.body.classList.add('fever');
     Voice.stop();
     $('play').style.setProperty('--c', col(q.p));
@@ -155,11 +171,12 @@
     $('es').innerHTML = q.k === 'ear' ? '<button class="ear" id="again" aria-label="もう一度聞く">🔊<small>もう一度聞く</small></button>' : '<p>' + sentence(se.es, bl) + '</p>';
     if (q.k === 'ear') {
       $('again').onclick = function () { Voice.play(q.s); };
-      wait(250).then(function () { return Voice.ready(q.s); }).then(function (ok) { if (!R || R.tk !== my || locked) return; if (ok) Voice.play(q.s); else { R.tk++; step(); } });
+      wait(250).then(function () { return Voice.ready(q.s); }).then(function (ok) { if (R !== run || !R || R.tk !== my || locked) return; if (ok) Voice.play(q.s); else { R.tk++; step(); } });
     }
     opts();
     function hole(i) { return $('es').querySelector('.hole[data-i="' + i + '"]'); }
     function opts() {
+      guard();
       var os = shuffle(q.k === 'ear' ? q.opts : bl[at].opts);
       each('es', '.hole', function (h) { h.classList.toggle('now', +h.dataset.i === at); });
       $('deck').className = q.k === 'ear' ? 'col' : 'n' + os.length;
@@ -172,6 +189,7 @@
       if (q.k !== 'ear') { var h = hole(at); h.querySelector('b').textContent = o[0]; h.classList.add(good ? 'ok' : 'ng'); h.classList.remove('now'); }
       if (good && q.k === 'two' && at === 0) { at = 1; Snd.half(); opts(); return; }
       locked = true;
+      each('deck', '.op', function (x) { x.disabled = true; });
       if (good) win(b, r); else lose(o, b);
     }
     function win(b, r) {
@@ -190,13 +208,15 @@
       else Snd.ok(R.combo, size);
       if (R.fever) { Sky.shoot({ cols: [pick(D.POINTS).col, col(q.p)], size: 0.9, delay: 160 }); }
       if (q.k === 'ear') reveal();
-      var fast = R.fever && !big, go = function () { if (!R || R.tk !== my) return; R.tk++; Voice.stop(); next(true); };
-      /* 正解したら文の音声を1回。終わると次へ。タップすればすぐ次へ */
+      var fast = R.fever && !big, go = function () { if (R !== run || !R || R.tk !== my) return; R.tk++; Voice.stop(); next(true); };
+      /* 正解したら文の音声を1回。終わると次へ。専用ボタンでも進める */
       if (fast) wait(800).then(go);
       else {
         var t0 = performance.now();
         Voice.play(q.s, big ? 0.95 : 0.6).then(function (full) { var d = performance.now() - t0; return wait(Math.max(full ? 250 : 0, (big ? 1500 : 1000) - d)); }).then(go);
-        wait(350).then(function () { if (R && R.tk === my) $('play').onclick = function (e) { if (e.target.closest('.x, .w, .ear')) return; go(); }; });
+        $('actions').innerHTML = '<button class="cta" id="advance">つぎへ</button>';
+        $('advance').onclick = go;
+        guard();
       }
     }
     function reveal() { $('es').innerHTML = '<p>' + words(se.es) + '</p>'; $('ja').textContent = se.ja; }
@@ -207,13 +227,19 @@
       if (R.sents.indexOf(q.s) < 0) R.sents.push(q.s);
       if (!s.probe) { fuse(); R.retry[q.id] = (R.retry[q.id] || 0) + 1; if (R.retry[q.id] < 3) R.steps.splice(Math.min(3, endOfQs()), 0, { t: 'q', q: q, retry: 1 }); }
       wait(420).then(function () {
-        if (!R || R.tk !== my) return;
+        if (R !== run || !R || R.tk !== my) return;
         var right = q.k === 'ear' ? q.opts[0][0] : bl[at].opts[0][0];
         if (q.k === 'ear') reveal();
         else { var h = hole(at); h.className = 'hole ok'; h.querySelector('b').textContent = bl[at].w; if (q.k === 'two' && at === 0) { hole(1).classList.add('ok'); hole(1).querySelector('b').textContent = bl[1].w; } }
         $('deck').className = 'fb';
-        $('deck').innerHTML = '<p class="ab"><span class="you">✕ ' + esc(o[0]) + '</span><span class="it">○ ' + esc(right) + '</span></p><p class="why">' + o[1] + '</p><button class="cta" id="nx">' + (s.probe ? 'くわしく見る' : 'つぎへ') + '</button>';
-        $('nx').onclick = function () { if (R.tk !== my) return; R.tk++; Snd.tap(); Voice.stop(); next(false); };
+        $('deck').innerHTML = '<p class="ab"><span class="you">✕ ' + esc(o[0]) + '</span><span class="it">○ ' + esc(right) + '</span></p><p class="why">' + o[1] + '</p>';
+        guard();
+        $('actions').innerHTML = '<button class="cta" id="nx">' + (s.probe ? 'くわしく見る' : 'つぎへ') + '</button>';
+        if (S.set.snd) {
+          $('deck').insertAdjacentHTML('beforeend', '<button class="listen">▷ もう一度聞く</button>');
+          $('deck').querySelector('.listen').onclick = function () { Voice.play(q.s); };
+        }
+        $('nx').onclick = function () { if (R !== run || !R || R.tk !== my) return; R.tk++; Snd.tap(); Voice.stop(); next(false); };
         Voice.play(q.s, 0.15);
       });
     }
@@ -242,6 +268,7 @@
     each('note', '.sp', function (b) { b.onclick = function () { Voice.play(b.dataset.s); }; });
     $('note').querySelector('.x').onclick = home;
     $('nn').onclick = function () {
+      guard();
       if (read) { Snd.tap(); return home(); }
       if (i < p.note.length) {
         Snd.tap(); var e = li(p.note[i++]); label();
