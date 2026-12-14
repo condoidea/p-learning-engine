@@ -1,0 +1,14 @@
+.eco-travel {
+  width:min(100%, 28rem); margin:auto; box-sizing:border-box; padding:22px;
+  background:#10393d; color:#fffff5; border-radius:24px;
+  font:16px/1.5 system-ui,sans-serif; display:grid; gap:14px;
+}
+.eco-travel header,.eco-travel div {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.eco-travel progress {width:100%;height:6px;accent-color:#88e5c3}
+.eco-travel span,.eco-travel small {color:#b2ded6;font-variant-numeric:tabular-nums}
+.eco-travel small {min-height:1.5em;text-align:center}
+.eco-travel p {font:500 clamp(22px,6vw,28px)/1.4 Georgia,serif;display:grid;align-items:center;margin:0;min-height:5.6em;overflow-wrap:anywhere}
+.eco-travel button {background:#205056;color:inherit;border:0;border-radius:15px;min-height:50px;font:600 14px system-ui;cursor:pointer;flex:1;touch-action:manipulation}
+.eco-travel [aria-pressed=true] {color:#ffe6a2;background:#38575a}
+.eco-travel [data-play] {background:#95edca;color:#0b3333;min-height:62px;flex:1.3}
+.eco-travel button:disabled {opacity:.45;cursor:default}
