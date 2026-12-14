@@ -2,6 +2,8 @@
 
 [アプリを開く](https://condoidea.github.io/p-learning-engine/eco/)（`eco.html` からも起動可）。基本ステージは教材の取り込み不要。解答はすべてタップ式。
 
+[第1〜15課の学習項目（目次・補足）](eco-学習項目.md)
+
 ## 学習
 
 |機能|できること|
