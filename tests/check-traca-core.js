@@ -24,7 +24,7 @@ function run(acc, days, label) {
     A.equal(Object.keys(C.S.sn).length, before, '復習で新しい文が増えた');
     if (d < 3) { C.visit(15); D.SETS[d].ids.forEach(function (s) { cards(C, s, false); C.built(s, true); cards(C, s, true); C.built(s, true); A.equal(C.S.sn[s].lv, 1, '当日に「覚えた」になった'); }); }
     log.push(rv.ids.length + '(' + rv.due + ')');
-    [['mix', 40], ['weak', 12], ['today', 61]].forEach(function (m) { var p = C.playlist({ from: 'review', mode: m[0] }); A(p.length <= m[1] && new Set(p).size === p.length); p.forEach(function (x) { A(C.S.seen[x]); }); });
+    [['mix', 40], ['weak', 12], ['today', 61]].forEach(function (m) { var p = C.playlist(m[0]); A(p.length <= m[1] && new Set(p).size === p.length); p.forEach(function (x) { A(C.S.seen[x]); }); });
   }
   console.log(label, log.join(' '), '｜覚えた', C.known() + '/' + ALL.length, '｜待ち', C.due().length);
 }
@@ -44,12 +44,10 @@ console.log = l;
   var mixed = 0; for (var i = 0; i < 30; i++) { var ns = C.review('mix').ids.map(function (s) { return D2.SENT[s].n; }); if (new Set(ns).size > 1) mixed++; }
   A(mixed > 20, '課がまざらない ' + mixed);
   var ng = D2.SETS[2].ids[1]; C.built(ng, false, { test: 1 }); C.built(ng, false, { test: 1 });
-  A(C.review('weak').ids.indexOf(ng) >= 0); A.equal(C.playlist({ from: 'review', mode: 'weak' })[0], ng);
-  A.deepEqual(C.playlist({ from: 'lesson', n: 14, what: 'core' }), L.core);
+  A(C.review('weak').ids.indexOf(ng) >= 0); A.equal(C.playlist('weak')[0], ng);
   /* 「あとで復習」：確認用の文も、次の復習に1度だけ出る */
   var x = C.extra(L.core, 1)[0]; C.S.save[x] = 1; A(C.review('mix').ids.indexOf(x) >= 0); C.tried(x, true); A(C.review('mix').ids.indexOf(x) < 0);
 })();
-A.equal(new Set(make(D, { load: function () { return null; }, save: function () {} }).playlist({ from: 'lesson', n: 15, what: 'all' })).size, 61);
 console.log('OK');
 
 /* 今日、聞く・シャドウイングでふれた文は「今日の文」になる（訳から置けても、日をあけた復習に数えない判定に使う） */

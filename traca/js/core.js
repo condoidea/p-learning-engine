@@ -9,7 +9,7 @@
 
   function make(D, store, clock) {
     var S = store.load() || {}, PB = {};
-    ['lit', 'done', 'save', 'seen', 'sn', 'va', 'miss', 'at'].forEach(function (k) { S[k] = S[k] || {}; });
+    ['lit', 'done', 'save', 'seen', 'sn', 'va', 'miss', 'at', 'st'].forEach(function (k) { S[k] = S[k] || {}; });
     S.days = S.days || []; S.set = S.set || { snd: 1 };
     D.POINTS.forEach(function (p) { PB[p.id] = p; });
     function now() { return clock ? clock() : Date.now(); }
@@ -118,19 +118,12 @@
       met: function (ids) { ids.forEach(function (s) { S.seen[s] = dn(now()); }); save(); },
       /* 来た日が続いている数（2日までの休みは続きとみなす） */
       streak: function () { var a = S.days, n = a.length ? 1 : 0; if (!n || dn(now()) - a[a.length - 1] > 3) return 0; for (var i = a.length - 1; i > 0 && a[i] - a[i - 1] <= 3; i--) n++; return n; },
-      /* 移動中モードで流す文。o＝{ from: 'lesson', n: 課, what: 'core'（覚える文）／'all'（全部の文） } か { from: 'review', mode: 'mix'／'weak'／'today' } */
-      playlist: function (o) {
+      /* 移動中モードで、アプリが選ぶ文：mix（まぜて）／weak（苦手）／today（今日ふれた文） */
+      playlist: function (mode) {
         var t = dn(now());
-        if (o.from === 'lesson') {
-          var L = D.LESSONS[o.n - 1], out = L.core.slice();
-          if (o.what === 'all') L.all.forEach(function (s) {   /* 対になる文は続けてならべる */
-            (D.PAIRS.filter(function (p) { return p.indexOf(s) >= 0; })[0] || [s]).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
-          });
-          return out;
-        }
-        if (o.mode === 'today') return Object.keys(D.SENT).filter(function (s) { return S.seen[s] === t; });
+        if (mode === 'today') return Object.keys(D.SENT).filter(function (s) { return S.seen[s] === t; });
         var met = CORE.filter(function (s) { return S.sn[s] || S.seen[s]; }), keep = Object.keys(S.save).filter(function (s) { return D.SENT[s]; });
-        if (o.mode === 'weak') return uniq(keep.concat(met.filter(function (s) { return S.sn[s]; }).sort(function (a, b) { return bad(b) - bad(a) || S.sn[a].s - S.sn[b].s; }))).slice(0, 12);
+        if (mode === 'weak') return uniq(keep.concat(met.filter(function (s) { return S.sn[s]; }).sort(function (a, b) { return bad(b) - bad(a) || S.sn[a].s - S.sn[b].s; }))).slice(0, 12);
         return shuffle(met).slice(0, 40);
       },
       today: function () { return dn(now()); }

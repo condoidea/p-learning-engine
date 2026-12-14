@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="traca/css/traca.css?v=6">
+<link rel="stylesheet" href="traca/css/traca.css?v=7">
 </head>
 <body>
 <div id="night" aria-hidden="true">
@@ -37,6 +37,7 @@
     <div id="es" lang="es"></div>
     <div id="deck"></div>
     <div id="actions"></div>
+    <div id="pbar"></div>
   </section>
 
   <section id="lesson" class="screen fix" hidden></section>
@@ -45,7 +46,15 @@
   <section id="done" class="screen" hidden></section>
   <section id="book" class="screen" hidden></section>
   <section id="ride" class="screen fix" hidden></section>
+  <section id="sel" class="screen fix" hidden></section>
+  <section id="conf" class="screen" hidden></section>
 </div>
+
+<nav id="tabs" aria-label="メニュー">
+  <button data-t="home"><svg viewBox="0 0 24 24"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5"/></svg>課</button>
+  <button data-t="rev"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4"/></svg>復習</button>
+  <button data-t="ride"><svg viewBox="0 0 24 24"><path d="M5 15v-3a7 7 0 0 1 14 0v3M5 14h3v6H6a1 1 0 0 1-1-1zM19 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>移動中</button>
+</nav>
 
 <div id="slam" aria-hidden="true"></div>
 <div id="pop" hidden></div>
@@ -56,10 +65,10 @@
 <script src="traca/js/data-l15.js?v=3"></script>
 <script src="traca/js/build-l15.js?v=2"></script>
 <script src="traca/js/lessons.js?v=1"></script>
-<script src="traca/js/core.js?v=4"></script>
+<script src="traca/js/core.js?v=5"></script>
 <script src="traca/js/sky.js?v=5"></script>
-<script src="traca/js/audio.js?v=4"></script>
-<script src="traca/js/app.js?v=6"></script>
+<script src="traca/js/audio.js?v=5"></script>
+<script src="traca/js/app.js?v=7"></script>
 <script src="news/news.js?v=10"></script>
 </body>
 </html>
