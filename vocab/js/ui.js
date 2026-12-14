@@ -257,7 +257,7 @@
         var left = 50 + Math.cos(ang) * r * 46, bottom = 6 + -Math.sin(ang) * r * 74;
         var w = V.word(x.id);
         html += '<button class="p-bud st-' + x.st + '" data-id="' + x.id + '" aria-label="' + esc(w.w) + '" style="left:' + left.toFixed(1) + '%;bottom:' + bottom.toFixed(1) + '%;width:' + RSIZE[k] + 'px;z-index:' + Math.round(100 - bottom) + '">' +
-          cs(w, { mood: moodOfShown(x.st), holo: V.card(x.id).lv === 3 }) + (x.st === 'nap' ? '' : x.st !== 'fresh' ? '<span class="p-st">' + (x.st === 'wild' ? '🍂' : '🥀') + '</span>' : V.grad(x.id) ? '<span class="p-st">🎓</span>' : CU && wantOf(w) ? '<span class="p-st">💬</span>' : '') + (x.id === evId ? '<span class="evt-bub" role="button" aria-label="ふれあい">！</span>' : '') + '</button>';
+          cs(w, { mood: moodOfShown(x.st), holo: V.card(x.id).lv === 3 }) + (x.st === 'nap' ? '' : x.st !== 'fresh' ? '<span class="p-st">' + (x.st === 'wild' ? '🍂' : '🥀') + '</span>' : V.grad(x.id) ? '<span class="p-st">🎓</span>' : '') + (x.id === evId ? '<span class="evt-bub" role="button" aria-label="ふれあい">！</span>' : '') + '</button>';
       });
     });
     var more = ids.length - shown;
@@ -331,8 +331,9 @@
       return '<button class="tile' + (t.off ? ' off' : '') + '" data-block="' + t.id + '"' + (t.off ? ' disabled' : '') + '><span class="ti">' + t.ico + '</span><b>' + t.name + '</b><small>' + esc(t.sub) + '</small></button>';
     }).join('');
     var wl = CU ? wantsList() : [];
+    if (S.day.learn) wl = [];   /* 新しい型は1日1つ。今日の分が済んだら知らせない */
     $('#hWant').hidden = !wl.length;
-    if (wl.length) $('#hWant').innerHTML = '<span class="wb">' + cs(wl[0].w, { mood: 'wow' }) + '</span><span>💬 <b>' + esc(wl[0].w.w) + '</b> が <b>' + TN[wl[0].t].name + '</b> を覚えたがっている！' +
+    if (wl.length) $('#hWant').innerHTML = '<span class="wb">' + cs(wl[0].w, { mood: 'wow' }) + '</span><span>💬 新しい型：<b>' + esc(typeLabel(wl[0].id)) + '</b> の <b>' + TN[wl[0].t].name + '</b>' +
       '</span>';   /* ほかに何体いるかは出さない（数で急かさない） */
     var sk = V.streak(), hs = $('#hStk');
     hs.hidden = !sk.n;   /* 0日（まだ・3日以上あいた）のときは何も出さない。「切れた」とは言わない */
@@ -372,7 +373,7 @@
   function conjSub() {
     if (!CU) return '';
     var got = 0, total = 0; CU.units.forEach(function (u) { var d = unitDone(u); got += d.got; total += d.total; });
-    return '動詞の形 ' + got + ' / ' + total + '　次：' + nextUnit().name;
+    return '変化の型 ' + got + ' / ' + total + '　次：' + nextUnit().name;
   }
   function rangeText() {
     var r = S.settings.range;
@@ -543,24 +544,28 @@
     var careN = careAll().length;
     var wild = Math.min(wildAll().length, chunkSize()), face = V.faceList().length, meet = V.meetList().length, plan = [];
     function add(type, n, have) { if (have > 0) plan.push({ type: type, n: Math.min(n, have) }); }
-    var wl = CU ? wantsList() : [], wantN = wl.length;
-    function addLearn(k) { wl.slice(0, k).forEach(function (x) { plan.push({ type: 'learn', verb: x.w.id, tense: x.t }); }); }
+    /* 新しい型（変化）は1日1つまで。変化の復習が3枚以上たまっている日は足さない（2026-12-14 依頼者「数のバランスが悪すぎる」） */
+    var wl = CU && !easy && !S.day.learn && V.cjWildList().length < 3 ? wantsList() : [], wantN = wl.length;
+    function addLearn() { plan.push({ type: 'learn', verb: wl[0].w.id, tense: wl[0].t }); }
+    function addConj() { if (!easy && CU && D.words.some(function (w) { return w.pos === 'v'; })) plan.push({ type: 'conj', unit: nextUnit().id, n: 3 }); }
     if (min === 1) {
       if (wild) add('wild', 3, wild); else if (careN) add('care', 3, careN); else if (face) add('face', 5, face); else if (!easy) add('meet', 1, meet);
     } else if (min === 5) {
       add('wild', easy ? 6 : 4, wild);
       if (wild < 4) add('care', 4 - wild, careN);
       add('face', easy ? (wild ? 6 : 10) : 5, face);
-      if (!easy && wantN) addLearn(1);
-      if (!easy) { if (meet) add('meet', 3, meet); else if (CU && !wantN) plan.push({ type: 'conj', unit: nextUnit().id, n: 3 }); }
+      if (wantN) addLearn();
+      if (!easy) add('meet', 3, meet);
       if (!plan.length) add('meet', 3, meet);
+      if (!plan.length) addConj();
     } else {
       add('wild', easy ? 10 : 8, wild);
       if (wild < 8) add('care', 8 - wild, careN);
       add('face', easy ? 12 : 8, face);
       if (!easy) add('meet', 6, meet);   /* 10分・しっかりは6語（2026-11-28 3 → 6。500語を2週間で、の相談から） */
-      if (!easy && wantN) addLearn(2); else if (!easy && CU) plan.push({ type: 'conj', unit: nextUnit().id, n: 3 });
+      if (wantN) addLearn();
       if (!plan.length) add('meet', 3, meet);
+      if (!plan.length) addConj();
     }
     return plan;
   }
@@ -569,14 +574,13 @@
    * セッション（ブロックを順に回す）
    * ========================================================= */
   var ses = null;
-  var BNAME = { face: '👀 顔見知りチェック', meet: '🌱 出会い', wild: '⚔ 野生戦', rescue: '🚑 救出', conj: '🔁 活用', learn: '💬 新しいフォルム', care: '🤝 なつかせる', exfill: '📝 文で使う', morning: '☀ ゆうべの3体' };
+  var BNAME = { face: '👀 顔見知りチェック', meet: '🌱 出会い', wild: '⚔ 野生戦', rescue: '🚑 救出', conj: '🔁 活用', learn: '💬 新しい型', care: '🤝 なつかせる', exfill: '📝 文で使う', morning: '☀ ゆうべの3体' };
   /* again：メニューから1つのモードだけを始めたとき、そのブロックのひな形（{ type, n } など）。
    *  結果の画面の「もう1セット」で、同じモードをもう一回始める（2026-12-02 依頼者「顔見知りでもう一セットを押したら、顔見知りをもう一回」） */
   function start(plan, label, again) {
     if (!plan.length) { toast('いまは、やることがありません', '図鑑を眺めたり、別のメニューを選んだりしてみよう'); return; }
     if (window.Sfx) Sfx.unlock();
-    var w0 = CU ? wantsList().map(function (x) { return x.w.id + ':' + x.t; }) : [];
-    ses = { grads: [], wants0: w0, plan: plan, bi: -1, label: label || '', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '' };
+    ses = { grads: [], plan: plan, bi: -1, label: label || '', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '' };
     ses.road0 = (roadInfo() || {}).fin;
     ses.again = again || null;
     go('play');
@@ -1018,7 +1022,7 @@
     /* 文のなかで使う練習（応用）：仲間から。つづり・穴埋め・つづって完成は、下で片寄らないように選ぶ。「ゆるく」の気分では出さない（上で返している） */
     if (lv >= 2 && hasCloze(w)) t.push('cloze');
     if (lv >= 2 && exOk(w)) t.push('exspell');
-    if (w.pos === 'v' && CU && learned(w).length && Math.random() < 0.45) return 'form';
+    if (w.pos === 'v' && CU && learned(w).length && Math.random() < 0.25) return 'form';   /* 活用した形 → 意味（意味の復習。変化は問わない） */
     /* 半分は、いまのレベルの難しい問い方。難しい問い方が3つ以上あるとき（仲間から：つづり・穴埋め・つづって完成）は、その中から選ぶ。
        「つづって完成」ばかりになるとテンポが落ちるので、1つに片寄らせない（2026-11-12 実測：11問中6問がつづって完成だった） */
     var hard = t.length >= 5 ? t.slice(-3) : [t[t.length - 1]];
@@ -1073,7 +1077,7 @@
           if (r.up) levelFx(w, r.up);
           var moment = r.grad ? 'grad' : r.back ? 'back' : null;
           var line = r.relearn ? '<p class="mem-line">🔁 取り返した。次に会うのは <b>' + daysText(Math.max(0, mem1.next)) + '後</b>（早めにもう一度会って、固める）</p>' : memLine(mem0, mem1);
-          var go = function () { after(s, gaugeHtml(w) + (shiny ? '<p class="mem-line shiny">✨ きらきらボーナス：長持ち ＋15%</p>' : '') + line, cb, r.up || holdOf(s) ? 0 : shiny || r.relearn ? 2400 : 1600); };
+          var go = function () { after(s, quirkLine(w) + gaugeHtml(w) + (shiny ? '<p class="mem-line shiny">✨ きらきらボーナス：長持ち ＋15%</p>' : '') + line, cb, r.up || holdOf(s) ? 0 : shiny || r.relearn ? 2400 : 1600); };
           /* 野生から取り戻したとき・卒業したときは「身に付いた瞬間」を見せてから */
           if (moment) setTimeout(function () { bondMoment({ w: w, kind: moment, prev: mem0 && mem0.s * 0.415, next: mem1 && mem1.next }, go); }, 700);
           else go();
@@ -1107,6 +1111,16 @@
       });
     }
   }
+  /* くせのある動詞：意味を思い出せたあとに、くせの出る形を1行だけ（pensar → pienso）。どの型の動詞かを忘れないように。問題は増やさない */
+  function quirkLine(w) {
+    if (w.pos !== 'v' || !CU || !/(ar|er|ir|ír)(se)?$/.test(w.w) || /\s/.test(w.w)) return '';
+    var f = '', only3 = !V.cjId(w.id, 'pres'), ty = function (t) { return Conj.type(w.w, t); }, has = function (t) { var k = ty(t); return k && !Conj.typeRegular(k); };
+    if (has('pres')) f = Conj.form(w.w, 'pres', only3 ? 2 : 0);   /* doler → duele */
+    else if (has('pret') && ty('pret') !== 'car') f = Conj.form(w.w, 'pret', 2) + '（点過去）';
+    else if (has('perf')) f = Conj.part(w.w) + '（過去分詞）';
+    else if (has('pret') && !only3) f = Conj.form(w.w, 'pret', 0) + '（点過去）';
+    return f ? '<p class="mem-line">🔁 ' + esc(w.w) + ' → <b>' + esc(f) + '</b></p>' : '';
+  }
   /* 記憶がどれだけ長持ちになったか（しおれるまでの日数：前 → いま） */
   function memLine(m0, m1) {
     if (!m1) return '';
@@ -1136,19 +1150,18 @@
   var CHUNK = 12, SEC_PER = 25;   /* ひと区切り＝12体・約5分（2026-10-11 ユーザーと決定。スペイン語・英語とも） */
   function chunkSize() { return V.awayDays >= 7 && !(S.day.chunks > 0) ? Math.round(CHUNK / 2) : CHUNK; }
   function chunkMin(n) { return Math.max(1, Math.round(n * SEC_PER / 60)); }
-  /* 活用のカードは、並びのどこで切っても半分まで（単語の復習を押しのけない。2026-11-30 依頼者「割く時間は半分くらい」）。
-   *  単語のしおれた子がいなければ、活用だけで埋める（残りは消えない。次のひと区切りへ） */
-  var CJ_SHARE = 0.5;
+  /* 変化（型のカード）は、単語3つに1つまで＝全体の4分の1（2026-12-14。前は半分）。単語が足りないときも、変化だけで埋めない（2枚まで）。残りは次のひと区切りへ */
+  function cjCap(nWords) { return Math.max(2, Math.ceil(nWords / 3)); }
+  function mixCj(ws, cs) {
+    var out = [], j = 0; cs = cs.slice(0, cjCap(ws.length));
+    ws.forEach(function (id, i) { out.push(id); if (i % 3 === 2 && j < cs.length) out.push(cs[j++]); });
+    return out.concat(cs.slice(j));
+  }
   function wildQueue() {
     var q = wildAll().map(function (id) { var m = V.memory(id); return { id: id, r: V.condition(id), strong: m && m.s >= 14 }; })
       .sort(function (a, b) { return (a.strong - b.strong) || (a.r - b.r); })
       .map(function (x) { return x.id; });
-    var ws = q.filter(function (id) { return !V.isCj(id); }), cs = q.filter(V.isCj), out = [], nc = 0;
-    while (ws.length || cs.length) {
-      var takeCj = cs.length && (!ws.length || (q.indexOf(cs[0]) < q.indexOf(ws[0]) && nc + 1 <= Math.ceil((out.length + 1) * CJ_SHARE)));
-      if (takeCj) { out.push(cs.shift()); nc++; } else out.push(ws.shift());
-    }
-    return out;
+    return mixCj(q.filter(function (id) { return !V.isCj(id); }), q.filter(V.isCj));
   }
   var chunkSet = {};
   function refreshChunk() { chunkSet = {}; wildQueue().slice(0, chunkSize()).forEach(function (id) { chunkSet[id] = 1; }); }
@@ -1157,7 +1170,8 @@
   function moodOfShown(st) { return st === 'nap' ? 'nap' : Chara.moodOf(st); }   /* お昼寝中：色はそのまま、すやすや */
   /* 単語と活用のしおれたカードを、コンディションの低い順に */
   function wildAll() {
-    return V.wildList().map(function (w) { return w.id; }).concat(V.cjWildList())
+    var ws = V.wildList().map(function (w) { return w.id; });
+    return ws.concat(V.cjWildList().slice(0, cjCap(ws.length)))
       .sort(function (a, b) { return V.condition(a) - V.condition(b); });
   }
   /* =========================================================
@@ -1186,7 +1200,8 @@
    * 🔁 活用（動詞の形）
    *  ユニット＝1つのくせ。はじめは「お手本の表 → 予想 → 説明」、それから練習
    *  練習の問い方：組み立てる（語幹＋語尾）／形をえらぶ／誰の形？／文の手がかりから時制をえらぶ
-   *  動詞×時制ごとにカード（cj:動詞:時制）。2回正解で覚えた（ブロンズ）。成長・しおれは単語と同じ
+   *  型×時制ごとにカード（cj:@型:時制。型は Conj.type）。出すたびに動詞を入れかえる。2回正解で覚えた（ブロンズ）。
+   *  動詞に出会っても、変化の練習は増えない（2026-12-14 依頼者「動詞と出会うたびにすべての変化が練習対象になるのは数のバランスが悪すぎる」）
    * ========================================================= */
   var CU = (!D.lang || D.lang === 'es') && window.Conj ? window.VOCAB_CONJ || null : null, TN = window.Conj ? Conj.TENSES : {};
   /* お手本・予想の動詞（デッキになければ、活用レッスンの辞書 lex から） */
@@ -1195,24 +1210,22 @@
   function pronOf(p, t) { return t === 'imp' ? (p === 1 ? 'tú' : 'usted') : PRON_SHOW[p]; }
   function pjOf(p, t) { return t === 'imp' ? (p === 1 ? '君に' : 'あなたに') : Conj.PRON_JA[p]; }
   function personsOf(w, t) { return [0, 1, 2, 3, 4, 5].filter(function (p) { return Conj.form(w.w, t, p); }); }
-  /* 規則どおりの形か（その時制の全部の人称が、規則で作った形と同じ）。core.js が、思い出せたときの伸びを大きくするのに使う */
-  var EASY = {};
-  V.easyCj = function (id) {
-    if (id in EASY) return EASY[id];
-    var c = V.cj(id), w = c.verb, t = c.tense, r = false;
-    if (w && window.Conj && Conj.regularForm) { var ps = personsOf(w, t); r = ps.length > 0 && ps.every(function (p) { return Conj.form(w.w, t, p) === Conj.regularForm(w.w, t, p); }); }
-    return (EASY[id] = r);
-  };
+  function typeLabel(id) { var a = id.split(':'); return Conj.typeName(a[1].slice(1), a[2]); }
+  /* 型の見本の動詞：お手本に使う（出会った動詞の先頭） */
+  function repVerb(id) { return V.cjPool(id)[0] || V.cj(id).verb; }
   function tBadge(t) { var L = CU.look[t]; return '<span class="tbadge" style="--tc:' + L.color + '">' + L.ico + ' ' + TN[t].name + '</span>'; }
   function unitOf(id) { return CU.units.filter(function (u) { return u.id === id; })[0]; }
-  function unitCards(u) {
-    var out = [];
-    D.words.forEach(function (w) {
-      if (w.pos !== 'v' || !V.inRange(w)) return;
-      (u.tenses || [u.tense]).forEach(function (t) { if (unitFor(w, t) === u.id && personsOf(w, t).length) out.push(V.cjId(w.id, t)); });
-    });
-    return out;
+  /* 型の、教えるユニット（ie の仲間は、再帰動詞でも「語幹が変わる」で教える） */
+  function unitOfType(id) {
+    var a = id.split(':'), w = repVerb(id);
+    return a[1] === '@se' ? 'refl' : unitFor({ w: Conj.parse(w.w).base }, a[2]);
   }
+  /* 並び：規則どおりの型 → くせの型（出会った動詞の多い順） */
+  function typeSort(a, b) {
+    var ra = Conj.typeRegular(a.split(':')[1].slice(1)), rb = Conj.typeRegular(b.split(':')[1].slice(1));
+    return (rb - ra) || TSTEPS.indexOf(a.split(':')[2]) - TSTEPS.indexOf(b.split(':')[2]) || V.cjPool(b).length - V.cjPool(a).length;
+  }
+  function unitCards(u) { return V.cjTypes().filter(function (id) { return (u.tenses || [u.tense]).indexOf(id.split(':')[2]) >= 0 && unitOfType(id) === u.id; }).sort(typeSort); }
   function unitDone(u) { var c = unitCards(u); return { got: c.filter(function (id) { return V.card(id); }).length, total: c.length }; }
   function nextUnit() { return CU.units.filter(function (u) { var d = unitDone(u); return d.got < d.total; })[0] || CU.units[0]; }
 
@@ -1448,6 +1461,7 @@
       var weak = cards.filter(function (id) { return V.card(id) && V.state(id) !== 'fresh'; });
       var rest = shuffle(cards.filter(function (id) { return V.card(id) && V.state(id) === 'fresh'; }));
       var pickC = fresh.concat(weak, rest).slice(0, b.n || 4), need = {}, close = {}, q = [];
+      for (var k = 0, base = pickC.length; base && pickC.length < (b.n || 4); k++) pickC.push(pickC[k % base]);   /* 型が少ないユニットは、動詞をかえてもう一度 */
       pickC.forEach(function (id) { need[id] = 2; close[id] = V.card(id) ? nowClose(id) : 0.11; });
       var firstT = shuffle(pickC.map(function (id) { return [id, pick(['build', 'build', 'pick'])]; }));
       var secondT = shuffle(pickC.map(function (id) { return [id, pick(['cue', 'which', 'cue'])]; }));
@@ -1467,7 +1481,7 @@
           var id = x[0], had = !!V.card(id), big = false;
           if (ok) {
             need[id]--;
-            if (had) { var r = V.answer(id, true); ses.exp += r.exp; if (r.up) { levelFx({ id: id, w: w.w + '（' + TN[t].short + '）' }, r.up); big = true; } }
+            if (had) { var r = V.answer(id, true); ses.exp += r.exp; if (r.up) { levelFx({ id: id, w: typeLabel(id) + '（' + TN[t].short + '）' }, r.up); big = true; } }
             if (need[id] <= 0 && !had) { close[id] = REL_C[0]; moveTrack(s, w, close[id], 'happy', '覚えた！'); capCj(id, $('.q-card', s)); big = true; }
             else { close[id] = Math.min(REL_C[0], close[id] + 0.07); moveTrack(s, w, close[id], 'happy'); }
             if (big) after(s, conjTable(w.w, t, p), one, 1500);   /* 覚えた瞬間・ランクアップは演出の時間をとる */
@@ -1476,7 +1490,7 @@
             if (had) V.answer(id, false);
             close[id] = Math.max(0.04, close[id] - 0.04); moveTrack(s, w, close[id], 'meh');
             q.push(x); total++;
-            after(s, '<p class="note">' + esc(Conj.kind(w.w)) + '</p>' + conjTable(w.w, t, p), one);
+            after(s, '<p class="note">型：' + esc(typeLabel(id)) + '</p>' + conjTable(w.w, t, p), one);
           }
         });
         var qc = $('#stage .q-card');
@@ -1509,11 +1523,11 @@
           if (r.relearn) ses.fixed++;
           FX.float($('.q-card', s), '+' + r.exp + ' EXP', 'exp');
           if (r.back) { ses.backs++; ses.backIds.push(id); }
-          if (r.up) levelFx({ id: id, w: w.w + '（' + TN[t].short + '）' }, r.up);
+          if (r.up) levelFx({ id: id, w: typeLabel(id) + '（' + TN[t].short + '）' }, r.up);
           if (r.up) after(s, conjTable(w.w, t, p) + gaugeHtml({ id: id }), cb, 0); else cjFast(s, w, t, p, cb);
         } else {
           moveTrack(s, w, Math.max(0.03, c0 - 0.12), 'sleep', '…');
-          after(s, '<p class="note">' + esc(Conj.kind(w.w)) + '</p>' + conjTable(w.w, t, p) + '<p class="note">' + (retry ? 'また今度。次の野生戦で、もう一度会える' : 'このあと、もう一度追いかけよう') + '</p>', function () { cb(false); });
+          after(s, '<p class="note">型：' + esc(typeLabel(id)) + '</p>' + conjTable(w.w, t, p) + '<p class="note">' + (retry ? 'また今度。次の野生戦で、もう一度会える' : 'このあと、もう一度追いかけよう') + '</p>', function () { cb(false); });
         }
       });
     }, 350);   /* 活用カードは「遠くにいる！」を短く（単語の野生戦 fight は変えない） */
@@ -1676,35 +1690,32 @@
       if (!d.total) return '<div class="cunit off">' + tBadge(u.tenses ? u.tenses[0] : u.tense) + '<b>' + esc(u.name) + '</b><small>この範囲には、このくせの動詞がない</small></div>';
       return '<button class="cunit" data-unit="' + u.id + '">' + tBadge(u.tenses ? u.tenses[0] : u.tense) + (u === nx ? '<span class="u-rec">おすすめ</span>' : '') +
         '<b>' + esc(u.name) + '</b><span class="bar stack">' + rc.map(function (n, i) { return n ? '<i class="r-' + V.RANKS[i].id + '" style="width:' + (n / d.total * 100) + '%"></i>' : ''; }).join('') + '</span>' +
-        '<small>' + d.got + ' / ' + d.total + ' 形' + (wilt ? '　🥀 ' + wilt : '') + (S.cjSeen && S.cjSeen[u.id] ? '' : '　🆕') + '</small></button>';
+        '<small>' + d.got + ' / ' + d.total + ' 型' + (wilt ? '　🥀 ' + wilt : '') + (S.cjSeen && S.cjSeen[u.id] ? '' : '　🆕') + '</small></button>';
     }).join('');
   }
-  /* ---- 図鑑：活用の表（動詞 × 時制） ---- */
-  var CJ_T = ['pres', 'pret', 'impf', 'perf', 'fut', 'cond', 'subj', 'imp'];
+  /* ---- 図鑑：変化の型（時制ごと） ---- */
   function cjMatrix() {
-    var verbs = D.words.filter(function (w) { return w.pos === 'v'; }).map(function (w) { return w.id; });
-    var inUnit = {}; verbs.forEach(function (vid) { TSTEPS.forEach(function (t) { if (hasForms(V.word(vid), t)) inUnit[V.cjId(vid, t)] = 1; }); });
-    return '<table class="cjm"><tr><th></th>' + CJ_T.map(function (t) { return '<th title="' + TN[t].name + '">' + CU.look[t].ico + '<small>' + TN[t].short + '</small></th>'; }).join('') + '</tr>' +
-      verbs.map(function (vid) {
-        return '<tr><th>' + esc(V.word(vid).w) + '</th>' + CJ_T.map(function (t) {
-          var id = V.cjId(vid, t), c = V.card(id);
-          if (!inUnit[id]) return '<td></td>';
-          if (!c) return '<td><button class="cjc none" data-cj="' + id + '"></button></td>';
-          var st = V.state(id);
-          return '<td><button class="cjc r-' + V.RANKS[c.lv].id + ' st-' + st + '" data-cj="' + id + '">' + V.RANKS[c.lv].mark + (st !== 'fresh' ? '<i>' + (st === 'wild' ? '🍂' : '🥀') + '</i>' : '') + '</button></td>';
-        }).join('') + '</tr>';
-      }).join('') + '</table>';
+    var all = V.cjTypes().sort(typeSort);
+    return TSTEPS.map(function (t) {
+      var L = all.filter(function (id) { return id.split(':')[2] === t; }); if (!L.length) return '';
+      return '<div class="forms cjt"><p class="u-cap">' + tBadge(t) + '</p><div class="fchips">' + L.map(function (id) {
+        var c = V.card(id), st = c ? V.state(id) : '';
+        return '<button class="fchip ' + (c ? 'on r-' + V.RANKS[c.lv].id : 'yet') + '" data-cj="' + esc(id) + '">' + esc(typeLabel(id)) + (c ? '<b>' + V.RANKS[c.lv].mark + '</b>' + (st !== 'fresh' ? (st === 'wild' ? '🍂' : '🥀') : '') : '') + '</button>';
+      }).join('') + '</div></div>';
+    }).join('');
   }
   function cjMini(id) {
-    var c = V.cj(id), k = V.card(id);
+    var c = { verb: repVerb(id), tense: id.split(':')[2] }, k = V.card(id);
     return '<button class="mini cjmini r-' + V.RANKS[k.lv].id + '" data-id="' + id + '"><span class="no">' + CU.look[c.tense].ico + '</span>' + cs(c.verb, { mood: 'happy' }) +
-      '<span class="mw">' + esc(c.verb.w) + '</span><span class="mj">' + TN[c.tense].name + '</span><span class="rb">' + V.RANKS[k.lv].rel + '</span></button>';
+      '<span class="mw">' + esc(V.isType(id) ? typeLabel(id) : c.verb.w) + '</span><span class="mj">' + TN[c.tense].name + '</span><span class="rb">' + V.RANKS[k.lv].rel + '</span></button>';
   }
-  function openCjSheet(id) {
-    var c = V.cj(id), w = c.verb, t = c.tense, k = V.card(id), box = $('#sheetBody');
+  function openCjSheet(id, w0) {
+    var w = w0 || repVerb(id), t = id.split(':')[2], k = V.card(id), box = $('#sheetBody');
+    var mem = V.cjPool(id), ex = mem.filter(function (x) { return x.id !== w.id; }).slice(0, 8);
     var st = k ? V.state(id) : 'none';
-    box.innerHTML = '<div class="q-card cj"><div class="cj-top">' + tBadge(t) + '</div><div class="cj-verb"><b>' + esc(w.w) + '</b><small>' + esc(w.ja) + '</small></div><small class="pos">' + esc(Conj.kind(w.w)) + '</small></div>' +
-      (k ? trackHtml(w, nowClose(id), Chara.moodOf(st)) : '<p class="note">まだ覚えていない形。🔁 活用の練習で出てくるよ</p>') + conjTable(w.w, t, -1) +
+    box.innerHTML = '<div class="q-card cj"><div class="cj-top">' + tBadge(t) + '</div><div class="cj-verb"><b>' + esc(w.w) + '</b><small>' + esc(w.ja) + '</small></div><small class="pos">型：' + esc(typeLabel(id)) + '</small></div>' +
+      (ex.length ? '<p class="note">同じ型：' + ex.map(function (x) { return esc(x.w); }).join('・') + (mem.length > ex.length + 1 ? ' など' : '') + '</p>' : '') +
+      (k ? trackHtml(w, nowClose(id), Chara.moodOf(st)) : '<p class="note">まだ覚えていない型。🔁 活用の練習で出てくるよ</p>') + conjTable(w.w, t, -1) +
       (k ? gaugeHtml({ id: id }) : '') + (k && st !== 'fresh' ? '<button class="next rescue">🚑 救出する</button>' : '');
     var rb = $('.rescue', box);
     if (rb) rb.addEventListener('click', function () { closeSheet(); start([{ type: 'rescue', id: id }]); });
@@ -1714,34 +1725,30 @@
 
   /* =========================================================
    * 動詞の一生：出会い（意味）→ フォルム（時制の形）が増えていく
-   *  A フォルム：覚えた時制の印（カード）としましまスカーフ（衣装）
-   *  B 覚えたがる：前のフォルムが「顔なじみ」以上になると、次の時制を覚えたがる → くせの教室
+   *  A フォルム：覚えた型の時制の印（カード）としましまスカーフ（衣装）
+   *  B 新しい型：出会った動詞の型で、まだ覚えていないものを1日1つ → くせの教室
    *  C 野生では活用した形で現れる（tuvimos → 元の動詞は？ 誰が・いつ？）
    *  D くせの族：同じくせの動詞のグループ（-go 族 など）
    * ========================================================= */
   var TSTEPS = ['pres', 'pret', 'impf', 'perf', 'fut', 'cond', 'subj', 'imp'];
   var NEED = { pres: null, pret: ['pres'], impf: ['pret'], perf: ['pret'], fut: ['impf', 'perf'], cond: ['impf', 'perf'], subj: ['fut', 'cond'], imp: ['subj'] };
   function hasForms(w, t) { return personsOf(w, t).length > 0; }
-  function formCard(w, t) { return V.card(V.cjId(w.id, t)); }
+  function formCard(w, t) { var id = V.cjId(w.id, t); return id ? V.card(id) : null; }
   function learned(w) { return TSTEPS.filter(function (t) { return formCard(w, t); }); }
   function formColors(w) { return learned(w).map(function (t) { return CU.look[t].color; }); }
   /* 単語キャラ（動詞は衣装つき） */
   function cs(w, o) { o = o || {}; if (w.pos === 'v' && CU && window.Conj) o.forms = formColors(w); var dk = decoOf(w.id); if (dk && !o.nodeco) o.deco = dk; return Chara.svg(w, o); }
-  /* 次に覚えたがっている時制（なければ null） */
-  function wantOf(w) {
-    if (w.pos !== 'v' || !V.card(w.id) || !CU) return null;
-    for (var i = 0; i < TSTEPS.length; i++) {
-      var t = TSTEPS[i];
-      if (formCard(w, t) || !hasForms(w, t)) continue;
-      var need = NEED[t];
-      var ok = need === null ? V.card(w.id).lv >= 1 : need.some(function (n) { var c = formCard(w, n); return c && c.lv >= 1; });
-      return ok ? t : null;
-    }
-    return null;
+  /* その時制に進んでよいか：前の時制の型が1つでも「顔なじみ」以上（現在は、はじめからよい） */
+  function tenseOpen(t) {
+    var need = NEED[t]; if (!need) return true;
+    return Object.keys(S.cards).some(function (id) { return V.isType(id) && need.indexOf(id.split(':')[2]) >= 0 && S.cards[id].lv >= 1; });
   }
+  /* 次に覚える型：出会った動詞（顔なじみ以上）がいて、まだカードがないもの。{ id, w 例の動詞, t } */
   function wantsList() {
-    return D.words.filter(function (w) { return V.inRange(w) && wantOf(w); }).sort(function (a, b) { return V.card(b.id).lv - V.card(a.id).lv || a.i - b.i; })
-      .map(function (w) { return { w: w, t: wantOf(w) }; });
+    var op = {}; TSTEPS.forEach(function (t) { op[t] = tenseOpen(t); });
+    return V.cjTypes().filter(function (id) { return !V.card(id) && op[id.split(':')[2]]; })
+      .map(function (id) { return { id: id, t: id.split(':')[2], w: V.cjPool(id).filter(function (w) { return V.card(w.id) && V.card(w.id).lv >= 1; })[0] }; })
+      .filter(function (x) { return x.w; }).sort(function (a, b) { return typeSort(a.id, b.id); });
   }
   /* その動詞・時制のくせを教えるユニット */
   function unitFor(w, t) {
@@ -1783,23 +1790,20 @@
     }).join('') + '</span>';
   }
   function formsHtml(w) {
-    if (w.pos !== 'v' || !CU) return '';
-    var want = wantOf(w);
-    return '<div class="forms"><p class="u-cap">🔁 フォルム（覚えた時制）</p><div class="fchips">' + TSTEPS.filter(function (t) { return hasForms(w, t); }).map(function (t) {
-      var c = formCard(w, t), id = V.cjId(w.id, t);
-      if (c) return '<button class="fchip on r-' + V.RANKS[c.lv].id + '" data-cj="' + id + '">' + CU.look[t].ico + ' ' + TN[t].short + '<b>' + V.RANKS[c.lv].mark + '</b></button>';
-      if (t === want) return '<button class="fchip want" data-learn="' + w.id + ':' + t + '">💬 ' + TN[t].short + '</button>';
-      return '<span class="fchip lock">' + CU.look[t].ico + ' ' + TN[t].short + '</span>';
-    }).join('') + '</div>' + (want ? '' : V.card(w.id) && V.card(w.id).lv < 1 && !learned(w).length ? '<p class="note">顔なじみ（シルバー）になると、現在形を覚えたがるよ</p>' : '') + '</div>';
+    if (w.pos !== 'v' || !CU || !V.cjId(w.id, 'pres')) return '';
+    return '<div class="forms"><p class="u-cap">🔁 変化の型（タップで活用表）</p><div class="fchips">' + TSTEPS.filter(function (t) { return hasForms(w, t) && V.cjId(w.id, t); }).map(function (t) {
+      var c = formCard(w, t);
+      return '<button class="fchip ' + (c ? 'on r-' + V.RANKS[c.lv].id : 'yet') + '" data-cj="' + esc(V.cjId(w.id, t)) + '">' + CU.look[t].ico + ' ' + TN[t].short + (c ? '<b>' + V.RANKS[c.lv].mark + '</b>' : '') + '</button>';
+    }).join('') + '</div></div>';
   }
 
-  /* ---- B 覚えたがる → くせの教室 → この動詞のフォルムを練習 ---- */
+  /* ---- B 新しい型 → くせの教室 → 同じ型の動詞で練習 ---- */
   function blockLearn(b, next) {
-    var w = V.word(b.verb), t = b.tense, U = unitOf(unitFor(w, t)), id = V.cjId(w.id, t), f = famOf(w);
+    var w = V.word(b.verb), t = b.tense, id = V.cjId(w.id, t), U = unitOf(unitOfType(id)), f = famOf(w);
     S.cjSeen = S.cjSeen || {};
     var seen = !!S.cjSeen[U.id];
-    var s = stage('<div class="interlude want"><div class="ap-bud">' + cs(w, { mood: 'wow' }) + '</div><p class="big-t">💬 ' + esc(w.w) + ' が<br>' + TN[t].name + 'を覚えたがっている！</p>' +
-      tBadge(t) + famHtml(w) + '<p>くせ：<b>' + esc(U.name) + '</b>' + (seen ? '（前に習った）' : '（はじめて）') + '</p><button class="next go">' + (seen ? 'やってみる ▶' : 'くせの教室へ ▶') + '</button></div>');
+    var s = stage('<div class="interlude want"><div class="ap-bud">' + cs(w, { mood: 'wow' }) + '</div><p class="big-t">💬 新しい型<br>' + esc(typeLabel(id)) + '</p>' +
+      tBadge(t) + (t === 'pres' && U.id !== 'refl' ? famHtml(w) : '') + '<p>くせ：<b>' + esc(U.name) + '</b>' + (seen ? '（前に習った）' : '（はじめて）') + '</p><button class="next go">' + (seen ? esc(w.w) + ' でやってみる ▶' : 'くせの教室へ ▶') + '</button></div>');
     if (window.Snd) Snd.appear();
     $('.go', s).addEventListener('click', seen ? predict : lesson);
     function lesson() {
@@ -1817,7 +1821,7 @@
       var right = Conj.form(w.w, t, p);
       var ds = uniq([Conj.regularForm(w.w, t, p)].concat(personsOf(w, t).map(function (q) { return Conj.form(w.w, t, q); }), [Conj.form(w.w, 'pres', p), Conj.form(w.w, 'subj', p), Conj.form(w.w, 'pret', p)]));
       var list = shuffle([right].concat(shuffle(ds.filter(function (x) { return x !== right; })).slice(0, 3)));
-      var hint = t === 'pres' && f ? FAM[f].ico + ' この子は ' + FAM[f].name + '。' + FAM[f].desc : '💡 ' + U.rule;
+      var hint = t === 'pres' && f && U.id !== 'refl' ? FAM[f].ico + ' この子は ' + FAM[f].name + '。' + FAM[f].desc : '💡 ' + U.rule;
       var s3 = stage('<div class="q">' + trackHtml(w, nowClose(w.id), 'wow') + cjCard(w, t, p, '<span class="qtag">🤔 予想</span>') + '<div class="clue"><p>' + esc(hint) + '</p></div>' +
         '<p class="q-ask">' + esc(w.w) + ' だと？<small>（予想なので、まちがえても大丈夫）</small></p>' + choiceHtml(list.map(esc), 'es') + '<div class="after"></div></div>');
       var done2 = false;
@@ -1839,16 +1843,17 @@
       (function one() {
         var ty = q.shift();
         if (!ty || got) return next();
+        if (n) w = V.cj(id, w.id).verb;   /* 2問目からは、同じ型のほかの動詞で（型を覚えたかを確かめる） */
         n++;
         var p = pick(personsOf(w, t));
         askConj({ w: w, t: t, p: p }, ty, { tag: '<span class="qtag">🔁 ' + esc(w.w) + ' ' + n + ' / ' + total + '</span>', track: trackHtml(w, nowClose(w.id), 'happy') }, function (ok, s4) {
           if (ok) {
             need--;
             if (need <= 0) {
-              got = true; capCj(id, $('.q-card', s4));
-              moveTrack(s4, w, nowClose(w.id), 'happy', '新しいフォルム！');
+              got = true; capCj(id, $('.q-card', s4)); S.day.learn = 1; V.save();
+              moveTrack(s4, w, nowClose(w.id), 'happy', '新しい型！');
               var bud = $('.t-bud', s4); if (bud) bud.firstChild.outerHTML = cs(w, { mood: 'happy' });
-              FX.slam(T.newForm, w.w + ' が ' + TN[t].name + ' を覚えた');
+              FX.slam(T.newForm, typeLabel(id) + ' の' + TN[t].name + 'を覚えた');
             }
             if (got) after(s4, conjTable(w.w, t, p), one, 0); else cjFast(s4, w, t, p, one);
           } else { q.push(ty); total++; after(s4, '<p class="note">' + esc(U.rule) + '</p>' + conjTable(w.w, t, p), one); }
@@ -1857,12 +1862,12 @@
     }
   }
 
-  /* ---- C 野生では活用した形で現れる：意味 → 誰が・いつ？ ---- */
+  /* ---- C 野生では活用した形で現れる：意味を答える（誰が・いつ の形かは、答えのあとに見せる） ---- */
   function askForm(w, opt, done) {
     var ts = learned(w), t = pick(ts), ps = personsOf(w, t), p = pick(ps), form = Conj.form(w.w, t, p);
     var list = shuffle([w.ja].concat(others(w, 3, 'ja')));
     var s = stage('<div class="q">' + (opt.track || '') + '<div class="q-card' + rankCls(w.id) + '">' + (opt.tag || '') + '<div class="q-word">' + esc(form) + '</div>' + sayBtn(form) + '<small class="pos">活用した形で現れた！</small></div>' +
-      '<p class="q-ask">① 元の動詞の意味は？</p>' + choiceHtml(list.map(esc)) + '<div class="stage2"></div><div class="after"></div></div>');
+      '<p class="q-ask">元の動詞の意味は？</p>' + choiceHtml(list.map(esc)) + '<div class="after"></div></div>');
     setTimeout(function () { Speech.say(form); }, 250);
     var answered = false, ri = list.indexOf(w.ja);
     $$('.choices .ch', s).forEach(function (b) {
@@ -1872,27 +1877,10 @@
         $$('.choices .ch', s).forEach(function (x) { x.disabled = true; if (+x.dataset.i === ri) x.classList.add('right'); });
         if (!ok) b.classList.add('wrong');
         feedback(ok, b, $('.q-card', s));
-        $('.q-card', s).insertAdjacentHTML('beforeend', '<small class="pos">← ' + esc(w.w) + '（' + esc(w.ja) + '）</small>');
-        if (!ok) return done(false, s);
-        /* ② 誰が・いつ？（覚えたフォルムの中から） */
-        var combos = [];
-        ts.forEach(function (tt) { personsOf(w, tt).forEach(function (q) { combos.push([tt, q]); }); });
-        var sameForm = function (c) { return Conj.form(w.w, c[0], c[1]) === form; };
-        var opts = shuffle([[t, p]].concat(shuffle(combos.filter(function (c) { return !sameForm(c); })).slice(0, 3)));
-        $('.stage2', s).innerHTML = '<p class="q-ask">② 誰が・いつ？</p><div class="choices">' + opts.map(function (c, i) { return '<button class="ch c2" data-i="' + i + '">' + pronOf(c[1], c[0]) + '<small>' + TN[c[0]].short + '</small></button>'; }).join('') + '</div>';
-        var a2 = false;
-        $$('.c2', s).forEach(function (x) {
-          x.addEventListener('click', function () {
-            if (a2) return; a2 = true;
-            var ok2 = sameForm(opts[+x.dataset.i]);
-            $$('.c2', s).forEach(function (y) { y.disabled = true; if (sameForm(opts[+y.dataset.i])) y.classList.add('right'); });
-            if (!ok2) x.classList.add('wrong');
-            var r2 = V.answer(V.cjId(w.id, t), ok2);
-            if (ok2) { ses.exp += r2.exp; if (window.Snd) Snd.ok(ses.combo); FX.float(x, '+' + r2.exp, 'exp'); } else { if (window.Snd) Snd.ng(); }
-            $('.stage2', s).insertAdjacentHTML('beforeend', conjTable(w.w, t, p));
-            done(true, s);
-          });
-        });
+        /* 誰が・いつ の形かは、問わずに見せるだけ（意味の復習に、変化の問題を足さない。2026-12-14） */
+        var who = []; ts.forEach(function (tt) { personsOf(w, tt).forEach(function (q) { if (Conj.form(w.w, tt, q) === form) who.push(pronOf(q, tt) + '・' + TN[tt].short); }); });
+        $('.q-card', s).insertAdjacentHTML('beforeend', '<small class="pos">← ' + esc(w.w) + '（' + esc(w.ja) + '）　' + esc(who.join('／')) + '</small>');
+        done(ok, s);
       });
     });
   }
@@ -2368,7 +2356,7 @@
 
   /* ---- 🤝 なつかせる：もうすぐしおれる子に、しおれる前に会いに行く ----
    *  早めに会うと記憶の伸びは小さめ（研究どおり）。でも、まとめて覚えた日のあとの「山」を自分で崩せる */
-  function careAll() { return V.soonList(24); }
+  function careAll() { var q = V.soonList(24); return mixCj(q.filter(function (id) { return !V.isCj(id); }), q.filter(V.isCj)); }   /* 変化は4分の1まで */
   function blockCare(b, next) {
     runFights(careAll().slice(0, b.n), function (i, n) { return '🤝 ' + i + ' / ' + n; }, 'care', next);
   }
@@ -2640,7 +2628,7 @@
     var lines = [];
     var cWords = ses.caught.filter(function (id) { return !V.isCj(id); }).length, cCj = ses.caught.length - cWords;
     if (cWords) lines.push('📖 図鑑に <b>' + cWords + '枚</b> 追加');
-    if (cCj) lines.push('🔁 活用を <b>' + cCj + '形</b> 覚えた');
+    if (cCj) lines.push('🔁 変化の型を <b>' + cCj + 'つ</b> 覚えた');
     if (ses.ups.length) lines.push('✨ <b>' + ses.ups.length + '枚</b> が進化');
     if (ses.grads.length) lines.push('🎓 <b>' + ses.grads.length + '体</b> が卒業（次は約4か月後に里帰り）');
     if (ses.backs) lines.push('🤝 野生から <b>' + ses.backs + '枚</b> 取り返した');
@@ -2648,7 +2636,6 @@
     if (ses.hotNew) lines.push('🌶 手ごわい子が <b>' + ses.hotNew + '体</b>。次はちがう聞き方で会える');
     if (ses.hotGrad) lines.push('🎓 手ごわい子を <b>' + ses.hotGrad + '体</b>、卒業させた');
     if (ses.shiny) lines.push('✨ きらきらの子を <b>' + ses.shiny + '体</b> 思い出した（長持ち＋15%）');
-    if (CU) wantsList().forEach(function (x) { if (ses.wants0.indexOf(x.w.id + ':' + x.t) < 0) lines.push('💬 <b>' + esc(x.w.w) + '</b> が ' + TN[x.t].name + ' を覚えたがっている（ホームから）'); });
     if (ses.met.length) lines.push('🌱 <b>' + ses.met.length + '語</b> と出会った');
     if (ses.met.length || ses.caught.length) { var rdl = roadLine(ses.road0); if (rdl) lines.push(rdl); }
     lines.push('⭐ <b>+' + ses.exp + ' EXP</b>（今日 +' + S.day.exp + '）');
@@ -2662,7 +2649,7 @@
     if (nm.length) setTimeout(function () { if (window.Snd) Snd.levelUp(2); FX.slam(T.mark, nm[nm.length - 1].text); }, 500);
     $('#dCards').innerHTML = grown.map(function (id) { return V.isCj(id) ? cjMini(id) : miniCard(V.word(id)); }).join('');
     /* 次回予告 */
-    var soon = Object.keys(S.cards).filter(function (id) { return V.state(id) === 'fresh' && V.condition(id, Date.now() + 24 * 3600e3) < 0.75; }).length;
+    var soon = Object.keys(S.cards).filter(function (id) { return (!V.isCj(id) || V.cjLive(id)) && V.state(id) === 'fresh' && V.condition(id, Date.now() + 24 * 3600e3) < 0.75; }).length;
     var wilt = wildAll().length;
     var ntxt = ses.chunk ? '✔ ひと区切り、おわり。<b>今日はここまでで大丈夫。</b>' + (wilt ? '<br>まだ会いたいときは「もうひと区切り」' : '') :
       wilt ? '⚔ 野生戦の ひと区切り（' + Math.min(wilt, chunkSize()) + '体）に、いつでも会える' :
@@ -2717,7 +2704,8 @@
     var ev = S.evt || {}, hs = ev.hearts || {};
     steps('evt', '💬', (ev.log || []).length, [1, 10, 30, 100], function (n) { return 'ふれあい ' + n + '回'; });
     steps('deco', '🎀', Object.keys(hs).filter(function (k) { return hs[k] >= 3; }).length, [1, 5, 10, 30], function (n) { return 'かざりの子 ' + n + '体'; });
-    if (CU) steps('cj', '🔁', Object.keys(S.cards).filter(function (id) { return id.indexOf('cj:') === 0; }).length, [10, 50, 100, 300, 500], function (n) { return '活用 ' + n + '形を覚えた'; });
+    if (CU) steps('cjt', '🔁', Object.keys(S.cards).filter(V.isType).length, [10, 30, 50, 100], function (n) { return '変化の型 ' + n + 'つ'; });
+    if (CU) steps('cj', '🔁', Object.keys(S.cards).filter(function (id) { return V.isCj(id) && !V.isType(id); }).length, [10, 50, 100, 300, 500], function (n) { return '活用 ' + n + '形を覚えた'; });
     D.sections.forEach(function (sec) {
       var ws = D.words.filter(function (w) { return w.s === sec.id; });
       if (ws.length >= 5) out.push({ id: 'sec:' + sec.id, ico: '🗺', text: '「' + sec.name + '」をぜんぶ図鑑に', ok: ws.every(function (w) { return V.card(w.id); }) });
@@ -2789,7 +2777,7 @@
     refreshChunk();
     $$('.x-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === dexTab); });
     $('#xLegend').hidden = dexTab !== 'words';
-    if (dexTab === 'conj') { $('#xBody').innerHTML = '<p class="x-legend">色＝ランク（B・S・G・H）。点線＝まだ覚えていない形。タップで活用表</p>' + cjMatrix(); return; }
+    if (dexTab === 'conj') { $('#xBody').innerHTML = '<p class="x-legend">変化の型。色＝ランク（B・S・G・H）、点線＝まだ覚えていない型。タップで活用表</p>' + cjMatrix(); return; }
     var got = V.caughtCount();
     $('#xCount').textContent = got + ' / ' + D.words.length;
     /* 大きなデッキ（参考書連動版など）は課ごとにたたみ、開いた課だけカードを描く */
@@ -2826,8 +2814,7 @@
       var rb = $('.rescue', box);
       if (rb) rb.addEventListener('click', function () { closeSheet(); start([{ type: 'rescue', id: id }]); });
       bindNoteEdit(box, w);
-      $$('.fchip[data-cj]', box).forEach(function (b) { b.addEventListener('click', function () { openCjSheet(b.dataset.cj); }); });
-      $$('.fchip[data-learn]', box).forEach(function (b) { b.addEventListener('click', function () { var a = b.dataset.learn.split(':'); closeSheet(); start([{ type: 'learn', verb: a[0], tense: a[1] }]); }); });
+      $$('.fchip[data-cj]', box).forEach(function (b) { b.addEventListener('click', function () { openCjSheet(b.dataset.cj, w); }); });
     }
     $('#sheet').hidden = false;
     tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
@@ -2965,7 +2952,7 @@
     if (window.Sfx) Sfx.unlock();
     S.bngN = (S.bngN || 0) + 1; V.save();   /* 遊ぶたびに、盤と呼び出しの向きを入れかえる */
     sndKey();
-    ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'ビンゴ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', bingo: true, hard: !!hard };
+    ses = { grads: [], plan: [], bi: 0, label: 'ビンゴ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', bingo: true, hard: !!hard };
     words = shuffle(words);
     BNG = { dir: S.bngN % 2 ? 'A' : 'B', words: words.slice(0, NN), pool: words.slice(NN), filled: [], free: -1, queue: [], cur: null, cell: -1, phase: 'free', busy: false, missed: {}, lines: {}, nLines: 0, asked: !!hard, stamped: [], audio: false,
       hard: !!hard, hits: {}, t0: 0, ms: 0 };
@@ -3202,7 +3189,7 @@
     if (window.Sfx) Sfx.unlock();
     S.pairLen = n; S.pairN = (S.pairN || 0) + 1; V.save();
     sndKey();
-    ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'つないで', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', pair: true };
+    ses = { grads: [], plan: [], bi: 0, label: 'つないで', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', pair: true };
     PAIR = { n: words.length, queue: shuffle(words), L: [], R: [], sel: null, busy: false, done: 0, missed: {}, stamped: [] };
     for (var i = 0; i < PAIR_ROWS; i++) { PAIR.L.push(null); PAIR.R.push(null); }
     /* はじめの5組：左右それぞれ、ばらばらの段に */
@@ -3415,7 +3402,7 @@
     if (window.Sfx) Sfx.unlock();
     if (!keep) { S.pshN = (S.pshN || 0) + 1; V.save(); }
     sndKey();
-    if (!keep) ses = { grads: [], wants0: [], plan: [], bi: 0, label: 'おしかえせ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', push: true, hard: hard };
+    if (!keep) ses = { grads: [], plan: [], bi: 0, label: 'おしかえせ', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', push: true, hard: hard };
     var st = stage || 0;
     PSH = { st: st, hard: hard, pool: shuffle(pool), hand: [], age: {}, round: 0, cur: null, phase: 'ask', p: PSH_START, combo: 0, missed: keep ? keep.missed : {}, wrongNow: false,
       redo: [], stamped: keep ? keep.stamped : [], cleared: keep ? keep.cleared : 0, last: 0, raf: 0, kb: null, travel: 0 };
@@ -3939,7 +3926,7 @@
     $('#bngBoard').addEventListener('click', function (e) { var c = e.target.closest('.bng-cell'); if (c) bngTap(+c.dataset.i); });
     $('#xBody').addEventListener('click', function (e) {
       var m = e.target.closest('.mini'); if (m) return openSheet(m.dataset.id);
-      var c = e.target.closest('.cjc'); if (c) openCjSheet(c.dataset.cj);
+      var c = e.target.closest('[data-cj]'); if (c) openCjSheet(c.dataset.cj);
     });
     $$('.x-tabs button').forEach(function (b) { b.addEventListener('click', function () { dexTab = b.dataset.tab; renderDex(); }); });
     $('#xBody').addEventListener('click', function (e) { if (e.target.closest('#mkAll')) openMarks(); });

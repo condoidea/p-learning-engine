@@ -378,6 +378,8 @@ mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 4
 .fchip.on.r-bronze b { color: #fff4ea; }
 .fchip.want { border-color: var(--accent2); background: var(--sel-bg); animation: bob 1.6s ease-in-out infinite; }
 .fchip.lock { opacity: .4; }
+.fchip.yet { border-style: dashed; font-weight: 500; }
+.cjt { margin-top: 12px; }
 .stage2:empty { display: none; }
 .stage2 { display: flex; flex-direction: column; gap: 8px; }
 

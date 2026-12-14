@@ -58,6 +58,10 @@
     if (id.indexOf('cj:') !== 0) return M[id] || null;
     var a = id.split(':'), v = M[a[1]]; return v ? 'cj:' + v + ':' + a[2] : null;
   }
+  /* 🔁 型のカード（cj:@型:時制。2026-12-14）：変化の練習は動詞ごとではなく型ごとに1枚。デッキに関係なく1つの記録（<prefix>.cj.v1）に置く。
+   *  以前の動詞ごとのカード（cj:動詞:時制）は記録に残すだけで、出題しない。はじめて開いたときに、型の中でいちばん育っているものを引き継ぐ */
+  var CJKEY = (D0.lang || 'es') === 'es' ? PKEY('cj') : null;
+  function isType(id) { return id.indexOf('cj:@') === 0; }
   function onlyEx(id) { return !!(D.only && D.only[baseId(id)]); }
 
   var RANKS = [
@@ -76,11 +80,8 @@
    *  （2026-12-03 依頼者「知ってる語ばかりが復習に出てくると無駄」）。まちがえたら、ふだんどおり強さが下がって復習に戻る */
   var KNOWN_S = 34;
   var GROW = 2.5;                   // 思い出せたときの基本の倍率
-  /* 規則どおりの形（その時制の全部の人称が、規則で作れる形と同じ）の活用カードは、思い出せたときの倍率を大きく。
-   *  時期どおりなら s は 3 → 10.5 → 37 → 129 → 450（卒業）。ふつうの 6回 が 4回になる（カードは減らさない。形と語の復習にはなる）。
-   *  規則の形は、同じ型の語をたくさん見ることで身につく（Bybee 1995）。1語ずつ何度も確かめる必要は少ない、というのは AI の推論。
-   *  2026-11-30 依頼者「減らしすぎない、学習効果は維持しつつ、他を邪魔しない」。どれが規則どおりかは ui.js が V.easyCj で決める */
-  var GROW_EASY = 3.5;
+  /* 型のカードは卒業させない（1枚がたくさんの動詞を代表しているので）。強さは CJ_MAX 日まで＝長くても約50日に1回は、ちがう動詞で確かめる〔推論〕 */
+  var CJ_MAX = 120;
   var GRAD = 240;                   // これを超えたら卒業（ふだんの野生戦には出ない。数か月に一度だけ里帰り）
   /* ランクは、経験値のほかに記憶の強さ s でも上がる（どちらか高いほう。下がらない）。
    *  時期どおりに思い出せたとき、s は 3 → 7.5 → 19 → 47 → 117 → 293（卒業）と伸びる。
@@ -123,6 +124,9 @@
       S.mix = S.mix || {}; if (!S.mix[m]) S.mix[m] = T.mix[o].map(function (x) { return E.fwd[x]; }).filter(Boolean);
     });
   });
+  if (CJKEY) { var TC = null; try { TC = JSON.parse(localStorage.getItem(CJKEY)); } catch (e) { /* 保存領域が使えない */ }
+    Object.keys(S.cards).forEach(function (k) { if (isType(k)) delete S.cards[k]; });
+    if (TC && TC.cards) Object.keys(TC.cards).forEach(function (k) { S.cards[k] = TC.cards[k]; }); }
   /* 前からの「知ってた」語（まちがえたことがなく、まだ KNOWN_S に届いていない）も、同じ強さに。しおれ始める時刻は捕獲の時から数える */
   Object.keys(S.cards).forEach(function (k) { var c = S.cards[k]; if (c.known && !c.grad && !(c.miss > 0) && (c.s || 0) < KNOWN_S) { c.s = KNOWN_S; c.j = 1; } });
   Object.keys(S.cards).forEach(function (k) { var c = S.cards[k], l = rankS(c); if (l > (c.lv || 0)) c.lv = l; });   /* 記憶の強さのランク（前からの記録にも） */
@@ -138,9 +142,14 @@
   function saveNow() {
     saveT = 0;
     try {
-      if (!EXS.length) { localStorage.setItem(KEY, JSON.stringify(S)); return; }
+      if (CJKEY) { var ty = {}; Object.keys(S.cards).forEach(function (k) { if (isType(k)) ty[k] = S.cards[k]; }); localStorage.setItem(CJKEY, JSON.stringify({ cards: ty })); }
+      if (!EXS.length) {
+        var A = Object.assign({}, S, { cards: {} });
+        Object.keys(S.cards).forEach(function (k) { if (!isType(k)) A.cards[k] = S.cards[k]; });
+        localStorage.setItem(KEY, JSON.stringify(A)); return;
+      }
       /* 主のデッキには、主の単語の分だけ */
-      var P = Object.assign({}, S), pick = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { if (!onlyEx(k)) r[k] = o[k]; }); return r; };
+      var P = Object.assign({}, S), pick = function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { if (!onlyEx(k) && !isType(k)) r[k] = o[k]; }); return r; };
       P.cards = pick(S.cards); P.notes = pick(S.notes); P.mix = pick(S.mix);
       P.meet = S.meet.filter(function (k) { return !onlyEx(k); });
       P.day = Object.assign({}, S.day, { grown: S.day.grown.filter(function (k) { return !onlyEx(k); }), caught: S.day.caught.filter(function (k) { return !onlyEx(k); }) });
@@ -268,7 +277,7 @@
     c.j = 1;
     if (c.s * DUE < 2) return;
     var load = {};
-    Object.keys(S.cards).forEach(function (k) { var o = S.cards[k]; if (k === id || o.grad) return; var d = dayNo(wiltAt(o)); load[d] = (load[d] || 0) + 1; });
+    Object.keys(S.cards).forEach(function (k) { var o = S.cards[k]; if (k === id || o.grad || isCj(k) && !cjLive(k)) return; var d = dayNo(wiltAt(o)); load[d] = (load[d] || 0) + 1; });
     var best = 1, bestN = Infinity;
     [1, 0.95, 1.05, 0.9, 1.1, 0.85, 1.15, 1.2, 1.25].forEach(function (j) {
       var n = load[dayNo(c.ok + c.s * j * DUE * DAY)] || 0;
@@ -294,11 +303,54 @@
     return { exp: n, up: c.lv > before ? c.lv : 0 };
   }
 
-  /* 活用カード：id は 'cj:動詞のid:時制'（例 cj:tener:pret）。成長のしかたは単語と同じ */
   /* 範囲（参考書の課など）。settings.range が空なら全部 */
   function inRange(w) { var r = S.settings.range; return !w || !r || !r.length || r.indexOf(w.s) >= 0; }
   function isCj(id) { return id.indexOf('cj:') === 0; }
-  function cj(id) { var a = id.split(':'); return { id: id, verb: W[a[1]], tense: a[2] }; }
+  /* 型のカード：cj(id).verb は、その型の動詞（出会った動詞から、続けて同じにならないように入れかえる） */
+  var POOL = null, LASTV = {};
+  /* ふつう3人称だけで使う動詞は、型の例に出さない（llover の「私は」など、言わない形を練習しないように） */
+  var ONLY3 = ['ocurrir', 'suceder', 'llover', 'nevar', 'doler', 'amanecer', 'anochecer', 'atardecer', 'consistir'];
+  function pools() {
+    if (POOL) return POOL;
+    POOL = {};
+    if (CJKEY && window.Conj) D.words.forEach(function (w) {
+      if (w.pos !== 'v' || !/(ar|er|ir|ír)(se)?$/.test(w.w) || /\s/.test(w.w)) return;
+      Object.keys(Conj.TENSES).forEach(function (t) { var k = Conj.type(w.w, t); if (k) { var id = 'cj:@' + k + ':' + t; (POOL[id] = POOL[id] || []).push(w); } });
+    });
+    return POOL;
+  }
+  function cjPool(id) {
+    var a = (pools()[id] || []).filter(inRange), met = a.filter(function (w) { return S.cards[w.id]; });
+    if (!met.length) met = a;
+    var p = met.filter(function (w) { return ONLY3.indexOf(w.w) < 0; });
+    return p;
+  }
+  function cjLive(id) { return isType(id) && cjPool(id).length > 0; }
+  /* not：この動詞は避ける（直前に出した動詞の id。ほかになければそれを返す） */
+  function cj(id, not) {
+    var a = id.split(':');
+    if (!isType(id)) return { id: id, verb: W[a[1]], tense: a[2] };
+    var L = cjPool(id), M = L.length > 1 ? L.filter(function (w) { return w.id !== (not || LASTV[id]); }) : L;
+    var v = M[Math.floor(Math.random() * M.length)] || (pools()[id] || [])[0];
+    if (v) LASTV[id] = v.id;
+    return { id: id, verb: v, tense: a[2], type: a[1].slice(1) };
+  }
+  function typeId(w, t) { if (ONLY3.indexOf(w.w) >= 0) return null; var k = window.Conj && Conj.type(w.w, t); return k ? 'cj:@' + k + ':' + t : null; }
+  /* 動詞ごとの記録 → 型の記録（デッキごとに1回だけ）。同じ型の中で、いちばん育っているものを使う */
+  (function seedTypes() {
+    if (!CJKEY || !window.Conj) return;
+    var todo = !S.cjT || EXS.some(function (E) { return !E.S.cjT; });
+    if (!todo) return;
+    Object.keys(S.cards).forEach(function (o) {
+      if (!isCj(o) || isType(o)) return;
+      var a = o.split(':'), w = W[a[1]], c = S.cards[o], id = w && typeId(w, a[2]); if (!id) return;
+      var s = Math.min(strength(c), CJ_MAX), n = S.cards[id];
+      if (n && (n.s || 0) >= s) { n.lv = Math.max(n.lv || 0, c.lv || 0); n.exp = Math.max(n.exp || 0, c.exp || 0); return; }
+      S.cards[id] = { lv: Math.max(c.lv || 0, n ? n.lv || 0 : 0), exp: Math.max(c.exp || 0, n ? n.exp || 0 : 0), cap: c.cap, ok: c.ok, last: c.last, streak: c.streak || 0, miss: 0, s: s, j: 1 };
+    });
+    S.cjT = 1; EXS.forEach(function (E) { E.S.cjT = 1; });
+    saveNow();
+  })();
 
   var V = {
     D: D, D0: D0, S: S, W: W, SEC: SEC, RANKS: RANKS, save: save, art: art, card: card, condition: condition, state: state,
@@ -346,9 +398,10 @@
           c.ok = now; c.j = 1;
         } else {
           /* 記憶の強さ：しおれてから思い出せたら ×2.5（遅いほど少し多め、最大×2.9）。早めに会ったら、その早さに応じて少なめ */
-          var G = isCj(id) && V.easyCj && V.easyCj(id) ? GROW_EASY : GROW;
+          var G = GROW;
           var mult = ratio >= 1 ? G * (0.85 + 0.15 * Math.min(2, ratio)) : 1 + (G - 1) * Math.max(0, ratio);
           c.s = Math.max(S0, c.s * mult);
+          if (isCj(id)) c.s = Math.min(c.s, CJ_MAX);
           c.ok = now;
           if (c.grad) { c.rc = (c.rc || 0) + 1; delete c.hm; r.home = true; c.j = 1; }   /* 🎓 里帰りで思い出せた：次の里帰りは、もっと先 */
           else if (c.s >= GRAD) { c.grad = now; r.grad = true; }
@@ -418,7 +471,7 @@
     nextWild: function () {
       var t = null;
       Object.keys(S.cards).forEach(function (id) {
-        var c = S.cards[id]; if (!W[id] && !isCj(id)) return;
+        var c = S.cards[id]; if (!W[id] && !cjLive(id)) return;
         if (c.grad) return;
         var at = wiltAt(c);
         if (t === null || at < t) t = at;
@@ -428,11 +481,13 @@
     /* ランクごとの枚数 [ブロンズ, シルバー, ゴールド, ホロ] */
     rankCounts: function () { var n = [0, 0, 0, 0]; Object.keys(S.cards).forEach(function (id) { if (W[id]) n[S.cards[id].lv]++; }); return n; },
     isCj: isCj, cj: cj, inRange: inRange,
-    cjId: function (verbId, tense) { return 'cj:' + verbId + ':' + tense; },
+    /* 動詞の、その時制の型のカードの id（その形がなければ null） */
+    cjId: function (verbId, tense) { return W[verbId] ? typeId(W[verbId], tense) : null; },
+    isType: isType, cjPool: cjPool, cjLive: cjLive, cjTypes: function () { return Object.keys(pools()).filter(cjLive); },
     /* しおれた活用カード（コンディションの低い順） */
     cjWildList: function () {
       var now = Date.now();
-      return Object.keys(S.cards).filter(function (id) { return isCj(id) && W[id.split(':')[1]] && inRange(W[id.split(':')[1]]); })
+      return Object.keys(S.cards).filter(function (id) { return cjLive(id); })
         .map(function (id) { return { id: id, r: condition(id, now) }; })
         .filter(function (x) { return x.r < FRESH; }).sort(function (a, b) { return a.r - b.r; })
         .map(function (x) { return x.id; });
@@ -441,8 +496,9 @@
     soonList: function (hours) {
       var now = Date.now(), lim = now + (hours || 24) * HOUR;
       return Object.keys(S.cards).filter(function (id) {
-        var c = S.cards[id], w = isCj(id) ? W[id.split(':')[1]] : W[id];
-        if (!w || c.grad || !inRange(w) || condition(id, now) < FRESH) return false;
+        var c = S.cards[id], w = W[id];
+        if (isCj(id) ? !cjLive(id) : !w || !inRange(w)) return false;
+        if (c.grad || condition(id, now) < FRESH) return false;
         return wiltAt(c) <= lim && now - c.last > HOUR;     // さっき会ったばかりの子は除く
       }).sort(function (a, b) { return wiltAt(S.cards[a]) - wiltAt(S.cards[b]); });
     },

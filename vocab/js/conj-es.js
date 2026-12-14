@@ -283,6 +283,72 @@
     });
     return bad;
   }
-  window.Conj = { form: form, addIrr: addIrr, checkIrr: checkIrr, known: function (inf) { var b = parse(inf).base; return !!IRR[b] || Object.keys(autoX(b)).length > 0; }, table: table, parse: parse, kind: kind, regularForm: regularForm, part: function (inf) { return part(parse(inf)); },
+  /* ---- 型（2026-12-14）：変化の練習は動詞ごとではなく、型ごとに1枚 ----
+   *  type(inf, tense) → 型のキー。同じキーの動詞は、その時制で同じ作り方をする（練習では動詞を入れかえて出す）
+   *    規則        ar / er / ir-reg（語尾が同じ時制では er・ir をまとめて er。未来・過去未来は reg）／ se（再帰・現在）
+   *    つづり      car（buscar → busqué, busque）／ ger（proteger → protejo, proteja）
+   *    くせの仲間  ie / ue / i（語幹の母音）、acc（envío）、zco（conozco）、uir（construyo）、y（leyó）、ir3（pidió, durmió）、
+   *                duj（traduje）、yo（接続法：yo の形から作る）、st / stir（接続法：語幹が変わる）、d / e（未来の語幹：tendr-, podr-）
+   *    その動詞だけ  元の動詞の名前（tener。detener も同じ）
+   *  その時制の形がない動詞（haber の命令など）は null */
+  var ROOTS = ['tener', 'venir', 'hacer', 'poner', 'salir', 'decir', 'traer', 'caer', 'valer', 'volver', 'escribir', 'abrir', 'cubrir', 'reír', 'oír', 'ver', 'romper', 'solver'];
+  function bare(f) { return f.replace(/[áéíóú]/g, function (c) { return 'aeiou'.charAt('áéíóú'.indexOf(c)); }); }
+  function persons(t) { return t === 'imp' ? [1, 2] : [0, 1, 2, 3, 4, 5]; }
+  /* 複合動詞は元の動詞と同じ型に（形が「頭＋元の動詞の形」になっているときだけ） */
+  function rootOf(base, t) {
+    for (var i = 0; i < ROOTS.length; i++) {
+      var r = ROOTS[i];
+      if (r === base) return r;
+      if (base.slice(-r.length) !== r || (!IRR[r] && r !== 'solver')) continue;
+      if (r === 'solver') { if (t === 'perf' && /suelto$/.test(part(parse(base)))) return 'resolver'; continue; }
+      var pre = base.slice(0, -r.length);
+      if (persons(t).every(function (p) {
+        if (t === 'perf') return bare(part(parse(base))) === bare(pre + part(parse(r)));
+        var a = form(base, t, p), b = form(r, t, p); return a && b && bare(a) === bare(pre + b);
+      })) return r;
+    }
+    return base;
+  }
+  function type(inf, t) {
+    var v = parse(inf), x = v.x, b = v.base, ar = v.cls === 'ar';
+    if (!form(b, t, t === 'imp' ? 1 : 0)) return null;
+    var reg = persons(t).every(function (p) { return form(b, t, p) === regularForm(b, t, p); });
+    if (reg) {
+      if (t === 'fut' || t === 'cond') return 'reg';
+      if (ar && (t === 'pret' || t === 'subj') && /[cgz]$/.test(v.stem)) return 'car';
+      if (!ar && (t === 'pres' || t === 'subj') && (/(g|gu|[^aeiou]c)$/.test(v.stem))) return 'ger';
+      if (t === 'pres') return v.refl ? 'se' : v.cls === 'ir' ? 'ir-reg' : v.cls;   /* ir だけだと、動詞の ir（voy）と重なる */
+      return ar ? 'ar' : 'er';
+    }
+    if (t === 'pres') {
+      if (x.pres) return /[^gq]uir$/.test(b) ? 'uir' : rootOf(b, t);
+      if (x.yo) return /zco$/.test(x.yo) ? 'zco' : rootOf(b, t);
+      return x.stem || (x.acc ? 'acc' : rootOf(b, t));
+    }
+    if (t === 'pret') {
+      if (x.pretS) return /duj$/.test(x.pretS) ? 'duj' : rootOf(b, t);
+      if (x.pret) return /yó$/.test(x.pret[2]) ? 'y' : rootOf(b, t);
+      return x.ir ? 'ir3' : rootOf(b, t);
+    }
+    if (t === 'fut' || t === 'cond') return /[ln]dr$/.test(x.futS) ? 'd' : /(hace|deci)r$/.test(b) ? rootOf(b, t) : /[bdr]r$/.test(x.futS) ? 'e' : 'reg';   /* oír・reír は記号が落ちるだけ（oiré） */
+    if (t === 'subj') {
+      if (x.subj) return /[^gq]uir$|[oó]ír$/.test(b) || /^(pre)?ver$/.test(b) ? 'yo' : rootOf(b, t);
+      if (x.yo) return 'yo';
+      return x.stem ? (x.ir ? 'stir' : 'st') : x.acc ? 'acc' : rootOf(b, t);
+    }
+    if (t === 'imp') {
+      if (x.tu || x.pres) return /[^gq]uir$/.test(b) ? 'yo' : rootOf(b, t);
+      if (x.yo) return 'yo';
+      return x.stem ? 'st' : x.acc ? 'acc' : rootOf(b, t);
+    }
+    return rootOf(b, t);   /* impf（ser・ir・ver）、perf（過去分詞） */
+  }
+  /* 型の名前（画面に出す）。その動詞だけの型は、動詞の名前 */
+  var TYPE_NAME = { ar: '-ar 動詞', er: '-er・-ir 動詞', 'ir-reg': '-ir 動詞', reg: '規則どおり', se: '再帰動詞（-se）', car: '-car・-gar・-zar 動詞', ger: 'つづりが変わる（-ger・-guir など）',
+    ie: 'e → ie の仲間', ue: 'o → ue の仲間', i: 'e → i の仲間', acc: '記号がつく仲間（envío）', zco: '-zco の仲間', uir: '-uir 動詞（y が入る）', y: 'y が入る仲間（leyó）', ir3: '3人称だけ変わる仲間（pidió）',
+    duj: '-duje の仲間', yo: 'yo の形から作る仲間', st: '語幹が変わる仲間', stir: '語幹が変わる -ir 動詞', d: 'd が入る仲間（tendré）', e: 'e が消える仲間（podré）' };
+  function typeName(k, t) { return k === 'er' && t === 'pres' ? '-er 動詞' : TYPE_NAME[k] || k; }
+  function typeRegular(k) { return ['ar', 'er', 'ir-reg', 'reg', 'se'].indexOf(k) >= 0; }
+  window.Conj = { type: type, typeName: typeName, typeRegular: typeRegular, form: form, addIrr: addIrr, checkIrr: checkIrr, known: function (inf) { var b = parse(inf).base; return !!IRR[b] || Object.keys(autoX(b)).length > 0; }, table: table, parse: parse, kind: kind, regularForm: regularForm, part: function (inf) { return part(parse(inf)); },
     PRON: PRON, PRON_JA: PRON_JA, TENSES: TENSES, END: END, FUT: FUT, COND: COND, STRONG: STRONG, HABER: HABER, IRR: IRR };
 })();
