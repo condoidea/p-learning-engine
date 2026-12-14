@@ -12,6 +12,7 @@
 | 読み上げが出ない（とくに iPhone の消音モード） | 未解決の課題.md ＋ engine/部品と落とし穴.md の「読み上げ（speechSynthesis）と iPhone」 |
 | ¿CUÁNTO?（数字・日付・時刻）を直す | 原則.md ＋ apps/numeros.md |
 | ¡MANDA!・¡OJALÁ!・¡PROTESTO!・¿QUIÉN FUE?・¿QUÉ SERÁ?・¡QUE FUSIÓN! を直す | 原則.md ＋ 語学アプリの型.md ＋ apps/manda.md・ojala.md・protesto.md・quien.md・futuro.md・relativo.md |
+| ¡TRACA!（例文の花火）を直す・課を足す | 原則.md ＋ 語学アプリの型.md ＋ apps/traca.md |
 | モル教室・ユーキ・クエストを直す | 原則.md ＋ apps/mole.md・yuki.md |
 | 単語アプリ（vocab.html）を直す | vocab/設計.md（履歴は必要な v だけ） |
 | WORD PLAZA（plaza.html・甥や姪に渡す版）を直す | vocab/履歴.md の v17。AI への指示文は vocab/js/plaza-help.js（デッキの形を変えたら合わせる） |
@@ -50,6 +51,7 @@
 | apps/futuro.md | 5 | ¿QUÉ SERÁ?（時制）の経緯 |
 | apps/numeros.md | 2 | ¿CUÁNTO?（数字・日付・時刻の一夜漬け）の範囲・ひっかけの作り・チェッカー |
 | apps/pega.md | 1 | ¡PEGA!（語尾のジェムで戦う）の作り・決めたこと・外れた理由 |
+| apps/traca.md | 4 | ¡TRACA!（例文の花火・移動中モード）の作り・決めたこと・データの形 |
 | vocab/設計.md | 20 | 単語アプリのいまの仕様（頭に早見・根拠メモ） |
 | vocab/履歴.md | 13 | 単語アプリの v1〜v11 の経緯（頭に目次。細目は削った） |
 | vocab/単語データの作り方.md | 16 | 参考書連動版デッキの作り方 |

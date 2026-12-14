@@ -91,6 +91,13 @@ window.LE_COURSES = [
     desc: '西検4級の数字（100万まで）を、くり返して一夜漬け。un／una・cien と ciento・-cientas・mil・un millón de のひっかけを4択と並べかえで。まちがえたら、すぐもう一度。おまけに日付と時刻。西検形式20問つき。',
     color: '#1f7a5a', color2: '#b8901c', lessons: 7
   },
+  /* ¡TRACA!（traca/）：例文を覚える。独立アプリ。lessons[ツボ].done＝別の日に別の文で正解して「覚えた」（いまは第15課の8つ） */
+  {
+    id: 'traca', entry: 'traca.html', storageKey: 'traca.v1',
+    title: 'スペイン語 例文', brand: '¡TRACA!', icon: '🎆',
+    desc: '例文1つが花火1発。文の中の文法のツボを撃ちぬいて、夜空を埋める。別の文でも正解できたら「覚えた」。5連続で FEVER、聞き流しの移動中モードつき。いまは線過去。西検4級。',
+    color: '#f0364f', color2: '#ffd35c', lessons: 8
+  },
   /* CHARLA（charla/）：会話の音声と台本のプレーヤー（道具）。lessons[ダイアログ].done＝最後まで聞いた。lessons はダイアログの数（charla/dialogs/list.js と合わせる） */
   {
     id: 'charla', entry: 'charla.html', storageKey: 'charla.v1',

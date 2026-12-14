@@ -989,9 +989,65 @@
   /* わざとまちがえた形（ひっかけの選択肢。バルーン・復習には出ない） */
   W('（時制アプリのひっかけ）', '（実在しない形）', 'bad', 0, 'duermirás, duermiré, duermás, sabé, saberé, saberás, saberán, poderé, poderás, poderemos, poderéis, poderán, poderá, poderías, quererá, quereremos, haberá, tenerás, teneré, tenerán, tenerías, tenería, tenremos, teneremos, tenré, salré, saliré, saliremos, salirá, salirían, salremos, venirá, venirás, veniréis, venrás, venríamos, ponerán, ponrán, deciré, decirá, decirías, decería, dicé, hacerá, hacería, haceremos, hacido, volvido, vivado, vivando, deciendo, dicendo, dormiendo, pediendo, leiendo, leido, veído');
 
+  /* ---------- ¡TRACA!（例文）第15課 ---------- */
+  F('ir', 'iba, ibas, íbamos, ibais, iban');
+  F('ser', 'eras, éramos, erais');
+  F('ver', 'veía, veías, veíamos, veíais, veían');
+  F('comer', 'comíamos');
+  F('cocinar', 'cocinaba');
+  F('estudiar', 'estudiaba, estudiabas, estudié');
+  F('trabajar', 'trabajaba, trabajabas, trabajaban');
+  F('vivir', 'vivían, vivisteis');
+  F('hacer', 'hacía, hacías');
+  F('visitar', 'visitaste');
+  F('estar', 'estabais');
+  F('nuestro', 'nuestra');
+  F('tranquilo', 'tranquila');
+  F('niño', 'niña, niñas');
+  F('jugar', 'jugaba, jugábamos, jugaban');
+  F('sábado', 'sábados');
+  F('cantar', 'cantabais');
+  F('escuchar', 'escuchaba');
+  F('leer', 'leía, leíamos, leí');
+  F('fiesta', 'fiestas');
+  F('dormir', 'dormía, dormían');
+  F('conocer', 'conoció');
+  F('preparar', 'preparaba');
+  F('esperar', 'esperaba');
+  F('mirar', 'miraba');
+  F('vez', 'veces');
+  W('sonar', '（電話・ベルが）鳴る', 'v', 4, 'sonó');
+  W('teléfono', '電話', 'n', 5);
+  W('mientras', '〜しているあいだ', 'adv', 4);
+  W('gobierno', '政府', 'n', 4);
+  W('cafetería', '喫茶店・カフェ', 'n', 5);
+  W('aquel', 'あの・あれ', 'det', 5, 'aquella, aquellos, aquellas, aquello');
+  W('vida', '生活・人生・命', 'n', 5);
+  W('esquina', '（外側の）角・曲がり角', 'n', 4);
+  W('fin', '終わり（fin de semana＝週末）', 'n', 5, 'fines');
+  W('pertenecer', '（a 〜に）属する・所属する', 'v', 4, 'pertenecía');
+  W('compañero', '仲間・クラスメート・同僚', 'n', 5, 'compañera, compañeros, compañeras');
+  W('cuándo', 'いつ（疑問詞）', 'int', 0);
+  W('catorce', '14', 'num', 5);
+  W('trasladarse', '引っ越す・移る', 'v', 4, 'trasladamos');
+  W('coro', '合唱団・コーラス', 'n', 4);
+  W('radio', 'ラジオ', 'n', 5);
+  W('beber', '飲む', 'v', 5, 'bebíais');
+  W('cine', '映画館・映画', 'n', 5);
+  W('instituto', '（スペインの）中学・高校', 'n', 4);
+  W('mar', '海', 'n', 5);
+  W('carne', '肉', 'n', 5);
+  W('desayuno', '朝食', 'n', 5);
+  W('autobús', 'バス', 'n', 5);
+  W('conducir', '運転する', 'v', 4, 'conducía');
+  W('pasear', '散歩する', 'v', 5, 'paseábamos');
+  W('caminar', '歩く', 'v', 5, 'caminaba');
+  W('chino', '中国語・中国の・中国人', 'n', 5);
+  W('durante', '〜のあいだ（期間）', 'prep', 4);
+
   window.ES_WORDS = {
     words: words,
     /* 人名・地名（単語として数えない・バルーンなし） */
-    names: ['Ana', 'Pablo', 'Carlos', 'Madrid', 'Sevilla', 'Barcelona', 'Japón', 'Tokio', 'Kioto', 'Osaka', 'Perú', 'Chile', 'México', 'París', 'Corea', 'Pepe', 'Lola', 'Tomás', 'Marina', 'Paco', 'Coco', 'Nico', 'Mimí', 'Pavón', 'Nacho', 'Lupe', 'Pata', 'Lili', 'Tito', 'Mateo', 'Pancho', 'Hilda', 'Beni', 'Gil', 'Lucía', 'Rosa', 'Vela', 'Pedro', 'Luis', 'Rocío', 'Elena', 'Nuria', 'Sebastián', 'Serrano', 'Carmen', 'España', 'Italia', 'Marta', 'Hugo', 'Inés', 'Paz', 'Juan', 'Sara', 'Ruiz', 'Costa', 'Luna', 'Mar', 'Beto', 'Duda', 'Anselmo', 'Félix', 'Marco', 'Teo', 'Luz']
+    names: ['Ana', 'Pablo', 'Carlos', 'Madrid', 'Sevilla', 'Barcelona', 'Japón', 'Tokio', 'Kioto', 'Osaka', 'Perú', 'Chile', 'México', 'París', 'Corea', 'Pepe', 'Lola', 'Tomás', 'Marina', 'Paco', 'Coco', 'Nico', 'Mimí', 'Pavón', 'Nacho', 'Lupe', 'Pata', 'Lili', 'Tito', 'Mateo', 'Pancho', 'Hilda', 'Beni', 'Gil', 'Lucía', 'Rosa', 'Vela', 'Pedro', 'Luis', 'Rocío', 'Elena', 'Nuria', 'Sebastián', 'Serrano', 'Carmen', 'España', 'Italia', 'Marta', 'Hugo', 'Inés', 'Paz', 'Juan', 'Sara', 'Ruiz', 'Costa', 'Luna', 'Mar', 'Beto', 'Duda', 'Anselmo', 'Félix', 'Marco', 'Teo', 'Luz', 'Colombia', 'Mario', 'Ángeles']
   };
 })();
