@@ -2,7 +2,7 @@
  *  音声がある／空所が文に1回だけある／選択肢が重ならない／理由がある／ツボごとに見本・別の文・判断の問題がそろう／
  *  線過去の形が規則と合う */
 'use strict';
-var fs = require('fs'), path = require('path'), D = require('../traca/js/build-l15.js');
+var fs = require('fs'), path = require('path'), D = require('../traca/js/lessons.js');
 global.window = {};
 require('../shared/es-words.js');
 var EW = window.ES_WORDS, DICT = {}, errs = [], ids = {}, missing = {};
@@ -61,6 +61,14 @@ D.POINTS.forEach(function (p) {
   if (!DUMP) console.log(p.id, '見本', m.length, '別の文', x.length);
 });
 D.PAIRS.forEach(function (p) { p.forEach(function (s) { if (!D.SENT[s]) err('対の文がない: ' + s); }); });
+/* 目次：15課が番号順。データのある課は、覚える文が15まで。読み込みが traca.html にある */
+var HTML = fs.readFileSync(path.join(__dirname, '../traca.html'), 'utf8');
+if (D.LESSONS.length !== 15) err('目次が15課でない');
+D.LESSONS.forEach(function (L, i) {
+  if (L.n !== i + 1 || !L.title) err('目次の番号・名前: ' + L.n);
+  if (L.ready && (!L.core.length || L.core.length > 15)) err('覚える文の数: 第' + L.n + '課');
+  ['data', 'build'].forEach(function (k) { if ((HTML.indexOf('traca/js/' + k + '-l' + L.n + '.js') >= 0) !== L.ready) err('traca.html の読み込み: 第' + L.n + '課 ' + k); });
+});
 /* 表の形を規則から作り直して照らす */
 var END = { ar: ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'], er: ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'] };
 [['aba', 'trabaj', 'ar'], ['ia', 'viv', 'er']].forEach(function (c) {

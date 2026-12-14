@@ -68,8 +68,8 @@
     cb({ i: at, n: rows.length, id: rows[at] && rows[at].id, paused: au.paused, p: au.duration ? au.currentTime / au.duration : 0 });
   }
   window.Ride = {
-    /* 用意して、すぐ流す。1周したら先頭へもどる */
-    start: function (ids, rep, fn) {
+    /* 用意だけする（鳴らすのは、再生を押したとき：toggle か to）。1周したら先頭へもどる。戻り値 { sec, n：入った文の数 } */
+    load: function (ids, rep, fn) {
       Ride.stop();
       var my = ++run;
       cb = fn; at = -1;
@@ -82,12 +82,20 @@
         if ('mediaSession' in navigator) [['play', function () { Ride.toggle(true); }], ['pause', function () { Ride.toggle(false); }], ['previoustrack', function () { Ride.jump(0); }], ['nexttrack', function () { Ride.jump(1); }]]
           .forEach(function (h) { try { navigator.mediaSession.setActionHandler(h[0], h[1]); } catch (e) { /* 非対応の操作 */ } });
         sync();
-        return au.play().then(function () { return t.sec; }, function () { sync(); return t.sec; });
+        return { sec: t.sec, n: rows.length };
       });
     },
     toggle: function (on) { if (!au || !au.src) return; if (on == null ? au.paused : on) { var p = au.play(); if (p) p.catch(function () {}); } else au.pause(); },
+    /* i 番目の文から流す */
+    to: function (i) { if (!rows[i]) return;
+      var t = rows[i].at, u = url;
+      function seek() { if (u !== url) return; au.currentTime = t; at = -1; sync(); }
+      /* 一度も鳴らしていない iPhone は、まだ音声を読んでいない。読めてから頭出しする */
+      if (au.readyState < 1) au.addEventListener('loadedmetadata', seek, { once: true }); else seek();
+      Ride.toggle(true);
+    },
     /* 0＝いまの文をもう一度／1＝次の文 */
-    jump: function (d) { if (!rows.length) return; var i = (Math.max(0, at) + d) % rows.length; au.currentTime = rows[i].at; at = -1; sync(); Ride.toggle(true); },
+    jump: function (d) { if (!rows.length) return; Ride.to((Math.max(0, at) + d) % rows.length); },
     stop: function () {
       run++;
       if (au) { au.pause(); ['play', 'pause', 'timeupdate', 'seeked'].forEach(function (e) { au.removeEventListener(e, sync); }); au.removeAttribute('src'); au.load(); }

@@ -222,5 +222,5 @@
 
   var D = { lesson: 15, title: '線過去', POINTS: POINTS, SENT: SENT, QS: QS, PAIRS: PAIRS };
   if (typeof module !== 'undefined') module.exports = D;
-  root.TRACA = D;
+  (root.TRACA_LESSONS = root.TRACA_LESSONS || {})[15] = D;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -67,7 +67,7 @@
     t37: 'Trabajo|Trabajaba / en un|en una / banco.|hotel.',
     t38: 'Vivíamos|Vivimos / en el|en la / centro.|parque.',
     t39: 'Vivimos|Vivíamos / en el|en la / centro.|parque.'
-  }, D = root.TRACA || (typeof require !== 'undefined' && require('./data-l15.js'));
+  }, D = root.TRACA_LESSONS[15];
   /* 覚える文は、1課15文だけ（依頼者 2026-12-14）。残りは「初めて聞く文」として、型が身についたかの確認に使う */
   D.SETS = [
     ['昔の暮らし', 'b08 b02 b14 b01 t15'],
@@ -75,5 +75,4 @@
     ['そのとき', 'b04 b03 t20 b22 t32']
   ].map(function (x) { return { name: x[0], ids: x[1].split(' ') }; });
   Object.keys(B).forEach(function (id) { D.SENT[id].build = B[id].split(' / ').map(function (c) { return c.split('|'); }); });
-  if (typeof module !== 'undefined') module.exports = D;
 })(typeof window !== 'undefined' ? window : globalThis);

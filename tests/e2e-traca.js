@@ -1,6 +1,7 @@
 /* ¡TRACA! の通しテスト（ブラウザのコンソールで。traca.html?sandbox を開いて貼る）
- *  await E2E.run(0.85) … おまかせ1回を最後まで。bad に画面の問題（はみ出し・重なり・あふれ・箱のずれ）がたまる
- *  TR.day(n) で日付を進める。E2E.fits() … 全部の文のカードが画面に入るか */
+ *  await E2E.run(0.85, 0) … 第15課の0番のセットを「通して学習」で最後まで。await E2E.review(0.85, 'mix'|'weak') … 復習を最後まで
+ *  await E2E.ride() … 移動中：勝手に鳴らないか・流れる文の一覧・切り替え
+ *  bad に画面の問題（はみ出し・重なり・あふれ・箱のずれ）がたまる。TR.day(n) で日付を進める。E2E.fits() … 全部の文のカードが画面に入るか */
 window.E2E = (function () {
   'use strict';
   var bad = [], $ = function (i) { return document.getElementById(i); };
@@ -32,6 +33,18 @@ window.E2E = (function () {
     }
     return k;
   }
+  async function go(acc, ms) {
+    var t0 = Date.now(), n = 0, cards = 0, seq = [];
+    await wait(60);
+    while ($('done').hidden && Date.now() - t0 < (ms || 28000)) {
+      if (!$('learn').hidden) { seq.push('聞く'); $('lGo').click(); await wait(200); continue; }
+      if (!$('voice').hidden) { seq.push('シャドウイング'); await wait(300); $('vGo').click(); await wait(60); continue; }
+      if ($('said')) { look(now() + ' 正解後'); $('said').click(); await wait(40); continue; }
+      if (document.querySelector('.ck.now')) { var a = $('ask').querySelector('b').textContent; if (seq[seq.length - 1] !== a) seq.push(a); cards += await place(acc); n++; }
+      await wait(60);
+    }
+    return { done: !$('done').hidden, n: n, cards: cards, sec: Math.round((Date.now() - t0) / 1000), seq: seq.join('→'), known: TR.C.known(), sn: Object.keys(TR.C.S.sn).length, bad: bad };
+  }
   return {
     /* 全部の文を、5語・全部の語の両方で出して、はみ出しを調べる */
     fits: async function () {
@@ -44,18 +57,21 @@ window.E2E = (function () {
       return { n: n, bad: bad };
     },
     bad: bad, place: place, look: look, now: now,
-    run: async function (acc, ms) {
-      var t0 = Date.now(), n = 0, cards = 0, seq = [];
-      if ($('home').hidden) TR.home();
-      $('go').click(); await wait(60);
-      while ($('done').hidden && Date.now() - t0 < (ms || 28000)) {
-        if (!$('learn').hidden) { seq.push('聞く'); $('lGo').click(); await wait(200); continue; }
-        if (!$('voice').hidden) { seq.push('シャドウイング'); await wait(300); $('vGo').click(); await wait(60); continue; }
-        if ($('said')) { look(now() + ' 正解後'); $('said').click(); await wait(40); continue; }
-        if (document.querySelector('.ck.now')) { var a = $('ask').querySelector('b').textContent; if (seq[seq.length - 1] !== a) seq.push(a); cards += await place(acc); n++; }
-        await wait(60);
-      }
-      return { done: !$('done').hidden, n: n, cards: cards, sec: Math.round((Date.now() - t0) / 1000), seq: seq.join('→'), known: TR.C.known(), sn: Object.keys(TR.C.S.sn).length, bad: bad };
+    run: function (acc, set, ms) { TR.lesson(15); all('#lesson .sets button')[set || 0].click(); document.querySelector('#lesson [data-w=all]').click(); return go(acc, ms); },
+    review: function (acc, mode, ms) { TR.rev(); document.querySelector('#vMode [data-m=' + mode + ']').click(); $('vStart').click(); return go(acc, ms); },
+    ride: async function () {
+      var out = [];
+      function st() { return $('rPlay').textContent.indexOf('一時停止') >= 0; }
+      async function ready() { for (var i = 0; i < 200 && $('rPlay').disabled; i++) await wait(50); await wait(250); if (st()) note('勝手に再生した'); out.push($('rSt').textContent + ' 一覧' + all('.rw').length); if ($('rList').getBoundingClientRect().height < 120) note('一覧がせまい'); if (document.querySelector('#ride .foot').getBoundingClientRect().bottom > innerHeight + 1) note('移動中のはみ出し'); }
+      TR.ride({ from: 'lesson', what: 'core', rep: 2 }); await ready();
+      document.querySelector('#rWhat [data-m=all]').click(); await ready();
+      for (var m of ['mix', 'weak', 'today']) { document.querySelector('#rFrom [data-m=review]').click(); if (m !== 'mix') document.querySelector('#rMode [data-m=' + m + ']').click(); await ready(); }
+      /* 文をタップすると、その文から流れ、一覧もそこへ動く */
+      TR.ride({ from: 'lesson', what: 'all' }); await ready(); all('.rw')[30].click(); await wait(1800);
+      var a = document.querySelector('.rw.on').getBoundingClientRect(), l = $('rList').getBoundingClientRect();
+      if (!st() || document.querySelector('.rw.on').dataset.i !== '30') note('タップした文が流れない'); if (a.top < l.top || a.bottom > l.bottom) note('流れている文が一覧に見えない');
+      document.querySelector('#rFrom [data-m=review]').click(); await ready();
+      return { out: out, bad: bad };
     }
   };
 })();

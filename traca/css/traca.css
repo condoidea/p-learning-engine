@@ -129,7 +129,7 @@ h1 { font:italic 400 clamp(40px,11vw,56px)/1.1 Georgia,serif; letter-spacing:.04
 .lead { margin:8px 2px; font-size:clamp(12px,3.4vw,15px); }
 #garden i { opacity:.34; }
 #snd,.x,.sp,.ear,.listen,.card { border:1px solid #8dbbc7; background:#053448e6; border-radius:24px; }
-#snd { position:absolute; top:calc(10px + env(safe-area-inset-top)); right:14px; padding:0 12px; font-size:13px; }
+#snd { position:absolute; top:calc(10px + env(safe-area-inset-top)); right:14px; width:44px; height:44px; padding:0; font-size:17px; }
 .x,.sp { width:44px; height:44px; margin:0; color:var(--ink); }
 .go,.cta,.rb .pl,#app .sub,.op:not(.ok,.ng) {
   color:var(--dark); background:linear-gradient(#b9efd1,#94d9b7); border-radius:40px;
@@ -214,7 +214,7 @@ h2 { display:flex; align-items:center; justify-content:space-between; font-size:
 .line .cue { align-self:flex-start; min-height:32px; padding:3px 14px; margin-bottom:14px; border-radius:16px; background:#053448e6; font-size:15px; font-weight:700; } .cue:empty { visibility:hidden; }
 #vEs { font:800 27px/1.4 var(--f-es); min-height:2.8em; } #vJa { margin-top:8px; min-height:3.1em; color:var(--dim); }
 #voice .line { justify-content:flex-end; } #voice .rb button { min-height:84px; }
-.at-learn #stars,.at-play #stars,.at-pick #stars,.at-note #stars { opacity:.25; }
+.at-learn #stars,.at-play #stars,.at-lesson #stars,.at-rev #stars,.at-ride #stars,.at-note #stars { opacity:.25; }
 .dotsline { display:flex; justify-content:center; gap:12px; margin:8px 0 16px; } .dotsline i { width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 2px var(--c); opacity:.6; } .dotsline .in { background:var(--c); } .dotsline .now { opacity:1; background:var(--c); transform:scale(1.35); }
 .gap { display:flex; align-items:center; gap:12px; margin-top:14px; font-size:14.5px; } .gap .seg { flex:1; }
 #ask b { margin-right:8px; color:var(--dark); background:#a1efc6; }
@@ -242,12 +242,38 @@ h2 { display:flex; align-items:center; justify-content:space-between; font-size:
 #memo { padding:0 14px; border:1px solid #8dbbc7; border-radius:24px; }
 @media(max-height:620px){ #deck.cards { flex-basis:200px; } #play::after { display:none; } }
 
-/* ---------- えらんで練習 ---------- */
-.pair.three { grid-template-columns:repeat(3,1fr); gap:8px; } .pair.three .sub { padding:8px 4px; } .pair.three small { font-size:13px; }
+/* ---------- 目次（ホーム） ---------- */
+#garden { aspect-ratio:auto; height:clamp(170px,30dvh,250px); background-position:center,center 62%; }
+#garden h1 { margin-top:calc(26px + env(safe-area-inset-top)); }
+.pair.top { margin-top:10px; }
+.toc button { display:flex; width:100%; align-items:center; gap:12px; min-height:60px; padding:6px 4px; border-top:1px solid #94b9c14d; text-align:left; }
+.toc b { flex:none; width:34px; font:700 22px/1 Georgia,serif; text-align:center; color:var(--ok); }
+.toc span { flex:1; font-weight:700; font-size:16.5px; line-height:1.35; } .toc small { display:block; font-size:13.5px; color:var(--dim); }
+.toc em { flex:none; font-style:normal; font-weight:700; font-size:14.5px; } .toc em i { font-style:normal; color:var(--dim); }
+.toc button:enabled { background:#0d5563b3; border:1px solid #a1efc67d; border-radius:16px; padding:8px 12px; margin-bottom:6px; }
+.toc button:disabled { opacity:.55; } .toc button:disabled b { color:var(--ink); }
+#toBook { padding:0 14px; border:1px solid #8dbbc7; border-radius:24px; }
+
+/* ---------- 課のページ・復習 ---------- */
 .sets { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .sets button { min-height:60px; padding:8px 12px; border-radius:14px; border:1px solid #8dbbc77d; background:#042c3fd9; text-align:left; font-weight:700; font-size:15.5px; } .sets small { display:block; font-size:13.5px; color:var(--dim); }
 .sets [aria-pressed=true] { background:#0d5563; border-color:#a1efc6; box-shadow:inset 0 0 0 1px #a1efc6; }
-.ways { flex:none; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:12px; }
+#lesson .go,#rev .go { flex:none; margin:8px 0 0; min-height:60px; }
+.go:disabled { opacity:.45; }
+.ways { flex:none; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:14px; }
+.links .quiet { padding:0 8px; }
+select { min-height:48px; padding:0 12px; border-radius:14px; border:1px solid #8dbbc77d; background:#042c3f; color:var(--ink); font:700 16px/1.3 'Zen Maru Gothic',sans-serif; }
+.sel { display:flex; align-items:center; gap:12px; margin-top:12px; font-size:15px; } .sel select { flex:1; min-width:0; }
+.sum { flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center; font-weight:700; font-size:18px; } .sum b { margin-right:4px; font:400 40px/1.2 var(--f-d); color:#ffd35c; } .sum small { margin-bottom:18px; font-size:14.5px; font-weight:500; color:var(--dim); }
+
+/* ---------- 移動中 ---------- */
+#ride > .seg { flex:none; }
+.opt { flex:none; display:flex; gap:8px; margin-top:8px; min-height:52px; } .opt .seg { flex:1.25; } .opt select { flex:1; padding:0 8px; font-size:15px; min-width:0; min-height:52px; text-overflow:ellipsis; } .opt .seg button { font-size:14.5px; padding:0 2px; }
+#rSt { flex:none; min-height:34px; padding:6px 2px 4px; }
+#rList { position:relative; padding:0 0 6px; }
+.rw { display:block; width:100%; min-height:56px; padding:7px 12px; margin-bottom:5px; border-radius:12px; background:#042c3fd9; text-align:left; } .rw span { display:block; font:800 18px/1.3 var(--f-es); } .rw small { display:block; font-size:14px; line-height:1.35; color:var(--dim); }
+.rw.on { background:#0d5563; box-shadow:inset 4px 0 0 #a1efc6; }
+#ride .pg { flex:none; margin-bottom:10px; } #ride .rb { flex:none; } #ride .rb button { min-height:80px; }
 /* 正解後：理由（最大3行）の場所を広げ、その分だけボタンの段をせまくする（合計の高さは同じ） */
 #deck.duo { flex-basis:196px; } #deck.duo + #actions { height:72px; }
 @media(max-height:620px){ #deck.duo { flex-basis:178px; } }
