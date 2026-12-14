@@ -79,9 +79,15 @@
 
   /* ================= 設定 ================= */
   function conf() {
-    Snd.tap(); show('conf');
-    $('conf').innerHTML = bar('設定') + '<div class="rows set"><button id="snd"><span>音</span><em>' + (S.set.snd ? 'あり' : 'なし') + '</em></button><button id="motion"><span>花火</span><em>' + (S.set.calm ? '控えめ' : '通常') + '</em></button><button id="toBook"><span>私の夜空</span><em>' + Object.keys(S.lit).length + '発</em></button></div>';
-    $('conf').querySelector('.x').onclick = home; $('toBook').onclick = book;
+    Sky.clear(); Voice.stop(); show('conf');
+    $('conf').innerHTML = bar('設定') + '<div class="rows set"><button id="snd"><span>音</span><em>' + (S.set.snd ? 'あり' : 'なし') + '</em></button><button id="motion"><span>花火</span><em>' + (S.set.calm ? '控えめ' : '通常') + '</em></button><button id="toBook"><span>私の夜空</span><em>' + Object.keys(S.lit).length + '発</em></button></div><div id="testSky"></div><button class="cta" id="tryFire">' + (S.set.snd ? '花火を試聴する' : '花火を見る（音なし）') + '</button>';
+    $('conf').querySelector('.x').onclick = home;
+    $('toBook').onclick = function () { Sky.clear(); book(); };
+    $('tryFire').onclick = function () {
+      var box = $('testSky').getBoundingClientRect();
+      Sky.clear(); Sfx.unlock();
+      Sky.shoot({ preview:true, x:innerWidth/2, y:box.top+box.height*.46, y0:box.bottom, shape:'willow', size:1.55, cols:['#ffca62','#fff4cd'] });
+    };
     $('snd').onclick = function () { S.set.snd = S.set.snd ? 0 : 1; C.save(); conf(); };
     $('motion').onclick = function () { S.set.calm = !S.set.calm; C.save(); conf(); };
   }
@@ -331,7 +337,7 @@
           if (R !== run || R.tk !== my) return;
           R.tk++; Voice.stop(); Snd.next(); step();
         };
-        Voice.play(s.s, 0.35);
+        Voice.play(s.s, 0.89);
       });
     }
   }
@@ -398,7 +404,7 @@
     $('book').querySelector('.x').onclick = conf;
     each('book', '.card', function (b) {
       b.onclick = function () {
-        var s = b.dataset.s; Voice.play(s, 0.76);
+        var s = b.dataset.s; Voice.play(s, 1.25);
         Sky.shoot({ x: innerWidth / 2 + (Math.random() - 0.5) * 120, y: 130, y0: b.getBoundingClientRect().top, cols: Object.keys(S.lit[s]).map(col).concat('#fff3c4'), size: 1.2, shape: S.done[s] });
       };
     });
@@ -479,5 +485,5 @@
   $('stars').innerHTML = Array.apply(null, Array(46)).map(function (_, i) { return '<i style="left:' + (i * 61 % 100) + '%;top:' + (i * 37 % 72) + '%;opacity:' + (0.25 + (i * 7 % 10) / 16) + '"></i>'; }).join('');
 
   window.TR = { cards: function (steps) { fresh(home); R.rev = 1; run(steps, finish); }, C: C, home: home, lesson: lesson, rev: rev, ride: ride, choose: choose, get R() { return R; }, day: function (n) { off += n * 864e5; home(); }, reset: function () { localStorage.removeItem(KEY); location.reload(); } };
-  home();
+  if (location.hash === '#fireworks') conf(); else home();
 })();

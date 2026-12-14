@@ -129,7 +129,7 @@
       }
       if(t<0) launch(s,age/s.duration);
       else {
-        if(!s.open && !s.small && !s.quick && t<.13 && now-lastBang>105){
+        if(!s.open && !s.small && !s.quick && now-lastBang>85){
           lastBang=now; bang(s);
         }
         s.open=true; burst(s,t);
@@ -140,6 +140,7 @@
     raf=shells.length?requestAnimationFrame(frame):0;
   }
   function shoot(o){
+    if(!o.small && !o.quick && SfxOn()) warm();
     const w=innerWidth,h=innerHeight;
     const small=!!o.small,quick=!!o.quick,calm=reduced(),size=o.size||1;
     if(small&&calm) return;
@@ -147,7 +148,7 @@
     const group=!quick&&document.body.classList.contains('at-done')||!quick&&document.body.classList.contains('fever');
     const k=o.shape||pick(group?SHAPES:solo);
     const r=small?18:Math.min(w*.30,h*.155,140)*Math.sqrt(size)* (group ? .84:1);
-    const shell={x,y,x0:o.x0??x+rnd(-24,24),y0:o.y0??h,k,r,small,quick,calm,group,size,
+    const shell={preview:!!o.preview,x,y,x0:o.x0??x+rnd(-24,24),y0:o.y0??h,k,r,small,quick,calm,group,size,
       start:performance.now()+(o.delay||0),duration:small||calm?0:quick ? .15:group ? .49:.39,
       stars:stars(k,o.cols||[gold,ivory],small)};
     shell.end=Math.max(...shell.stars.map(p=>p.life));
@@ -156,6 +157,7 @@
     if(!raf) raf=requestAnimationFrame(frame);
   }
   function clear(){
+    silence();
     cancelAnimationFrame(raf); raf=0; shells=[];
     cx.clearRect(0,0,innerWidth,innerHeight);
     if(glow) glow.flush();
@@ -168,21 +170,72 @@
       for(let i=0;i<5;i++) R.tone(610+i*155,t+i*.057,.18,'sine',.033+i*.004,930+i*155);
     });
   }
-  function bang(s){
-    const v=Math.min(1,s.size*.86)*(s.group ? .63:1);
-    R.play(t=>{
-      const at=t+.025;
-      R.noise(at,.085,.75*v,4200,600);
-      R.noise(at+.012,.46,.93*v,1150,145);
-      R.tone(186,at,.34,'sine',.54*v,52);
-      R.tone(98,at+.02,.61,'sine',.5*v,37);
-      R.noise(at+.084,.65,.27*v,540,108);
-      if(s.group) R.noise(at+.205,1.1,.22*v,420,110);
-      const n=s.group?10:6;
-      for(let i=0;i<n;i++){
-        const d=.1+i*(s.group ? .052:.034)+rnd(0,.024);
-        R.noise(at+d,rnd(.024,.068),rnd(.035,.125)*v*(1-i/n),rnd(3200,6700),1700);
+  // 約120m先。開花を描いたフレームから音の伝播時間を数える。
+  const travel = 120 / 343;
+  const active = new Set(), bank = [];
+  function silence(){
+    for(const src of active) src.stop();
+    active.clear();
+    lastBang = -Infinity;
+  }
+  // 一度だけ合成。低い胴鳴り、短い反射音、遅れて散る火の粉。
+  function makeReport(ctx){
+    const sr=24000, buffer=ctx.createBuffer(1,sr*1.7,sr);
+    const wave=buffer.getChannelData(0), tau=2*Math.PI;
+    let lo=0,mid=0,hi=0,peak=0;
+    for(let i=0;i<wave.length;i++){
+      const t=i/sr, w=rnd(-1,1);
+      lo+=.033*(w-lo); mid+=.14*(w-mid); hi+=.54*(w-hi);
+      const phase=tau*(54*t+1.4*(1-Math.exp(-42*t)));
+      const core=.51*Math.sin(phase)+.19*Math.sin(phase*2.08)+.11*Math.sin(phase*3.14);
+      const thud=core*Math.exp(-8*t)+1.25*lo*Math.exp(-3.5*t);
+      const attack=1.55*(mid-lo)*Math.exp(-16*t)+.84*(hi-mid)*Math.exp(-55*t);
+      wave[i]=Math.min(1,i/33)*(thud+attack);
+    }
+    for(const [delay,gain] of [[.053,.32],[.119,.22],[.204,.13],[.366,.075]]){
+      const offset=Math.round(sr*delay);
+      for(let i=wave.length-1;i>=offset;i--) wave[i]+=gain*wave[i-offset];
+    }
+    for(const [start,count,level] of [[.19,7,.36],[.365,10,.31],[.59,8,.24],[.84,5,.15],[1.08,3,.075]]){
+      for(let j=0;j<count;j++){
+        const offset=Math.floor(sr*(start+j*.017+rnd(0,.014)));
+        const v=level*rnd(.5,1.22), decay=rnd(65,155), pitch=tau*rnd(480,1450);
+        let smooth=0;
+        for(let i=0;i<sr*.12;i++){
+          const t=i/sr, w=rnd(-1,1);
+          smooth+=.42*(w-smooth);
+          wave[offset+i]+=v*Math.exp(-decay*t)*(w-.6*smooth+.48*Math.sin(pitch*t));
+        }
       }
+    }
+    for(let i=0;i<wave.length;i++){
+      wave[i]=Math.tanh(1.45*wave[i])*Math.min(1,(wave.length-i)/1800);
+      peak=Math.max(peak,Math.abs(wave[i]));
+    }
+    for(let i=0;i<wave.length;i++) wave[i]*=.94/peak;
+    return buffer;
+  }
+  function warm(){
+    const ctx=R.ctx();
+    if(ctx && bank.length<3) bank.push(makeReport(ctx));
+  }
+  function bang(s){
+    R.play(now=>{
+      const ctx=R.ctx();
+      if(!bank.length) warm();
+      const src=ctx.createBufferSource(), gain=ctx.createGain();
+      const at=now+travel;
+      src.buffer=pick(bank);
+      src.playbackRate.value=rnd(.97,1.03)*(s.size>1.45 ? .92:1);
+      const level=s.group ? .54 : s.size>1.45 ? 1.12 : .96;
+      gain.gain.setValueAtTime(level,at);
+      if(!s.group && !s.preview){
+        gain.gain.setValueAtTime(level,at+.32);
+        gain.gain.exponentialRampToValueAtTime(level*.18,at+.49);
+      }
+      src.connect(gain); gain.connect(R.out());
+      active.add(src); src.onended=()=>active.delete(src);
+      src.start(at);
     });
   }
   const PENTA=[0,2,4,7,9,12,14,16,19];
@@ -197,14 +250,14 @@
         R.tone(R.hz(k+7),t+.055,.26,'sine',.11);
       });
     },
-    /* 組み立ての1語：指がふれた瞬間に鳴り、語が進むほど音が上がる。0.15秒後に小さくはじける */
+    /* 組み立ての1語：指がふれた瞬間に鳴り、語が進むほど音が上がる。小さな花火も開いたあとに音が届く */
     word(i){
       R.buzz(8);
       R.play(t=>{
         const k=[0,2,4,7,9][i%5]+12*Math.floor(Math.min(i,12)/5);
         R.tone(R.hz(k),t,.14,'triangle',.24); R.tone(R.hz(k+12),t,.1,'sine',.08);
         if(window.Voice&&Voice.on()) return;   /* 音声を聞いている間は、破裂音を重ねない */
-        R.noise(t+.15,.06,.5,3400,900); R.tone(240,t+.15,.08,'sine',.3,80);
+        R.noise(t+.15+travel,.045,.13,3400,900);
       });
     },
     half: function () { R.buzz(10); R.play(function (t) { R.tone(R.hz(4), t, 0.12, 'triangle', 0.28); }); },

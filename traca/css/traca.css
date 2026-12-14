@@ -305,3 +305,4 @@ select { min-height:48px; padding:0 12px; border-radius:14px; border:1px solid #
 .x { background:none; border-color:transparent; }
 #done .lnk { margin-top:10px; }
 .at-learn #stars,.at-voice #stars,.at-ride #stars,.at-lesson #stars,.at-sel #stars,.at-rev #stars,.at-conf #stars { opacity:.2; }
+#testSky { height:clamp(160px,calc(100dvh - 340px),420px); pointer-events:none; }
