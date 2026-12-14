@@ -1,0 +1,1787 @@
+{
+ "lesson": 4,
+ "title": "存在と場所",
+ "POINTS": [
+  {
+   "id": "L04p1",
+   "name": "hay と estar",
+   "short": "Hay una cafetería cerca de la estación.",
+   "see": [
+    "04b01",
+    "04b02"
+   ],
+   "ex": [
+    "04t01",
+    "04t02",
+    "04t03"
+   ],
+   "note": [
+    "初めて話題にするものの存在は hay。後ろが複数でも形は変わらない。",
+    "どれか分かっているものの場所は estar。単数 está、複数 están。al は a el、del は de el の縮約。"
+   ],
+   "col": "#55e3ce",
+   "ico": "✦"
+  },
+  {
+   "id": "L04p2",
+   "name": "hay que と疑問詞",
+   "short": "Hay que solicitar el visado.",
+   "see": [
+    "04b04",
+    "04t07"
+   ],
+   "ex": [
+    "04t08",
+    "04t09",
+    "04t10"
+   ],
+   "note": [
+    "hay que の後には不定詞。特定の人を主語にせず「〜する必要がある」と言う。",
+    "qué は何、dónde はどこ、cuándo はいつ、cómo は方法、por qué は理由を尋ねる。"
+   ],
+   "col": "#ffbd61",
+   "ico": "✧"
+  },
+  {
+   "id": "L04p3",
+   "name": "数量と疑問詞",
+   "short": "¿Cuántas mesas hay?",
+   "see": [
+    "04t15",
+    "04t16"
+   ],
+   "ex": [
+    "04b05",
+    "04t17",
+    "04t18"
+   ],
+   "note": [
+    "cuánto は後続の名詞に一致。cuántas mesas と cuántos libros。名詞の前では uno が un／una になる。",
+    "cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince, dieciséis, diecisiete, dieciocho, diecinueve。"
+   ],
+   "col": "#ef9bba",
+   "ico": "✺"
+  }
+ ],
+ "SENT": {
+  "04b01": {
+   "id": "04b01",
+   "es": "Hay una cafetería cerca de la estación.",
+   "ja": "駅の近くにカフェが一軒あります。",
+   "src": "book",
+   "build": [
+    [
+     "Hay",
+     "Está"
+    ],
+    [
+     "una cafetería",
+     "un hotel"
+    ],
+    [
+     "cerca de",
+     "lejos de"
+    ],
+    [
+     "la estación.",
+     "la playa."
+    ]
+   ],
+   "pre": []
+  },
+  "04b02": {
+   "id": "04b02",
+   "es": "¿Hay una farmacia cerca de aquí?",
+   "ja": "この近くに薬局はありますか？",
+   "src": "book",
+   "build": [
+    [
+     "¿Hay",
+     "¿Está"
+    ],
+    [
+     "una farmacia",
+     "un banco"
+    ],
+    [
+     "cerca de",
+     "lejos de"
+    ],
+    [
+     "aquí?",
+     "allí?"
+    ]
+   ],
+   "pre": []
+  },
+  "04t01": {
+   "id": "04t01",
+   "es": "La farmacia está al lado del banco.",
+   "ja": "その薬局は銀行の隣です。",
+   "src": "tts",
+   "build": [
+    [
+     "La farmacia",
+     "El banco"
+    ],
+    [
+     "está",
+     "hay"
+    ],
+    [
+     "al lado",
+     "delante"
+    ],
+    [
+     "del banco.",
+     "del parque."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "04t02": {
+   "id": "04t02",
+   "es": "Hay una farmacia al lado del banco.",
+   "ja": "銀行の隣に薬局が一軒あります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Está"
+    ],
+    [
+     "una farmacia",
+     "un hotel"
+    ],
+    [
+     "al lado",
+     "delante"
+    ],
+    [
+     "del banco.",
+     "del museo."
+    ]
+   ],
+   "pre": []
+  },
+  "04t03": {
+   "id": "04t03",
+   "es": "¿Dónde están los baños?",
+   "ja": "トイレはどこですか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Dónde",
+     "¿Cuántos"
+    ],
+    [
+     "están",
+     "hay"
+    ],
+    [
+     "los baños?",
+     "las llaves?"
+    ]
+   ],
+   "pre": [
+    2
+   ]
+  },
+  "04b03": {
+   "id": "04b03",
+   "es": "Esta tarde no hay clase.",
+   "ja": "今日の午後は授業がありません。",
+   "src": "book",
+   "build": [
+    [
+     "Esta tarde",
+     "Esta noche"
+    ],
+    [
+     "no",
+     "ya"
+    ],
+    [
+     "hay",
+     "está"
+    ],
+    [
+     "clase.",
+     "fiesta."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "04t04": {
+   "id": "04t04",
+   "es": "El mapa está encima de la mesa.",
+   "ja": "地図はテーブルの上です。",
+   "src": "tts",
+   "build": [
+    [
+     "El mapa",
+     "La foto"
+    ],
+    [
+     "está",
+     "hay"
+    ],
+    [
+     "encima",
+     "debajo"
+    ],
+    [
+     "de la mesa.",
+     "de la cama."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "04t05": {
+   "id": "04t05",
+   "es": "Hay dos tiendas frente a la escuela.",
+   "ja": "学校の向かいに店が二軒あります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Están"
+    ],
+    [
+     "dos tiendas",
+     "tres bancos"
+    ],
+    [
+     "frente a",
+     "lejos de"
+    ],
+    [
+     "la escuela.",
+     "la casa."
+    ]
+   ],
+   "pre": []
+  },
+  "04t06": {
+   "id": "04t06",
+   "es": "Las maletas están debajo de la cama.",
+   "ja": "スーツケースはどれもベッドの下です。",
+   "src": "tts",
+   "build": [
+    [
+     "Las maletas",
+     "Los libros"
+    ],
+    [
+     "están",
+     "está"
+    ],
+    [
+     "debajo",
+     "encima"
+    ],
+    [
+     "de la cama.",
+     "de la mesa."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "04b04": {
+   "id": "04b04",
+   "es": "Hay que solicitar el visado.",
+   "ja": "ビザを申請する必要があります。",
+   "src": "book",
+   "build": [
+    [
+     "Hay",
+     "Está"
+    ],
+    [
+     "que",
+     "de"
+    ],
+    [
+     "solicitar",
+     "comprar"
+    ],
+    [
+     "el visado.",
+     "el billete."
+    ]
+   ],
+   "pre": []
+  },
+  "04t07": {
+   "id": "04t07",
+   "es": "¿Qué hay que hacer?",
+   "ja": "何をする必要がありますか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Qué",
+     "¿Dónde"
+    ],
+    [
+     "hay",
+     "está"
+    ],
+    [
+     "que",
+     "de"
+    ],
+    [
+     "hacer?",
+     "leer?"
+    ]
+   ],
+   "pre": []
+  },
+  "04t08": {
+   "id": "04t08",
+   "es": "¿Dónde hay que pagar?",
+   "ja": "どこで支払う必要がありますか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Dónde",
+     "¿Cuándo"
+    ],
+    [
+     "hay que",
+     "tiene que"
+    ],
+    [
+     "pagar?",
+     "comer?"
+    ]
+   ],
+   "pre": []
+  },
+  "04t09": {
+   "id": "04t09",
+   "es": "¿Cuándo hay que llegar?",
+   "ja": "いつ到着する必要がありますか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Cuándo",
+     "¿Cómo"
+    ],
+    [
+     "hay que",
+     "quiero"
+    ],
+    [
+     "llegar?",
+     "salir?"
+    ]
+   ],
+   "pre": []
+  },
+  "04t10": {
+   "id": "04t10",
+   "es": "Hay que esperar aquí.",
+   "ja": "ここで待つ必要があります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay que",
+     "Quiero"
+    ],
+    [
+     "esperar",
+     "trabajar"
+    ],
+    [
+     "aquí.",
+     "allí."
+    ]
+   ],
+   "pre": [
+    2
+   ]
+  },
+  "04t11": {
+   "id": "04t11",
+   "es": "¿Cómo hay que escribir el nombre?",
+   "ja": "名前はどう書く必要がありますか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Cómo",
+     "¿Cuándo"
+    ],
+    [
+     "hay que",
+     "quieres"
+    ],
+    [
+     "escribir",
+     "leer"
+    ],
+    [
+     "el nombre?",
+     "el número?"
+    ]
+   ],
+   "pre": []
+  },
+  "04t12": {
+   "id": "04t12",
+   "es": "¿Por qué hay que cambiar de tren?",
+   "ja": "なぜ電車を乗り換える必要がありますか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Por qué",
+     "¿Para quién"
+    ],
+    [
+     "hay que",
+     "vamos a"
+    ],
+    [
+     "cambiar",
+     "comprar"
+    ],
+    [
+     "de tren?",
+     "de tema?"
+    ]
+   ],
+   "pre": []
+  },
+  "04t13": {
+   "id": "04t13",
+   "es": "Hay que llevar el pasaporte.",
+   "ja": "パスポートを持っていく必要があります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay que",
+     "Quiero"
+    ],
+    [
+     "llevar",
+     "dejar"
+    ],
+    [
+     "el pasaporte.",
+     "el libro."
+    ]
+   ],
+   "pre": []
+  },
+  "04t14": {
+   "id": "04t14",
+   "es": "¿Quién está en la oficina?",
+   "ja": "オフィスにいるのは誰ですか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Quién",
+     "¿Qué"
+    ],
+    [
+     "está",
+     "están"
+    ],
+    [
+     "en la oficina?",
+     "en la calle?"
+    ]
+   ],
+   "pre": [
+    2
+   ]
+  },
+  "04t15": {
+   "id": "04t15",
+   "es": "¿Cuántas mesas hay?",
+   "ja": "テーブルはいくつありますか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Cuántas",
+     "¿Cuántos"
+    ],
+    [
+     "mesas",
+     "libros"
+    ],
+    [
+     "hay?",
+     "está?"
+    ]
+   ],
+   "pre": []
+  },
+  "04t16": {
+   "id": "04t16",
+   "es": "Hay dieciséis sillas.",
+   "ja": "椅子が16脚あります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Están"
+    ],
+    [
+     "dieciséis",
+     "diecisiete"
+    ],
+    [
+     "sillas.",
+     "mesas."
+    ]
+   ],
+   "pre": []
+  },
+  "04b05": {
+   "id": "04b05",
+   "es": "Hay tres líneas de metro en esta ciudad.",
+   "ja": "この街には地下鉄が3路線あります。",
+   "src": "book",
+   "build": [
+    [
+     "Hay",
+     "Están"
+    ],
+    [
+     "tres",
+     "dos"
+    ],
+    [
+     "líneas",
+     "plazas"
+    ],
+    [
+     "de metro",
+     "de autobús"
+    ],
+    [
+     "en esta ciudad.",
+     "en esa ciudad."
+    ]
+   ],
+   "pre": [
+    4
+   ]
+  },
+  "04t17": {
+   "id": "04t17",
+   "es": "Hay un hotel.",
+   "ja": "ホテルが一軒あります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Está"
+    ],
+    [
+     "un",
+     "una"
+    ],
+    [
+     "hotel.",
+     "tienda."
+    ]
+   ],
+   "pre": []
+  },
+  "04t18": {
+   "id": "04t18",
+   "es": "Hay diecinueve personas.",
+   "ja": "19人います。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Son"
+    ],
+    [
+     "diecinueve",
+     "nueve"
+    ],
+    [
+     "personas.",
+     "mesas."
+    ]
+   ],
+   "pre": []
+  },
+  "04t19": {
+   "id": "04t19",
+   "es": "¿Cuántos libros hay?",
+   "ja": "本は何冊ありますか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Cuántos",
+     "¿Cuántas"
+    ],
+    [
+     "libros",
+     "mesas"
+    ],
+    [
+     "hay?",
+     "está?"
+    ]
+   ],
+   "pre": []
+  },
+  "04b06": {
+   "id": "04b06",
+   "es": "Hay tres kilómetros.",
+   "ja": "距離は3キロあります。",
+   "src": "book",
+   "build": [
+    [
+     "Hay",
+     "Son"
+    ],
+    [
+     "tres",
+     "trece"
+    ],
+    [
+     "kilómetros.",
+     "metros."
+    ]
+   ],
+   "pre": []
+  },
+  "04t20": {
+   "id": "04t20",
+   "es": "Hay doce ventanas.",
+   "ja": "窓が12枚あります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Están"
+    ],
+    [
+     "doce",
+     "dos"
+    ],
+    [
+     "ventanas.",
+     "puertas."
+    ]
+   ],
+   "pre": []
+  },
+  "04t21": {
+   "id": "04t21",
+   "es": "Hay quince alumnos.",
+   "ja": "生徒が15人います。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Está"
+    ],
+    [
+     "quince",
+     "cinco"
+    ],
+    [
+     "alumnos.",
+     "profesores."
+    ]
+   ],
+   "pre": []
+  }
+ },
+ "QS": [
+  {
+   "id": "L04p1.04b01.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04b01",
+   "bl": [
+    [
+     "Hay",
+     "Está",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "una cafetería",
+     "un hotel",
+     "形に注目。Hay una cafetería cerca de"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04b01.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04b01",
+   "bl": [
+    [
+     "cerca de",
+     "lejos de",
+     "この文での組み合わせは「cerca de」。"
+    ],
+    [
+     "la estación",
+     "la playa",
+     "形に注目。cerca de la estación."
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04b02.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04b02",
+   "bl": [
+    [
+     "Hay",
+     "Está",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "una farmacia",
+     "un banco",
+     "形に注目。¿Hay una farmacia cerca de"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04b02.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04b02",
+   "bl": [
+    [
+     "cerca de",
+     "lejos de",
+     "この文での組み合わせは「una farmacia cerca de aquí?」。"
+    ],
+    [
+     "aquí",
+     "allí",
+     "この文での組み合わせは「cerca de aquí?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t01.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04t01",
+   "bl": [
+    [
+     "La farmacia",
+     "El banco",
+     "この文での組み合わせは「La farmacia está」。"
+    ],
+    [
+     "está",
+     "hay",
+     "está。存在は hay、所在は estar、行事の開催場所は ser。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t01.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04t01",
+   "bl": [
+    [
+     "al lado",
+     "delante",
+     "この文での組み合わせは「está al lado del banco.」。"
+    ],
+    [
+     "del banco",
+     "del parque",
+     "形に注目。al lado del banco."
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t02.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04t02",
+   "bl": [
+    [
+     "Hay",
+     "Está",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "una farmacia",
+     "un hotel",
+     "形に注目。Hay una farmacia al lado"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t02.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04t02",
+   "bl": [
+    [
+     "al lado",
+     "delante",
+     "この文での組み合わせは「una farmacia al lado del banco.」。"
+    ],
+    [
+     "del banco",
+     "del museo",
+     "形に注目。al lado del banco."
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t03.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04t03",
+   "bl": [
+    [
+     "Dónde",
+     "Cuántos",
+     "この文での組み合わせは「¿Dónde están」。"
+    ],
+    [
+     "están",
+     "hay",
+     "están。存在は hay、所在は estar、行事の開催場所は ser。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t03.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "m",
+   "s": "04t03",
+   "bl": [
+    [
+     "están",
+     "hay",
+     "están。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "los baños",
+     "las llaves",
+     "この文での組み合わせは「están los baños?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04b03.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "x",
+   "s": "04b03",
+   "bl": [
+    [
+     "Esta tarde",
+     "Esta noche",
+     "形に注目。Esta tarde no"
+    ],
+    [
+     "no",
+     "ya",
+     "この文での組み合わせは「Esta tarde no hay」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04b03.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "x",
+   "s": "04b03",
+   "bl": [
+    [
+     "hay",
+     "está",
+     "hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "clase",
+     "fiesta",
+     "この文での組み合わせは「hay clase.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t04.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "x",
+   "s": "04t04",
+   "bl": [
+    [
+     "El mapa",
+     "La foto",
+     "この文での組み合わせは「El mapa está」。"
+    ],
+    [
+     "está",
+     "hay",
+     "está。存在は hay、所在は estar、行事の開催場所は ser。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t04.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "x",
+   "s": "04t04",
+   "bl": [
+    [
+     "encima",
+     "debajo",
+     "この文での組み合わせは「está encima de la mesa.」。"
+    ],
+    [
+     "de la mesa",
+     "de la cama",
+     "形に注目。encima de la mesa."
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t05.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "x",
+   "s": "04t05",
+   "bl": [
+    [
+     "Hay",
+     "Están",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "dos tiendas",
+     "tres bancos",
+     "この文での組み合わせは「Hay dos tiendas frente a」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t05.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "x",
+   "s": "04t05",
+   "bl": [
+    [
+     "frente a",
+     "lejos de",
+     "この文での組み合わせは「dos tiendas frente a la escuela.」。"
+    ],
+    [
+     "la escuela",
+     "la casa",
+     "形に注目。frente a la escuela."
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t06.0",
+   "k": "two",
+   "p": "L04p1",
+   "r": "x",
+   "s": "04t06",
+   "bl": [
+    [
+     "Las maletas",
+     "Los libros",
+     "この文での組み合わせは「Las maletas están」。"
+    ],
+    [
+     "están",
+     "está",
+     "estar の活用。ellos / ustedes → están。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p1.04t06.2",
+   "k": "two",
+   "p": "L04p1",
+   "r": "x",
+   "s": "04t06",
+   "bl": [
+    [
+     "debajo",
+     "encima",
+     "この文での組み合わせは「están debajo de la cama.」。"
+    ],
+    [
+     "de la cama",
+     "de la mesa",
+     "形に注目。debajo de la cama."
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04b04.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04b04",
+   "bl": [
+    [
+     "Hay",
+     "Está",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "que",
+     "de",
+     "この文での組み合わせは「Hay que solicitar」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04b04.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04b04",
+   "bl": [
+    [
+     "solicitar",
+     "comprar",
+     "この文での組み合わせは「que solicitar el visado.」。"
+    ],
+    [
+     "el visado",
+     "el billete",
+     "形に注目。solicitar el visado."
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t07.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04t07",
+   "bl": [
+    [
+     "Qué",
+     "Dónde",
+     "Qué は「何」、Dónde は「どこ」。"
+    ],
+    [
+     "hay",
+     "está",
+     "hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t07.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04t07",
+   "bl": [
+    [
+     "que",
+     "de",
+     "この文での組み合わせは「hay que hacer?」。"
+    ],
+    [
+     "hacer",
+     "leer",
+     "この文での組み合わせは「que hacer?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t08.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04t08",
+   "bl": [
+    [
+     "Dónde",
+     "Cuándo",
+     "Dónde は「どこ」、Cuándo は「いつ」。"
+    ],
+    [
+     "hay que",
+     "tiene que",
+     "この文での組み合わせは「¿Dónde hay que pagar?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t08.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04t08",
+   "bl": [
+    [
+     "hay que",
+     "tiene que",
+     "この文での組み合わせは「¿Dónde hay que pagar?」。"
+    ],
+    [
+     "pagar",
+     "comer",
+     "この文での組み合わせは「hay que pagar?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t09.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04t09",
+   "bl": [
+    [
+     "Cuándo",
+     "Cómo",
+     "Cuándo は「いつ」、Cómo は「どのように」。"
+    ],
+    [
+     "hay que",
+     "quiero",
+     "この文での組み合わせは「¿Cuándo hay que llegar?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t09.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04t09",
+   "bl": [
+    [
+     "hay que",
+     "quiero",
+     "この文での組み合わせは「¿Cuándo hay que llegar?」。"
+    ],
+    [
+     "llegar",
+     "salir",
+     "この文での組み合わせは「hay que llegar?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t10.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04t10",
+   "bl": [
+    [
+     "Hay que",
+     "Quiero",
+     "この文での組み合わせは「Hay que esperar」。"
+    ],
+    [
+     "esperar",
+     "trabajar",
+     "この文での組み合わせは「Hay que esperar aquí.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t10.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "m",
+   "s": "04t10",
+   "bl": [
+    [
+     "esperar",
+     "trabajar",
+     "この文での組み合わせは「Hay que esperar aquí.」。"
+    ],
+    [
+     "aquí",
+     "allí",
+     "この文での組み合わせは「esperar aquí.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t11.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "x",
+   "s": "04t11",
+   "bl": [
+    [
+     "Cómo",
+     "Cuándo",
+     "Cómo は「どのように」、Cuándo は「いつ」。"
+    ],
+    [
+     "hay que",
+     "quieres",
+     "この文での組み合わせは「¿Cómo hay que escribir」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t11.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "x",
+   "s": "04t11",
+   "bl": [
+    [
+     "escribir",
+     "leer",
+     "この文での組み合わせは「hay que escribir el nombre?」。"
+    ],
+    [
+     "el nombre",
+     "el número",
+     "形に注目。escribir el nombre?"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t12.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "x",
+   "s": "04t12",
+   "bl": [
+    [
+     "Por qué",
+     "Para quién",
+     "この文での組み合わせは「¿Por qué hay que」。"
+    ],
+    [
+     "hay que",
+     "vamos a",
+     "この文での組み合わせは「¿Por qué hay que cambiar」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t12.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "x",
+   "s": "04t12",
+   "bl": [
+    [
+     "cambiar",
+     "comprar",
+     "この文での組み合わせは「hay que cambiar de tren?」。"
+    ],
+    [
+     "de tren",
+     "de tema",
+     "形に注目。cambiar de tren?"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t13.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "x",
+   "s": "04t13",
+   "bl": [
+    [
+     "Hay que",
+     "Quiero",
+     "この文での組み合わせは「Hay que llevar」。"
+    ],
+    [
+     "llevar",
+     "dejar",
+     "この文での組み合わせは「Hay que llevar el pasaporte.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t13.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "x",
+   "s": "04t13",
+   "bl": [
+    [
+     "llevar",
+     "dejar",
+     "この文での組み合わせは「Hay que llevar el pasaporte.」。"
+    ],
+    [
+     "el pasaporte",
+     "el libro",
+     "形に注目。llevar el pasaporte."
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t14.0",
+   "k": "two",
+   "p": "L04p2",
+   "r": "x",
+   "s": "04t14",
+   "bl": [
+    [
+     "Quién",
+     "Qué",
+     "Quién は「誰」、Qué は「何」。"
+    ],
+    [
+     "está",
+     "están",
+     "estar の活用。él / ella / usted → está。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p2.04t14.2",
+   "k": "two",
+   "p": "L04p2",
+   "r": "x",
+   "s": "04t14",
+   "bl": [
+    [
+     "está",
+     "están",
+     "estar の活用。él / ella / usted → está。"
+    ],
+    [
+     "en la oficina",
+     "en la calle",
+     "形に注目。está en la oficina?"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t15.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04t15",
+   "bl": [
+    [
+     "Cuántas",
+     "Cuántos",
+     "Cuántas。数や量を尋ねる名詞の性と数に合わせる。"
+    ],
+    [
+     "mesas",
+     "libros",
+     "この文での組み合わせは「¿Cuántas mesas hay?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t15.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04t15",
+   "bl": [
+    [
+     "mesas",
+     "libros",
+     "この文での組み合わせは「¿Cuántas mesas hay?」。"
+    ],
+    [
+     "hay",
+     "está",
+     "hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t16.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04t16",
+   "bl": [
+    [
+     "Hay",
+     "Están",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "dieciséis",
+     "diecisiete",
+     "形に注目。Hay dieciséis sillas."
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t16.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04t16",
+   "bl": [
+    [
+     "dieciséis",
+     "diecisiete",
+     "形に注目。Hay dieciséis sillas."
+    ],
+    [
+     "sillas",
+     "mesas",
+     "この文での組み合わせは「dieciséis sillas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04b05.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04b05",
+   "bl": [
+    [
+     "Hay",
+     "Están",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "tres",
+     "dos",
+     "この文での組み合わせは「Hay tres líneas」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04b05.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04b05",
+   "bl": [
+    [
+     "líneas",
+     "plazas",
+     "この文での組み合わせは「tres líneas de metro」。"
+    ],
+    [
+     "de metro",
+     "de autobús",
+     "形に注目。líneas de metro en esta ciudad."
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04b05.4",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04b05",
+   "bl": [
+    [
+     "de metro",
+     "de autobús",
+     "形に注目。líneas de metro en esta ciudad."
+    ],
+    [
+     "en esta ciudad",
+     "en esa ciudad",
+     "形に注目。de metro en esta ciudad."
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t17.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04t17",
+   "bl": [
+    [
+     "Hay",
+     "Está",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "un",
+     "una",
+     "un。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t17.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04t17",
+   "bl": [
+    [
+     "un",
+     "una",
+     "un。指すものの性と数に注目。"
+    ],
+    [
+     "hotel",
+     "tienda",
+     "この文での組み合わせは「un hotel.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t18.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04t18",
+   "bl": [
+    [
+     "Hay",
+     "Son",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "diecinueve",
+     "nueve",
+     "この文での組み合わせは「Hay diecinueve personas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t18.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "m",
+   "s": "04t18",
+   "bl": [
+    [
+     "diecinueve",
+     "nueve",
+     "この文での組み合わせは「Hay diecinueve personas.」。"
+    ],
+    [
+     "personas",
+     "mesas",
+     "この文での組み合わせは「diecinueve personas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t19.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "x",
+   "s": "04t19",
+   "bl": [
+    [
+     "Cuántos",
+     "Cuántas",
+     "Cuántos。数や量を尋ねる名詞の性と数に合わせる。"
+    ],
+    [
+     "libros",
+     "mesas",
+     "この文での組み合わせは「¿Cuántos libros hay?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t19.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "x",
+   "s": "04t19",
+   "bl": [
+    [
+     "libros",
+     "mesas",
+     "この文での組み合わせは「¿Cuántos libros hay?」。"
+    ],
+    [
+     "hay",
+     "está",
+     "hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04b06.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "x",
+   "s": "04b06",
+   "bl": [
+    [
+     "Hay",
+     "Son",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "tres",
+     "trece",
+     "形に注目。Hay tres kilómetros."
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04b06.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "x",
+   "s": "04b06",
+   "bl": [
+    [
+     "tres",
+     "trece",
+     "形に注目。Hay tres kilómetros."
+    ],
+    [
+     "kilómetros",
+     "metros",
+     "この文での組み合わせは「tres kilómetros.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t20.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "x",
+   "s": "04t20",
+   "bl": [
+    [
+     "Hay",
+     "Están",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "doce",
+     "dos",
+     "形に注目。Hay doce ventanas."
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t20.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "x",
+   "s": "04t20",
+   "bl": [
+    [
+     "doce",
+     "dos",
+     "形に注目。Hay doce ventanas."
+    ],
+    [
+     "ventanas",
+     "puertas",
+     "この文での組み合わせは「doce ventanas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t21.0",
+   "k": "two",
+   "p": "L04p3",
+   "r": "x",
+   "s": "04t21",
+   "bl": [
+    [
+     "Hay",
+     "Está",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "quince",
+     "cinco",
+     "この文での組み合わせは「Hay quince alumnos.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L04p3.04t21.2",
+   "k": "two",
+   "p": "L04p3",
+   "r": "x",
+   "s": "04t21",
+   "bl": [
+    [
+     "quince",
+     "cinco",
+     "この文での組み合わせは「Hay quince alumnos.」。"
+    ],
+    [
+     "alumnos",
+     "profesores",
+     "この文での組み合わせは「quince alumnos.」。"
+    ]
+   ]
+  }
+ ],
+ "PAIRS": [],
+ "SETS": [
+  {
+   "name": "街で探す",
+   "ids": [
+    "04b01",
+    "04b02",
+    "04t01",
+    "04t02",
+    "04t03"
+   ]
+  },
+  {
+   "name": "手続きを聞く",
+   "ids": [
+    "04b04",
+    "04t07",
+    "04t08",
+    "04t09",
+    "04t10"
+   ]
+  },
+  {
+   "name": "数と距離",
+   "ids": [
+    "04t15",
+    "04t16",
+    "04b05",
+    "04t17",
+    "04t18"
+   ]
+  }
+ ]
+}

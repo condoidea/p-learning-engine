@@ -1,0 +1,1669 @@
+{
+ "lesson": 8,
+ "title": "現在形の不規則動詞②",
+ "POINTS": [
+  {
+   "id": "L08p1",
+   "name": "一人称の -go",
+   "short": "Salgo a las ocho.",
+   "see": [
+    "08t01",
+    "08t02"
+   ],
+   "ex": [
+    "08t03",
+    "08t04",
+    "08b01"
+   ],
+   "note": [
+    "yo で salir → salgo、hacer → hago、poner → pongo、traer → traigo。tú は sales, haces, pones, traes。",
+    "venir は vengo に加え vienes, viene, vienen も変化する。出発点・出身地は de。"
+   ],
+   "col": "#55e3ce",
+   "ico": "✦"
+  },
+  {
+   "id": "L08p2",
+   "name": "tener の使い分け",
+   "short": "Tenemos tres hijos.",
+   "see": [
+    "08b02",
+    "08b03"
+   ],
+   "ex": [
+    "08b04",
+    "08b05",
+    "08b06"
+   ],
+   "note": [
+    "tengo, tienes, tiene, tenemos, tenéis, tienen。年齢は tener ＋数＋ años。",
+    "空腹と喉の渇きは tener hambre／sed。どちらも女性名詞なので mucha。義務なら tener que ＋不定詞。"
+   ],
+   "col": "#ffbd61",
+   "ico": "✧"
+  },
+  {
+   "id": "L08p3",
+   "name": "saber・conocer ほか",
+   "short": "Sé nadar.",
+   "see": [
+    "08t12",
+    "08t13"
+   ],
+   "ex": [
+    "08t14",
+    "08t15",
+    "08t16"
+   ],
+   "note": [
+    "saber は情報を知っていること。sé ＋不定詞ならその技能がある。conocer は人との面識や場所になじみがあること。",
+    "yo の形は sé, conozco, doy, veo。特定の人を conocer の目的語にするときは a を付ける。"
+   ],
+   "col": "#ef9bba",
+   "ico": "✺"
+  }
+ ],
+ "SENT": {
+  "08t01": {
+   "id": "08t01",
+   "es": "Salgo a las ocho.",
+   "ja": "私は8時に出ます。",
+   "src": "tts",
+   "build": [
+    [
+     "Salgo",
+     "Sales"
+    ],
+    [
+     "a las",
+     "a la"
+    ],
+    [
+     "ocho.",
+     "nueve."
+    ]
+   ],
+   "pre": []
+  },
+  "08t02": {
+   "id": "08t02",
+   "es": "Hago la cena.",
+   "ja": "私は夕食を作ります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hago",
+     "Haces"
+    ],
+    [
+     "la",
+     "el"
+    ],
+    [
+     "cena.",
+     "pan."
+    ]
+   ],
+   "pre": []
+  },
+  "08t03": {
+   "id": "08t03",
+   "es": "Pongo la mesa ahora.",
+   "ja": "私は今食卓を整えます。",
+   "src": "tts",
+   "build": [
+    [
+     "Pongo",
+     "Pones"
+    ],
+    [
+     "la mesa",
+     "el libro"
+    ],
+    [
+     "ahora.",
+     "mañana."
+    ]
+   ],
+   "pre": [
+    2
+   ]
+  },
+  "08t04": {
+   "id": "08t04",
+   "es": "Traigo el pan.",
+   "ja": "私がパンを持ってきます。",
+   "src": "tts",
+   "build": [
+    [
+     "Traigo",
+     "Traes"
+    ],
+    [
+     "el",
+     "la"
+    ],
+    [
+     "pan.",
+     "leche."
+    ]
+   ],
+   "pre": []
+  },
+  "08b01": {
+   "id": "08b01",
+   "es": "Él viene de San José.",
+   "ja": "彼はサンホセから来ます。",
+   "src": "book",
+   "build": [
+    [
+     "Él",
+     "Ella"
+    ],
+    [
+     "viene",
+     "vienen"
+    ],
+    [
+     "de",
+     "a"
+    ],
+    [
+     "San José.",
+     "Madrid."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "08t05": {
+   "id": "08t05",
+   "es": "Vengo de clase.",
+   "ja": "私は授業の帰りです。",
+   "src": "tts",
+   "build": [
+    [
+     "Vengo",
+     "Vienes"
+    ],
+    [
+     "de",
+     "con"
+    ],
+    [
+     "clase.",
+     "casa."
+    ]
+   ],
+   "pre": []
+  },
+  "08t06": {
+   "id": "08t06",
+   "es": "¿Qué haces?",
+   "ja": "君は何をしているの？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Qué",
+     "¿Cuándo"
+    ],
+    [
+     "haces?",
+     "hago?"
+    ]
+   ],
+   "pre": []
+  },
+  "08t07": {
+   "id": "08t07",
+   "es": "¿A qué hora sales?",
+   "ja": "君は何時に出るの？",
+   "src": "tts",
+   "build": [
+    [
+     "¿A qué",
+     "¿De qué"
+    ],
+    [
+     "hora",
+     "día"
+    ],
+    [
+     "sales?",
+     "salgo?"
+    ]
+   ],
+   "pre": []
+  },
+  "08t08": {
+   "id": "08t08",
+   "es": "Oigo música.",
+   "ja": "私には音楽が聞こえます。",
+   "src": "tts",
+   "build": [
+    [
+     "Oigo",
+     "Oyes"
+    ],
+    [
+     "música.",
+     "voces."
+    ]
+   ],
+   "pre": []
+  },
+  "08b02": {
+   "id": "08b02",
+   "es": "Tenemos tres hijos.",
+   "ja": "うちの子は3人です（男の子を含む）。",
+   "src": "book",
+   "build": [
+    [
+     "Tenemos",
+     "Tienen"
+    ],
+    [
+     "tres",
+     "dos"
+    ],
+    [
+     "hijos.",
+     "hijas."
+    ]
+   ],
+   "pre": []
+  },
+  "08b03": {
+   "id": "08b03",
+   "es": "Mi abuela tiene setenta y ocho años.",
+   "ja": "私の祖母は78歳です。",
+   "src": "book",
+   "build": [
+    [
+     "Mi abuela",
+     "Mi abuelo"
+    ],
+    [
+     "tiene",
+     "tienes"
+    ],
+    [
+     "setenta y ocho",
+     "sesenta y ocho"
+    ],
+    [
+     "años.",
+     "meses."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "08b04": {
+   "id": "08b04",
+   "es": "Tengo mucha sed.",
+   "ja": "私はとても喉が渇いています。",
+   "src": "book",
+   "build": [
+    [
+     "Tengo",
+     "Tiene"
+    ],
+    [
+     "mucha",
+     "mucho"
+    ],
+    [
+     "sed.",
+     "hambre."
+    ]
+   ],
+   "pre": []
+  },
+  "08b05": {
+   "id": "08b05",
+   "es": "Sí, tengo mucha hambre.",
+   "ja": "はい、私はとてもおなかがすいています。",
+   "src": "book",
+   "build": [
+    [
+     "Sí,",
+     "No,"
+    ],
+    [
+     "tengo",
+     "tiene"
+    ],
+    [
+     "mucha",
+     "mucho"
+    ],
+    [
+     "hambre.",
+     "sed."
+    ]
+   ],
+   "pre": []
+  },
+  "08b06": {
+   "id": "08b06",
+   "es": "Usted tiene que comer bien.",
+   "ja": "あなたはきちんと食べなければなりません。",
+   "src": "book",
+   "build": [
+    [
+     "Usted",
+     "Tú"
+    ],
+    [
+     "tiene",
+     "tienes"
+    ],
+    [
+     "que",
+     "de"
+    ],
+    [
+     "comer",
+     "beber"
+    ],
+    [
+     "bien.",
+     "poco."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "08b07": {
+   "id": "08b07",
+   "es": "Tiene diecisiete años.",
+   "ja": "彼は17歳です。",
+   "src": "book",
+   "build": [
+    [
+     "Tiene",
+     "Tengo"
+    ],
+    [
+     "diecisiete",
+     "siete"
+    ],
+    [
+     "años.",
+     "meses."
+    ]
+   ],
+   "pre": []
+  },
+  "08t09": {
+   "id": "08t09",
+   "es": "¿Tienes frío?",
+   "ja": "君は寒い？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Tienes",
+     "¿Tiene"
+    ],
+    [
+     "frío?",
+     "calor?"
+    ]
+   ],
+   "pre": []
+  },
+  "08t10": {
+   "id": "08t10",
+   "es": "Tenemos que salir ya.",
+   "ja": "私たちはもう出ないといけません。",
+   "src": "tts",
+   "build": [
+    [
+     "Tenemos",
+     "Tienen"
+    ],
+    [
+     "que",
+     "de"
+    ],
+    [
+     "salir",
+     "entrar"
+    ],
+    [
+     "ya.",
+     "mañana."
+    ]
+   ],
+   "pre": [
+    3
+   ]
+  },
+  "08t11": {
+   "id": "08t11",
+   "es": "Los niños tienen sueño.",
+   "ja": "子どもたちは眠がっています。",
+   "src": "tts",
+   "build": [
+    [
+     "Los niños",
+     "El niño"
+    ],
+    [
+     "tienen",
+     "tiene"
+    ],
+    [
+     "sueño.",
+     "sed."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "08t12": {
+   "id": "08t12",
+   "es": "Sé nadar.",
+   "ja": "私は泳げます。",
+   "src": "tts",
+   "build": [
+    [
+     "Sé",
+     "Conozco"
+    ],
+    [
+     "nadar.",
+     "bailar."
+    ]
+   ],
+   "pre": []
+  },
+  "08t13": {
+   "id": "08t13",
+   "es": "Conozco a Marta.",
+   "ja": "私はマルタと知り合いです。",
+   "src": "tts",
+   "build": [
+    [
+     "Conozco",
+     "Sé"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "Marta.",
+     "Ana."
+    ]
+   ],
+   "pre": []
+  },
+  "08t14": {
+   "id": "08t14",
+   "es": "¿Sabes dónde está la estación?",
+   "ja": "君は駅がどこにあるか知っている？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Sabes",
+     "¿Conoces"
+    ],
+    [
+     "dónde",
+     "cuándo"
+    ],
+    [
+     "está",
+     "es"
+    ],
+    [
+     "la estación?",
+     "el banco?"
+    ]
+   ],
+   "pre": []
+  },
+  "08t15": {
+   "id": "08t15",
+   "es": "Doy clases de inglés.",
+   "ja": "私は英語を教えています。",
+   "src": "tts",
+   "build": [
+    [
+     "Doy",
+     "Das"
+    ],
+    [
+     "clases",
+     "libros"
+    ],
+    [
+     "de",
+     "en"
+    ],
+    [
+     "inglés.",
+     "francés."
+    ]
+   ],
+   "pre": []
+  },
+  "08t16": {
+   "id": "08t16",
+   "es": "Veo el mar.",
+   "ja": "私には海が見えます。",
+   "src": "tts",
+   "build": [
+    [
+     "Veo",
+     "Ves"
+    ],
+    [
+     "el",
+     "la"
+    ],
+    [
+     "mar.",
+     "luna."
+    ]
+   ],
+   "pre": []
+  },
+  "08t17": {
+   "id": "08t17",
+   "es": "No sé la respuesta.",
+   "ja": "私は答えを知りません。",
+   "src": "tts",
+   "build": [
+    [
+     "No",
+     "Ya"
+    ],
+    [
+     "sé",
+     "conozco"
+    ],
+    [
+     "la respuesta.",
+     "el mapa."
+    ]
+   ],
+   "pre": []
+  },
+  "08t18": {
+   "id": "08t18",
+   "es": "¿Conoces a Luis?",
+   "ja": "君はルイスと知り合い？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Conoces",
+     "¿Sabes"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "Luis?",
+     "Juan?"
+    ]
+   ],
+   "pre": []
+  },
+  "08t19": {
+   "id": "08t19",
+   "es": "Ellas saben cocinar.",
+   "ja": "彼女たちは料理ができます。",
+   "src": "tts",
+   "build": [
+    [
+     "Ellas",
+     "Nosotros"
+    ],
+    [
+     "saben",
+     "sabemos"
+    ],
+    [
+     "cocinar.",
+     "nadar."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "08t20": {
+   "id": "08t20",
+   "es": "Conozco bien Madrid.",
+   "ja": "私はマドリードの街をよく知っています。",
+   "src": "tts",
+   "build": [
+    [
+     "Conozco",
+     "Sé"
+    ],
+    [
+     "bien",
+     "mal"
+    ],
+    [
+     "Madrid.",
+     "París."
+    ]
+   ],
+   "pre": []
+  }
+ },
+ "QS": [
+  {
+   "id": "L08p1.08t01.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08t01",
+   "bl": [
+    [
+     "Salgo",
+     "Sales",
+     "形に注目。Salgo a las"
+    ],
+    [
+     "a las",
+     "a la",
+     "a las。単数と複数で語尾の s が変わる。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t01.2",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08t01",
+   "bl": [
+    [
+     "a las",
+     "a la",
+     "a las。単数と複数で語尾の s が変わる。"
+    ],
+    [
+     "ocho",
+     "nueve",
+     "この文での組み合わせは「a las ocho.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t02.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08t02",
+   "bl": [
+    [
+     "Hago",
+     "Haces",
+     "形に注目。Hago la"
+    ],
+    [
+     "la",
+     "el",
+     "la。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t02.2",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08t02",
+   "bl": [
+    [
+     "la",
+     "el",
+     "la。指すものの性と数に注目。"
+    ],
+    [
+     "cena",
+     "pan",
+     "この文での組み合わせは「la cena.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t03.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08t03",
+   "bl": [
+    [
+     "Pongo",
+     "Pones",
+     "形に注目。Pongo la mesa"
+    ],
+    [
+     "la mesa",
+     "el libro",
+     "この文での組み合わせは「Pongo la mesa ahora.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t03.2",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08t03",
+   "bl": [
+    [
+     "la mesa",
+     "el libro",
+     "この文での組み合わせは「Pongo la mesa ahora.」。"
+    ],
+    [
+     "ahora",
+     "mañana",
+     "この文での組み合わせは「la mesa ahora.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t04.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08t04",
+   "bl": [
+    [
+     "Traigo",
+     "Traes",
+     "形に注目。Traigo el"
+    ],
+    [
+     "el",
+     "la",
+     "el。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t04.2",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08t04",
+   "bl": [
+    [
+     "el",
+     "la",
+     "el。指すものの性と数に注目。"
+    ],
+    [
+     "pan",
+     "leche",
+     "この文での組み合わせは「el pan.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08b01.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08b01",
+   "bl": [
+    [
+     "Él",
+     "Ella",
+     "Él。話し手と聞き手、人数と敬称に注目。"
+    ],
+    [
+     "viene",
+     "vienen",
+     "形に注目。Él viene de"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08b01.2",
+   "k": "two",
+   "p": "L08p1",
+   "r": "m",
+   "s": "08b01",
+   "bl": [
+    [
+     "de",
+     "a",
+     "この文での組み合わせは「viene de San José.」。"
+    ],
+    [
+     "San José",
+     "Madrid",
+     "この文での組み合わせは「de San José.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t05.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "x",
+   "s": "08t05",
+   "bl": [
+    [
+     "Vengo",
+     "Vienes",
+     "この文での組み合わせは「Vengo de」。"
+    ],
+    [
+     "de",
+     "con",
+     "この文での組み合わせは「Vengo de clase.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t05.2",
+   "k": "two",
+   "p": "L08p1",
+   "r": "x",
+   "s": "08t05",
+   "bl": [
+    [
+     "de",
+     "con",
+     "この文での組み合わせは「Vengo de clase.」。"
+    ],
+    [
+     "clase",
+     "casa",
+     "この文での組み合わせは「de clase.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t06.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "x",
+   "s": "08t06",
+   "bl": [
+    [
+     "Qué",
+     "Cuándo",
+     "Qué は「何」、Cuándo は「いつ」。"
+    ],
+    [
+     "haces",
+     "hago",
+     "形に注目。¿Qué haces?"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t07.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "x",
+   "s": "08t07",
+   "bl": [
+    [
+     "A qué",
+     "De qué",
+     "この文での組み合わせは「¿A qué hora」。"
+    ],
+    [
+     "hora",
+     "día",
+     "この文での組み合わせは「¿A qué hora sales?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t07.2",
+   "k": "two",
+   "p": "L08p1",
+   "r": "x",
+   "s": "08t07",
+   "bl": [
+    [
+     "hora",
+     "día",
+     "この文での組み合わせは「¿A qué hora sales?」。"
+    ],
+    [
+     "sales",
+     "salgo",
+     "形に注目。hora sales?"
+    ]
+   ]
+  },
+  {
+   "id": "L08p1.08t08.0",
+   "k": "two",
+   "p": "L08p1",
+   "r": "x",
+   "s": "08t08",
+   "bl": [
+    [
+     "Oigo",
+     "Oyes",
+     "この文での組み合わせは「Oigo música.」。"
+    ],
+    [
+     "música",
+     "voces",
+     "この文での組み合わせは「Oigo música.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b02.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b02",
+   "bl": [
+    [
+     "Tenemos",
+     "Tienen",
+     "tener の活用。nosotros → tenemos。"
+    ],
+    [
+     "tres",
+     "dos",
+     "この文での組み合わせは「Tenemos tres hijos.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b02.2",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b02",
+   "bl": [
+    [
+     "tres",
+     "dos",
+     "この文での組み合わせは「Tenemos tres hijos.」。"
+    ],
+    [
+     "hijos",
+     "hijas",
+     "形に注目。tres hijos."
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b03.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b03",
+   "bl": [
+    [
+     "Mi abuela",
+     "Mi abuelo",
+     "形に注目。Mi abuela tiene"
+    ],
+    [
+     "tiene",
+     "tienes",
+     "tener の活用。él / ella / usted → tiene。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b03.2",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b03",
+   "bl": [
+    [
+     "setenta y ocho",
+     "sesenta y ocho",
+     "形に注目。tiene setenta y ocho años."
+    ],
+    [
+     "años",
+     "meses",
+     "この文での組み合わせは「setenta y ocho años.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b04.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b04",
+   "bl": [
+    [
+     "Tengo",
+     "Tiene",
+     "tener の活用。yo → tengo。"
+    ],
+    [
+     "mucha",
+     "mucho",
+     "形に注目。Tengo mucha sed."
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b04.2",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b04",
+   "bl": [
+    [
+     "mucha",
+     "mucho",
+     "形に注目。Tengo mucha sed."
+    ],
+    [
+     "sed",
+     "hambre",
+     "この文での組み合わせは「mucha sed.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b05.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b05",
+   "bl": [
+    [
+     "Sí",
+     "No",
+     "Sí は「はい」、No は「いいえ、または動詞の否定」。"
+    ],
+    [
+     "tengo",
+     "tiene",
+     "tener の活用。yo → tengo。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b05.2",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b05",
+   "bl": [
+    [
+     "mucha",
+     "mucho",
+     "形に注目。tengo mucha hambre."
+    ],
+    [
+     "hambre",
+     "sed",
+     "この文での組み合わせは「mucha hambre.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b06.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b06",
+   "bl": [
+    [
+     "Usted",
+     "Tú",
+     "Usted。話し手と聞き手、人数と敬称に注目。"
+    ],
+    [
+     "tiene",
+     "tienes",
+     "tener の活用。él / ella / usted → tiene。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b06.2",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b06",
+   "bl": [
+    [
+     "que",
+     "de",
+     "この文での組み合わせは「tiene que comer」。"
+    ],
+    [
+     "comer",
+     "beber",
+     "この文での組み合わせは「que comer bien.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b06.4",
+   "k": "two",
+   "p": "L08p2",
+   "r": "m",
+   "s": "08b06",
+   "bl": [
+    [
+     "comer",
+     "beber",
+     "この文での組み合わせは「que comer bien.」。"
+    ],
+    [
+     "bien",
+     "poco",
+     "この文での組み合わせは「comer bien.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b07.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "x",
+   "s": "08b07",
+   "bl": [
+    [
+     "Tiene",
+     "Tengo",
+     "tener の活用。él / ella / usted → tiene。"
+    ],
+    [
+     "diecisiete",
+     "siete",
+     "この文での組み合わせは「Tiene diecisiete años.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08b07.2",
+   "k": "two",
+   "p": "L08p2",
+   "r": "x",
+   "s": "08b07",
+   "bl": [
+    [
+     "diecisiete",
+     "siete",
+     "この文での組み合わせは「Tiene diecisiete años.」。"
+    ],
+    [
+     "años",
+     "meses",
+     "この文での組み合わせは「diecisiete años.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08t09.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "x",
+   "s": "08t09",
+   "bl": [
+    [
+     "Tienes",
+     "Tiene",
+     "tener の活用。tú → tienes。"
+    ],
+    [
+     "frío",
+     "calor",
+     "この文での組み合わせは「¿Tienes frío?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08t10.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "x",
+   "s": "08t10",
+   "bl": [
+    [
+     "Tenemos",
+     "Tienen",
+     "tener の活用。nosotros → tenemos。"
+    ],
+    [
+     "que",
+     "de",
+     "この文での組み合わせは「Tenemos que salir」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08t10.2",
+   "k": "two",
+   "p": "L08p2",
+   "r": "x",
+   "s": "08t10",
+   "bl": [
+    [
+     "salir",
+     "entrar",
+     "この文での組み合わせは「que salir ya.」。"
+    ],
+    [
+     "ya",
+     "mañana",
+     "この文での組み合わせは「salir ya.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08t11.0",
+   "k": "two",
+   "p": "L08p2",
+   "r": "x",
+   "s": "08t11",
+   "bl": [
+    [
+     "Los niños",
+     "El niño",
+     "この文での組み合わせは「Los niños tienen」。"
+    ],
+    [
+     "tienen",
+     "tiene",
+     "tener の活用。ellos / ustedes → tienen。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p2.08t11.2",
+   "k": "two",
+   "p": "L08p2",
+   "r": "x",
+   "s": "08t11",
+   "bl": [
+    [
+     "tienen",
+     "tiene",
+     "tener の活用。ellos / ustedes → tienen。"
+    ],
+    [
+     "sueño",
+     "sed",
+     "この文での組み合わせは「tienen sueño.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t12.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t12",
+   "bl": [
+    [
+     "Sé",
+     "Conozco",
+     "この文での組み合わせは「Sé nadar.」。"
+    ],
+    [
+     "nadar",
+     "bailar",
+     "この文での組み合わせは「Sé nadar.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t13.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t13",
+   "bl": [
+    [
+     "Conozco",
+     "Sé",
+     "この文での組み合わせは「Conozco a」。"
+    ],
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Conozco a Marta.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t13.2",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t13",
+   "bl": [
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Conozco a Marta.」。"
+    ],
+    [
+     "Marta",
+     "Ana",
+     "この文での組み合わせは「a Marta.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t14.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t14",
+   "bl": [
+    [
+     "Sabes",
+     "Conoces",
+     "この文での組み合わせは「¿Sabes dónde」。"
+    ],
+    [
+     "dónde",
+     "cuándo",
+     "dónde は「どこ」、cuándo は「いつ」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t14.2",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t14",
+   "bl": [
+    [
+     "está",
+     "es",
+     "está。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "la estación",
+     "el banco",
+     "この文での組み合わせは「está la estación?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t15.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t15",
+   "bl": [
+    [
+     "Doy",
+     "Das",
+     "この文での組み合わせは「Doy clases」。"
+    ],
+    [
+     "clases",
+     "libros",
+     "この文での組み合わせは「Doy clases de」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t15.2",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t15",
+   "bl": [
+    [
+     "de",
+     "en",
+     "この文での組み合わせは「clases de inglés.」。"
+    ],
+    [
+     "inglés",
+     "francés",
+     "この文での組み合わせは「de inglés.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t16.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t16",
+   "bl": [
+    [
+     "Veo",
+     "Ves",
+     "形に注目。Veo el"
+    ],
+    [
+     "el",
+     "la",
+     "el。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t16.2",
+   "k": "two",
+   "p": "L08p3",
+   "r": "m",
+   "s": "08t16",
+   "bl": [
+    [
+     "el",
+     "la",
+     "el。指すものの性と数に注目。"
+    ],
+    [
+     "mar",
+     "luna",
+     "この文での組み合わせは「el mar.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t17.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "x",
+   "s": "08t17",
+   "bl": [
+    [
+     "No",
+     "Ya",
+     "この文での組み合わせは「No sé」。"
+    ],
+    [
+     "sé",
+     "conozco",
+     "この文での組み合わせは「No sé la respuesta.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t17.2",
+   "k": "two",
+   "p": "L08p3",
+   "r": "x",
+   "s": "08t17",
+   "bl": [
+    [
+     "sé",
+     "conozco",
+     "この文での組み合わせは「No sé la respuesta.」。"
+    ],
+    [
+     "la respuesta",
+     "el mapa",
+     "この文での組み合わせは「sé la respuesta.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t18.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "x",
+   "s": "08t18",
+   "bl": [
+    [
+     "Conoces",
+     "Sabes",
+     "この文での組み合わせは「¿Conoces a」。"
+    ],
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「¿Conoces a Luis?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t18.2",
+   "k": "two",
+   "p": "L08p3",
+   "r": "x",
+   "s": "08t18",
+   "bl": [
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「¿Conoces a Luis?」。"
+    ],
+    [
+     "Luis",
+     "Juan",
+     "この文での組み合わせは「a Luis?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t19.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "x",
+   "s": "08t19",
+   "bl": [
+    [
+     "Ellas",
+     "Nosotros",
+     "Ellas。話し手と聞き手、人数と敬称に注目。"
+    ],
+    [
+     "saben",
+     "sabemos",
+     "形に注目。Ellas saben cocinar."
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t19.2",
+   "k": "two",
+   "p": "L08p3",
+   "r": "x",
+   "s": "08t19",
+   "bl": [
+    [
+     "saben",
+     "sabemos",
+     "形に注目。Ellas saben cocinar."
+    ],
+    [
+     "cocinar",
+     "nadar",
+     "この文での組み合わせは「saben cocinar.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t20.0",
+   "k": "two",
+   "p": "L08p3",
+   "r": "x",
+   "s": "08t20",
+   "bl": [
+    [
+     "Conozco",
+     "Sé",
+     "この文での組み合わせは「Conozco bien」。"
+    ],
+    [
+     "bien",
+     "mal",
+     "この文での組み合わせは「Conozco bien Madrid.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L08p3.08t20.2",
+   "k": "two",
+   "p": "L08p3",
+   "r": "x",
+   "s": "08t20",
+   "bl": [
+    [
+     "bien",
+     "mal",
+     "この文での組み合わせは「Conozco bien Madrid.」。"
+    ],
+    [
+     "Madrid",
+     "París",
+     "この文での組み合わせは「bien Madrid.」。"
+    ]
+   ]
+  }
+ ],
+ "PAIRS": [],
+ "SETS": [
+  {
+   "name": "出かける前に",
+   "ids": [
+    "08t01",
+    "08t02",
+    "08t03",
+    "08t04",
+    "08b01"
+   ]
+  },
+  {
+   "name": "年齢と体調",
+   "ids": [
+    "08b02",
+    "08b03",
+    "08b04",
+    "08b05",
+    "08b06"
+   ]
+  },
+  {
+   "name": "知識と面識",
+   "ids": [
+    "08t12",
+    "08t13",
+    "08t14",
+    "08t15",
+    "08t16"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1997 @@
+{
+ "lesson": 9,
+ "title": "現在形の不規則動詞③",
+ "POINTS": [
+  {
+   "id": "L09p1",
+   "name": "ir と予定",
+   "short": "Voy al mercado.",
+   "see": [
+    "09t01",
+    "09t02"
+   ],
+   "ex": [
+    "09t03",
+    "09b01",
+    "09t04"
+   ],
+   "note": [
+    "voy, vas, va, vamos, vais, van。行き先には a を付け、a el は al にする。",
+    "ir a ＋不定詞でこれからすること。Vamos a ＋不定詞は誘いにもなる。"
+   ],
+   "col": "#55e3ce",
+   "ico": "✦"
+  },
+  {
+   "id": "L09p2",
+   "name": "時刻と開始時刻",
+   "short": "¿Qué hora es?",
+   "see": [
+    "09b02",
+    "09t09"
+   ],
+   "ex": [
+    "09b03",
+    "09t10",
+    "09b04"
+   ],
+   "note": [
+    "1時台は es la una、ほかは son las ＋数字。y cuarto は15分過ぎ、y media は30分過ぎ、menos cuarto は15分前。",
+    "時刻を聞く qué hora es と、開始時刻を聞く a qué hora を区別する。時刻を指定するなら a la una／a las dos。"
+   ],
+   "col": "#ffbd61",
+   "ico": "✧"
+  },
+  {
+   "id": "L09p3",
+   "name": "経路・手段・所要時間",
+   "short": "Tardo cuatro días en terminar el trabajo.",
+   "see": [
+    "09b06",
+    "09t14"
+   ],
+   "ex": [
+    "09t15",
+    "09t16",
+    "09t17"
+   ],
+   "note": [
+    "desde A hasta B は A から B まで。通る場所は por。乗り物は en tren、徒歩は a pie。",
+    "tardar ＋時間＋ en ＋不定詞で、その動作にかかる時間を伝える。"
+   ],
+   "col": "#ef9bba",
+   "ico": "✺"
+  }
+ ],
+ "SENT": {
+  "09t01": {
+   "id": "09t01",
+   "es": "Voy al mercado.",
+   "ja": "私は市場へ行きます。",
+   "src": "tts",
+   "build": [
+    [
+     "Voy",
+     "Vas"
+    ],
+    [
+     "al",
+     "del"
+    ],
+    [
+     "mercado.",
+     "cine."
+    ]
+   ],
+   "pre": []
+  },
+  "09t02": {
+   "id": "09t02",
+   "es": "Vamos al cine.",
+   "ja": "私たちは映画館へ行きます。",
+   "src": "tts",
+   "build": [
+    [
+     "Vamos",
+     "Van"
+    ],
+    [
+     "al",
+     "del"
+    ],
+    [
+     "cine.",
+     "teatro."
+    ]
+   ],
+   "pre": []
+  },
+  "09t03": {
+   "id": "09t03",
+   "es": "¿Adónde vas?",
+   "ja": "君はどこへ行くの？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Adónde",
+     "¿Cuándo"
+    ],
+    [
+     "vas?",
+     "voy?"
+    ]
+   ],
+   "pre": []
+  },
+  "09b01": {
+   "id": "09b01",
+   "es": "Voy a hablar con mi jefe.",
+   "ja": "私は上司と話す予定です。",
+   "src": "book",
+   "build": [
+    [
+     "Voy",
+     "Va"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "hablar",
+     "comer"
+    ],
+    [
+     "con mi jefe.",
+     "con mi hijo."
+    ]
+   ],
+   "pre": []
+  },
+  "09t04": {
+   "id": "09t04",
+   "es": "Ellos van a estudiar.",
+   "ja": "彼らはこれから勉強します。",
+   "src": "tts",
+   "build": [
+    [
+     "Ellos",
+     "Nosotros"
+    ],
+    [
+     "van",
+     "vamos"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "estudiar.",
+     "trabajar."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "09t05": {
+   "id": "09t05",
+   "es": "¿Vais a la playa?",
+   "ja": "君たちは海辺へ行く？（vosotros）",
+   "src": "tts",
+   "build": [
+    [
+     "¿Vais",
+     "¿Van"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "la playa?",
+     "la oficina?"
+    ]
+   ],
+   "pre": []
+  },
+  "09t06": {
+   "id": "09t06",
+   "es": "Ana va al médico.",
+   "ja": "アナは医者に行きます。",
+   "src": "tts",
+   "build": [
+    [
+     "Ana",
+     "Eva"
+    ],
+    [
+     "va",
+     "vas"
+    ],
+    [
+     "al",
+     "del"
+    ],
+    [
+     "médico.",
+     "museo."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "09t07": {
+   "id": "09t07",
+   "es": "¿Qué vas a hacer?",
+   "ja": "君はこれから何をするの？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Qué",
+     "¿Cuándo"
+    ],
+    [
+     "vas",
+     "voy"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "hacer?",
+     "comprar?"
+    ]
+   ],
+   "pre": []
+  },
+  "09t08": {
+   "id": "09t08",
+   "es": "Vamos a bailar.",
+   "ja": "私たちはこれから踊ります。",
+   "src": "tts",
+   "build": [
+    [
+     "Vamos",
+     "Van"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "bailar.",
+     "cantar."
+    ]
+   ],
+   "pre": []
+  },
+  "09b02": {
+   "id": "09b02",
+   "es": "¿Qué hora es?",
+   "ja": "今何時ですか？",
+   "src": "book",
+   "build": [
+    [
+     "¿Qué",
+     "¿Cuánta"
+    ],
+    [
+     "hora",
+     "fecha"
+    ],
+    [
+     "es?",
+     "son?"
+    ]
+   ],
+   "pre": []
+  },
+  "09t09": {
+   "id": "09t09",
+   "es": "Es la una y cuarto.",
+   "ja": "1時15分です。",
+   "src": "tts",
+   "build": [
+    [
+     "Es",
+     "Son"
+    ],
+    [
+     "la",
+     "las"
+    ],
+    [
+     "una",
+     "dos"
+    ],
+    [
+     "y",
+     "menos"
+    ],
+    [
+     "cuarto.",
+     "media."
+    ]
+   ],
+   "pre": []
+  },
+  "09b03": {
+   "id": "09b03",
+   "es": "Son las nueve y media.",
+   "ja": "9時半です。",
+   "src": "book",
+   "build": [
+    [
+     "Son",
+     "Es"
+    ],
+    [
+     "las",
+     "la"
+    ],
+    [
+     "nueve",
+     "ocho"
+    ],
+    [
+     "y",
+     "menos"
+    ],
+    [
+     "media.",
+     "cuarto."
+    ]
+   ],
+   "pre": []
+  },
+  "09t10": {
+   "id": "09t10",
+   "es": "Son las diez menos cuarto.",
+   "ja": "9時45分です。",
+   "src": "tts",
+   "build": [
+    [
+     "Son",
+     "Es"
+    ],
+    [
+     "las",
+     "la"
+    ],
+    [
+     "diez",
+     "once"
+    ],
+    [
+     "menos",
+     "y"
+    ],
+    [
+     "cuarto.",
+     "media."
+    ]
+   ],
+   "pre": []
+  },
+  "09b04": {
+   "id": "09b04",
+   "es": "¿A qué hora llega el avión?",
+   "ja": "飛行機は何時に着きますか？",
+   "src": "book",
+   "build": [
+    [
+     "¿A qué",
+     "¿De qué"
+    ],
+    [
+     "hora",
+     "día"
+    ],
+    [
+     "llega",
+     "sale"
+    ],
+    [
+     "el avión?",
+     "el tren?"
+    ]
+   ],
+   "pre": [
+    3
+   ]
+  },
+  "09b05": {
+   "id": "09b05",
+   "es": "Las oficinas de correos abren a las nueve.",
+   "ja": "郵便局は9時に開きます。",
+   "src": "book",
+   "build": [
+    [
+     "Las oficinas",
+     "Los bancos"
+    ],
+    [
+     "de correos",
+     "de cambio"
+    ],
+    [
+     "abren",
+     "abre"
+    ],
+    [
+     "a las",
+     "a la"
+    ],
+    [
+     "nueve.",
+     "once."
+    ]
+   ],
+   "pre": [
+    0,
+    1
+   ]
+  },
+  "09t11": {
+   "id": "09t11",
+   "es": "Es la una.",
+   "ja": "1時です。",
+   "src": "tts",
+   "build": [
+    [
+     "Es",
+     "Son"
+    ],
+    [
+     "la",
+     "las"
+    ],
+    [
+     "una.",
+     "dos."
+    ]
+   ],
+   "pre": []
+  },
+  "09t12": {
+   "id": "09t12",
+   "es": "Salimos a la una.",
+   "ja": "私たちは1時に出ます。",
+   "src": "tts",
+   "build": [
+    [
+     "Salimos",
+     "Salen"
+    ],
+    [
+     "a la",
+     "a las"
+    ],
+    [
+     "una.",
+     "dos."
+    ]
+   ],
+   "pre": []
+  },
+  "09t13": {
+   "id": "09t13",
+   "es": "Son las seis de la tarde.",
+   "ja": "午後6時です。",
+   "src": "tts",
+   "build": [
+    [
+     "Son",
+     "Es"
+    ],
+    [
+     "las",
+     "la"
+    ],
+    [
+     "seis",
+     "siete"
+    ],
+    [
+     "de la tarde.",
+     "de la mañana."
+    ]
+   ],
+   "pre": []
+  },
+  "09b06": {
+   "id": "09b06",
+   "es": "Tardo cuatro días en terminar el trabajo.",
+   "ja": "私は仕事を終えるのに4日かかります。",
+   "src": "book",
+   "build": [
+    [
+     "Tardo",
+     "Tarda"
+    ],
+    [
+     "cuatro días",
+     "dos días"
+    ],
+    [
+     "en",
+     "de"
+    ],
+    [
+     "terminar",
+     "empezar"
+    ],
+    [
+     "el trabajo.",
+     "el curso."
+    ]
+   ],
+   "pre": []
+  },
+  "09t14": {
+   "id": "09t14",
+   "es": "Voy en tren.",
+   "ja": "私は電車で行きます。",
+   "src": "tts",
+   "build": [
+    [
+     "Voy",
+     "Vas"
+    ],
+    [
+     "en",
+     "a"
+    ],
+    [
+     "tren.",
+     "coche."
+    ]
+   ],
+   "pre": []
+  },
+  "09t15": {
+   "id": "09t15",
+   "es": "Vamos a pie.",
+   "ja": "私たちは歩いて行きます。",
+   "src": "tts",
+   "build": [
+    [
+     "Vamos",
+     "Van"
+    ],
+    [
+     "a",
+     "en"
+    ],
+    [
+     "pie.",
+     "casa."
+    ]
+   ],
+   "pre": []
+  },
+  "09t16": {
+   "id": "09t16",
+   "es": "Caminamos desde la estación hasta el museo.",
+   "ja": "私たちは駅から博物館まで歩きます。",
+   "src": "tts",
+   "build": [
+    [
+     "Caminamos",
+     "Caminan"
+    ],
+    [
+     "desde",
+     "sin"
+    ],
+    [
+     "la estación",
+     "la playa"
+    ],
+    [
+     "hasta",
+     "por"
+    ],
+    [
+     "el museo.",
+     "el banco."
+    ]
+   ],
+   "pre": []
+  },
+  "09t17": {
+   "id": "09t17",
+   "es": "Pasamos por el parque.",
+   "ja": "私たちは公園を通ります。",
+   "src": "tts",
+   "build": [
+    [
+     "Pasamos",
+     "Pasan"
+    ],
+    [
+     "por",
+     "sin"
+    ],
+    [
+     "el parque.",
+     "el banco."
+    ]
+   ],
+   "pre": []
+  },
+  "09b07": {
+   "id": "09b07",
+   "es": "Tardo una hora en coche desde mi casa hasta la oficina.",
+   "ja": "家から職場まで車で1時間です。",
+   "src": "book",
+   "build": [
+    [
+     "Tardo",
+     "Tarda"
+    ],
+    [
+     "una hora",
+     "dos horas"
+    ],
+    [
+     "en coche",
+     "en tren"
+    ],
+    [
+     "desde",
+     "por"
+    ],
+    [
+     "mi casa",
+     "tu casa"
+    ],
+    [
+     "hasta",
+     "a"
+    ],
+    [
+     "la oficina.",
+     "la tienda."
+    ]
+   ],
+   "pre": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "09t18": {
+   "id": "09t18",
+   "es": "Viajo con mi hermana.",
+   "ja": "私は姉と旅行します。",
+   "src": "tts",
+   "build": [
+    [
+     "Viajo",
+     "Viaja"
+    ],
+    [
+     "con",
+     "sin"
+    ],
+    [
+     "mi hermana.",
+     "mi hermano."
+    ]
+   ],
+   "pre": []
+  },
+  "09t19": {
+   "id": "09t19",
+   "es": "Tardamos media hora en llegar.",
+   "ja": "私たちは着くまで30分かかります。",
+   "src": "tts",
+   "build": [
+    [
+     "Tardamos",
+     "Tardan"
+    ],
+    [
+     "media hora",
+     "dos horas"
+    ],
+    [
+     "en",
+     "de"
+    ],
+    [
+     "llegar.",
+     "salir."
+    ]
+   ],
+   "pre": []
+  },
+  "09t20": {
+   "id": "09t20",
+   "es": "Salgo sin paraguas.",
+   "ja": "私は傘を持たずに出ます。",
+   "src": "tts",
+   "build": [
+    [
+     "Salgo",
+     "Sale"
+    ],
+    [
+     "sin",
+     "con"
+    ],
+    [
+     "paraguas.",
+     "dinero."
+    ]
+   ],
+   "pre": []
+  },
+  "09t21": {
+   "id": "09t21",
+   "es": "Este regalo es para ti.",
+   "ja": "この贈り物は君のためのものです。",
+   "src": "tts",
+   "build": [
+    [
+     "Este regalo",
+     "Esta carta"
+    ],
+    [
+     "es",
+     "son"
+    ],
+    [
+     "para",
+     "sin"
+    ],
+    [
+     "ti.",
+     "mí."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  }
+ },
+ "QS": [
+  {
+   "id": "L09p1.09t01.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09t01",
+   "bl": [
+    [
+     "Voy",
+     "Vas",
+     "ir の活用。yo → voy。"
+    ],
+    [
+     "al",
+     "del",
+     "この文での組み合わせは「Voy al mercado.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t01.2",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09t01",
+   "bl": [
+    [
+     "al",
+     "del",
+     "この文での組み合わせは「Voy al mercado.」。"
+    ],
+    [
+     "mercado",
+     "cine",
+     "この文での組み合わせは「al mercado.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t02.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09t02",
+   "bl": [
+    [
+     "Vamos",
+     "Van",
+     "ir の活用。nosotros → vamos。"
+    ],
+    [
+     "al",
+     "del",
+     "この文での組み合わせは「Vamos al cine.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t02.2",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09t02",
+   "bl": [
+    [
+     "al",
+     "del",
+     "この文での組み合わせは「Vamos al cine.」。"
+    ],
+    [
+     "cine",
+     "teatro",
+     "この文での組み合わせは「al cine.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t03.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09t03",
+   "bl": [
+    [
+     "Adónde",
+     "Cuándo",
+     "Adónde は「どこへ」、Cuándo は「いつ」。"
+    ],
+    [
+     "vas",
+     "voy",
+     "ir の活用。tú → vas。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09b01.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09b01",
+   "bl": [
+    [
+     "Voy",
+     "Va",
+     "ir の活用。yo → voy。"
+    ],
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Voy a hablar」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09b01.2",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09b01",
+   "bl": [
+    [
+     "hablar",
+     "comer",
+     "この文での組み合わせは「a hablar con mi jefe.」。"
+    ],
+    [
+     "con mi jefe",
+     "con mi hijo",
+     "形に注目。hablar con mi jefe."
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t04.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09t04",
+   "bl": [
+    [
+     "Ellos",
+     "Nosotros",
+     "Ellos。話し手と聞き手、人数と敬称に注目。"
+    ],
+    [
+     "van",
+     "vamos",
+     "ir の活用。ellos / ustedes → van。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t04.2",
+   "k": "two",
+   "p": "L09p1",
+   "r": "m",
+   "s": "09t04",
+   "bl": [
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「van a estudiar.」。"
+    ],
+    [
+     "estudiar",
+     "trabajar",
+     "この文での組み合わせは「a estudiar.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t05.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "x",
+   "s": "09t05",
+   "bl": [
+    [
+     "Vais",
+     "Van",
+     "ir の活用。vosotros → vais。"
+    ],
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「¿Vais a la playa?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t05.2",
+   "k": "two",
+   "p": "L09p1",
+   "r": "x",
+   "s": "09t05",
+   "bl": [
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「¿Vais a la playa?」。"
+    ],
+    [
+     "la playa",
+     "la oficina",
+     "形に注目。a la playa?"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t06.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "x",
+   "s": "09t06",
+   "bl": [
+    [
+     "Ana",
+     "Eva",
+     "この文での組み合わせは「Ana va」。"
+    ],
+    [
+     "va",
+     "vas",
+     "ir の活用。él / ella / usted → va。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t06.2",
+   "k": "two",
+   "p": "L09p1",
+   "r": "x",
+   "s": "09t06",
+   "bl": [
+    [
+     "al",
+     "del",
+     "この文での組み合わせは「va al médico.」。"
+    ],
+    [
+     "médico",
+     "museo",
+     "この文での組み合わせは「al médico.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t07.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "x",
+   "s": "09t07",
+   "bl": [
+    [
+     "Qué",
+     "Cuándo",
+     "Qué は「何」、Cuándo は「いつ」。"
+    ],
+    [
+     "vas",
+     "voy",
+     "ir の活用。tú → vas。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t07.2",
+   "k": "two",
+   "p": "L09p1",
+   "r": "x",
+   "s": "09t07",
+   "bl": [
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「vas a hacer?」。"
+    ],
+    [
+     "hacer",
+     "comprar",
+     "この文での組み合わせは「a hacer?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t08.0",
+   "k": "two",
+   "p": "L09p1",
+   "r": "x",
+   "s": "09t08",
+   "bl": [
+    [
+     "Vamos",
+     "Van",
+     "ir の活用。nosotros → vamos。"
+    ],
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Vamos a bailar.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p1.09t08.2",
+   "k": "two",
+   "p": "L09p1",
+   "r": "x",
+   "s": "09t08",
+   "bl": [
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Vamos a bailar.」。"
+    ],
+    [
+     "bailar",
+     "cantar",
+     "この文での組み合わせは「a bailar.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b02.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09b02",
+   "bl": [
+    [
+     "Qué",
+     "Cuánta",
+     "この文での組み合わせは「¿Qué hora」。"
+    ],
+    [
+     "hora",
+     "fecha",
+     "この文での組み合わせは「¿Qué hora es?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b02.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09b02",
+   "bl": [
+    [
+     "hora",
+     "fecha",
+     "この文での組み合わせは「¿Qué hora es?」。"
+    ],
+    [
+     "es",
+     "son",
+     "ser の活用。él / ella / usted → es。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t09.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09t09",
+   "bl": [
+    [
+     "Es",
+     "Son",
+     "ser の活用。él / ella / usted → es。"
+    ],
+    [
+     "la",
+     "las",
+     "la。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t09.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09t09",
+   "bl": [
+    [
+     "una",
+     "dos",
+     "この文での組み合わせは「la una y」。"
+    ],
+    [
+     "y",
+     "menos",
+     "この文での組み合わせは「una y cuarto.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t09.4",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09t09",
+   "bl": [
+    [
+     "y",
+     "menos",
+     "この文での組み合わせは「una y cuarto.」。"
+    ],
+    [
+     "cuarto",
+     "media",
+     "この文での組み合わせは「y cuarto.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b03.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09b03",
+   "bl": [
+    [
+     "Son",
+     "Es",
+     "ser の活用。ellos / ustedes → son。"
+    ],
+    [
+     "las",
+     "la",
+     "las。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b03.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09b03",
+   "bl": [
+    [
+     "nueve",
+     "ocho",
+     "この文での組み合わせは「las nueve y」。"
+    ],
+    [
+     "y",
+     "menos",
+     "この文での組み合わせは「nueve y media.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b03.4",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09b03",
+   "bl": [
+    [
+     "y",
+     "menos",
+     "この文での組み合わせは「nueve y media.」。"
+    ],
+    [
+     "media",
+     "cuarto",
+     "この文での組み合わせは「y media.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t10.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09t10",
+   "bl": [
+    [
+     "Son",
+     "Es",
+     "ser の活用。ellos / ustedes → son。"
+    ],
+    [
+     "las",
+     "la",
+     "las。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t10.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09t10",
+   "bl": [
+    [
+     "diez",
+     "once",
+     "この文での組み合わせは「las diez menos」。"
+    ],
+    [
+     "menos",
+     "y",
+     "この文での組み合わせは「diez menos cuarto.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t10.4",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09t10",
+   "bl": [
+    [
+     "menos",
+     "y",
+     "この文での組み合わせは「diez menos cuarto.」。"
+    ],
+    [
+     "cuarto",
+     "media",
+     "この文での組み合わせは「menos cuarto.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b04.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09b04",
+   "bl": [
+    [
+     "A qué",
+     "De qué",
+     "この文での組み合わせは「¿A qué hora」。"
+    ],
+    [
+     "hora",
+     "día",
+     "この文での組み合わせは「¿A qué hora llega」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b04.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "m",
+   "s": "09b04",
+   "bl": [
+    [
+     "llega",
+     "sale",
+     "この文での組み合わせは「hora llega el avión?」。"
+    ],
+    [
+     "el avión",
+     "el tren",
+     "形に注目。llega el avión?"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b05.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09b05",
+   "bl": [
+    [
+     "Las oficinas",
+     "Los bancos",
+     "この文での組み合わせは「Las oficinas de correos」。"
+    ],
+    [
+     "de correos",
+     "de cambio",
+     "形に注目。Las oficinas de correos abren"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b05.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09b05",
+   "bl": [
+    [
+     "abren",
+     "abre",
+     "形に注目。de correos abren a las"
+    ],
+    [
+     "a las",
+     "a la",
+     "a las。単数と複数で語尾の s が変わる。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09b05.4",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09b05",
+   "bl": [
+    [
+     "a las",
+     "a la",
+     "a las。単数と複数で語尾の s が変わる。"
+    ],
+    [
+     "nueve",
+     "once",
+     "この文での組み合わせは「a las nueve.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t11.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09t11",
+   "bl": [
+    [
+     "Es",
+     "Son",
+     "ser の活用。él / ella / usted → es。"
+    ],
+    [
+     "la",
+     "las",
+     "la。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t11.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09t11",
+   "bl": [
+    [
+     "la",
+     "las",
+     "la。指すものの性と数に注目。"
+    ],
+    [
+     "una",
+     "dos",
+     "この文での組み合わせは「la una.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t12.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09t12",
+   "bl": [
+    [
+     "Salimos",
+     "Salen",
+     "形に注目。Salimos a la"
+    ],
+    [
+     "a la",
+     "a las",
+     "a la。単数と複数で語尾の s が変わる。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t12.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09t12",
+   "bl": [
+    [
+     "a la",
+     "a las",
+     "a la。単数と複数で語尾の s が変わる。"
+    ],
+    [
+     "una",
+     "dos",
+     "この文での組み合わせは「a la una.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t13.0",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09t13",
+   "bl": [
+    [
+     "Son",
+     "Es",
+     "ser の活用。ellos / ustedes → son。"
+    ],
+    [
+     "las",
+     "la",
+     "las。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p2.09t13.2",
+   "k": "two",
+   "p": "L09p2",
+   "r": "x",
+   "s": "09t13",
+   "bl": [
+    [
+     "seis",
+     "siete",
+     "この文での組み合わせは「las seis de la tarde.」。"
+    ],
+    [
+     "de la tarde",
+     "de la mañana",
+     "形に注目。seis de la tarde."
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09b06.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09b06",
+   "bl": [
+    [
+     "Tardo",
+     "Tarda",
+     "形に注目。Tardo cuatro días"
+    ],
+    [
+     "cuatro días",
+     "dos días",
+     "この文での組み合わせは「Tardo cuatro días en」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09b06.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09b06",
+   "bl": [
+    [
+     "en",
+     "de",
+     "この文での組み合わせは「cuatro días en terminar」。"
+    ],
+    [
+     "terminar",
+     "empezar",
+     "この文での組み合わせは「en terminar el trabajo.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09b06.4",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09b06",
+   "bl": [
+    [
+     "terminar",
+     "empezar",
+     "この文での組み合わせは「en terminar el trabajo.」。"
+    ],
+    [
+     "el trabajo",
+     "el curso",
+     "形に注目。terminar el trabajo."
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t14.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t14",
+   "bl": [
+    [
+     "Voy",
+     "Vas",
+     "ir の活用。yo → voy。"
+    ],
+    [
+     "en",
+     "a",
+     "この文での組み合わせは「Voy en tren.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t14.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t14",
+   "bl": [
+    [
+     "en",
+     "a",
+     "この文での組み合わせは「Voy en tren.」。"
+    ],
+    [
+     "tren",
+     "coche",
+     "この文での組み合わせは「en tren.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t15.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t15",
+   "bl": [
+    [
+     "Vamos",
+     "Van",
+     "ir の活用。nosotros → vamos。"
+    ],
+    [
+     "a",
+     "en",
+     "この文での組み合わせは「Vamos a pie.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t15.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t15",
+   "bl": [
+    [
+     "a",
+     "en",
+     "この文での組み合わせは「Vamos a pie.」。"
+    ],
+    [
+     "pie",
+     "casa",
+     "この文での組み合わせは「a pie.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t16.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t16",
+   "bl": [
+    [
+     "Caminamos",
+     "Caminan",
+     "形に注目。Caminamos desde"
+    ],
+    [
+     "desde",
+     "sin",
+     "この文での組み合わせは「Caminamos desde la estación」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t16.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t16",
+   "bl": [
+    [
+     "la estación",
+     "la playa",
+     "形に注目。desde la estación hasta"
+    ],
+    [
+     "hasta",
+     "por",
+     "この文での組み合わせは「la estación hasta el museo.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t16.4",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t16",
+   "bl": [
+    [
+     "hasta",
+     "por",
+     "この文での組み合わせは「la estación hasta el museo.」。"
+    ],
+    [
+     "el museo",
+     "el banco",
+     "形に注目。hasta el museo."
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t17.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t17",
+   "bl": [
+    [
+     "Pasamos",
+     "Pasan",
+     "形に注目。Pasamos por"
+    ],
+    [
+     "por",
+     "sin",
+     "この文での組み合わせは「Pasamos por el parque.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t17.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "m",
+   "s": "09t17",
+   "bl": [
+    [
+     "por",
+     "sin",
+     "この文での組み合わせは「Pasamos por el parque.」。"
+    ],
+    [
+     "el parque",
+     "el banco",
+     "形に注目。por el parque."
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09b07.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09b07",
+   "bl": [
+    [
+     "Tardo",
+     "Tarda",
+     "形に注目。Tardo una hora"
+    ],
+    [
+     "una hora",
+     "dos horas",
+     "この文での組み合わせは「Tardo una hora en coche」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09b07.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09b07",
+   "bl": [
+    [
+     "en coche",
+     "en tren",
+     "形に注目。una hora en coche desde"
+    ],
+    [
+     "desde",
+     "por",
+     "この文での組み合わせは「en coche desde mi casa」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09b07.4",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09b07",
+   "bl": [
+    [
+     "mi casa",
+     "tu casa",
+     "この文での組み合わせは「desde mi casa hasta」。"
+    ],
+    [
+     "hasta",
+     "a",
+     "この文での組み合わせは「mi casa hasta la oficina.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09b07.6",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09b07",
+   "bl": [
+    [
+     "hasta",
+     "a",
+     "この文での組み合わせは「mi casa hasta la oficina.」。"
+    ],
+    [
+     "la oficina",
+     "la tienda",
+     "形に注目。hasta la oficina."
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t18.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09t18",
+   "bl": [
+    [
+     "Viajo",
+     "Viaja",
+     "形に注目。Viajo con"
+    ],
+    [
+     "con",
+     "sin",
+     "この文での組み合わせは「Viajo con mi hermana.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t18.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09t18",
+   "bl": [
+    [
+     "con",
+     "sin",
+     "この文での組み合わせは「Viajo con mi hermana.」。"
+    ],
+    [
+     "mi hermana",
+     "mi hermano",
+     "形に注目。con mi hermana."
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t19.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09t19",
+   "bl": [
+    [
+     "Tardamos",
+     "Tardan",
+     "形に注目。Tardamos media hora"
+    ],
+    [
+     "media hora",
+     "dos horas",
+     "この文での組み合わせは「Tardamos media hora en」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t19.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09t19",
+   "bl": [
+    [
+     "en",
+     "de",
+     "この文での組み合わせは「media hora en llegar.」。"
+    ],
+    [
+     "llegar",
+     "salir",
+     "この文での組み合わせは「en llegar.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t20.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09t20",
+   "bl": [
+    [
+     "Salgo",
+     "Sale",
+     "形に注目。Salgo sin"
+    ],
+    [
+     "sin",
+     "con",
+     "この文での組み合わせは「Salgo sin paraguas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t20.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09t20",
+   "bl": [
+    [
+     "sin",
+     "con",
+     "この文での組み合わせは「Salgo sin paraguas.」。"
+    ],
+    [
+     "paraguas",
+     "dinero",
+     "この文での組み合わせは「sin paraguas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t21.0",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09t21",
+   "bl": [
+    [
+     "Este regalo",
+     "Esta carta",
+     "形に注目。Este regalo es"
+    ],
+    [
+     "es",
+     "son",
+     "ser の活用。él / ella / usted → es。"
+    ]
+   ]
+  },
+  {
+   "id": "L09p3.09t21.2",
+   "k": "two",
+   "p": "L09p3",
+   "r": "x",
+   "s": "09t21",
+   "bl": [
+    [
+     "para",
+     "sin",
+     "この文での組み合わせは「es para ti.」。"
+    ],
+    [
+     "ti",
+     "mí",
+     "この文での組み合わせは「para ti.」。"
+    ]
+   ]
+  }
+ ],
+ "PAIRS": [],
+ "SETS": [
+  {
+   "name": "どこへ行く？",
+   "ids": [
+    "09t01",
+    "09t02",
+    "09t03",
+    "09b01",
+    "09t04"
+   ]
+  },
+  {
+   "name": "時刻を聞く",
+   "ids": [
+    "09b02",
+    "09t09",
+    "09b03",
+    "09t10",
+    "09b04"
+   ]
+  },
+  {
+   "name": "移動と所要時間",
+   "ids": [
+    "09b06",
+    "09t14",
+    "09t15",
+    "09t16",
+    "09t17"
+   ]
+  }
+ ]
+}

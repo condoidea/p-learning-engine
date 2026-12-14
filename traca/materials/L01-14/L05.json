@@ -1,0 +1,1677 @@
+{
+ "lesson": 5,
+ "title": "動詞と目的語",
+ "POINTS": [
+  {
+   "id": "L05p1",
+   "name": "規則動詞 -ar",
+   "short": "Usted habla español muy bien.",
+   "see": [
+    "05b01",
+    "05b02"
+   ],
+   "ex": [
+    "05b03",
+    "05t01",
+    "05b04"
+   ],
+   "note": [
+    "不定詞は hablar, comer, vivir のように -ar、-er、-ir で終わる。",
+    "hablar の現在形は hablo, hablas, habla, hablamos, habláis, hablan。usted は三人称単数、ustedes は三人称複数。"
+   ],
+   "col": "#55e3ce",
+   "ico": "✦"
+  },
+  {
+   "id": "L05p2",
+   "name": "目的語と人を示す a",
+   "short": "Visito a mi abuelo.",
+   "see": [
+    "05t06",
+    "05t07"
+   ],
+   "ex": [
+    "05b05",
+    "05b06",
+    "05t08"
+   ],
+   "note": [
+    "特定の人が直接目的語なら a mi abuelo。物や建物ならふつう a を置かない。",
+    "regalar algo a alguien の algo は贈り物、a alguien は相手。贈る物を先に置く形で練習する。"
+   ],
+   "col": "#ffbd61",
+   "ico": "✧"
+  },
+  {
+   "id": "L05p3",
+   "name": "二十から九百まで",
+   "short": "Cuesta veintidós euros.",
+   "see": [
+    "05t13",
+    "05t14"
+   ],
+   "ex": [
+    "05t15",
+    "05t16",
+    "05t17"
+   ],
+   "note": [
+    "21〜29 は一語。男性名詞の前は veintiún、女性なら veintiuna。31以降の十の位と一の位は y で結ぶ。",
+    "百ちょうどは cien、101は ciento uno。200〜900 は名詞に一致し、500・700・900 は quinientos・setecientos・novecientos。"
+   ],
+   "col": "#ef9bba",
+   "ico": "✺"
+  }
+ ],
+ "SENT": {
+  "05b01": {
+   "id": "05b01",
+   "es": "Usted habla español muy bien.",
+   "ja": "あなたはスペイン語をとても上手に話します。",
+   "src": "book",
+   "build": [
+    [
+     "Usted",
+     "Yo"
+    ],
+    [
+     "habla",
+     "hablas"
+    ],
+    [
+     "español",
+     "inglés"
+    ],
+    [
+     "muy bien.",
+     "muy mal."
+    ]
+   ],
+   "pre": [
+    0,
+    3
+   ]
+  },
+  "05b02": {
+   "id": "05b02",
+   "es": "Trabajo en un banco.",
+   "ja": "私は銀行で働いています。",
+   "src": "book",
+   "build": [
+    [
+     "Trabajo",
+     "Trabajas"
+    ],
+    [
+     "en un",
+     "en una"
+    ],
+    [
+     "banco.",
+     "escuela."
+    ]
+   ],
+   "pre": []
+  },
+  "05b03": {
+   "id": "05b03",
+   "es": "Trabaja en una escuela.",
+   "ja": "彼女は学校で働いています。",
+   "src": "book",
+   "build": [
+    [
+     "Trabaja",
+     "Trabajan"
+    ],
+    [
+     "en una",
+     "en un"
+    ],
+    [
+     "escuela.",
+     "banco."
+    ]
+   ],
+   "pre": []
+  },
+  "05t01": {
+   "id": "05t01",
+   "es": "¿Estudias español?",
+   "ja": "君はスペイン語を勉強している？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Estudias",
+     "¿Estudia"
+    ],
+    [
+     "español?",
+     "inglés?"
+    ]
+   ],
+   "pre": []
+  },
+  "05b04": {
+   "id": "05b04",
+   "es": "Compramos un regalo.",
+   "ja": "私たちは贈り物を買います。",
+   "src": "book",
+   "build": [
+    [
+     "Compramos",
+     "Compran"
+    ],
+    [
+     "un",
+     "una"
+    ],
+    [
+     "regalo.",
+     "revista."
+    ]
+   ],
+   "pre": []
+  },
+  "05t02": {
+   "id": "05t02",
+   "es": "¿Habláis inglés?",
+   "ja": "君たちは英語を話す？（vosotros）",
+   "src": "tts",
+   "build": [
+    [
+     "¿Habláis",
+     "¿Hablan"
+    ],
+    [
+     "inglés?",
+     "español?"
+    ]
+   ],
+   "pre": []
+  },
+  "05t03": {
+   "id": "05t03",
+   "es": "Mis padres trabajan en casa.",
+   "ja": "両親は自宅で仕事をしています。",
+   "src": "tts",
+   "build": [
+    [
+     "Mis padres",
+     "Mi madre"
+    ],
+    [
+     "trabajan",
+     "trabaja"
+    ],
+    [
+     "en",
+     "de"
+    ],
+    [
+     "casa.",
+     "clase."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "05t04": {
+   "id": "05t04",
+   "es": "Necesito comer ahora.",
+   "ja": "今すぐ食べる必要があります。（私）",
+   "src": "tts",
+   "build": [
+    [
+     "Necesito",
+     "Necesitas"
+    ],
+    [
+     "comer",
+     "vivir"
+    ],
+    [
+     "ahora.",
+     "mañana."
+    ]
+   ],
+   "pre": [
+    2
+   ]
+  },
+  "05t05": {
+   "id": "05t05",
+   "es": "Deseamos vivir en España.",
+   "ja": "私たちはスペインで暮らしたいです。",
+   "src": "tts",
+   "build": [
+    [
+     "Deseamos",
+     "Desean"
+    ],
+    [
+     "vivir",
+     "comer"
+    ],
+    [
+     "en España.",
+     "en México."
+    ]
+   ],
+   "pre": []
+  },
+  "05t06": {
+   "id": "05t06",
+   "es": "Visito a mi abuelo.",
+   "ja": "私は祖父を訪ねます。",
+   "src": "tts",
+   "build": [
+    [
+     "Visito",
+     "Visitas"
+    ],
+    [
+     "a mi",
+     "de mi"
+    ],
+    [
+     "abuelo.",
+     "abuela."
+    ]
+   ],
+   "pre": []
+  },
+  "05t07": {
+   "id": "05t07",
+   "es": "Visito el museo.",
+   "ja": "私は博物館を訪れます。",
+   "src": "tts",
+   "build": [
+    [
+     "Visito",
+     "Visitas"
+    ],
+    [
+     "el",
+     "al"
+    ],
+    [
+     "museo.",
+     "banco."
+    ]
+   ],
+   "pre": []
+  },
+  "05b05": {
+   "id": "05b05",
+   "es": "Regalo el bolso a mi madre.",
+   "ja": "私は母にバッグを贈ります。",
+   "src": "book",
+   "build": [
+    [
+     "Regalo",
+     "Regalas"
+    ],
+    [
+     "el bolso",
+     "la carta"
+    ],
+    [
+     "a mi madre.",
+     "a mi padre."
+    ]
+   ],
+   "pre": [
+    2
+   ]
+  },
+  "05b06": {
+   "id": "05b06",
+   "es": "¿A quién regalas el bolso?",
+   "ja": "君は誰にバッグを贈るの？",
+   "src": "book",
+   "build": [
+    [
+     "¿A quién",
+     "¿De quién"
+    ],
+    [
+     "regalas",
+     "regalo"
+    ],
+    [
+     "el bolso?",
+     "el libro?"
+    ]
+   ],
+   "pre": []
+  },
+  "05t08": {
+   "id": "05t08",
+   "es": "Buscamos a Elena.",
+   "ja": "私たちはエレナを探しています。",
+   "src": "tts",
+   "build": [
+    [
+     "Buscamos",
+     "Buscan"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "Elena.",
+     "Carmen."
+    ]
+   ],
+   "pre": []
+  },
+  "05t09": {
+   "id": "05t09",
+   "es": "Busco las llaves.",
+   "ja": "私は鍵を探しています。",
+   "src": "tts",
+   "build": [
+    [
+     "Busco",
+     "Buscas"
+    ],
+    [
+     "las",
+     "los"
+    ],
+    [
+     "llaves.",
+     "libros."
+    ]
+   ],
+   "pre": []
+  },
+  "05t10": {
+   "id": "05t10",
+   "es": "Saludo al profesor.",
+   "ja": "私は男性の先生に挨拶します。",
+   "src": "tts",
+   "build": [
+    [
+     "Saludo",
+     "Saluda"
+    ],
+    [
+     "al",
+     "del"
+    ],
+    [
+     "profesor.",
+     "profesora."
+    ]
+   ],
+   "pre": []
+  },
+  "05t11": {
+   "id": "05t11",
+   "es": "Mandas una carta a tu padre.",
+   "ja": "君は父親に手紙を送ります。",
+   "src": "tts",
+   "build": [
+    [
+     "Mandas",
+     "Mando"
+    ],
+    [
+     "una carta",
+     "un libro"
+    ],
+    [
+     "a tu padre.",
+     "a tu hermana."
+    ]
+   ],
+   "pre": [
+    2
+   ]
+  },
+  "05t12": {
+   "id": "05t12",
+   "es": "¿A quién esperáis?",
+   "ja": "君たちは誰を待っている？（vosotros）",
+   "src": "tts",
+   "build": [
+    [
+     "¿A quién",
+     "¿Con quién"
+    ],
+    [
+     "esperáis?",
+     "espero?"
+    ]
+   ],
+   "pre": []
+  },
+  "05t13": {
+   "id": "05t13",
+   "es": "Cuesta veintidós euros.",
+   "ja": "値段は22ユーロです。",
+   "src": "tts",
+   "build": [
+    [
+     "Cuesta",
+     "Cuestan"
+    ],
+    [
+     "veintidós",
+     "doce"
+    ],
+    [
+     "euros.",
+     "dólares."
+    ]
+   ],
+   "pre": []
+  },
+  "05t14": {
+   "id": "05t14",
+   "es": "Hay veintiuna mesas.",
+   "ja": "テーブルが21台あります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Son"
+    ],
+    [
+     "veintiuna",
+     "veintiún"
+    ],
+    [
+     "mesas.",
+     "libros."
+    ]
+   ],
+   "pre": []
+  },
+  "05t15": {
+   "id": "05t15",
+   "es": "Necesito treinta y dos euros.",
+   "ja": "私には32ユーロ必要です。",
+   "src": "tts",
+   "build": [
+    [
+     "Necesito",
+     "Necesitan"
+    ],
+    [
+     "treinta",
+     "trece"
+    ],
+    [
+     "y",
+     "o"
+    ],
+    [
+     "dos",
+     "tres"
+    ],
+    [
+     "euros.",
+     "días."
+    ]
+   ],
+   "pre": []
+  },
+  "05t16": {
+   "id": "05t16",
+   "es": "Hay quinientas personas.",
+   "ja": "500人います。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Son"
+    ],
+    [
+     "quinientas",
+     "quinientos"
+    ],
+    [
+     "personas.",
+     "libros."
+    ]
+   ],
+   "pre": []
+  },
+  "05t17": {
+   "id": "05t17",
+   "es": "Compramos cien entradas.",
+   "ja": "私たちは入場券を100枚買います。",
+   "src": "tts",
+   "build": [
+    [
+     "Compramos",
+     "Compran"
+    ],
+    [
+     "cien",
+     "ciento"
+    ],
+    [
+     "entradas.",
+     "libros."
+    ]
+   ],
+   "pre": []
+  },
+  "05t18": {
+   "id": "05t18",
+   "es": "Hay ciento veinte plazas.",
+   "ja": "定員は120人です。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Son"
+    ],
+    [
+     "ciento",
+     "cien"
+    ],
+    [
+     "veinte",
+     "doce"
+    ],
+    [
+     "plazas.",
+     "años."
+    ]
+   ],
+   "pre": []
+  },
+  "05t19": {
+   "id": "05t19",
+   "es": "Pago setecientos euros.",
+   "ja": "私は700ユーロ払います。",
+   "src": "tts",
+   "build": [
+    [
+     "Pago",
+     "Pagas"
+    ],
+    [
+     "setecientos",
+     "setecientas"
+    ],
+    [
+     "euros.",
+     "horas."
+    ]
+   ],
+   "pre": []
+  },
+  "05t20": {
+   "id": "05t20",
+   "es": "Hay novecientas sillas.",
+   "ja": "椅子が900脚あります。",
+   "src": "tts",
+   "build": [
+    [
+     "Hay",
+     "Son"
+    ],
+    [
+     "novecientas",
+     "novecientos"
+    ],
+    [
+     "sillas.",
+     "libros."
+    ]
+   ],
+   "pre": []
+  },
+  "05t21": {
+   "id": "05t21",
+   "es": "Necesitamos veintiún libros.",
+   "ja": "私たちは本を21冊必要としています。",
+   "src": "tts",
+   "build": [
+    [
+     "Necesitamos",
+     "Necesitan"
+    ],
+    [
+     "veintiún",
+     "veintiuna"
+    ],
+    [
+     "libros.",
+     "mesas."
+    ]
+   ],
+   "pre": []
+  }
+ },
+ "QS": [
+  {
+   "id": "L05p1.05b01.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05b01",
+   "bl": [
+    [
+     "Usted",
+     "Yo",
+     "Usted。話し手と聞き手、人数と敬称に注目。"
+    ],
+    [
+     "habla",
+     "hablas",
+     "habla。単数と複数で語尾の s が変わる。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05b01.2",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05b01",
+   "bl": [
+    [
+     "español",
+     "inglés",
+     "この文での組み合わせは「habla español muy bien.」。"
+    ],
+    [
+     "muy bien",
+     "muy mal",
+     "形に注目。español muy bien."
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05b02.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05b02",
+   "bl": [
+    [
+     "Trabajo",
+     "Trabajas",
+     "形に注目。Trabajo en un"
+    ],
+    [
+     "en un",
+     "en una",
+     "形に注目。Trabajo en un banco."
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05b02.2",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05b02",
+   "bl": [
+    [
+     "en un",
+     "en una",
+     "形に注目。Trabajo en un banco."
+    ],
+    [
+     "banco",
+     "escuela",
+     "この文での組み合わせは「en un banco.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05b03.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05b03",
+   "bl": [
+    [
+     "Trabaja",
+     "Trabajan",
+     "形に注目。Trabaja en una"
+    ],
+    [
+     "en una",
+     "en un",
+     "形に注目。Trabaja en una escuela."
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05b03.2",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05b03",
+   "bl": [
+    [
+     "en una",
+     "en un",
+     "形に注目。Trabaja en una escuela."
+    ],
+    [
+     "escuela",
+     "banco",
+     "この文での組み合わせは「en una escuela.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05t01.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05t01",
+   "bl": [
+    [
+     "Estudias",
+     "Estudia",
+     "Estudias。単数と複数で語尾の s が変わる。"
+    ],
+    [
+     "español",
+     "inglés",
+     "この文での組み合わせは「¿Estudias español?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05b04.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05b04",
+   "bl": [
+    [
+     "Compramos",
+     "Compran",
+     "形に注目。Compramos un"
+    ],
+    [
+     "un",
+     "una",
+     "un。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05b04.2",
+   "k": "two",
+   "p": "L05p1",
+   "r": "m",
+   "s": "05b04",
+   "bl": [
+    [
+     "un",
+     "una",
+     "un。指すものの性と数に注目。"
+    ],
+    [
+     "regalo",
+     "revista",
+     "形に注目。un regalo."
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05t02.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "x",
+   "s": "05t02",
+   "bl": [
+    [
+     "Habláis",
+     "Hablan",
+     "形に注目。¿Habláis inglés?"
+    ],
+    [
+     "inglés",
+     "español",
+     "この文での組み合わせは「¿Habláis inglés?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05t03.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "x",
+   "s": "05t03",
+   "bl": [
+    [
+     "Mis padres",
+     "Mi madre",
+     "形に注目。Mis padres trabajan"
+    ],
+    [
+     "trabajan",
+     "trabaja",
+     "形に注目。Mis padres trabajan en"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05t03.2",
+   "k": "two",
+   "p": "L05p1",
+   "r": "x",
+   "s": "05t03",
+   "bl": [
+    [
+     "en",
+     "de",
+     "この文での組み合わせは「trabajan en casa.」。"
+    ],
+    [
+     "casa",
+     "clase",
+     "この文での組み合わせは「en casa.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05t04.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "x",
+   "s": "05t04",
+   "bl": [
+    [
+     "Necesito",
+     "Necesitas",
+     "形に注目。Necesito comer"
+    ],
+    [
+     "comer",
+     "vivir",
+     "この文での組み合わせは「Necesito comer ahora.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05t04.2",
+   "k": "two",
+   "p": "L05p1",
+   "r": "x",
+   "s": "05t04",
+   "bl": [
+    [
+     "comer",
+     "vivir",
+     "この文での組み合わせは「Necesito comer ahora.」。"
+    ],
+    [
+     "ahora",
+     "mañana",
+     "この文での組み合わせは「comer ahora.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05t05.0",
+   "k": "two",
+   "p": "L05p1",
+   "r": "x",
+   "s": "05t05",
+   "bl": [
+    [
+     "Deseamos",
+     "Desean",
+     "形に注目。Deseamos vivir"
+    ],
+    [
+     "vivir",
+     "comer",
+     "この文での組み合わせは「Deseamos vivir en España.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p1.05t05.2",
+   "k": "two",
+   "p": "L05p1",
+   "r": "x",
+   "s": "05t05",
+   "bl": [
+    [
+     "vivir",
+     "comer",
+     "この文での組み合わせは「Deseamos vivir en España.」。"
+    ],
+    [
+     "en España",
+     "en México",
+     "形に注目。vivir en España."
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t06.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05t06",
+   "bl": [
+    [
+     "Visito",
+     "Visitas",
+     "形に注目。Visito a mi"
+    ],
+    [
+     "a mi",
+     "de mi",
+     "この文での組み合わせは「Visito a mi abuelo.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t06.2",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05t06",
+   "bl": [
+    [
+     "a mi",
+     "de mi",
+     "この文での組み合わせは「Visito a mi abuelo.」。"
+    ],
+    [
+     "abuelo",
+     "abuela",
+     "形に注目。a mi abuelo."
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t07.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05t07",
+   "bl": [
+    [
+     "Visito",
+     "Visitas",
+     "形に注目。Visito el"
+    ],
+    [
+     "el",
+     "al",
+     "この文での組み合わせは「Visito el museo.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t07.2",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05t07",
+   "bl": [
+    [
+     "el",
+     "al",
+     "この文での組み合わせは「Visito el museo.」。"
+    ],
+    [
+     "museo",
+     "banco",
+     "この文での組み合わせは「el museo.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05b05.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05b05",
+   "bl": [
+    [
+     "Regalo",
+     "Regalas",
+     "形に注目。Regalo el bolso"
+    ],
+    [
+     "el bolso",
+     "la carta",
+     "この文での組み合わせは「Regalo el bolso a mi madre.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05b05.2",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05b05",
+   "bl": [
+    [
+     "el bolso",
+     "la carta",
+     "この文での組み合わせは「Regalo el bolso a mi madre.」。"
+    ],
+    [
+     "a mi madre",
+     "a mi padre",
+     "形に注目。el bolso a mi madre."
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05b06.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05b06",
+   "bl": [
+    [
+     "A quién",
+     "De quién",
+     "この文での組み合わせは「¿A quién regalas」。"
+    ],
+    [
+     "regalas",
+     "regalo",
+     "形に注目。¿A quién regalas el bolso?"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05b06.2",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05b06",
+   "bl": [
+    [
+     "regalas",
+     "regalo",
+     "形に注目。¿A quién regalas el bolso?"
+    ],
+    [
+     "el bolso",
+     "el libro",
+     "形に注目。regalas el bolso?"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t08.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05t08",
+   "bl": [
+    [
+     "Buscamos",
+     "Buscan",
+     "形に注目。Buscamos a"
+    ],
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Buscamos a Elena.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t08.2",
+   "k": "two",
+   "p": "L05p2",
+   "r": "m",
+   "s": "05t08",
+   "bl": [
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Buscamos a Elena.」。"
+    ],
+    [
+     "Elena",
+     "Carmen",
+     "この文での組み合わせは「a Elena.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t09.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "x",
+   "s": "05t09",
+   "bl": [
+    [
+     "Busco",
+     "Buscas",
+     "形に注目。Busco las"
+    ],
+    [
+     "las",
+     "los",
+     "las。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t09.2",
+   "k": "two",
+   "p": "L05p2",
+   "r": "x",
+   "s": "05t09",
+   "bl": [
+    [
+     "las",
+     "los",
+     "las。指すものの性と数に注目。"
+    ],
+    [
+     "llaves",
+     "libros",
+     "この文での組み合わせは「las llaves.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t10.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "x",
+   "s": "05t10",
+   "bl": [
+    [
+     "Saludo",
+     "Saluda",
+     "形に注目。Saludo al"
+    ],
+    [
+     "al",
+     "del",
+     "この文での組み合わせは「Saludo al profesor.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t10.2",
+   "k": "two",
+   "p": "L05p2",
+   "r": "x",
+   "s": "05t10",
+   "bl": [
+    [
+     "al",
+     "del",
+     "この文での組み合わせは「Saludo al profesor.」。"
+    ],
+    [
+     "profesor",
+     "profesora",
+     "形に注目。al profesor."
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t11.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "x",
+   "s": "05t11",
+   "bl": [
+    [
+     "Mandas",
+     "Mando",
+     "形に注目。Mandas una carta"
+    ],
+    [
+     "una carta",
+     "un libro",
+     "形に注目。Mandas una carta a tu padre."
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t11.2",
+   "k": "two",
+   "p": "L05p2",
+   "r": "x",
+   "s": "05t11",
+   "bl": [
+    [
+     "una carta",
+     "un libro",
+     "形に注目。Mandas una carta a tu padre."
+    ],
+    [
+     "a tu padre",
+     "a tu hermana",
+     "形に注目。una carta a tu padre."
+    ]
+   ]
+  },
+  {
+   "id": "L05p2.05t12.0",
+   "k": "two",
+   "p": "L05p2",
+   "r": "x",
+   "s": "05t12",
+   "bl": [
+    [
+     "A quién",
+     "Con quién",
+     "この文での組み合わせは「¿A quién esperáis?」。"
+    ],
+    [
+     "esperáis",
+     "espero",
+     "形に注目。¿A quién esperáis?"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t13.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t13",
+   "bl": [
+    [
+     "Cuesta",
+     "Cuestan",
+     "形に注目。Cuesta veintidós"
+    ],
+    [
+     "veintidós",
+     "doce",
+     "この文での組み合わせは「Cuesta veintidós euros.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t13.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t13",
+   "bl": [
+    [
+     "veintidós",
+     "doce",
+     "この文での組み合わせは「Cuesta veintidós euros.」。"
+    ],
+    [
+     "euros",
+     "dólares",
+     "この文での組み合わせは「veintidós euros.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t14.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t14",
+   "bl": [
+    [
+     "Hay",
+     "Son",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "veintiuna",
+     "veintiún",
+     "形に注目。Hay veintiuna mesas."
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t14.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t14",
+   "bl": [
+    [
+     "veintiuna",
+     "veintiún",
+     "形に注目。Hay veintiuna mesas."
+    ],
+    [
+     "mesas",
+     "libros",
+     "この文での組み合わせは「veintiuna mesas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t15.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t15",
+   "bl": [
+    [
+     "Necesito",
+     "Necesitan",
+     "形に注目。Necesito treinta"
+    ],
+    [
+     "treinta",
+     "trece",
+     "形に注目。Necesito treinta y"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t15.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t15",
+   "bl": [
+    [
+     "y",
+     "o",
+     "この文での組み合わせは「treinta y dos」。"
+    ],
+    [
+     "dos",
+     "tres",
+     "この文での組み合わせは「y dos euros.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t15.4",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t15",
+   "bl": [
+    [
+     "dos",
+     "tres",
+     "この文での組み合わせは「y dos euros.」。"
+    ],
+    [
+     "euros",
+     "días",
+     "この文での組み合わせは「dos euros.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t16.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t16",
+   "bl": [
+    [
+     "Hay",
+     "Son",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "quinientas",
+     "quinientos",
+     "形に注目。Hay quinientas personas."
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t16.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t16",
+   "bl": [
+    [
+     "quinientas",
+     "quinientos",
+     "形に注目。Hay quinientas personas."
+    ],
+    [
+     "personas",
+     "libros",
+     "この文での組み合わせは「quinientas personas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t17.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t17",
+   "bl": [
+    [
+     "Compramos",
+     "Compran",
+     "形に注目。Compramos cien"
+    ],
+    [
+     "cien",
+     "ciento",
+     "形に注目。Compramos cien entradas."
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t17.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "m",
+   "s": "05t17",
+   "bl": [
+    [
+     "cien",
+     "ciento",
+     "形に注目。Compramos cien entradas."
+    ],
+    [
+     "entradas",
+     "libros",
+     "この文での組み合わせは「cien entradas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t18.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "x",
+   "s": "05t18",
+   "bl": [
+    [
+     "Hay",
+     "Son",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "ciento",
+     "cien",
+     "形に注目。Hay ciento veinte"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t18.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "x",
+   "s": "05t18",
+   "bl": [
+    [
+     "veinte",
+     "doce",
+     "この文での組み合わせは「ciento veinte plazas.」。"
+    ],
+    [
+     "plazas",
+     "años",
+     "この文での組み合わせは「veinte plazas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t19.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "x",
+   "s": "05t19",
+   "bl": [
+    [
+     "Pago",
+     "Pagas",
+     "形に注目。Pago setecientos"
+    ],
+    [
+     "setecientos",
+     "setecientas",
+     "形に注目。Pago setecientos euros."
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t19.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "x",
+   "s": "05t19",
+   "bl": [
+    [
+     "setecientos",
+     "setecientas",
+     "形に注目。Pago setecientos euros."
+    ],
+    [
+     "euros",
+     "horas",
+     "この文での組み合わせは「setecientos euros.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t20.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "x",
+   "s": "05t20",
+   "bl": [
+    [
+     "Hay",
+     "Son",
+     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+    ],
+    [
+     "novecientas",
+     "novecientos",
+     "形に注目。Hay novecientas sillas."
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t20.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "x",
+   "s": "05t20",
+   "bl": [
+    [
+     "novecientas",
+     "novecientos",
+     "形に注目。Hay novecientas sillas."
+    ],
+    [
+     "sillas",
+     "libros",
+     "この文での組み合わせは「novecientas sillas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t21.0",
+   "k": "two",
+   "p": "L05p3",
+   "r": "x",
+   "s": "05t21",
+   "bl": [
+    [
+     "Necesitamos",
+     "Necesitan",
+     "形に注目。Necesitamos veintiún"
+    ],
+    [
+     "veintiún",
+     "veintiuna",
+     "形に注目。Necesitamos veintiún libros."
+    ]
+   ]
+  },
+  {
+   "id": "L05p3.05t21.2",
+   "k": "two",
+   "p": "L05p3",
+   "r": "x",
+   "s": "05t21",
+   "bl": [
+    [
+     "veintiún",
+     "veintiuna",
+     "形に注目。Necesitamos veintiún libros."
+    ],
+    [
+     "libros",
+     "mesas",
+     "この文での組み合わせは「veintiún libros.」。"
+    ]
+   ]
+  }
+ ],
+ "PAIRS": [],
+ "SETS": [
+  {
+   "name": "仕事と日常",
+   "ids": [
+    "05b01",
+    "05b02",
+    "05b03",
+    "05t01",
+    "05b04"
+   ]
+  },
+  {
+   "name": "誰に何を？",
+   "ids": [
+    "05t06",
+    "05t07",
+    "05b05",
+    "05b06",
+    "05t08"
+   ]
+  },
+  {
+   "name": "値段と人数",
+   "ids": [
+    "05t13",
+    "05t14",
+    "05t15",
+    "05t16",
+    "05t17"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2008 @@
+{
+ "lesson": 13,
+ "title": "点過去（完了過去）と不規則動詞①",
+ "POINTS": [
+  {
+   "id": "L13p1",
+   "name": "規則動詞の点過去",
+   "short": "Hablé con mi jefe ayer.",
+   "see": [
+    "13b01",
+    "13t01"
+   ],
+   "ex": [
+    "13t02",
+    "13t03",
+    "13t04"
+   ],
+   "note": [
+    "終わった出来事をひとまとまりに語る。hablé, hablaste, habló, hablamos, hablasteis, hablaron。",
+    "comí, comiste, comió, comimos, comisteis, comieron。-ir も同じ語尾。ayer は昨日、anoche は昨夜。"
+   ],
+   "col": "#55e3ce",
+   "ico": "✦"
+  },
+  {
+   "id": "L13p2",
+   "name": "母音交替・ir・ser・dar",
+   "short": "Ella pidió café.",
+   "see": [
+    "13t09",
+    "13t10"
+   ],
+   "ex": [
+    "13t11",
+    "13t12",
+    "13t13"
+   ],
+   "note": [
+    "pedir → pidió, pidieron、dormir → durmió, durmieron。点過去でこの交替が起きるのは三人称だけ。",
+    "ir と ser は fui, fuiste, fue, fuimos, fuisteis, fueron。移動先か性質かで判断。dar は di, diste, dio, dimos, disteis, dieron。"
+   ],
+   "col": "#ffbd61",
+   "ico": "✧"
+  },
+  {
+   "id": "L13p3",
+   "name": "hace と大きな数",
+   "short": "Hace dos días compré este coche.",
+   "see": [
+    "13b02",
+    "13b03"
+   ],
+   "ex": [
+    "13b04",
+    "13t20",
+    "13t21"
+   ],
+   "note": [
+    "hace ＋期間＋点過去なら「〜前に」。hace ＋期間＋ que ＋現在なら「〜して…になる」。",
+    "千は mil、二千は dos mil。1975 は mil novecientos setenta y cinco。年を指定するなら en。"
+   ],
+   "col": "#ef9bba",
+   "ico": "✺"
+  }
+ ],
+ "SENT": {
+  "13b01": {
+   "id": "13b01",
+   "es": "Hablé con mi jefe ayer.",
+   "ja": "昨日私は上司と話しました。",
+   "src": "book",
+   "build": [
+    [
+     "Hablé",
+     "Habló"
+    ],
+    [
+     "con",
+     "sin"
+    ],
+    [
+     "mi jefe",
+     "mi padre"
+    ],
+    [
+     "ayer.",
+     "hoy."
+    ]
+   ],
+   "pre": [
+    3
+   ]
+  },
+  "13t01": {
+   "id": "13t01",
+   "es": "Ayer comí aquí.",
+   "ja": "昨日私はここで食べました。",
+   "src": "tts",
+   "build": [
+    [
+     "Ayer",
+     "Hoy"
+    ],
+    [
+     "comí",
+     "comió"
+    ],
+    [
+     "aquí.",
+     "allí."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t02": {
+   "id": "13t02",
+   "es": "Anoche salieron tarde.",
+   "ja": "昨夜彼らは遅く出かけました。",
+   "src": "tts",
+   "build": [
+    [
+     "Anoche",
+     "Ayer"
+    ],
+    [
+     "salieron",
+     "salimos"
+    ],
+    [
+     "tarde.",
+     "temprano."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t03": {
+   "id": "13t03",
+   "es": "¿Compraste el billete?",
+   "ja": "君は切符を買った？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Compraste",
+     "¿Compró"
+    ],
+    [
+     "el",
+     "la"
+    ],
+    [
+     "billete?",
+     "entrada?"
+    ]
+   ],
+   "pre": []
+  },
+  "13t04": {
+   "id": "13t04",
+   "es": "El sábado visitamos el museo.",
+   "ja": "土曜日に私たちは博物館を訪れました。",
+   "src": "tts",
+   "build": [
+    [
+     "El sábado",
+     "El lunes"
+    ],
+    [
+     "visitamos",
+     "visitaron"
+    ],
+    [
+     "el",
+     "la"
+    ],
+    [
+     "museo.",
+     "plaza."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t05": {
+   "id": "13t05",
+   "es": "Ana escribió una carta.",
+   "ja": "アナは手紙を書きました。",
+   "src": "tts",
+   "build": [
+    [
+     "Ana",
+     "Eva"
+    ],
+    [
+     "escribió",
+     "escribí"
+    ],
+    [
+     "una carta.",
+     "un libro."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t06": {
+   "id": "13t06",
+   "es": "¿Dónde comisteis ayer?",
+   "ja": "昨日君たちはどこで食べた？（vosotros）",
+   "src": "tts",
+   "build": [
+    [
+     "¿Dónde",
+     "¿Cuándo"
+    ],
+    [
+     "comisteis",
+     "comieron"
+    ],
+    [
+     "ayer?",
+     "hoy?"
+    ]
+   ],
+   "pre": [
+    2
+   ]
+  },
+  "13t07": {
+   "id": "13t07",
+   "es": "Mis padres llegaron anoche.",
+   "ja": "両親は昨夜着きました。",
+   "src": "tts",
+   "build": [
+    [
+     "Mis padres",
+     "Mi madre"
+    ],
+    [
+     "llegaron",
+     "llegó"
+    ],
+    [
+     "anoche.",
+     "ayer."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t08": {
+   "id": "13t08",
+   "es": "Viví en Chile dos años.",
+   "ja": "私はチリで2年間暮らしました。",
+   "src": "tts",
+   "build": [
+    [
+     "Viví",
+     "Vivió"
+    ],
+    [
+     "en",
+     "de"
+    ],
+    [
+     "Chile",
+     "Perú"
+    ],
+    [
+     "dos años.",
+     "tres años."
+    ]
+   ],
+   "pre": [
+    3
+   ]
+  },
+  "13t09": {
+   "id": "13t09",
+   "es": "Ella pidió café.",
+   "ja": "彼女はコーヒーを注文しました。",
+   "src": "tts",
+   "build": [
+    [
+     "Ella",
+     "Él"
+    ],
+    [
+     "pidió",
+     "pedí"
+    ],
+    [
+     "café.",
+     "té."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t10": {
+   "id": "13t10",
+   "es": "Ellos durmieron bien.",
+   "ja": "彼らはよく眠りました。",
+   "src": "tts",
+   "build": [
+    [
+     "Ellos",
+     "Nosotros"
+    ],
+    [
+     "durmieron",
+     "dormimos"
+    ],
+    [
+     "bien.",
+     "mal."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t11": {
+   "id": "13t11",
+   "es": "Ayer fui al cine.",
+   "ja": "昨日私は映画館に行きました。",
+   "src": "tts",
+   "build": [
+    [
+     "Ayer",
+     "Hoy"
+    ],
+    [
+     "fui",
+     "fue"
+    ],
+    [
+     "al",
+     "del"
+    ],
+    [
+     "cine.",
+     "museo."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t12": {
+   "id": "13t12",
+   "es": "La fiesta fue divertida.",
+   "ja": "パーティーは楽しかったです。",
+   "src": "tts",
+   "build": [
+    [
+     "La fiesta",
+     "El viaje"
+    ],
+    [
+     "fue",
+     "fueron"
+    ],
+    [
+     "divertida.",
+     "divertido."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t13": {
+   "id": "13t13",
+   "es": "Le di las gracias.",
+   "ja": "私はあの人にお礼を言いました。",
+   "src": "tts",
+   "build": [
+    [
+     "Le",
+     "Les"
+    ],
+    [
+     "di",
+     "dio"
+    ],
+    [
+     "las",
+     "los"
+    ],
+    [
+     "gracias.",
+     "libros."
+    ]
+   ],
+   "pre": []
+  },
+  "13t14": {
+   "id": "13t14",
+   "es": "Pedí agua.",
+   "ja": "私は水を頼みました。",
+   "src": "tts",
+   "build": [
+    [
+     "Pedí",
+     "Pidió"
+    ],
+    [
+     "agua.",
+     "leche."
+    ]
+   ],
+   "pre": []
+  },
+  "13t15": {
+   "id": "13t15",
+   "es": "Los niños pidieron helado.",
+   "ja": "子どもたちはアイスを頼みました。",
+   "src": "tts",
+   "build": [
+    [
+     "Los niños",
+     "El niño"
+    ],
+    [
+     "pidieron",
+     "pidió"
+    ],
+    [
+     "helado.",
+     "pan."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t16": {
+   "id": "13t16",
+   "es": "Mi hija durmió ocho horas.",
+   "ja": "娘は8時間眠りました。",
+   "src": "tts",
+   "build": [
+    [
+     "Mi hija",
+     "Mi hijo"
+    ],
+    [
+     "durmió",
+     "dormí"
+    ],
+    [
+     "ocho",
+     "seis"
+    ],
+    [
+     "horas.",
+     "meses."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t17": {
+   "id": "13t17",
+   "es": "Fuimos a Granada.",
+   "ja": "私たちはグラナダに行きました。",
+   "src": "tts",
+   "build": [
+    [
+     "Fuimos",
+     "Fueron"
+    ],
+    [
+     "a",
+     "de"
+    ],
+    [
+     "Granada.",
+     "Sevilla."
+    ]
+   ],
+   "pre": []
+  },
+  "13t18": {
+   "id": "13t18",
+   "es": "Mi padre me dio un libro.",
+   "ja": "父は私に本をくれました。",
+   "src": "tts",
+   "build": [
+    [
+     "Mi padre",
+     "Mis padres"
+    ],
+    [
+     "me",
+     "te"
+    ],
+    [
+     "dio",
+     "dieron"
+    ],
+    [
+     "un libro.",
+     "una carta."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t19": {
+   "id": "13t19",
+   "es": "Las vacaciones fueron cortas.",
+   "ja": "休暇は短かったです。",
+   "src": "tts",
+   "build": [
+    [
+     "Las vacaciones",
+     "Los viajes"
+    ],
+    [
+     "fueron",
+     "fue"
+    ],
+    [
+     "cortas.",
+     "cortos."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13b02": {
+   "id": "13b02",
+   "es": "Hace dos días compré este coche.",
+   "ja": "2日前に私はこの車を買いました。",
+   "src": "book",
+   "build": [
+    [
+     "Hace",
+     "Desde"
+    ],
+    [
+     "dos días",
+     "tres días"
+    ],
+    [
+     "compré",
+     "compró"
+    ],
+    [
+     "este",
+     "esta"
+    ],
+    [
+     "coche.",
+     "bici."
+    ]
+   ],
+   "pre": []
+  },
+  "13b03": {
+   "id": "13b03",
+   "es": "Hace cinco meses que estudio español.",
+   "ja": "私はスペイン語を勉強して5か月になります。",
+   "src": "book",
+   "build": [
+    [
+     "Hace",
+     "Tiene"
+    ],
+    [
+     "cinco meses",
+     "dos años"
+    ],
+    [
+     "que",
+     "de"
+    ],
+    [
+     "estudio",
+     "estudia"
+    ],
+    [
+     "español.",
+     "inglés."
+    ]
+   ],
+   "pre": []
+  },
+  "13b04": {
+   "id": "13b04",
+   "es": "Nací en mil novecientos setenta y cinco.",
+   "ja": "私は1975年に生まれました。",
+   "src": "book",
+   "build": [
+    [
+     "Nací",
+     "Nació"
+    ],
+    [
+     "en mil",
+     "en dos mil"
+    ],
+    [
+     "novecientos",
+     "cien"
+    ],
+    [
+     "setenta",
+     "sesenta"
+    ],
+    [
+     "y cinco.",
+     "y dos."
+    ]
+   ],
+   "pre": [
+    1
+   ]
+  },
+  "13t20": {
+   "id": "13t20",
+   "es": "Hace un año vendimos la casa.",
+   "ja": "1年前に私たちは家を売りました。",
+   "src": "tts",
+   "build": [
+    [
+     "Hace",
+     "Desde"
+    ],
+    [
+     "un año",
+     "un mes"
+    ],
+    [
+     "vendimos",
+     "vendieron"
+    ],
+    [
+     "la casa.",
+     "el coche."
+    ]
+   ],
+   "pre": []
+  },
+  "13t21": {
+   "id": "13t21",
+   "es": "Abrí una tienda en dos mil veinte.",
+   "ja": "2020年に私は店を開きました。",
+   "src": "tts",
+   "build": [
+    [
+     "Abrí",
+     "Abrió"
+    ],
+    [
+     "una tienda",
+     "un banco"
+    ],
+    [
+     "en",
+     "de"
+    ],
+    [
+     "dos mil veinte.",
+     "dos mil doce."
+    ]
+   ],
+   "pre": []
+  },
+  "13b05": {
+   "id": "13b05",
+   "es": "Hace cuatro años que vivo aquí.",
+   "ja": "私はここに住んで4年になります。",
+   "src": "book",
+   "build": [
+    [
+     "Hace",
+     "Tiene"
+    ],
+    [
+     "cuatro años",
+     "tres días"
+    ],
+    [
+     "que",
+     "de"
+    ],
+    [
+     "vivo",
+     "vive"
+    ],
+    [
+     "aquí.",
+     "allí."
+    ]
+   ],
+   "pre": []
+  },
+  "13t22": {
+   "id": "13t22",
+   "es": "Llegamos hace diez minutos.",
+   "ja": "私たちは10分前に着きました。",
+   "src": "tts",
+   "build": [
+    [
+     "Llegamos",
+     "Llegaron"
+    ],
+    [
+     "hace",
+     "desde"
+    ],
+    [
+     "diez minutos.",
+     "dos horas."
+    ]
+   ],
+   "pre": []
+  },
+  "13t23": {
+   "id": "13t23",
+   "es": "El año pasado pagué mil euros.",
+   "ja": "昨年私は千ユーロ払いました。",
+   "src": "tts",
+   "build": [
+    [
+     "El año pasado",
+     "El mes pasado"
+    ],
+    [
+     "pagué",
+     "pagó"
+    ],
+    [
+     "mil",
+     "dos mil"
+    ],
+    [
+     "euros.",
+     "dólares."
+    ]
+   ],
+   "pre": [
+    0
+   ]
+  },
+  "13t24": {
+   "id": "13t24",
+   "es": "¿Cuánto tiempo hace que vives aquí?",
+   "ja": "君はここに住んでどのくらいになりますか？",
+   "src": "tts",
+   "build": [
+    [
+     "¿Cuánto",
+     "¿Cuántos"
+    ],
+    [
+     "tiempo",
+     "años"
+    ],
+    [
+     "hace",
+     "tiene"
+    ],
+    [
+     "que",
+     "de"
+    ],
+    [
+     "vives",
+     "vivo"
+    ],
+    [
+     "aquí?",
+     "allí?"
+    ]
+   ],
+   "pre": [
+    5
+   ]
+  }
+ },
+ "QS": [
+  {
+   "id": "L13p1.13b01.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13b01",
+   "bl": [
+    [
+     "Hablé",
+     "Habló",
+     "形に注目。Hablé con"
+    ],
+    [
+     "con",
+     "sin",
+     "この文での組み合わせは「Hablé con mi jefe」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13b01.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13b01",
+   "bl": [
+    [
+     "mi jefe",
+     "mi padre",
+     "形に注目。con mi jefe ayer."
+    ],
+    [
+     "ayer",
+     "hoy",
+     "この文での組み合わせは「mi jefe ayer.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t01.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13t01",
+   "bl": [
+    [
+     "Ayer",
+     "Hoy",
+     "この文での組み合わせは「Ayer comí」。"
+    ],
+    [
+     "comí",
+     "comió",
+     "形に注目。Ayer comí aquí."
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t01.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13t01",
+   "bl": [
+    [
+     "comí",
+     "comió",
+     "形に注目。Ayer comí aquí."
+    ],
+    [
+     "aquí",
+     "allí",
+     "この文での組み合わせは「comí aquí.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t02.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13t02",
+   "bl": [
+    [
+     "Anoche",
+     "Ayer",
+     "この文での組み合わせは「Anoche salieron」。"
+    ],
+    [
+     "salieron",
+     "salimos",
+     "形に注目。Anoche salieron tarde."
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t02.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13t02",
+   "bl": [
+    [
+     "salieron",
+     "salimos",
+     "形に注目。Anoche salieron tarde."
+    ],
+    [
+     "tarde",
+     "temprano",
+     "この文での組み合わせは「salieron tarde.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t03.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13t03",
+   "bl": [
+    [
+     "Compraste",
+     "Compró",
+     "形に注目。¿Compraste el"
+    ],
+    [
+     "el",
+     "la",
+     "el。指すものの性と数に注目。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t03.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13t03",
+   "bl": [
+    [
+     "el",
+     "la",
+     "el。指すものの性と数に注目。"
+    ],
+    [
+     "billete",
+     "entrada",
+     "この文での組み合わせは「el billete?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t04.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13t04",
+   "bl": [
+    [
+     "El sábado",
+     "El lunes",
+     "形に注目。El sábado visitamos"
+    ],
+    [
+     "visitamos",
+     "visitaron",
+     "形に注目。El sábado visitamos el"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t04.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "m",
+   "s": "13t04",
+   "bl": [
+    [
+     "el",
+     "la",
+     "el。指すものの性と数に注目。"
+    ],
+    [
+     "museo",
+     "plaza",
+     "この文での組み合わせは「el museo.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t05.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "x",
+   "s": "13t05",
+   "bl": [
+    [
+     "Ana",
+     "Eva",
+     "この文での組み合わせは「Ana escribió」。"
+    ],
+    [
+     "escribió",
+     "escribí",
+     "形に注目。Ana escribió una carta."
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t05.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "x",
+   "s": "13t05",
+   "bl": [
+    [
+     "escribió",
+     "escribí",
+     "形に注目。Ana escribió una carta."
+    ],
+    [
+     "una carta",
+     "un libro",
+     "形に注目。escribió una carta."
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t06.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "x",
+   "s": "13t06",
+   "bl": [
+    [
+     "Dónde",
+     "Cuándo",
+     "Dónde は「どこ」、Cuándo は「いつ」。"
+    ],
+    [
+     "comisteis",
+     "comieron",
+     "形に注目。¿Dónde comisteis ayer?"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t06.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "x",
+   "s": "13t06",
+   "bl": [
+    [
+     "comisteis",
+     "comieron",
+     "形に注目。¿Dónde comisteis ayer?"
+    ],
+    [
+     "ayer",
+     "hoy",
+     "この文での組み合わせは「comisteis ayer?」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t07.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "x",
+   "s": "13t07",
+   "bl": [
+    [
+     "Mis padres",
+     "Mi madre",
+     "形に注目。Mis padres llegaron"
+    ],
+    [
+     "llegaron",
+     "llegó",
+     "形に注目。Mis padres llegaron anoche."
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t07.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "x",
+   "s": "13t07",
+   "bl": [
+    [
+     "llegaron",
+     "llegó",
+     "形に注目。Mis padres llegaron anoche."
+    ],
+    [
+     "anoche",
+     "ayer",
+     "この文での組み合わせは「llegaron anoche.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t08.0",
+   "k": "two",
+   "p": "L13p1",
+   "r": "x",
+   "s": "13t08",
+   "bl": [
+    [
+     "Viví",
+     "Vivió",
+     "形に注目。Viví en"
+    ],
+    [
+     "en",
+     "de",
+     "この文での組み合わせは「Viví en Chile」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p1.13t08.2",
+   "k": "two",
+   "p": "L13p1",
+   "r": "x",
+   "s": "13t08",
+   "bl": [
+    [
+     "Chile",
+     "Perú",
+     "この文での組み合わせは「en Chile dos años.」。"
+    ],
+    [
+     "dos años",
+     "tres años",
+     "この文での組み合わせは「Chile dos años.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t09.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t09",
+   "bl": [
+    [
+     "Ella",
+     "Él",
+     "Ella。話し手と聞き手、人数と敬称に注目。"
+    ],
+    [
+     "pidió",
+     "pedí",
+     "この文での組み合わせは「Ella pidió café.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t09.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t09",
+   "bl": [
+    [
+     "pidió",
+     "pedí",
+     "この文での組み合わせは「Ella pidió café.」。"
+    ],
+    [
+     "café",
+     "té",
+     "café は「コーヒー」、té は「紅茶」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t10.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t10",
+   "bl": [
+    [
+     "Ellos",
+     "Nosotros",
+     "Ellos。話し手と聞き手、人数と敬称に注目。"
+    ],
+    [
+     "durmieron",
+     "dormimos",
+     "この文での組み合わせは「Ellos durmieron bien.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t10.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t10",
+   "bl": [
+    [
+     "durmieron",
+     "dormimos",
+     "この文での組み合わせは「Ellos durmieron bien.」。"
+    ],
+    [
+     "bien",
+     "mal",
+     "この文での組み合わせは「durmieron bien.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t11.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t11",
+   "bl": [
+    [
+     "Ayer",
+     "Hoy",
+     "この文での組み合わせは「Ayer fui」。"
+    ],
+    [
+     "fui",
+     "fue",
+     "形に注目。Ayer fui al"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t11.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t11",
+   "bl": [
+    [
+     "al",
+     "del",
+     "この文での組み合わせは「fui al cine.」。"
+    ],
+    [
+     "cine",
+     "museo",
+     "この文での組み合わせは「al cine.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t12.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t12",
+   "bl": [
+    [
+     "La fiesta",
+     "El viaje",
+     "この文での組み合わせは「La fiesta fue」。"
+    ],
+    [
+     "fue",
+     "fueron",
+     "形に注目。La fiesta fue divertida."
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t12.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t12",
+   "bl": [
+    [
+     "fue",
+     "fueron",
+     "形に注目。La fiesta fue divertida."
+    ],
+    [
+     "divertida",
+     "divertido",
+     "形に注目。fue divertida."
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t13.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t13",
+   "bl": [
+    [
+     "Le",
+     "Les",
+     "Le。le・les は lo などの前で se に変わる。"
+    ],
+    [
+     "di",
+     "dio",
+     "この文での組み合わせは「Le di las」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t13.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "m",
+   "s": "13t13",
+   "bl": [
+    [
+     "las",
+     "los",
+     "las。指すものの性と数に注目。"
+    ],
+    [
+     "gracias",
+     "libros",
+     "この文での組み合わせは「las gracias.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t14.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t14",
+   "bl": [
+    [
+     "Pedí",
+     "Pidió",
+     "この文での組み合わせは「Pedí agua.」。"
+    ],
+    [
+     "agua",
+     "leche",
+     "この文での組み合わせは「Pedí agua.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t15.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t15",
+   "bl": [
+    [
+     "Los niños",
+     "El niño",
+     "この文での組み合わせは「Los niños pidieron」。"
+    ],
+    [
+     "pidieron",
+     "pidió",
+     "形に注目。Los niños pidieron helado."
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t15.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t15",
+   "bl": [
+    [
+     "pidieron",
+     "pidió",
+     "形に注目。Los niños pidieron helado."
+    ],
+    [
+     "helado",
+     "pan",
+     "この文での組み合わせは「pidieron helado.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t16.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t16",
+   "bl": [
+    [
+     "Mi hija",
+     "Mi hijo",
+     "形に注目。Mi hija durmió"
+    ],
+    [
+     "durmió",
+     "dormí",
+     "この文での組み合わせは「Mi hija durmió ocho」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t16.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t16",
+   "bl": [
+    [
+     "ocho",
+     "seis",
+     "この文での組み合わせは「durmió ocho horas.」。"
+    ],
+    [
+     "horas",
+     "meses",
+     "この文での組み合わせは「ocho horas.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t17.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t17",
+   "bl": [
+    [
+     "Fuimos",
+     "Fueron",
+     "形に注目。Fuimos a"
+    ],
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Fuimos a Granada.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t17.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t17",
+   "bl": [
+    [
+     "a",
+     "de",
+     "この文での組み合わせは「Fuimos a Granada.」。"
+    ],
+    [
+     "Granada",
+     "Sevilla",
+     "この文での組み合わせは「a Granada.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t18.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t18",
+   "bl": [
+    [
+     "Mi padre",
+     "Mis padres",
+     "形に注目。Mi padre me"
+    ],
+    [
+     "me",
+     "te",
+     "me。誰を指すか、人称と人数を確認。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t18.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t18",
+   "bl": [
+    [
+     "dio",
+     "dieron",
+     "形に注目。me dio un libro."
+    ],
+    [
+     "un libro",
+     "una carta",
+     "形に注目。dio un libro."
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t19.0",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t19",
+   "bl": [
+    [
+     "Las vacaciones",
+     "Los viajes",
+     "この文での組み合わせは「Las vacaciones fueron」。"
+    ],
+    [
+     "fueron",
+     "fue",
+     "形に注目。Las vacaciones fueron cortas."
+    ]
+   ]
+  },
+  {
+   "id": "L13p2.13t19.2",
+   "k": "two",
+   "p": "L13p2",
+   "r": "x",
+   "s": "13t19",
+   "bl": [
+    [
+     "fueron",
+     "fue",
+     "形に注目。Las vacaciones fueron cortas."
+    ],
+    [
+     "cortas",
+     "cortos",
+     "形に注目。fueron cortas."
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b02.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b02",
+   "bl": [
+    [
+     "Hace",
+     "Desde",
+     "この文での組み合わせは「Hace dos días」。"
+    ],
+    [
+     "dos días",
+     "tres días",
+     "この文での組み合わせは「Hace dos días compré」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b02.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b02",
+   "bl": [
+    [
+     "compré",
+     "compró",
+     "形に注目。dos días compré este"
+    ],
+    [
+     "este",
+     "esta",
+     "形に注目。compré este coche."
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b02.4",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b02",
+   "bl": [
+    [
+     "este",
+     "esta",
+     "形に注目。compré este coche."
+    ],
+    [
+     "coche",
+     "bici",
+     "この文での組み合わせは「este coche.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b03.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b03",
+   "bl": [
+    [
+     "Hace",
+     "Tiene",
+     "この文での組み合わせは「Hace cinco meses」。"
+    ],
+    [
+     "cinco meses",
+     "dos años",
+     "この文での組み合わせは「Hace cinco meses que」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b03.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b03",
+   "bl": [
+    [
+     "que",
+     "de",
+     "この文での組み合わせは「cinco meses que estudio」。"
+    ],
+    [
+     "estudio",
+     "estudia",
+     "形に注目。que estudio español."
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b03.4",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b03",
+   "bl": [
+    [
+     "estudio",
+     "estudia",
+     "形に注目。que estudio español."
+    ],
+    [
+     "español",
+     "inglés",
+     "この文での組み合わせは「estudio español.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b04.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b04",
+   "bl": [
+    [
+     "Nací",
+     "Nació",
+     "形に注目。Nací en mil"
+    ],
+    [
+     "en mil",
+     "en dos mil",
+     "形に注目。Nací en mil novecientos"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b04.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b04",
+   "bl": [
+    [
+     "novecientos",
+     "cien",
+     "この文での組み合わせは「en mil novecientos setenta」。"
+    ],
+    [
+     "setenta",
+     "sesenta",
+     "形に注目。novecientos setenta y cinco."
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b04.4",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13b04",
+   "bl": [
+    [
+     "setenta",
+     "sesenta",
+     "形に注目。novecientos setenta y cinco."
+    ],
+    [
+     "y cinco",
+     "y dos",
+     "形に注目。setenta y cinco."
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t20.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13t20",
+   "bl": [
+    [
+     "Hace",
+     "Desde",
+     "この文での組み合わせは「Hace un año」。"
+    ],
+    [
+     "un año",
+     "un mes",
+     "形に注目。Hace un año vendimos"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t20.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13t20",
+   "bl": [
+    [
+     "vendimos",
+     "vendieron",
+     "形に注目。un año vendimos la casa."
+    ],
+    [
+     "la casa",
+     "el coche",
+     "この文での組み合わせは「vendimos la casa.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t21.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13t21",
+   "bl": [
+    [
+     "Abrí",
+     "Abrió",
+     "形に注目。Abrí una tienda"
+    ],
+    [
+     "una tienda",
+     "un banco",
+     "形に注目。Abrí una tienda en"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t21.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "m",
+   "s": "13t21",
+   "bl": [
+    [
+     "en",
+     "de",
+     "この文での組み合わせは「una tienda en dos mil veinte.」。"
+    ],
+    [
+     "dos mil veinte",
+     "dos mil doce",
+     "形に注目。en dos mil veinte."
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b05.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13b05",
+   "bl": [
+    [
+     "Hace",
+     "Tiene",
+     "この文での組み合わせは「Hace cuatro años」。"
+    ],
+    [
+     "cuatro años",
+     "tres días",
+     "この文での組み合わせは「Hace cuatro años que」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b05.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13b05",
+   "bl": [
+    [
+     "que",
+     "de",
+     "この文での組み合わせは「cuatro años que vivo」。"
+    ],
+    [
+     "vivo",
+     "vive",
+     "形に注目。que vivo aquí."
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13b05.4",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13b05",
+   "bl": [
+    [
+     "vivo",
+     "vive",
+     "形に注目。que vivo aquí."
+    ],
+    [
+     "aquí",
+     "allí",
+     "この文での組み合わせは「vivo aquí.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t22.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13t22",
+   "bl": [
+    [
+     "Llegamos",
+     "Llegaron",
+     "形に注目。Llegamos hace"
+    ],
+    [
+     "hace",
+     "desde",
+     "この文での組み合わせは「Llegamos hace diez minutos.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t22.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13t22",
+   "bl": [
+    [
+     "hace",
+     "desde",
+     "この文での組み合わせは「Llegamos hace diez minutos.」。"
+    ],
+    [
+     "diez minutos",
+     "dos horas",
+     "この文での組み合わせは「hace diez minutos.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t23.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13t23",
+   "bl": [
+    [
+     "El año pasado",
+     "El mes pasado",
+     "形に注目。El año pasado pagué"
+    ],
+    [
+     "pagué",
+     "pagó",
+     "形に注目。El año pasado pagué mil"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t23.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13t23",
+   "bl": [
+    [
+     "mil",
+     "dos mil",
+     "この文での組み合わせは「pagué mil euros.」。"
+    ],
+    [
+     "euros",
+     "dólares",
+     "この文での組み合わせは「mil euros.」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t24.0",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13t24",
+   "bl": [
+    [
+     "Cuánto",
+     "Cuántos",
+     "Cuánto。数や量を尋ねる名詞の性と数に合わせる。"
+    ],
+    [
+     "tiempo",
+     "años",
+     "この文での組み合わせは「¿Cuánto tiempo hace」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t24.2",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13t24",
+   "bl": [
+    [
+     "hace",
+     "tiene",
+     "この文での組み合わせは「tiempo hace que」。"
+    ],
+    [
+     "que",
+     "de",
+     "この文での組み合わせは「hace que vives」。"
+    ]
+   ]
+  },
+  {
+   "id": "L13p3.13t24.4",
+   "k": "two",
+   "p": "L13p3",
+   "r": "x",
+   "s": "13t24",
+   "bl": [
+    [
+     "vives",
+     "vivo",
+     "形に注目。que vives aquí?"
+    ],
+    [
+     "aquí",
+     "allí",
+     "この文での組み合わせは「vives aquí?」。"
+    ]
+   ]
+  }
+ ],
+ "PAIRS": [],
+ "SETS": [
+  {
+   "name": "昨日したこと",
+   "ids": [
+    "13b01",
+    "13t01",
+    "13t02",
+    "13t03",
+    "13t04"
+   ]
+  },
+  {
+   "name": "旅先の出来事",
+   "ids": [
+    "13t09",
+    "13t10",
+    "13t11",
+    "13t12",
+    "13t13"
+   ]
+  },
+  {
+   "name": "いつから、何年前？",
+   "ids": [
+    "13b02",
+    "13b03",
+    "13b04",
+    "13t20",
+    "13t21"
+   ]
+  }
+ ]
+}

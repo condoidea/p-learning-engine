@@ -1,0 +1,91 @@
+id	ECO	file	start_ms	end_ms	es	ASR
+01b01	B14-10	014.mp3	23030	24350	Sí, por favor.	Sí, por favor.
+01b02	B14-12	014.mp3	27630	28990	No, gracias.	No, gracias.
+01b03	B14-6	014.mp3	12690	14260	Un café, por favor.	Un café, por favor.
+01b04	B14-8	014.mp3	17360	19760	Unos churros también, por favor.	Unos churros también, por favor.
+01b05	B15-3	015.mp3	6030	7270	Sí, señorita.	Sí, señorita.
+02b01	B17-7	017.mp3	18410	20060	Yo soy japonés.	Yo soy japonés.
+02b02	B17-11	017.mp3	28480	30280	Carmen es de España.	Carmen es de España.
+02b03	B18-14	018.mp3	33040	34320	Somos de Tokio.	Somos de Tokio.
+02b04	B17-5	017.mp3	13210	15270	Yo soy Makoto Tanaka.	Yo soy Makoto Tanaka.
+02b05	B17-9	017.mp3	23340	25220	Yo no soy estudiante.	Yo no soy estudiante.
+02b06	B18-10	018.mp3	25400	26720	¿Quién es ella?	¿Quién es ella?
+03b01	B21-5	021.mp3	10780	12910	Este es el señor Gómez.	Este es el señor Gómez.
+03b02	B21-7	021.mp3	16030	18020	Este ritmo es de Cuba.	Este ritmo es de Cuba.
+03b03	B22-2	022.mp3	3750	5520	¿Qué es aquel edificio?	¿Qué es aquel edificio?
+03b04	B21-9	021.mp3	21290	23400	Mis padres son profesores.	Mis padres son profesores.
+03b05	B21-11	021.mp3	26700	28460	Yo estoy en casa.	Yo estoy en casa.
+03b06	B21-13	021.mp3	31560	33400	Carmen está enferma.	Carmen está enferma.
+04b01	B25-5	025.mp3	14230	17120	Hay una cafetería cerca de la estación.	Hay una cafetería cerca de la estación.
+04b02	B26-2	026.mp3	3710	5950	¿Hay una farmacia cerca de aquí?	¿Hay una farmacia cerca de aquí?
+04b03	B25-7	025.mp3	20300	22460	Esta tarde no hay clase.	Esta tarde no hay clase.
+04b04	B25-11	025.mp3	32020	34170	Hay que solicitar el visado.	Hay que solicitar el visado.
+04b05	B25-9	025.mp3	25720	28840	Hay tres líneas de metro en esta ciudad.	Hay tres líneas de metro en esta ciudad.
+04b06	B26-8	026.mp3	23200	25000	Hay tres kilómetros.	Hay 3 kilómetros.
+05b01	B29-5	029.mp3	12090	14280	Usted habla español muy bien.	Usted habla español muy bien.
+05b02	B29-7	029.mp3	17410	19160	Trabajo en un banco.	Trabajo en un banco
+05b03	B30-6	030.mp3	12880	14760	Trabaja en una escuela.	Trabaja en una escuela.
+05b04	B29-9	029.mp3	22360	24310	Compramos un regalo.	¡Compramos un regalo!
+05b05	B29-11	029.mp3	27600	29990	Regalo el bolso a mi madre.	Regalo el bolso a mi madre.
+05b06	B30-10	030.mp3	25580	27680	¿A quién regalas el bolso?	¿A quién regalas el bolso?
+06b01	B32-5	032.mp3	11770	13610	Yo aprendo español.	Yo aprendo español.
+06b02	B32-7	032.mp3	16710	17870	¿Comemos juntos?	¿Comemos juntos?
+06b03	B32-11	032.mp3	27820	29990	El señor Gómez vive solo.	El señor Gómez vive solo.
+06b04	B33-11	033.mp3	32590	33670	Vivo solo.	¡Vivo solo!
+06b05	B32-9	032.mp3	21110	24510	La profesora García vive en el quinto piso.	La profesora García vive en el quinto piso.
+07b01	B36-5	036.mp3	11760	13250	Quiero una cerveza.	Quiero una cerveza.
+07b02	B36-7	036.mp3	16390	18880	Queremos viajar por Andalucía.	Queremos viajar por Andalucía.
+07b03	B36-11	036.mp3	26490	28000	Pienso salir mañana.	Pienso salir mañana.
+07b04	B37-2	037.mp3	3740	4800	¿Qué quieres?	¿Qué quieres?
+07b05	B37-6	037.mp3	12110	13840	Queremos comer paella.	Queremos comer paella.
+07b06	B37-14	037.mp3	35000	38180	Pienso comprar un diccionario electrónico.	pienso comprar un diccionario electrónico
+07b07	B36-9	036.mp3	22180	23170	¿Puedo entrar?	¿Puedo entrar?
+08b01	B40-13	040.mp3	32880	34530	Él viene de San José.	El viene de San José.
+08b02	B40-5	040.mp3	11930	13620	Tenemos tres hijos.	Tenemos tres hijos.
+08b03	B40-7	040.mp3	16780	19760	Mi abuela tiene setenta y ocho años.	Mi abuela tiene 78 años.
+08b04	B40-9	040.mp3	23050	24320	Tengo mucha sed.	¡Tengo mucha sed!
+08b05	B41-8	041.mp3	20500	22830	Sí, tengo mucha hambre.	Sí, tengo mucha hambre.
+08b06	B40-11	040.mp3	27670	29700	Usted tiene que comer bien.	Usted tiene que comer bien.
+08b07	B41-5	041.mp3	13460	15580	Tiene diecisiete años.	Tiene 17 años.
+09b01	B43-11	043.mp3	29640	31650	Voy a hablar con mi jefe.	Voy a hablar con mi jefe.
+09b02	B44-2	044.mp3	3760	4810	¿Qué hora es?	¿Qué hora es?
+09b03	B43-5	043.mp3	11580	13430	Son las nueve y media.	Son las 9 y media.
+09b04	B44-5	044.mp3	10270	12000	¿A qué hora llega el avión?	¿A qué hora llega el avión?
+09b05	B43-7	043.mp3	16570	19870	Las oficinas de correos abren a las nueve.	Las oficinas de correos abren a las 9.
+09b06	B43-9	043.mp3	23090	26260	Tardo cuatro días en terminar el trabajo.	Tardo cuatro días en terminar el trabajo.
+09b07	B44-8	044.mp3	17750	21970	Tardo una hora en coche desde mi casa hasta la oficina.	Tardo una hora en coche desde mi casa hasta la oficina.
+10b01	B46-7	046.mp3	18920	21430	Carlos nos espera en la cafetería.	Carlos nos espera en la cafetería.
+10b02	B47-6	047.mp3	13100	14560	Sí, la espero.	Sí, la espero.
+10b03	B46-5	046.mp3	13580	15780	Le presto a usted mi paraguas.	Le presto a usted mi paraguas.
+10b04	B46-9	046.mp3	24740	26050	Hoy es lunes.	Hoy es lunes.
+10b05	B46-11	046.mp3	29330	31740	Estamos a catorce de febrero.	Estamos a 14 de febrero.
+10b06	B46-13	046.mp3	34810	38490	El curso de verano empieza el cinco de julio.	El curso de verano empieza el 5 de julio.
+10b07	B47-9	047.mp3	19160	20320	Hoy es martes.	Hoy es martes.
+10b08	B47-12	047.mp3	25680	28090	Estamos a veintitrés de junio.	Estamos a 23 de junio.
+11b01	B49-6	049.mp3	11850	13870	Me gusta el baile flamenco.	Me gusta el baile flamenco.
+11b02	B50-2	050.mp3	3730	5260	¿Te gusta el fútbol?	¿Te gusta el fútbol?
+11b03	B49-8	049.mp3	17000	18240	Me gusta comer.	Me gusta comer.
+11b04	B50-9	050.mp3	19170	21340	Le gusta bailar y cantar.	le gusta bailar y cantar
+11b05	B49-12	049.mp3	27350	29590	Estoy tan cansado como usted.	Estoy tan cansado como usted.
+11b06	B49-14	049.mp3	32710	35430	Francisco es el más alto de la familia.	Francisco es el más alto de la familia.
+11b07	B50-12	050.mp3	28500	30220	Sergio trabaja más.	Sergio trabaja más.
+11b08	B49-10	049.mp3	21610	24010	Pablo es más aplicado que Carlos.	Pablo es más aplicado que Carlos.
+11b09	B50-15	050.mp3	36580	38840	Esta máquina es la más vieja.	Esta máquina es la más vieja.
+12b01	B53-5	053.mp3	11600	13210	Me levanto a las siete.	Me levanto a las siete.
+12b02	B53-7	053.mp3	16350	18330	Me lavo las manos con jabón.	Me lavo las manos con jabón.
+12b03	B54-3	054.mp3	5420	7400	Me llamo Ana García.	Me llamo Ana García.
+12b04	B53-9	053.mp3	21560	23870	Se va a la estación por esa calle.	se va a la estación por esa calle
+12b05	B54-9	054.mp3	20520	21700	Se va en tren.	¡Se va en tren!
+12b06	B53-11	053.mp3	27110	28730	Hoy hace mucho frío.	Hoy hace mucho frío.
+12b07	B54-12	054.mp3	27280	28580	Hace buen tiempo.	hace buen tiempo
+13b01	B56-5	056.mp3	12970	14760	Hablé con mi jefe ayer.	Hablé con mi jefe ayer.
+13b02	B56-7	056.mp3	17890	20570	Hace dos días compré este coche.	Hace dos días compré este coche.
+13b03	B56-9	056.mp3	23800	26610	Hace cinco meses que estudio español.	Hace cinco meses que estudio español.
+13b04	B56-11	056.mp3	29880	33130	Nací en mil novecientos setenta y cinco.	Nací en 1975.
+13b05	B57-7	057.mp3	22810	24870	Hace cuatro años que vivo aquí.	Hace cuatro años que vivo aquí.
+14b01	B60-5	060.mp3	12260	15560	No tuvimos tiempo para ir al zoológico.	no tuvimos tiempo para ir al zoológico
+14b02	B60-7	060.mp3	18730	21100	Estuvimos cinco días en Perú.	Estuvimos cinco días en Perú.
+14b03	B60-9	060.mp3	24370	26250	No hay nada en la nevera.	No hay nada en la nevera.
+14b04	B60-11	060.mp3	29540	31520	Hay alguien en el jardín.	Hay alguien en el jardín.
+14b05	B61-10	061.mp3	31360	34000	No, nadie contestó a la pregunta.	No, nadie contestó a la pregunta.
+14b06	B61-12	061.mp3	37130	40370	¿Viste alguna obra de Gaudí en Barcelona?	¿Viste alguna obra de Gaudí en Barcelona?
