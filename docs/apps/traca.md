@@ -1,6 +1,6 @@
 # ¡TRACA!（traca/）— 例文の花火
 
-私用。例文を覚える。西検対策。いまは**第15課（線過去）だけの試作**（2026-12-14〜、同日に「問題を解く」形から「覚える」形へ作り直し）。
+私用。例文を覚える。西検対策。**第1〜15課**（2026-12-14 に第15課の試作、2026-12-15 に第1〜14課のデータを追加。各課15文を覚える）。**目次に出すのは音声がそろった課だけ**：lessons.js の FILES と traca.html の data-lN.js の読み込みをそろえ、courses/registry.js の lessons（覚える文の合計）も合わせる。2026-12-15 時点で出ているのは第2・3・4・15課。
 チェック：`node tests/check-traca.js`（`--words`＝単語帳にない語、`--dump`＝校閲用の全文）、`node tests/check-traca-core.js`（流れと記憶を60日×40回）。
 通しテスト：`traca.html?sandbox` で `tests/e2e-traca.js` をコンソールに貼り `await E2E.run(0.85, 0)`（第15課の0番のセットを、1から4まで）、`await E2E.review(0.85, 'mix')`（復習）、`E2E.deck()`（再生盤。約40秒、結果は `E2E.out`）、`await E2E.pick()`（流す文の付け外し）、`E2E.many()`（30課ある状態の見た目）、`await E2E.fits()`（全文のカードのはみ出し。約1分）。`TR.day(n)`＝日付を進める、`TR.reset()`。
 
@@ -67,5 +67,10 @@
 - `traca/js/build-l15.js`：文ごとのカード（正しい語｜まぜる語。**頭の = は「訳から」で先に置く語**。文を足すときは、語順を変えても正しくなる部分に付け、2枚以上は残す）と **SETS＝覚える15文（5文×3。8つの文法をすべて含む）**。残り46文が確認用。
 - 音声 traca/audio/：b01〜b22＝教材の 063〜065 から切り出し、t01〜t39＝Gemini TTS。**文の本文を変えたら音声も作り直す**。
 - 「点過去＝1回のこと」とは書かない（3年間・2回も点過去）。「そのとき起きて終わったこと」「区切ってひとまとめに言う」で通す。cuando の前後は、どちらの形も文法的にはありえるので、**訳を決め手にする**（校閲の指摘）。
+- **第1〜14課**：原稿は Astra が作った `traca/materials/L01-14/`（README.md・sentences.tsv＝校閲表・L01〜L14.json）。**JSON が元で、`node traca/materials/L01-14/make.js` が `traca/js/data-l1.js`〜`data-l14.js` を作る**（data-lN.js を手で直さない。直すときは JSON と対応する TSV をそろえて直し、make.js を実行）。カード（build・pre）も JSON の SENT の中にある。
+  - 文の id は `01t01`（課・TTS）／`01b01`（課・教材の原音）。音声 traca/audio/<id>.mp3：b は ECO の素材から book.tsv の区間で切り出し、t は Gemini TTS（10文ずつ1回で作り、無音で切り分け、文字起こしで本文と照合）。
+  - 校閲（2026-12-15、Sonnet）で直したもの：和訳のあいまいさ（数・性・人称）、正しくなってしまう誤答（Hay|Son→Hay|Es、hasta|a、tiempo|día など）、文中の語と同じつづりの誤答、ヒントの説明（人称を「単複」と書いていた・hay que・le/les）、= の付け方、13t04 に pasado を足した（-ar の nosotros は現在と同じ形）。**TSV は `node traca/materials/L01-14/sync.js` で JSON から書き戻す**（`--check` で差だけ見る）。
+  - 音声の確認（試聴・文字起こし）は Astra が行う。
+  - 文法メモの note は文字だけ（第15課のような表はない）。語は shared/es-words.js の「第1〜14課」の節に足した。
 - `traca/js/lessons.js`：課の目次。登録された課を1つの TRACA にまとめる。
-- **課を足すとき**：data-lXX.js・build-lXX.js を作り（文と文法の id は他の課と重ならない名前）、traca.html に読み込みを、lessons.js の FILES に番号を足す。app.js・core.js は直さなくてよい。courses/registry.js の lessons（覚える文の合計）も増やす。
+- **課を足すとき**（第16課以降）：data-lXX.js（第15課は build-l15.js も）を作り（文と文法の id は他の課と重ならない名前）、traca.html に読み込みを、lessons.js の FILES に番号を足す。app.js・core.js は直さなくてよい。courses/registry.js の lessons（覚える文の合計）も増やす。

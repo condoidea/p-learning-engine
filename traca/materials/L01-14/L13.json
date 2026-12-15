@@ -17,7 +17,7 @@
    ],
    "note": [
     "終わった出来事をひとまとまりに語る。hablé, hablaste, habló, hablamos, hablasteis, hablaron。",
-    "comí, comiste, comió, comimos, comisteis, comieron。-ir も同じ語尾。ayer は昨日、anoche は昨夜。"
+    "comí, comiste, comió, comimos, comisteis, comieron。-ir も同じ語尾。ayer は昨日、anoche は昨夜。-ar と -ir の nosotros（hablamos, vivimos）は現在形と同じ形なので、時を表す語で過去とわかる。"
    ],
    "col": "#55e3ce",
    "ico": "✦"
@@ -160,13 +160,17 @@
   },
   "13t04": {
    "id": "13t04",
-   "es": "El sábado visitamos el museo.",
-   "ja": "土曜日に私たちは博物館を訪れました。",
+   "es": "El sábado pasado visitamos el museo.",
+   "ja": "先週の土曜日に、私たちは博物館を訪れました。",
    "src": "tts",
    "build": [
     [
      "El sábado",
      "El lunes"
+    ],
+    [
+     "pasado",
+     "próximo"
     ],
     [
      "visitamos",
@@ -182,7 +186,8 @@
     ]
    ],
    "pre": [
-    0
+    0,
+    1
    ]
   },
   "13t05": {
@@ -625,9 +630,7 @@
      "y dos."
     ]
    ],
-   "pre": [
-    1
-   ]
+   "pre": []
   },
   "13t20": {
    "id": "13t20",
@@ -955,12 +958,12 @@
     [
      "El sábado",
      "El lunes",
-     "形に注目。El sábado visitamos"
+     "形に注目。El sábado pasado visitamos"
     ],
     [
      "visitamos",
      "visitaron",
-     "形に注目。El sábado visitamos el"
+     "形に注目。El sábado pasado visitamos el"
     ]
    ]
   },
@@ -1297,7 +1300,7 @@
     [
      "Le",
      "Les",
-     "Le。le・les は lo などの前で se に変わる。"
+     "Le。1人（彼・彼女・あなた）に。複数の人なら les。"
     ],
     [
      "di",

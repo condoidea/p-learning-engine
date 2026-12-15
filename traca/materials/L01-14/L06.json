@@ -363,7 +363,7 @@
   "06t12": {
    "id": "06t12",
    "es": "Ana vive contenta.",
-   "ja": "アナは楽しく暮らしています。",
+   "ja": "アナは満足して暮らしています。",
    "src": "tts",
    "build": [
     [
@@ -453,7 +453,7 @@
   "06b05": {
    "id": "06b05",
    "es": "La profesora García vive en el quinto piso.",
-   "ja": "ガルシア先生（女性）は第5階に住んでいます。",
+   "ja": "ガルシア先生（女性）は地上階から5つ上の階（日本の6階）に住んでいます。",
    "src": "book",
    "build": [
     [
@@ -539,7 +539,7 @@
   "06t18": {
    "id": "06t18",
    "es": "La oficina está en la segunda planta.",
-   "ja": "オフィスは第2階にあります。",
+   "ja": "オフィスは地上階から2つ上の階（日本の3階）にあります。",
    "src": "tts",
    "build": [
     [
@@ -1104,7 +1104,7 @@
     [
      "vive",
      "vives",
-     "vive。単数と複数で語尾の s が変わる。"
+     "vive は Ana（3人称単数）。vives は tú（君）の形。"
     ]
    ]
   },
@@ -1118,7 +1118,7 @@
     [
      "vive",
      "vives",
-     "vive。単数と複数で語尾の s が変わる。"
+     "vive は Ana（3人称単数）。vives は tú（君）の形。"
     ],
     [
      "contenta",

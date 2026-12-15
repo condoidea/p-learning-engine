@@ -1,12 +1,13 @@
-/* ¡TRACA! — 課の目次。data-lXX.js と build-lXX.js が登録した課（TRACA_LESSONS）を、1つの TRACA にまとめる。
+/* ¡TRACA! — 課の目次。data-lXX.js（第15課は build-l15.js も）が登録した課（TRACA_LESSONS）を、1つの TRACA にまとめる。
  *  課を足すとき：1) data-lXX.js・build-lXX.js を作る（文と文法の id は、ほかの課と重ならない名前に。例：第14課なら 14b01）
  *                2) traca.html に2本の読み込みを足す（この行より前）  3) 下の FILES に課の番号を足す（テスト用）
  *  データのない課は、目次に「準備中」と出る */
 (function (root) {
   'use strict';
   var TITLES = ['挨拶と名詞', '形容詞と ser', '指示・所有と estar', '存在と場所', '動詞と目的語', '現在形の規則動詞', '現在形の不規則動詞①', '現在形の不規則動詞②', '現在形の不規則動詞③', '人称代名詞と日付', 'gustar 型動詞と比較', '再帰動詞と無人称表現', '点過去と不規則動詞①', '点過去の不規則動詞②', '線過去'];
-  var FILES = [15];
-  if (typeof module !== 'undefined') FILES.forEach(function (n) { require('./data-l' + n + '.js'); require('./build-l' + n + '.js'); });
+  /* 目次に出す課（音声がそろった課だけ。traca.html の読み込みとそろえる） */
+  var FILES = [2, 3, 4, 15];
+  if (typeof module !== 'undefined') FILES.forEach(function (n) { require('./data-l' + n + '.js'); if (n === 15) require('./build-l15.js'); });
   var T = { SENT: {}, POINTS: [], QS: [], PAIRS: [], SETS: [], LESSONS: [] }, src = root.TRACA_LESSONS || {};
   TITLES.forEach(function (title, i) {
     var n = i + 1, d = src[n], L = { n: n, title: title, ready: !!d };
@@ -14,7 +15,7 @@
       Object.keys(d.SENT).forEach(function (id) { if (T.SENT[id]) throw new Error('文の id が重なる: ' + id); d.SENT[id].n = n; T.SENT[id] = d.SENT[id]; });
       d.POINTS.forEach(function (p) { if (T.POINTS.some(function (q) { return q.id === p.id; })) throw new Error('文法の id が重なる: ' + p.id); p.n = n; T.POINTS.push(p); });
       T.QS = T.QS.concat(d.QS); T.PAIRS = T.PAIRS.concat(d.PAIRS);
-      L.sets = d.SETS; L.core = [].concat.apply([], d.SETS.map(function (x) { return x.ids; })); L.all = Object.keys(d.SENT);
+      L.title = d.title || title; L.sets = d.SETS; L.core = [].concat.apply([], d.SETS.map(function (x) { return x.ids; })); L.all = Object.keys(d.SENT);
       T.SETS = T.SETS.concat(d.SETS);
     }
     T.LESSONS.push(L);

@@ -478,11 +478,11 @@
    "build": [
     [
      "Hay",
-     "Son"
+     "Es"
     ],
     [
      "veintiuna",
-     "veintiún"
+     "veintiuno"
     ],
     [
      "mesas.",
@@ -528,7 +528,7 @@
    "build": [
     [
      "Hay",
-     "Son"
+     "Es"
     ],
     [
      "quinientas",
@@ -565,12 +565,12 @@
   "05t18": {
    "id": "05t18",
    "es": "Hay ciento veinte plazas.",
-   "ja": "定員は120人です。",
+   "ja": "席が120あります。",
    "src": "tts",
    "build": [
     [
      "Hay",
-     "Son"
+     "Es"
     ],
     [
      "ciento",
@@ -616,7 +616,7 @@
    "build": [
     [
      "Hay",
-     "Son"
+     "Es"
     ],
     [
      "novecientas",
@@ -667,7 +667,7 @@
     [
      "habla",
      "hablas",
-     "habla。単数と複数で語尾の s が変わる。"
+     "habla は usted（あなた）。hablas は tú（君）の形。"
     ]
    ]
   },
@@ -776,7 +776,7 @@
     [
      "Estudias",
      "Estudia",
-     "Estudias。単数と複数で語尾の s が変わる。"
+     "Estudias は tú（君）。Estudia は él・ella・usted の形。"
     ],
     [
      "español",
@@ -1326,13 +1326,13 @@
    "bl": [
     [
      "Hay",
-     "Son",
-     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+     "Es",
+     "hay ＋数で「〜がある・いる」。es は「〜である」で、ここには合わない。"
     ],
     [
      "veintiuna",
-     "veintiún",
-     "形に注目。Hay veintiuna mesas."
+     "veintiuno",
+     "女性名詞の前は veintiuna（男性名詞の前は veintiún）。"
     ]
    ]
   },
@@ -1345,8 +1345,8 @@
    "bl": [
     [
      "veintiuna",
-     "veintiún",
-     "形に注目。Hay veintiuna mesas."
+     "veintiuno",
+     "女性名詞の前は veintiuna（男性名詞の前は veintiún）。"
     ],
     [
      "mesas",
@@ -1421,8 +1421,8 @@
    "bl": [
     [
      "Hay",
-     "Son",
-     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+     "Es",
+     "hay ＋数で「〜がある・いる」。es は「〜である」で、ここには合わない。"
     ],
     [
      "quinientas",
@@ -1497,8 +1497,8 @@
    "bl": [
     [
      "Hay",
-     "Son",
-     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+     "Es",
+     "hay ＋数で「〜がある・いる」。es は「〜である」で、ここには合わない。"
     ],
     [
      "ciento",
@@ -1573,8 +1573,8 @@
    "bl": [
     [
      "Hay",
-     "Son",
-     "Hay。存在は hay、所在は estar、行事の開催場所は ser。"
+     "Es",
+     "hay ＋数で「〜がある・いる」。es は「〜である」で、ここには合わない。"
     ],
     [
      "novecientas",

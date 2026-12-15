@@ -36,7 +36,7 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 02t02	2	1	必修	出身と自己紹介	ser と国籍	Ellas son españolas.	彼女たちはスペイン人です。	tts	L02-01	=Ellas|Ellos / son|es / españolas.|españoles.
 02b04	2	1	確認	出身と自己紹介	ser と国籍	Yo soy Makoto Tanaka.	私はタナカ・マコトです。	book	B17-5	=Yo|Tú / soy|eres / Makoto Tanaka.|Ana García.
 02t03	2	1	確認	出身と自己紹介	ser と国籍	¿Eres italiana?	君はイタリア人？（女性）	tts		¿Eres|¿Es / italiana?|italiano?
-02t04	2	1	確認	出身と自己紹介	ser と国籍	Mi amigo es francés.	私の男友達はフランス人です。	tts		=Mi|Tu / amigo|amiga / es|son / francés.|francesa.
+02t04	2	1	確認	出身と自己紹介	ser と国籍	Mi amigo es francés.	私の男友達はフランス人です。	tts		=Mi|Tu / =amigo|amiga / es|son / francés.|francesa.
 02t05	2	1	確認	出身と自己紹介	ser と国籍	Somos dos japonesas.	私たちは日本人女性二人です。	tts		Somos|Son / dos|tres / japonesas.|japoneses.
 02t06	2	1	確認	出身と自己紹介	ser と国籍	Ana es de México.	アナはメキシコ出身です。	tts		=Ana|Eva / es|soy / de|en / México.|Cuba.
 02t07	2	2	必修	どんな人、どんな物	形容詞の一致と位置	Es una casa blanca.	白い家です。	tts		Es|Son / una|un / casa|coche / blanca.|blanco.
@@ -46,33 +46,33 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 02t11	2	2	必修	どんな人、どんな物	形容詞の一致と位置	Los ojos son azules.	その両目は青いです。	tts		=Los ojos|Las manos / son|es / azules.|azul.
 02t12	2	2	確認	どんな人、どんな物	形容詞の一致と位置	Es una bici roja.	赤い自転車です。	tts		Es|Son / una|un / bici|coche / roja.|rojo.
 02t13	2	2	確認	どんな人、どんな物	形容詞の一致と位置	Son unas sillas verdes.	緑色の椅子です。（複数）	tts		Son|Es / unas|unos / sillas|libros / verdes.|verde.
-02t14	2	2	確認	どんな人、どんな物	形容詞の一致と位置	El gato es negro.	その猫は黒いです。	tts		=El gato|La gata / es|son / negro.|negra.
+02t14	2	2	確認	どんな人、どんな物	形容詞の一致と位置	El gato es negro.	その（オスの）猫は黒いです。	tts		=El gato|La gata / es|son / negro.|negra.
 02t15	2	2	確認	どんな人、どんな物	形容詞の一致と位置	Las flores son blancas.	その花はどれも白いです。	tts		=Las flores|Los libros / son|es / blancas.|blancos.
 02t16	2	3	必修	人を紹介する	短縮形・否定・疑問	Es un buen amigo.	彼は良い友人です。	tts	L02-02	Es|Son / un|una / buen|bueno / amigo.|amiga.
 02t17	2	3	必修	人を紹介する	短縮形・否定・疑問	Es una gran mujer.	彼女は立派な女性です。	tts	L02-03	Es|Son / una|un / gran|grande / mujer.|hombre.
 02t18	2	3	必修	人を紹介する	短縮形・否定・疑問	Es una casa grande.	大きな家です。	tts	L02-04	Es|Son / una|un / casa|mesa / grande.|gran.
 02b05	2	3	必修	人を紹介する	短縮形・否定・疑問	Yo no soy estudiante.	私は学生ではありません。	book	B17-9	Yo|Tú / no|ya / soy|eres / estudiante.|profesor.
-02b06	2	3	必修	人を紹介する	短縮形・否定・疑問	¿Quién es ella?	彼女は誰ですか？	book	B18-10	¿Quién|¿Dónde / es|son / =ella?|él?
-02t19	2	3	確認	人を紹介する	短縮形・否定・疑問	Es un mal día.	今日はついていない日です。	tts		Es|Son / un|una / mal|malo / día.|noche.
+02b06	2	3	必修	人を紹介する	短縮形・否定・疑問	¿Quién es ella?	彼女は誰ですか？	book	B18-10	¿Quién|¿Dónde / es|son / ella?|él?
+02t19	2	3	確認	人を紹介する	短縮形・否定・疑問	Es un mal día.	ついていない日です。	tts		Es|Son / un|una / mal|malo / día.|noche.
 02t20	2	3	確認	人を紹介する	短縮形・否定・疑問	¿Es una buena idea?	それはいい考えですか？	tts		¿Es|¿Son / una|un / buena|buen / idea?|libro?
 02t21	2	3	確認	人を紹介する	短縮形・否定・疑問	No somos hermanos.	僕たちは兄弟ではありません。	tts		No|Ya / somos|son / hermanos.|hermanas.
 02t22	2	3	確認	人を紹介する	短縮形・否定・疑問	Es un gran músico.	彼は偉大な音楽家です。	tts		Es|Son / un|una / gran|grande / músico.|música.
 03b01	3	1	必修	あれは何？	指示語	Este es el señor Gómez.	こちらはゴメスさんです。（男性）	book	B21-5	Este|Esta / es|son / el|la / señor|señora / Gómez.|López.
-03b02	3	1	必修	あれは何？	指示語	Este ritmo es de Cuba.	このリズムはキューバのものです。	book	B21-7	=Este|Ese / ritmo|libro / es|son / de|en / Cuba.|Chile.
+03b02	3	1	必修	あれは何？	指示語	Este ritmo es de Cuba.	このリズムはキューバのものです。	book	B21-7	=Este|Ese / =ritmo|libro / es|son / de|en / Cuba.|Chile.
 03t01	3	1	必修	あれは何？	指示語	¿Qué es eso?	それは何ですか？	tts	L03-04	¿Qué|¿Quién / es|son / eso?|esto?
-03b03	3	1	必修	あれは何？	指示語	¿Qué es aquel edificio?	あの建物は何ですか？	book	B22-2	¿Qué|¿Quién / es|son / =aquel|este / =edificio?|museo?
-03t02	3	1	必修	あれは何？	指示語	Esas llaves son mías.	その鍵はどれも私のものです。	tts		=Esas|Esos / llaves|libros / son|es / mías.|míos.
-03t03	3	1	確認	あれは何？	指示語	¿Quién es esa chica?	その女の子は誰？	tts		¿Quién|¿Qué / es|son / =esa|esta / =chica?|chico?
+03b03	3	1	必修	あれは何？	指示語	¿Qué es aquel edificio?	あの建物は何ですか？	book	B22-2	¿Qué|¿Quién / es|son / aquel|este / edificio?|museo?
+03t02	3	1	必修	あれは何？	指示語	Esas llaves son mías.	その鍵はどれも私のものです。	tts		=Esas|Esos / =llaves|libros / son|es / mías.|míos.
+03t03	3	1	確認	あれは何？	指示語	¿Quién es esa chica?	その女の子は誰？	tts		¿Quién|¿Qué / es|son / esa|esta / chica?|chico?
 03t04	3	1	確認	あれは何？	指示語	Aquellas casas son blancas.	あの家はどれも白いです。	tts		=Aquellas|Aquellos / casas|pisos / son|es / blancas.|blancos.
 03t05	3	1	確認	あれは何？	指示語	Esto es importante.	これは重要です。	tts		Esto|Eso / es|son / importante.|caro.
 03t06	3	1	確認	あれは何？	指示語	Estos libros son nuevos.	この本はどれも新しいです。	tts		=Estos|Estas / libros|mesas / son|es / nuevos.|nuevas.
-03b04	3	2	必修	持ち主を伝える	所有形容詞と de	Mis padres son profesores.	私の両親は教師です。	book	B21-9	=Mis|Mi / padres|hermanos / son|es / profesores.|alumnos.
+03b04	3	2	必修	持ち主を伝える	所有形容詞と de	Mis padres son profesores.	私の両親は教師です。	book	B21-9	=Mis|Mi / =padres|hermanos / son|es / profesores.|alumnos.
 03t07	3	2	必修	持ち主を伝える	所有形容詞と de	La bici es de Laura.	その自転車はラウラのものです。	tts	L03-01	=La bici|La maleta / es|son / de|en / Laura.|Ana.
 03t08	3	2	必修	持ち主を伝える	所有形容詞と de	¿Es tu mochila?	君のリュックですか？	tts		¿Es|¿Son / tu|tus / mochila?|libro?
-03t09	3	2	必修	持ち主を伝える	所有形容詞と de	Nuestra casa es pequeña.	私たちの家は小さいです。	tts		=Nuestra|Nuestro / casa|escuela / es|son / pequeña.|pequeño.
-03t10	3	2	必修	持ち主を伝える	所有形容詞と de	¿De quién son estas gafas?	この眼鏡は誰のですか？	tts		¿De|¿En / quién|qué / son|es / =estas|estos / =gafas?|libros?
-03t11	3	2	確認	持ち主を伝える	所有形容詞と de	Sus hijos son estudiantes.	あの人の子どもたちは学生です。	tts		=Sus|Su / hijos|padres / son|es / estudiantes.|médicos.
-03t12	3	2	確認	持ち主を伝える	所有形容詞と de	¿Son tus amigas?	君の女友達なの？	tts		¿Son|¿Es / tus|tu / amigas?|amigos?
+03t09	3	2	必修	持ち主を伝える	所有形容詞と de	Nuestra casa es pequeña.	私たちの家は小さいです。	tts		=Nuestra|Nuestro / =casa|escuela / es|son / pequeña.|pequeño.
+03t10	3	2	必修	持ち主を伝える	所有形容詞と de	¿De quién son estas gafas?	この眼鏡は誰のですか？	tts		¿De|¿En / quién|qué / son|es / estas|estos / gafas?|libros?
+03t11	3	2	確認	持ち主を伝える	所有形容詞と de	Sus hijos son estudiantes.	あの人の子どもたちは学生です。	tts		=Sus|Su / =hijos|padres / son|es / estudiantes.|médicos.
+03t12	3	2	確認	持ち主を伝える	所有形容詞と de	¿Son tus amigas?	君の女友達（複数）なの？	tts		¿Son|¿Es / tus|tu / amigas?|amigos?
 03t13	3	2	確認	持ち主を伝える	所有形容詞と de	Mi hermano es médico.	私の兄は医師です。	tts		=Mi hermano|Mi hermana / es|son / médico.|médica.
 03t14	3	2	確認	持ち主を伝える	所有形容詞と de	El bolso es de Luis.	そのバッグはルイスのものです。	tts		=El bolso|El reloj / es|son / de|en / Luis.|Juan.
 03b05	3	3	必修	今どこ？どんな状態？	ser と estar	Yo estoy en casa.	私は家にいます。	book	B21-11	Yo|Tú / estoy|estás / en|de / casa.|clase.
@@ -88,7 +88,7 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 04b02	4	1	必修	街で探す	hay と estar	¿Hay una farmacia cerca de aquí?	この近くに薬局はありますか？	book	B26-2	¿Hay|¿Está / una farmacia|un banco / cerca de|lejos de / aquí?|allí?
 04t01	4	1	必修	街で探す	hay と estar	La farmacia está al lado del banco.	その薬局は銀行の隣です。	tts	L04-01	=La farmacia|El banco / está|hay / al lado|delante / del banco.|del parque.
 04t02	4	1	必修	街で探す	hay と estar	Hay una farmacia al lado del banco.	銀行の隣に薬局が一軒あります。	tts	L04-02	Hay|Está / una farmacia|un hotel / al lado|delante / del banco.|del museo.
-04t03	4	1	必修	街で探す	hay と estar	¿Dónde están los baños?	トイレはどこですか？	tts		¿Dónde|¿Cuántos / están|hay / =los baños?|las llaves?
+04t03	4	1	必修	街で探す	hay と estar	¿Dónde están los baños?	トイレ（複数）はどこですか？	tts		¿Dónde|¿Cuántos / están|hay / los baños?|las llaves?
 04b03	4	1	確認	街で探す	hay と estar	Esta tarde no hay clase.	今日の午後は授業がありません。	book	B25-7	=Esta tarde|Esta noche / no|ya / hay|está / clase.|fiesta.
 04t04	4	1	確認	街で探す	hay と estar	El mapa está encima de la mesa.	地図はテーブルの上です。	tts		=El mapa|La foto / está|hay / encima|debajo / de la mesa.|de la cama.
 04t05	4	1	確認	街で探す	hay と estar	Hay dos tiendas frente a la escuela.	学校の向かいに店が二軒あります。	tts		Hay|Están / dos tiendas|tres bancos / frente a|lejos de / la escuela.|la casa.
@@ -106,9 +106,9 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 04t16	4	3	必修	数と距離	数量と疑問詞	Hay dieciséis sillas.	椅子が16脚あります。	tts	L04-04	Hay|Están / dieciséis|diecisiete / sillas.|mesas.
 04b05	4	3	必修	数と距離	数量と疑問詞	Hay tres líneas de metro en esta ciudad.	この街には地下鉄が3路線あります。	book	B25-9	Hay|Están / tres|dos / líneas|plazas / de metro|de autobús / =en esta ciudad.|en esa ciudad.
 04t17	4	3	必修	数と距離	数量と疑問詞	Hay un hotel.	ホテルが一軒あります。	tts		Hay|Está / un|una / hotel.|tienda.
-04t18	4	3	必修	数と距離	数量と疑問詞	Hay diecinueve personas.	19人います。	tts		Hay|Son / diecinueve|nueve / personas.|mesas.
+04t18	4	3	必修	数と距離	数量と疑問詞	Hay diecinueve personas.	19人います。	tts		Hay|Es / diecinueve|nueve / personas.|mesas.
 04t19	4	3	確認	数と距離	数量と疑問詞	¿Cuántos libros hay?	本は何冊ありますか？	tts		¿Cuántos|¿Cuántas / libros|mesas / hay?|está?
-04b06	4	3	確認	数と距離	数量と疑問詞	Hay tres kilómetros.	距離は3キロあります。	book	B26-8	Hay|Son / tres|trece / kilómetros.|metros.
+04b06	4	3	確認	数と距離	数量と疑問詞	Hay tres kilómetros.	距離は3キロあります。	book	B26-8	Hay|Es / tres|trece / kilómetros.|metros.
 04t20	4	3	確認	数と距離	数量と疑問詞	Hay doce ventanas.	窓が12枚あります。	tts		Hay|Están / doce|dos / ventanas.|puertas.
 04t21	4	3	確認	数と距離	数量と疑問詞	Hay quince alumnos.	生徒が15人います。	tts		Hay|Está / quince|cinco / alumnos.|profesores.
 05b01	5	1	必修	仕事と日常	規則動詞 -ar	Usted habla español muy bien.	あなたはスペイン語をとても上手に話します。	book	B29-5	=Usted|Yo / habla|hablas / español|inglés / =muy bien.|muy mal.
@@ -130,13 +130,13 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 05t11	5	2	確認	誰に何を？	目的語と人を示す a	Mandas una carta a tu padre.	君は父親に手紙を送ります。	tts		Mandas|Mando / una carta|un libro / =a tu padre.|a tu hermana.
 05t12	5	2	確認	誰に何を？	目的語と人を示す a	¿A quién esperáis?	君たちは誰を待っている？（vosotros）	tts		¿A quién|¿Con quién / esperáis?|espero?
 05t13	5	3	必修	値段と人数	二十から九百まで	Cuesta veintidós euros.	値段は22ユーロです。	tts	L05-03	Cuesta|Cuestan / veintidós|doce / euros.|dólares.
-05t14	5	3	必修	値段と人数	二十から九百まで	Hay veintiuna mesas.	テーブルが21台あります。	tts		Hay|Son / veintiuna|veintiún / mesas.|libros.
+05t14	5	3	必修	値段と人数	二十から九百まで	Hay veintiuna mesas.	テーブルが21台あります。	tts		Hay|Es / veintiuna|veintiuno / mesas.|libros.
 05t15	5	3	必修	値段と人数	二十から九百まで	Necesito treinta y dos euros.	私には32ユーロ必要です。	tts		Necesito|Necesitan / treinta|trece / y|o / dos|tres / euros.|días.
-05t16	5	3	必修	値段と人数	二十から九百まで	Hay quinientas personas.	500人います。	tts	L05-04	Hay|Son / quinientas|quinientos / personas.|libros.
+05t16	5	3	必修	値段と人数	二十から九百まで	Hay quinientas personas.	500人います。	tts	L05-04	Hay|Es / quinientas|quinientos / personas.|libros.
 05t17	5	3	必修	値段と人数	二十から九百まで	Compramos cien entradas.	私たちは入場券を100枚買います。	tts		Compramos|Compran / cien|ciento / entradas.|libros.
-05t18	5	3	確認	値段と人数	二十から九百まで	Hay ciento veinte plazas.	定員は120人です。	tts		Hay|Son / ciento|cien / veinte|doce / plazas.|años.
+05t18	5	3	確認	値段と人数	二十から九百まで	Hay ciento veinte plazas.	席が120あります。	tts		Hay|Es / ciento|cien / veinte|doce / plazas.|años.
 05t19	5	3	確認	値段と人数	二十から九百まで	Pago setecientos euros.	私は700ユーロ払います。	tts		Pago|Pagas / setecientos|setecientas / euros.|horas.
-05t20	5	3	確認	値段と人数	二十から九百まで	Hay novecientas sillas.	椅子が900脚あります。	tts		Hay|Son / novecientas|novecientos / sillas.|libros.
+05t20	5	3	確認	値段と人数	二十から九百まで	Hay novecientas sillas.	椅子が900脚あります。	tts		Hay|Es / novecientas|novecientos / sillas.|libros.
 05t21	5	3	確認	値段と人数	二十から九百まで	Necesitamos veintiún libros.	私たちは本を21冊必要としています。	tts		Necesitamos|Necesitan / veintiún|veintiuna / libros.|mesas.
 06b01	6	1	必修	食卓で話す	規則動詞 -er	Yo aprendo español.	私はスペイン語を学んでいます。	book	B32-5	Yo|Tú / aprendo|aprendes / español.|francés.
 06b02	6	1	必修	食卓で話す	規則動詞 -er	¿Comemos juntos?	一緒に食事しませんか？（私たち）	book	B32-7	¿Comemos|¿Comen / juntos?|solos?
@@ -153,14 +153,14 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 06t10	6	2	必修	暮らし方	規則動詞 -ir と状態	Vivimos en Sevilla.	私たちはセビリアに住んでいます。	tts		Vivimos|Viven / en|de / Sevilla.|Madrid.
 06t11	6	2	必修	暮らし方	規則動詞 -ir と状態	Escribo cartas.	私は手紙を書きます。	tts		Escribo|Escribes / cartas.|libros.
 06b04	6	2	確認	暮らし方	規則動詞 -ir と状態	Vivo solo.	僕は一人暮らしです。	book	B33-11	Vivo|Vive / solo.|sola.
-06t12	6	2	確認	暮らし方	規則動詞 -ir と状態	Ana vive contenta.	アナは楽しく暮らしています。	tts		=Ana|Juan / vive|vives / contenta.|contento.
+06t12	6	2	確認	暮らし方	規則動詞 -ir と状態	Ana vive contenta.	アナは満足して暮らしています。	tts		=Ana|Juan / vive|vives / contenta.|contento.
 06t13	6	2	確認	暮らし方	規則動詞 -ir と状態	¿Recibís mis mensajes?	君たちは僕のメッセージを受け取っている？（vosotros）	tts		¿Recibís|¿Reciben / mis|mi / mensajes?|llamadas?
 06t14	6	2	確認	暮らし方	規則動詞 -ir と状態	Abrimos la tienda.	私たちは店を開けます。	tts		Abrimos|Abren / la|el / tienda.|libro.
 06t15	6	3	必修	階と順番	序数の形	Vivo en el primer piso.	私は地上階の一つ上に住んでいます。	tts	L06-04	Vivo|Vive / en el|en la / primer|primero / piso.|calle.
-06b05	6	3	必修	階と順番	序数の形	La profesora García vive en el quinto piso.	ガルシア先生（女性）は第5階に住んでいます。	book	B32-9	=La profesora|El profesor / =García|López / vive|viven / en el|en la / quinto|quinta / piso.|puerta.
+06b05	6	3	必修	階と順番	序数の形	La profesora García vive en el quinto piso.	ガルシア先生（女性）は地上階から5つ上の階（日本の6階）に住んでいます。	book	B32-9	=La profesora|El profesor / =García|López / vive|viven / en el|en la / quinto|quinta / piso.|puerta.
 06t16	6	3	必修	階と順番	序数の形	Es mi primera clase.	私の最初の授業です。	tts		Es|Son / mi|mis / primera|primer / clase.|curso.
 06t17	6	3	必修	階と順番	序数の形	Leemos el tercer capítulo.	私たちは第3章を読みます。	tts		Leemos|Leen / el|la / tercer|tercero / capítulo.|página.
-06t18	6	3	必修	階と順番	序数の形	La oficina está en la segunda planta.	オフィスは第2階にあります。	tts		=La oficina|El banco / está|están / en la|en el / segunda|segundo / planta.|piso.
+06t18	6	3	必修	階と順番	序数の形	La oficina está en la segunda planta.	オフィスは地上階から2つ上の階（日本の3階）にあります。	tts		=La oficina|El banco / está|están / en la|en el / segunda|segundo / planta.|piso.
 06t19	6	3	確認	階と順番	序数の形	Es el cuarto día.	4日目です。	tts		Es|Son / el|la / cuarto|cuarta / día.|semana.
 06t20	6	3	確認	階と順番	序数の形	Mi hermana es la tercera.	私の姉が3番目です。	tts		=Mi hermana|Mi hermano / es|son / la|el / tercera.|tercero.
 06t21	6	3	確認	階と順番	序数の形	Abrimos la sexta puerta.	私たちは6番目の扉を開けます。	tts		Abrimos|Abren / la|el / sexta|sexto / puerta.|libro.
@@ -189,7 +189,7 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 07t15	7	3	必修	店で頼む	e → i	¿Qué sirven aquí?	この店の人たちは何を出しますか？	tts		¿Qué|¿Cuándo / sirven|servimos / =aquí?|allí?
 07t16	7	3	必修	店で頼む	e → i	El profesor repite la pregunta.	先生（男性）は質問を繰り返します。	tts		=El profesor|La profesora / repite|repiten / la pregunta.|la respuesta.
 07t17	7	3	確認	店で頼む	e → i	¿Qué pides?	君は何を注文するの？	tts		¿Qué|¿Dónde / pides?|pido?
-07t18	7	3	確認	店で頼む	e → i	Mis amigos piden pan.	友達はみんなパンを頼みます。	tts		=Mis amigos|Mi amigo / piden|pide / pan.|sal.
+07t18	7	3	確認	店で頼む	e → i	Mis amigos piden pan.	私の友達（複数）はパンを頼みます。	tts		=Mis amigos|Mi amigo / piden|pide / pan.|sal.
 07t19	7	3	確認	店で頼む	e → i	Servimos comida hasta las tres.	私たちは3時まで食事を出します。	tts		Servimos|Sirven / comida|bebidas / =hasta las tres.|desde las tres.
 07t20	7	3	確認	店で頼む	e → i	¿Pedís postre?	君たちはデザートを頼む？（vosotros）	tts		¿Pedís|¿Piden / postre?|pan?
 08t01	8	1	必修	出かける前に	一人称の -go	Salgo a las ocho.	私は8時に出ます。	tts	L08-01	Salgo|Sales / a las|a la / ocho.|nueve.
@@ -214,7 +214,7 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 08t13	8	3	必修	知識と面識	saber・conocer ほか	Conozco a Marta.	私はマルタと知り合いです。	tts	L08-04	Conozco|Sé / a|de / Marta.|Ana.
 08t14	8	3	必修	知識と面識	saber・conocer ほか	¿Sabes dónde está la estación?	君は駅がどこにあるか知っている？	tts		¿Sabes|¿Conoces / dónde|cuándo / está|es / la estación?|el banco?
 08t15	8	3	必修	知識と面識	saber・conocer ほか	Doy clases de inglés.	私は英語を教えています。	tts	L08-02	Doy|Das / clases|libros / de|en / inglés.|francés.
-08t16	8	3	必修	知識と面識	saber・conocer ほか	Veo el mar.	私には海が見えます。	tts		Veo|Ves / el|la / mar.|luna.
+08t16	8	3	必修	知識と面識	saber・conocer ほか	Veo el mar.	私には海が見えます。	tts		Veo|Ves / el|los / mar.|luna.
 08t17	8	3	確認	知識と面識	saber・conocer ほか	No sé la respuesta.	私は答えを知りません。	tts		No|Ya / sé|conozco / la respuesta.|el mapa.
 08t18	8	3	確認	知識と面識	saber・conocer ほか	¿Conoces a Luis?	君はルイスと知り合い？	tts		¿Conoces|¿Sabes / a|de / Luis?|Juan?
 08t19	8	3	確認	知識と面識	saber・conocer ほか	Ellas saben cocinar.	彼女たちは料理ができます。	tts		=Ellas|Nosotros / saben|sabemos / cocinar.|nadar.
@@ -232,17 +232,17 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 09t09	9	2	必修	時刻を聞く	時刻と開始時刻	Es la una y cuarto.	1時15分です。	tts	L09-03	Es|Son / la|las / una|dos / y|menos / cuarto.|media.
 09b03	9	2	必修	時刻を聞く	時刻と開始時刻	Son las nueve y media.	9時半です。	book	B43-5	Son|Es / las|la / nueve|ocho / y|menos / media.|cuarto.
 09t10	9	2	必修	時刻を聞く	時刻と開始時刻	Son las diez menos cuarto.	9時45分です。	tts	L09-04	Son|Es / las|la / diez|once / menos|y / cuarto.|media.
-09b04	9	2	必修	時刻を聞く	時刻と開始時刻	¿A qué hora llega el avión?	飛行機は何時に着きますか？	book	B44-5	¿A qué|¿De qué / hora|día / llega|sale / =el avión?|el tren?
+09b04	9	2	必修	時刻を聞く	時刻と開始時刻	¿A qué hora llega el avión?	飛行機は何時に着きますか？	book	B44-5	¿A qué|¿De qué / hora|día / llega|sale / el avión?|el tren?
 09b05	9	2	確認	時刻を聞く	時刻と開始時刻	Las oficinas de correos abren a las nueve.	郵便局は9時に開きます。	book	B43-7	=Las oficinas|Los bancos / =de correos|de cambio / abren|abre / a las|a la / nueve.|once.
 09t11	9	2	確認	時刻を聞く	時刻と開始時刻	Es la una.	1時です。	tts		Es|Son / la|las / una.|dos.
 09t12	9	2	確認	時刻を聞く	時刻と開始時刻	Salimos a la una.	私たちは1時に出ます。	tts		Salimos|Salen / a la|a las / una.|dos.
-09t13	9	2	確認	時刻を聞く	時刻と開始時刻	Son las seis de la tarde.	午後6時です。	tts		Son|Es / las|la / seis|siete / de la tarde.|de la mañana.
+09t13	9	2	確認	時刻を聞く	時刻と開始時刻	Son las seis de la tarde.	午後6時です。	tts		Son|Es / las|los / seis|siete / de la tarde.|de la mañana.
 09b06	9	3	必修	移動と所要時間	経路・手段・所要時間	Tardo cuatro días en terminar el trabajo.	私は仕事を終えるのに4日かかります。	book	B43-9	Tardo|Tarda / cuatro días|dos días / en|de / terminar|empezar / el trabajo.|el curso.
 09t14	9	3	必修	移動と所要時間	経路・手段・所要時間	Voy en tren.	私は電車で行きます。	tts		Voy|Vas / en|a / tren.|coche.
 09t15	9	3	必修	移動と所要時間	経路・手段・所要時間	Vamos a pie.	私たちは歩いて行きます。	tts		Vamos|Van / a|en / pie.|casa.
 09t16	9	3	必修	移動と所要時間	経路・手段・所要時間	Caminamos desde la estación hasta el museo.	私たちは駅から博物館まで歩きます。	tts		Caminamos|Caminan / desde|sin / la estación|la playa / hasta|por / el museo.|el banco.
 09t17	9	3	必修	移動と所要時間	経路・手段・所要時間	Pasamos por el parque.	私たちは公園を通ります。	tts		Pasamos|Pasan / por|sin / el parque.|el banco.
-09b07	9	3	確認	移動と所要時間	経路・手段・所要時間	Tardo una hora en coche desde mi casa hasta la oficina.	家から職場まで車で1時間です。	book	B44-8	Tardo|Tarda / una hora|dos horas / =en coche|en tren / =desde|por / =mi casa|tu casa / =hasta|a / =la oficina.|la tienda.
+09b07	9	3	確認	移動と所要時間	経路・手段・所要時間	Tardo una hora en coche desde mi casa hasta la oficina.	私は家から職場まで車で1時間かかります。	book	B44-8	Tardo|Tarda / una hora|dos horas / =en coche|en tren / =desde|por / =mi casa|tu casa / =hasta|con / =la oficina.|la tienda.
 09t18	9	3	確認	移動と所要時間	経路・手段・所要時間	Viajo con mi hermana.	私は姉と旅行します。	tts		Viajo|Viaja / con|sin / mi hermana.|mi hermano.
 09t19	9	3	確認	移動と所要時間	経路・手段・所要時間	Tardamos media hora en llegar.	私たちは着くまで30分かかります。	tts		Tardamos|Tardan / media hora|dos horas / en|de / llegar.|salir.
 09t20	9	3	確認	移動と所要時間	経路・手段・所要時間	Salgo sin paraguas.	私は傘を持たずに出ます。	tts		Salgo|Sale / sin|con / paraguas.|dinero.
@@ -253,7 +253,7 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 10t04	10	1	必修	誰と一緒？	前置詞格	La carta es para ella.	その手紙は彼女宛てです。	tts		=La carta|El regalo / es|son / para|sin / ella.|él.
 10t05	10	1	必修	誰と一緒？	前置詞格	Hablan de nosotros.	彼らは私たちのことを話しています。	tts		Hablan|Hablamos / de|con / nosotros.|ellos.
 10t06	10	1	確認	誰と一緒？	前置詞格	Pienso en ti.	私は君のことを考えています。	tts		Pienso|Piensas / en|sin / ti.|mí.
-10t07	10	1	確認	誰と一緒？	前置詞格	¿Es para usted?	あなた宛てですか？（敬称単数）	tts		¿Es|¿Son / para|sin / usted?|ustedes?
+10t07	10	1	確認	誰と一緒？	前置詞格	¿Es para usted?	それ（1つ）はあなた宛てですか？（敬称）	tts		¿Es|¿Son / para|sin / usted?|ustedes?
 10t08	10	1	確認	誰と一緒？	前置詞格	No puedo vivir sin ti.	私は君なしでは生きられません。	tts		No|Ya / puedo|puedes / vivir|comer / sin ti.|sin él.
 10t09	10	1	確認	誰と一緒？	前置詞格	Esto queda entre tú y yo.	これは君と私だけの話だ。	tts		=Esto|Eso / queda|sale / entre|para / tú y yo.|él y ella.
 10b01	10	2	必修	誰に何を渡す？	目的格代名詞	Carlos nos espera en la cafetería.	カルロスはカフェで私たちを待っています。	book	B46-7	=Carlos|Pedro / nos|me / espera|esperan / =en la cafetería.|en el parque.
@@ -272,7 +272,7 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 10t17	10	3	必修	カレンダー	曜日と日付	Los lunes trabajo en casa.	私は毎週月曜日に自宅で働きます。	tts		=Los lunes|Los martes / trabajo|trabajas / en|de / casa.|clase.
 10b07	10	3	確認	カレンダー	曜日と日付	Hoy es martes.	今日は火曜日です。	book	B47-9	=Hoy|Ayer / es|son / martes.|lunes.
 10b08	10	3	確認	カレンダー	曜日と日付	Estamos a veintitrés de junio.	今日は6月23日です。	book	B47-12	Estamos|Están / a|con / veintitrés|trece / de|en / junio.|julio.
-10t18	10	3	確認	カレンダー	曜日と日付	La fiesta es el sábado.	パーティーは土曜日です。	tts		=La fiesta|El curso / es|son / el|la / sábado.|domingo.
+10t18	10	3	確認	カレンダー	曜日と日付	La fiesta es el sábado.	パーティーは土曜日です。	tts		=La fiesta|El curso / es|son / el|los / sábado.|domingo.
 10t19	10	3	確認	カレンダー	曜日と日付	Mi cumpleaños es el ocho de agosto.	私の誕生日は8月8日です。	tts		=Mi cumpleaños|Tu cumpleaños / es|son / el|la / ocho|dieciocho / de agosto.|de abril.
 11b01	11	1	必修	好きなもの	gustar の主語	Me gusta el baile flamenco.	私はフラメンコの踊りが好きです。	book	B49-6	Me|Te / gusta|gustan / el baile|la música / flamenco.|flamenca.
 11t01	11	1	必修	好きなもの	gustar の主語	Me gustan los deportes.	私はスポーツが好きです。	tts	L11-01	Me|Nos / gustan|gusta / los|las / deportes.|películas.
@@ -295,7 +295,7 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 11t15	11	3	必修	比べて選ぶ	比較と最上級	Ana es más alta que yo.	アナは私より背が高いです。	tts	L11-03	=Ana|Luis / es|son / más|menos / alta|alto / que|como / yo.|tú.
 11b05	11	3	必修	比べて選ぶ	比較と最上級	Estoy tan cansado como usted.	私はあなたと同じくらい疲れています。（男性）	book	B49-12	Estoy|Estás / tan|más / cansado|cansada / como|que / usted.|ustedes.
 11t16	11	3	必修	比べて選ぶ	比較と最上級	Este es mejor que ese.	こちらのほうがそれより良いです。	tts	L11-05	=Este|Esta / es|son / mejor|peor / que|como / ese.|aquel.
-11b06	11	3	必修	比べて選ぶ	比較と最上級	Francisco es el más alto de la familia.	フランシスコは家族で一番背が高いです。	book	B49-14	=Francisco|Pedro / es|son / el|la / más|menos / alto|bajo / de la familia.|de la clase.
+11b06	11	3	必修	比べて選ぶ	比較と最上級	Francisco es el más alto de la familia.	フランシスコは家族で一番背が高いです。	book	B49-14	=Francisco|Pedro / es|son / el|los / más|menos / alto|bajo / de la familia.|de la clase.
 11t17	11	3	必修	比べて選ぶ	比較と最上級	Tengo menos tiempo que antes.	私は以前より時間がありません。	tts		Tengo|Tienes / menos|más / tiempo|dinero / que|como / antes.|ahora.
 11b07	11	3	確認	比べて選ぶ	比較と最上級	Sergio trabaja más.	セルヒオはもっと働きます。	book	B50-12	=Sergio|Pablo / trabaja|trabajan / más.|menos.
 11b08	11	3	確認	比べて選ぶ	比較と最上級	Pablo es más aplicado que Carlos.	パブロはカルロスより勉強熱心です。	book	B49-10	=Pablo|Juan / es|son / más|menos / aplicado|aplicada / que|como / Carlos.|Luis.
@@ -321,19 +321,19 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 12t12	12	2	確認	道案内と習慣	人を特定しない se	¿Dónde se puede aparcar?	どこに駐車できますか？	tts		¿Dónde|¿Cómo / se|te / puede|puedes / aparcar?|comer?
 12t13	12	2	確認	道案内と習慣	人を特定しない se	En este país se trabaja mucho.	この国では一般によく働きます。	tts		=En este país|En esa ciudad / se|me / trabaja|trabajan / mucho.|poco.
 12b06	12	3	必修	空模様を話す	天候の表し方	Hoy hace mucho frío.	今日はとても寒いです。	book	B53-11	=Hoy|Ayer / hace|hacen / mucho|mucha / frío.|calor.
-12b07	12	3	必修	空模様を話す	天候の表し方	Hace buen tiempo.	いい天気です。	book	B54-12	Hace|Hacen / buen|bueno / tiempo.|día.
+12b07	12	3	必修	空模様を話す	天候の表し方	Hace buen tiempo.	いい天気です。	book	B54-12	Hace|Hacen / buen|bueno / tiempo.|hora.
 12t14	12	3	必修	空模様を話す	天候の表し方	Hoy llueve mucho.	今日は雨がたくさん降っています。	tts	L12-03	=Hoy|Ayer / llueve|nieva / mucho.|poco.
 12t15	12	3	必修	空模様を話す	天候の表し方	Está nublado.	曇っています。	tts		Está|Están / nublado.|despejado.
 12t16	12	3	必修	空模様を話す	天候の表し方	Hay niebla.	霧が出ています。	tts		Hay|Son / niebla.|sol.
 12t17	12	3	確認	空模様を話す	天候の表し方	En invierno nieva mucho.	冬は雪がたくさん降ります。	tts		=En invierno|En verano / nieva|llueve / mucho.|poco.
 12t18	12	3	確認	空模様を話す	天候の表し方	Hace mucho calor.	とても暑いです。	tts		Hace|Hacen / mucho|mucha / calor.|frío.
 12t19	12	3	確認	空模様を話す	天候の表し方	¿Qué tiempo hace?	どんな天気ですか？	tts		¿Qué|¿Cómo / tiempo|hora / hace?|son?
-12t20	12	3	確認	空模様を話す	天候の表し方	Hoy hace mal tiempo.	今日は天気が悪いです。	tts		=Hoy|Ayer / hace|hacen / mal|malo / tiempo.|día.
+12t20	12	3	確認	空模様を話す	天候の表し方	Hoy hace mal tiempo.	今日は天気が悪いです。	tts		=Hoy|Ayer / hace|hacen / mal|malo / tiempo.|hora.
 13b01	13	1	必修	昨日したこと	規則動詞の点過去	Hablé con mi jefe ayer.	昨日私は上司と話しました。	book	B56-5	Hablé|Habló / con|sin / mi jefe|mi padre / =ayer.|hoy.
 13t01	13	1	必修	昨日したこと	規則動詞の点過去	Ayer comí aquí.	昨日私はここで食べました。	tts	L13-01	=Ayer|Hoy / comí|comió / aquí.|allí.
 13t02	13	1	必修	昨日したこと	規則動詞の点過去	Anoche salieron tarde.	昨夜彼らは遅く出かけました。	tts	L13-02	=Anoche|Ayer / salieron|salimos / tarde.|temprano.
 13t03	13	1	必修	昨日したこと	規則動詞の点過去	¿Compraste el billete?	君は切符を買った？	tts		¿Compraste|¿Compró / el|la / billete?|entrada?
-13t04	13	1	必修	昨日したこと	規則動詞の点過去	El sábado visitamos el museo.	土曜日に私たちは博物館を訪れました。	tts		=El sábado|El lunes / visitamos|visitaron / el|la / museo.|plaza.
+13t04	13	1	必修	昨日したこと	規則動詞の点過去	El sábado pasado visitamos el museo.	先週の土曜日に、私たちは博物館を訪れました。	tts		=El sábado|El lunes / =pasado|próximo / visitamos|visitaron / el|la / museo.|plaza.
 13t05	13	1	確認	昨日したこと	規則動詞の点過去	Ana escribió una carta.	アナは手紙を書きました。	tts		=Ana|Eva / escribió|escribí / una carta.|un libro.
 13t06	13	1	確認	昨日したこと	規則動詞の点過去	¿Dónde comisteis ayer?	昨日君たちはどこで食べた？（vosotros）	tts		¿Dónde|¿Cuándo / comisteis|comieron / =ayer?|hoy?
 13t07	13	1	確認	昨日したこと	規則動詞の点過去	Mis padres llegaron anoche.	両親は昨夜着きました。	tts		=Mis padres|Mi madre / llegaron|llegó / anoche.|ayer.
@@ -351,7 +351,7 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 13t19	13	2	確認	旅先の出来事	母音交替・ir・ser・dar	Las vacaciones fueron cortas.	休暇は短かったです。	tts		=Las vacaciones|Los viajes / fueron|fue / cortas.|cortos.
 13b02	13	3	必修	いつから、何年前？	hace と大きな数	Hace dos días compré este coche.	2日前に私はこの車を買いました。	book	B56-7	Hace|Desde / dos días|tres días / compré|compró / este|esta / coche.|bici.
 13b03	13	3	必修	いつから、何年前？	hace と大きな数	Hace cinco meses que estudio español.	私はスペイン語を勉強して5か月になります。	book	B56-9	Hace|Tiene / cinco meses|dos años / que|de / estudio|estudia / español.|inglés.
-13b04	13	3	必修	いつから、何年前？	hace と大きな数	Nací en mil novecientos setenta y cinco.	私は1975年に生まれました。	book	B56-11	Nací|Nació / =en mil|en dos mil / novecientos|cien / setenta|sesenta / y cinco.|y dos.
+13b04	13	3	必修	いつから、何年前？	hace と大きな数	Nací en mil novecientos setenta y cinco.	私は1975年に生まれました。	book	B56-11	Nací|Nació / en mil|en dos mil / novecientos|cien / setenta|sesenta / y cinco.|y dos.
 13t20	13	3	必修	いつから、何年前？	hace と大きな数	Hace un año vendimos la casa.	1年前に私たちは家を売りました。	tts		Hace|Desde / un año|un mes / vendimos|vendieron / la casa.|el coche.
 13t21	13	3	必修	いつから、何年前？	hace と大きな数	Abrí una tienda en dos mil veinte.	2020年に私は店を開きました。	tts		Abrí|Abrió / una tienda|un banco / en|de / dos mil veinte.|dos mil doce.
 13b05	13	3	確認	いつから、何年前？	hace と大きな数	Hace cuatro años que vivo aquí.	私はここに住んで4年になります。	book	B57-7	Hace|Tiene / cuatro años|tres días / que|de / vivo|vive / aquí.|allí.
@@ -364,11 +364,11 @@ id	課	セット	用途	場面	文法	西語	和訳	音源	旧ID	カード
 14t02	14	1	必修	旅の予定が変わった	不規則な語幹と語尾	Lo supe ayer.	私は昨日そのことを知りました。	tts	L14-02	Lo|La / supe|supo / =ayer.|hoy.
 14t03	14	1	必修	旅の予定が変わった	不規則な語幹と語尾	¿Dónde pusiste la llave?	君はどこに鍵を置いたの？	tts	L14-03	¿Dónde|¿Cuándo / pusiste|puso / la llave?|el libro?
 14t04	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	Ana vino sola.	アナは一人で来ました。	tts	L14-04	=Ana|Eva / vino|vine / sola.|solo.
-14t05	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	¿Qué hizo Luis?	ルイスは何をしましたか？	tts	L14-05	¿Qué|¿Cuándo / hizo|hice / =Luis?|Juan?
-14t06	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	No quise salir.	私は出かけたくありませんでした。	tts	L14-06	No|Ya / quise|quiso / salir.|comer.
+14t05	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	¿Qué hizo Luis?	ルイスは何をしましたか？	tts	L14-05	¿Qué|¿Cuándo / hizo|hice / Luis?|Juan?
+14t06	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	No quise salir.	私は出かけようとしませんでした。	tts	L14-06	No|Ya / quise|quiso / salir.|comer.
 14t07	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	Hice la cena.	私は夕食を作りました。	tts		Hice|Hizo / la cena.|el desayuno.
 14t08	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	¿Tuvisteis suerte?	君たちは運が良かった？（vosotros）	tts		¿Tuvisteis|¿Tuvieron / suerte?|tiempo?
-14t09	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	Mis amigos pudieron venir.	友達はみんな来られました。	tts		=Mis amigos|Mi amigo / pudieron|pudo / venir.|salir.
+14t09	14	1	確認	旅の予定が変わった	不規則な語幹と語尾	Mis amigos pudieron venir.	私の友達（複数）は来ることができました。	tts		=Mis amigos|Mi amigo / pudieron|pudo / venir.|salir.
 14t10	14	2	必修	誰が何を伝えた？	j で終わる語幹	Ellos trajeron vino.	彼らはワインを持ってきました。	tts	L14-07	=Ellos|Nosotros / trajeron|trajimos / vino.|agua.
 14t11	14	2	必修	誰が何を伝えた？	j で終わる語幹	Me dijeron la verdad.	彼らは私に本当のことを言いました。	tts	L14-08	Me|Te / dijeron|dijo / la verdad.|una mentira.
 14t12	14	2	必修	誰が何を伝えた？	j で終わる語幹	Condujeron toda la noche.	彼らは一晩中運転しました。	tts	L14-09	Condujeron|Condujimos / toda|todo / la noche.|el día.

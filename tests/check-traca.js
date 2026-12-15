@@ -67,7 +67,7 @@ if (D.LESSONS.length !== 15) err('目次が15課でない');
 D.LESSONS.forEach(function (L, i) {
   if (L.n !== i + 1 || !L.title) err('目次の番号・名前: ' + L.n);
   if (L.ready && (!L.core.length || L.core.length > 15)) err('覚える文の数: 第' + L.n + '課');
-  ['data', 'build'].forEach(function (k) { if ((HTML.indexOf('traca/js/' + k + '-l' + L.n + '.js') >= 0) !== L.ready) err('traca.html の読み込み: 第' + L.n + '課 ' + k); });
+  if ((HTML.indexOf('traca/js/data-l' + L.n + '.js') >= 0) !== L.ready) err('traca.html の読み込み: 第' + L.n + '課');
 });
 /* 表の形を規則から作り直して照らす */
 var END = { ar: ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'], er: ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'] };

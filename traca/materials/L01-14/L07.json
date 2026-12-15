@@ -57,7 +57,7 @@
    ],
    "note": [
     "pedir は pido, pides, pide, pedimos, pedís, piden。注文する物を直接続ける。",
-    "servir は sirve、repetir は repite。nosotros と vosotros では sirven の i が e に戻り、servimos, servís。"
+    "servir は sirve、repetir は repite。sirvo, sirves, sirve, sirven は i、nosotros と vosotros だけ e のまま（servimos, servís）。"
    ],
    "col": "#ef9bba",
    "ico": "✺"
@@ -583,7 +583,7 @@
   "07t18": {
    "id": "07t18",
    "es": "Mis amigos piden pan.",
-   "ja": "友達はみんなパンを頼みます。",
+   "ja": "私の友達（複数）はパンを頼みます。",
    "src": "tts",
    "build": [
     [
@@ -812,7 +812,7 @@
     [
      "quieres",
      "quiere",
-     "quieres。単数と複数で語尾の s が変わる。"
+     "quieres は tú（君）。quiere は él・ella・usted の形。"
     ]
    ]
   },

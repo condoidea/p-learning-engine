@@ -578,7 +578,7 @@
     ],
     [
      "tiempo.",
-     "día."
+     "hora."
     ]
    ],
    "pre": []
@@ -725,7 +725,7 @@
     ],
     [
      "tiempo.",
-     "día."
+     "hora."
     ]
    ],
    "pre": [
@@ -1124,7 +1124,7 @@
     [
      "vive",
      "vives",
-     "vive。単数と複数で語尾の s が変わる。"
+     "「一般に〜する」の se は3人称単数と使う（vive）。vives は tú の形。"
     ],
     [
      "bien",
@@ -1238,7 +1238,7 @@
     [
      "llega",
      "llegas",
-     "llega。単数と複数で語尾の s が変わる。"
+     "「一般に〜する」の se は3人称単数と使う（llega）。llegas は tú の形。"
     ],
     [
      "al centro",
@@ -1314,7 +1314,7 @@
     [
      "come",
      "comes",
-     "come。単数と複数で語尾の s が変わる。"
+     "「一般に〜する」の se は3人称単数と使う（come）。comes は tú の形。"
     ],
     [
      "tarde",
@@ -1409,7 +1409,7 @@
     [
      "puede",
      "puedes",
-     "puede。単数と複数で語尾の s が変わる。"
+     "「一般に〜する」の se は3人称単数と使う（puede）。puedes は tú の形。"
     ],
     [
      "aparcar",
@@ -1527,8 +1527,8 @@
     ],
     [
      "tiempo",
-     "día",
-     "この文での組み合わせは「buen tiempo.」。"
+     "hora",
+     "天気は hace buen tiempo／hace mal tiempo。"
     ]
    ]
   },
@@ -1755,8 +1755,8 @@
     ],
     [
      "tiempo",
-     "día",
-     "この文での組み合わせは「mal tiempo.」。"
+     "hora",
+     "天気は hace buen tiempo／hace mal tiempo。"
     ]
    ]
   }

@@ -91,12 +91,12 @@ window.LE_COURSES = [
     desc: '西検4級の数字（100万まで）を、くり返して一夜漬け。un／una・cien と ciento・-cientas・mil・un millón de のひっかけを4択と並べかえで。まちがえたら、すぐもう一度。おまけに日付と時刻。西検形式20問つき。',
     color: '#1f7a5a', color2: '#b8901c', lessons: 7
   },
-  /* ¡TRACA!（traca/）：例文を覚える。独立アプリ。lessons[文].done＝別の日に、訳だけを見てまちがえずに組めた（いまは第15課の15文） */
+  /* ¡TRACA!（traca/）：例文を覚える。独立アプリ。lessons[文].done＝別の日に、訳だけを見てまちがえずに組めた（目次に出ている課の覚える文。各課15文） */
   {
     id: 'traca', entry: 'traca.html', storageKey: 'traca.v1',
     title: 'スペイン語 例文', brand: '¡TRACA!', icon: '🎆',
-    desc: '例文を聞いて覚え、シャドウイングし、ディクテーションで語のカードを置くたびに花火が上がる。締めは訳だけを見て連発。聞き流しの移動中モードつき。いまは線過去。西検4級。',
-    color: '#f0364f', color2: '#ffd35c', lessons: 15
+    desc: '例文を聞いて覚え、シャドウイングし、ディクテーションで語のカードを置くたびに花火が上がる。締めは訳だけを見て連発。聞き流しの移動中モードつき。あいさつから線過去までの15課。西検5〜4級。',
+    color: '#f0364f', color2: '#ffd35c', lessons: 60
   },
   /* CHARLA（charla/）：会話の音声と台本のプレーヤー（道具）。lessons[ダイアログ].done＝最後まで聞いた。lessons はダイアログの数（charla/dialogs/list.js と合わせる） */
   {

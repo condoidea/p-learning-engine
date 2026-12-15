@@ -56,8 +56,8 @@
     "10t17"
    ],
    "note": [
-    "lunes, martes, miércoles, jueves, viernes, sábado, domingo。今日の曜日は Hoy es lunes、月曜日に、なら el lunes。",
-    "日＋de＋月。enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre。予定の日付には el を付ける。"
+    "lunes, martes, miércoles, jueves, viernes, sábado, domingo。今日の曜日は Hoy es lunes、月曜日に、なら el lunes、毎週月曜日なら los lunes。",
+    "日＋de＋月。enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre。予定の日付には el を付ける。1日は uno。日付は Estamos a catorce de febrero とも言う。"
    ],
    "col": "#ef9bba",
    "ico": "✺"
@@ -191,7 +191,7 @@
   "10t07": {
    "id": "10t07",
    "es": "¿Es para usted?",
-   "ja": "あなた宛てですか？（敬称単数）",
+   "ja": "それ（1つ）はあなた宛てですか？（敬称）",
    "src": "tts",
    "build": [
     [
@@ -699,7 +699,7 @@
     ],
     [
      "el",
-     "la"
+     "los"
     ],
     [
      "sábado.",
@@ -1133,7 +1133,7 @@
     [
      "Le",
      "Les",
-     "Le。le・les は lo などの前で se に変わる。"
+     "Le。1人（彼・彼女・あなた）に。複数の人なら les。"
     ],
     [
      "presto",
@@ -1228,7 +1228,7 @@
     [
      "manda",
      "mandas",
-     "manda。単数と複数で語尾の s が変わる。"
+     "manda は Luis（3人称単数）。mandas は tú（君）の形。"
     ],
     [
      "Luis",
@@ -1285,7 +1285,7 @@
     [
      "Les",
      "Le",
-     "Les。le・les は lo などの前で se に変わる。"
+     "Les。複数の人に。1人なら le。"
     ],
     [
      "escribo",
@@ -1759,8 +1759,8 @@
    "bl": [
     [
      "el",
-     "la",
-     "el。指すものの性と数に注目。"
+     "los",
+     "el。曜日は男性名詞。1回の土曜日なら el sábado。"
     ],
     [
      "sábado",

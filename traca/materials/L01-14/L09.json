@@ -400,9 +400,7 @@
      "el tren?"
     ]
    ],
-   "pre": [
-    3
-   ]
+   "pre": []
   },
   "09b05": {
    "id": "09b05",
@@ -490,7 +488,7 @@
     ],
     [
      "las",
-     "la"
+     "los"
     ],
     [
      "seis",
@@ -627,7 +625,7 @@
   "09b07": {
    "id": "09b07",
    "es": "Tardo una hora en coche desde mi casa hasta la oficina.",
-   "ja": "家から職場まで車で1時間です。",
+   "ja": "私は家から職場まで車で1時間かかります。",
    "src": "book",
    "build": [
     [
@@ -652,7 +650,7 @@
     ],
     [
      "hasta",
-     "a"
+     "con"
     ],
     [
      "la oficina.",
@@ -1480,8 +1478,8 @@
     ],
     [
      "las",
-     "la",
-     "las。指すものの性と数に注目。"
+     "los",
+     "las。時刻は hora（女性）に合わせて las seis。"
     ]
    ]
   },
@@ -1784,8 +1782,8 @@
     ],
     [
      "hasta",
-     "a",
-     "この文での組み合わせは「mi casa hasta la oficina.」。"
+     "con",
+     "desde 〜 hasta …で「〜から…まで」。"
     ]
    ]
   },
@@ -1798,8 +1796,8 @@
    "bl": [
     [
      "hasta",
-     "a",
-     "この文での組み合わせは「mi casa hasta la oficina.」。"
+     "con",
+     "desde 〜 hasta …で「〜から…まで」。"
     ],
     [
      "la oficina",
