@@ -749,7 +749,7 @@
     [
      "levanto",
      "levantas",
-     "形に注目。Me levanto a las siete."
+     "levanto はyo、levantas はtúの形。"
     ]
    ]
   },
@@ -763,12 +763,12 @@
     [
      "levanto",
      "levantas",
-     "形に注目。Me levanto a las siete."
+     "levanto はyo、levantas はtúの形。"
     ],
     [
      "a las siete",
      "a las ocho",
-     "形に注目。levanto a las siete."
+     "a las siete は7時に、a las ocho は8時に。"
     ]
    ]
   },
@@ -787,7 +787,7 @@
     [
      "lavo",
      "lavas",
-     "形に注目。Me lavo las"
+     "lavo はyo、lavas はtúの形。"
     ]
    ]
   },
@@ -806,7 +806,7 @@
     [
      "manos",
      "pies",
-     "この文での組み合わせは「las manos con jabón.」。"
+     "manos は手、pies は足。"
     ]
    ]
   },
@@ -820,12 +820,12 @@
     [
      "manos",
      "pies",
-     "この文での組み合わせは「las manos con jabón.」。"
+     "manos は手、pies は足。"
     ],
     [
      "con jabón",
      "sin jabón",
-     "この文での組み合わせは「manos con jabón.」。"
+     "con jabón は石けんで、sin jabón は石けんなしで。"
     ]
    ]
   },
@@ -839,12 +839,12 @@
     [
      "A qué",
      "De qué",
-     "この文での組み合わせは「¿A qué hora」。"
+     "何時にと尋ねる時刻の前置詞はa。"
     ],
     [
      "hora",
      "día",
-     "この文での組み合わせは「¿A qué hora te」。"
+     "hora は時刻、día は日。"
     ]
    ]
   },
@@ -863,7 +863,7 @@
     [
      "acuestas",
      "acuesto",
-     "形に注目。te acuestas?"
+     "acuestas はtú、acuesto はyoの形。"
     ]
    ]
   },
@@ -882,7 +882,7 @@
     [
      "vestimos",
      "visten",
-     "この文での組み合わせは「Nos vestimos deprisa.」。"
+     "vestimos はnosotros、visten は三人称複数の形。"
     ]
    ]
   },
@@ -896,12 +896,12 @@
     [
      "vestimos",
      "visten",
-     "この文での組み合わせは「Nos vestimos deprisa.」。"
+     "vestimos はnosotros、visten は三人称複数の形。"
     ],
     [
      "deprisa",
      "despacio",
-     "形に注目。vestimos deprisa."
+     "deprisa は急いで、despacio はゆっくり。"
     ]
    ]
   },
@@ -920,7 +920,7 @@
     [
      "llamo",
      "llamas",
-     "形に注目。Me llamo Ana"
+     "llamo はyo、llamas はtúの形。"
     ]
    ]
   },
@@ -934,12 +934,12 @@
     [
      "Ana",
      "Eva",
-     "この文での組み合わせは「llamo Ana García.」。"
+     "Ana はアナ、Eva はエバ。"
     ],
     [
      "García",
      "López",
-     "この文での組み合わせは「Ana García.」。"
+     "García はガルシア、López はロペス。"
     ]
    ]
   },
@@ -953,7 +953,7 @@
     [
      "Luis",
      "Ana",
-     "この文での組み合わせは「Luis se」。"
+     "Luis はルイス、Ana はアナ。"
     ],
     [
      "se",
@@ -972,12 +972,12 @@
     [
      "ducha",
      "duchan",
-     "形に注目。se ducha por la noche."
+     "ducha は三人称単数、duchan は三人称複数の形。"
     ],
     [
      "por la noche",
      "por la mañana",
-     "形に注目。ducha por la noche."
+     "por la noche は夜に、por la mañana は午前中に。"
     ]
    ]
   },
@@ -996,7 +996,7 @@
     [
      "levantáis",
      "levantamos",
-     "形に注目。¿Os levantáis temprano?"
+     "levantáis はvosotros、levantamos はnosotrosの形。"
     ]
    ]
   },
@@ -1010,12 +1010,12 @@
     [
      "levantáis",
      "levantamos",
-     "形に注目。¿Os levantáis temprano?"
+     "levantáis はvosotros、levantamos はnosotrosの形。"
     ],
     [
      "temprano",
      "tarde",
-     "この文での組み合わせは「levantáis temprano?」。"
+     "temprano は早く、tarde は遅く。"
     ]
    ]
   },
@@ -1029,7 +1029,7 @@
     [
      "Los niños",
      "El niño",
-     "この文での組み合わせは「Los niños se」。"
+     "Los niños は子どもたち、El niño は男の子一人。"
     ],
     [
      "se",
@@ -1048,12 +1048,12 @@
     [
      "acuestan",
      "acuesta",
-     "形に注目。se acuestan tarde."
+     "acuestan は三人称複数、acuesta は三人称単数の形。"
     ],
     [
      "tarde",
      "temprano",
-     "この文での組み合わせは「acuestan tarde.」。"
+     "tarde は遅く、temprano は早く。"
     ]
    ]
   },
@@ -1072,7 +1072,7 @@
     [
      "cepillo",
      "cepilla",
-     "形に注目。Me cepillo los"
+     "cepillo はyo、cepilla は三人称単数の形。"
     ]
    ]
   },
@@ -1091,7 +1091,7 @@
     [
      "dientes",
      "manos",
-     "この文での組み合わせは「los dientes.」。"
+     "dientes は歯、manos は手。"
     ]
    ]
   },
@@ -1105,7 +1105,7 @@
     [
      "Aquí",
      "Allí",
-     "この文での組み合わせは「Aquí se」。"
+     "Aquí はここ、Allí はあそこ。"
     ],
     [
      "se",
@@ -1129,7 +1129,7 @@
     [
      "bien",
      "mal",
-     "この文での組み合わせは「vive bien.」。"
+     "bien はよく・うまく、mal は悪く・うまくいかず。"
     ]
    ]
   },
@@ -1162,12 +1162,12 @@
     [
      "a la estación",
      "al banco",
-     "この文での組み合わせは「va a la estación por esa calle.」。"
+     "a la estación は駅へ、al banco は銀行へ。"
     ],
     [
      "por esa calle",
      "por esta calle",
-     "形に注目。a la estación por esa calle."
+     "por esa calle はその通りを通って、por esta calle はこの通りを通って。"
     ]
    ]
   },
@@ -1200,12 +1200,12 @@
     [
      "en",
      "a",
-     "この文での組み合わせは「va en tren.」。"
+     "乗り物での移動にはenを使う。"
     ],
     [
      "tren",
      "coche",
-     "この文での組み合わせは「en tren.」。"
+     "tren は列車、coche は車。"
     ]
    ]
   },
@@ -1243,7 +1243,7 @@
     [
      "al centro",
      "al museo",
-     "形に注目。llega al centro?"
+     "al centro は中心街へ、al museo は博物館へ。"
     ]
    ]
   },
@@ -1262,7 +1262,7 @@
     [
      "busca",
      "buscan",
-     "形に注目。Se busca a los"
+     "人を示すaがある無人称のse。動詞は単数形。"
     ]
    ]
   },
@@ -1276,12 +1276,12 @@
     [
      "a los",
      "de los",
-     "この文での組み合わせは「busca a los niños.」。"
+     "探す相手が特定の人なのでa＋los。"
     ],
     [
      "niños",
      "padres",
-     "この文での組み合わせは「a los niños.」。"
+     "niños は子どもたち、padres は両親。"
     ]
    ]
   },
@@ -1295,7 +1295,7 @@
     [
      "Aquí",
      "Allí",
-     "この文での組み合わせは「Aquí se」。"
+     "Aquí はここ、Allí はあそこ。"
     ],
     [
      "se",
@@ -1319,7 +1319,7 @@
     [
      "tarde",
      "temprano",
-     "この文での組み合わせは「come tarde.」。"
+     "tarde は遅く、temprano は早く。"
     ]
    ]
   },
@@ -1333,7 +1333,7 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No se」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "se",
@@ -1352,12 +1352,12 @@
     [
      "puede",
      "pueden",
-     "形に注目。se puede fumar"
+     "誰でもできるかを聞くse puede＋不定詞。"
     ],
     [
      "fumar",
      "comer",
-     "この文での組み合わせは「puede fumar aquí.」。"
+     "fumar は喫煙する、comer は食べる。"
     ]
    ]
   },
@@ -1371,12 +1371,12 @@
     [
      "fumar",
      "comer",
-     "この文での組み合わせは「puede fumar aquí.」。"
+     "fumar は喫煙する、comer は食べる。"
     ],
     [
      "aquí",
      "allí",
-     "この文での組み合わせは「fumar aquí.」。"
+     "aquí はここ、allí はあそこ。"
     ]
    ]
   },
@@ -1414,7 +1414,7 @@
     [
      "aparcar",
      "comer",
-     "この文での組み合わせは「puede aparcar?」。"
+     "aparcar は駐車する、comer は食べる。"
     ]
    ]
   },
@@ -1428,7 +1428,7 @@
     [
      "En este país",
      "En esa ciudad",
-     "形に注目。En este país se"
+     "En este país はこの国で、En esa ciudad はその街で。"
     ],
     [
      "se",
@@ -1447,12 +1447,12 @@
     [
      "trabaja",
      "trabajan",
-     "形に注目。se trabaja mucho."
+     "人を特定しないseなので動詞は三人称単数。"
     ],
     [
      "mucho",
      "poco",
-     "この文での組み合わせは「trabaja mucho.」。"
+     "mucho はたくさん、poco は少し。"
     ]
    ]
   },
@@ -1466,12 +1466,12 @@
     [
      "Hoy",
      "Ayer",
-     "この文での組み合わせは「Hoy hace」。"
+     "Hoy は今日、Ayer は昨日。"
     ],
     [
      "hace",
      "hacen",
-     "形に注目。Hoy hace mucho"
+     "天候を表すhacerは三人称単数のhace。"
     ]
    ]
   },
@@ -1485,12 +1485,12 @@
     [
      "mucho",
      "mucha",
-     "形に注目。hace mucho frío."
+     "fríoもcalorも男性名詞。muchoを使う。"
     ],
     [
      "frío",
      "calor",
-     "この文での組み合わせは「mucho frío.」。"
+     "frío は寒さ、calor は暑さ。"
     ]
    ]
   },
@@ -1504,7 +1504,7 @@
     [
      "Hace",
      "Hacen",
-     "形に注目。Hace buen"
+     "天候を表すhacerは三人称単数のhace。"
     ],
     [
      "buen",
@@ -1542,12 +1542,12 @@
     [
      "Hoy",
      "Ayer",
-     "この文での組み合わせは「Hoy llueve」。"
+     "Hoy は今日、Ayer は昨日。"
     ],
     [
      "llueve",
      "nieva",
-     "この文での組み合わせは「Hoy llueve mucho.」。"
+     "llueve は雨が降る、nieva は雪が降る。"
     ]
    ]
   },
@@ -1561,12 +1561,12 @@
     [
      "llueve",
      "nieva",
-     "この文での組み合わせは「Hoy llueve mucho.」。"
+     "llueve は雨が降る、nieva は雪が降る。"
     ],
     [
      "mucho",
      "poco",
-     "この文での組み合わせは「llueve mucho.」。"
+     "mucho はたくさん、poco は少し。"
     ]
    ]
   },
@@ -1585,7 +1585,7 @@
     [
      "nublado",
      "despejado",
-     "この文での組み合わせは「Está nublado.」。"
+     "nublado は曇った、despejado は晴れた。"
     ]
    ]
   },
@@ -1604,7 +1604,7 @@
     [
      "niebla",
      "sol",
-     "この文での組み合わせは「Hay niebla.」。"
+     "霧はniebla、太陽はsol。"
     ]
    ]
   },
@@ -1618,12 +1618,12 @@
     [
      "En invierno",
      "En verano",
-     "形に注目。En invierno nieva"
+     "En invierno は冬に、En verano は夏に。"
     ],
     [
      "nieva",
      "llueve",
-     "この文での組み合わせは「En invierno nieva mucho.」。"
+     "nieva は雪が降る、llueve は雨が降る。"
     ]
    ]
   },
@@ -1637,12 +1637,12 @@
     [
      "nieva",
      "llueve",
-     "この文での組み合わせは「En invierno nieva mucho.」。"
+     "nieva は雪が降る、llueve は雨が降る。"
     ],
     [
      "mucho",
      "poco",
-     "この文での組み合わせは「nieva mucho.」。"
+     "mucho はたくさん、poco は少し。"
     ]
    ]
   },
@@ -1656,12 +1656,12 @@
     [
      "Hace",
      "Hacen",
-     "形に注目。Hace mucho"
+     "天候を表すhacerは三人称単数のhace。"
     ],
     [
      "mucho",
      "mucha",
-     "形に注目。Hace mucho calor."
+     "fríoもcalorも男性名詞。muchoを使う。"
     ]
    ]
   },
@@ -1675,12 +1675,12 @@
     [
      "mucho",
      "mucha",
-     "形に注目。Hace mucho calor."
+     "fríoもcalorも男性名詞。muchoを使う。"
     ],
     [
      "calor",
      "frío",
-     "この文での組み合わせは「mucho calor.」。"
+     "calor は暑さ、frío は寒さ。"
     ]
    ]
   },
@@ -1699,7 +1699,7 @@
     [
      "tiempo",
      "hora",
-     "この文での組み合わせは「¿Qué tiempo hace?」。"
+     "天気はtiempo、時刻はhora。"
     ]
    ]
   },
@@ -1713,12 +1713,12 @@
     [
      "tiempo",
      "hora",
-     "この文での組み合わせは「¿Qué tiempo hace?」。"
+     "天気はtiempo、時刻はhora。"
     ],
     [
      "hace",
      "son",
-     "この文での組み合わせは「tiempo hace?」。"
+     "天気を聞くときはqué tiempo＋hace。"
     ]
    ]
   },
@@ -1732,12 +1732,12 @@
     [
      "Hoy",
      "Ayer",
-     "この文での組み合わせは「Hoy hace」。"
+     "Hoy は今日、Ayer は昨日。"
     ],
     [
      "hace",
      "hacen",
-     "形に注目。Hoy hace mal"
+     "天候を表すhacerは三人称単数のhace。"
     ]
    ]
   },

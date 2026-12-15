@@ -655,7 +655,7 @@
     [
      "Quiero",
      "Quiere",
-     "形に注目。Quiero una"
+     "Quiero はyo、Quiere は三人称単数の形。"
     ],
     [
      "una",
@@ -679,7 +679,7 @@
     [
      "cerveza",
      "café",
-     "この文での組み合わせは「una cerveza.」。"
+     "cerveza はビール、café はコーヒー。"
     ]
    ]
   },
@@ -693,12 +693,12 @@
     [
      "Queremos",
      "Quieren",
-     "形に注目。Queremos viajar"
+     "Queremos はnosotros、Quieren は三人称複数の形。"
     ],
     [
      "viajar",
      "trabajar",
-     "この文での組み合わせは「Queremos viajar por」。"
+     "viajar は旅行する、trabajar は働く。"
     ]
    ]
   },
@@ -712,12 +712,12 @@
     [
      "por",
      "con",
-     "この文での組み合わせは「viajar por Andalucía.」。"
+     "旅で巡る地域はpor、同行者はcon。"
     ],
     [
      "Andalucía",
      "Galicia",
-     "この文での組み合わせは「por Andalucía.」。"
+     "Andalucía はアンダルシア、Galicia はガリシア。"
     ]
    ]
   },
@@ -731,12 +731,12 @@
     [
      "Pienso",
      "Piensas",
-     "形に注目。Pienso salir"
+     "Pienso はyo、Piensas はtúの形。"
     ],
     [
      "salir",
      "volver",
-     "この文での組み合わせは「Pienso salir mañana.」。"
+     "salir は出かける、volver は戻る。"
     ]
    ]
   },
@@ -750,12 +750,12 @@
     [
      "salir",
      "volver",
-     "この文での組み合わせは「Pienso salir mañana.」。"
+     "salir は出かける、volver は戻る。"
     ],
     [
      "mañana",
      "hoy",
-     "この文での組み合わせは「salir mañana.」。"
+     "mañana は明日、hoy は今日。"
     ]
    ]
   },
@@ -774,7 +774,7 @@
     [
      "piensas",
      "pienso",
-     "形に注目。¿Qué piensas hacer?"
+     "piensas はtú、pienso はyoの形。"
     ]
    ]
   },
@@ -788,12 +788,12 @@
     [
      "piensas",
      "pienso",
-     "形に注目。¿Qué piensas hacer?"
+     "piensas はtú、pienso はyoの形。"
     ],
     [
      "hacer",
      "comprar",
-     "この文での組み合わせは「piensas hacer?」。"
+     "hacer はする、comprar は買う。"
     ]
    ]
   },
@@ -826,12 +826,12 @@
     [
      "Queremos",
      "Quiero",
-     "形に注目。Queremos comer"
+     "Queremos はnosotros、Quiero はyoの形。"
     ],
     [
      "comer",
      "preparar",
-     "この文での組み合わせは「Queremos comer paella.」。"
+     "comer は食べる、preparar は用意する。"
     ]
    ]
   },
@@ -845,12 +845,12 @@
     [
      "comer",
      "preparar",
-     "この文での組み合わせは「Queremos comer paella.」。"
+     "comer は食べる、preparar は用意する。"
     ],
     [
      "paella",
      "pasta",
-     "形に注目。comer paella."
+     "paella はパエリア、pasta はパスタ。"
     ]
    ]
   },
@@ -864,12 +864,12 @@
     [
      "Ana",
      "Eva",
-     "この文での組み合わせは「Ana piensa」。"
+     "Ana はアナ、Eva はエバ。"
     ],
     [
      "piensa",
      "piensan",
-     "形に注目。Ana piensa estudiar"
+     "piensa は三人称単数、piensan は三人称複数の形。"
     ]
    ]
   },
@@ -883,12 +883,12 @@
     [
      "estudiar",
      "enseñar",
-     "この文での組み合わせは「piensa estudiar francés.」。"
+     "estudiar は勉強する、enseñar は教える。"
     ],
     [
      "francés",
      "alemán",
-     "この文での組み合わせは「estudiar francés.」。"
+     "francés はフランス語、alemán はドイツ語。"
     ]
    ]
   },
@@ -902,12 +902,12 @@
     [
      "Queréis",
      "Quieren",
-     "形に注目。¿Queréis venir?"
+     "Queréis はvosotros、Quieren は三人称複数の形。"
     ],
     [
      "venir",
      "salir",
-     "この文での組み合わせは「¿Queréis venir?」。"
+     "venir は来る、salir は出る。"
     ]
    ]
   },
@@ -921,12 +921,12 @@
     [
      "Pienso",
      "Piensan",
-     "形に注目。Pienso comprar"
+     "Pienso はyo、Piensan は三人称複数の形。"
     ],
     [
      "comprar",
      "vender",
-     "この文での組み合わせは「Pienso comprar un diccionario」。"
+     "comprar は買う、vender は売る。"
     ]
    ]
   },
@@ -940,12 +940,12 @@
     [
      "un diccionario",
      "una revista",
-     "形に注目。un diccionario"
+     "un diccionario は辞書、una revista は雑誌。"
     ],
     [
      "electrónico",
      "electrónica",
-     "形に注目。un diccionario electrónico."
+     "男性単数に合わせると electrónico。"
     ]
    ]
   },
@@ -959,12 +959,12 @@
     [
      "Puedo",
      "Puedes",
-     "形に注目。¿Puedo entrar?"
+     "Puedo はyo、Puedes はtúの形。"
     ],
     [
      "entrar",
      "salir",
-     "この文での組み合わせは「¿Puedo entrar?」。"
+     "entrar は入る、salir は出る。"
     ]
    ]
   },
@@ -978,12 +978,12 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No pueden」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "pueden",
      "podemos",
-     "この文での組み合わせは「No pueden venir.」。"
+     "pueden は三人称複数、podemos はnosotrosの形。"
     ]
    ]
   },
@@ -997,12 +997,12 @@
     [
      "pueden",
      "podemos",
-     "この文での組み合わせは「No pueden venir.」。"
+     "pueden は三人称複数、podemos はnosotrosの形。"
     ],
     [
      "venir",
      "ir",
-     "この文での組み合わせは「pueden venir.」。"
+     "venir は来る、ir は行く。"
     ]
    ]
   },
@@ -1016,12 +1016,12 @@
     [
      "Luis",
      "Juan",
-     "この文での組み合わせは「Luis juega」。"
+     "Luis はルイス、Juan はフアン。"
     ],
     [
      "juega",
      "jugamos",
-     "形に注目。Luis juega al"
+     "juega は三人称単数、jugamos はnosotrosの形。"
     ]
    ]
   },
@@ -1035,12 +1035,12 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「juega al fútbol.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ],
     [
      "fútbol",
      "tenis",
-     "この文での組み合わせは「al fútbol.」。"
+     "fútbol はサッカー、tenis はテニス。"
     ]
    ]
   },
@@ -1054,12 +1054,12 @@
     [
      "Volvemos",
      "Vuelven",
-     "この文での組み合わせは「Volvemos a」。"
+     "Volvemos はnosotros、Vuelven は三人称複数の形。"
     ],
     [
      "a",
      "de",
-     "この文での組み合わせは「Volvemos a casa.」。"
+     "行き先にはa、出発地点にはde。"
     ]
    ]
   },
@@ -1073,12 +1073,12 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「Volvemos a casa.」。"
+     "行き先にはa、出発地点にはde。"
     ],
     [
      "casa",
      "clase",
-     "この文での組み合わせは「a casa.」。"
+     "casa は家、clase は授業。"
     ]
    ]
   },
@@ -1092,12 +1092,12 @@
     [
      "Puedes",
      "Pueden",
-     "形に注目。¿Puedes abrir"
+     "Puedes はtú、Pueden は三人称複数の形。"
     ],
     [
      "abrir",
      "cerrar",
-     "この文での組み合わせは「¿Puedes abrir la ventana?」。"
+     "abrir は開ける、cerrar は閉める。"
     ]
    ]
   },
@@ -1111,12 +1111,12 @@
     [
      "abrir",
      "cerrar",
-     "この文での組み合わせは「¿Puedes abrir la ventana?」。"
+     "abrir は開ける、cerrar は閉める。"
     ],
     [
      "la ventana",
      "la puerta",
-     "形に注目。abrir la ventana?"
+     "la ventana は窓、la puerta はドア。"
     ]
    ]
   },
@@ -1130,12 +1130,12 @@
     [
      "Jugamos",
      "Juegan",
-     "形に注目。Jugamos al"
+     "Jugamos はnosotros、Juegan は三人称複数の形。"
     ],
     [
      "al",
      "del",
-     "この文での組み合わせは「Jugamos al tenis.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ]
    ]
   },
@@ -1149,12 +1149,12 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「Jugamos al tenis.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ],
     [
      "tenis",
      "fútbol",
-     "この文での組み合わせは「al tenis.」。"
+     "tenis はテニス、fútbol はサッカー。"
     ]
    ]
   },
@@ -1173,7 +1173,7 @@
     [
      "vuelves",
      "vuelvo",
-     "形に注目。¿Cuándo vuelves?"
+     "vuelves はtú、vuelvo はyoの形。"
     ]
    ]
   },
@@ -1187,12 +1187,12 @@
     [
      "Podemos",
      "Pueden",
-     "この文での組み合わせは「Podemos ir」。"
+     "Podemos はnosotros、Pueden は三人称複数の形。"
     ],
     [
      "ir",
      "venir",
-     "この文での組み合わせは「Podemos ir hoy.」。"
+     "ir は行く、venir は来る。"
     ]
    ]
   },
@@ -1206,12 +1206,12 @@
     [
      "ir",
      "venir",
-     "この文での組み合わせは「Podemos ir hoy.」。"
+     "ir は行く、venir は来る。"
     ],
     [
      "hoy",
      "mañana",
-     "この文での組み合わせは「ir hoy.」。"
+     "hoy は今日、mañana は明日。"
     ]
    ]
   },
@@ -1225,12 +1225,12 @@
     [
      "Mi hijo",
      "Mi madre",
-     "形に注目。Mi hijo duerme"
+     "Mi hijo は私の息子、Mi madre は私の母。"
     ],
     [
      "duerme",
      "duermen",
-     "形に注目。Mi hijo duerme bien."
+     "duerme は三人称単数、duermen は三人称複数の形。"
     ]
    ]
   },
@@ -1244,12 +1244,12 @@
     [
      "duerme",
      "duermen",
-     "形に注目。Mi hijo duerme bien."
+     "duerme は三人称単数、duermen は三人称複数の形。"
     ],
     [
      "bien",
      "mal",
-     "この文での組み合わせは「duerme bien.」。"
+     "bien はよく・うまく、mal は悪く・うまくいかず。"
     ]
    ]
   },
@@ -1268,7 +1268,7 @@
     [
      "pide",
      "piden",
-     "形に注目。Ella pide agua."
+     "pide は三人称単数、piden は三人称複数の形。"
     ]
    ]
   },
@@ -1282,12 +1282,12 @@
     [
      "pide",
      "piden",
-     "形に注目。Ella pide agua."
+     "pide は三人称単数、piden は三人称複数の形。"
     ],
     [
      "agua",
      "leche",
-     "この文での組み合わせは「pide agua.」。"
+     "agua は水、leche は牛乳。"
     ]
    ]
   },
@@ -1301,7 +1301,7 @@
     [
      "Pido",
      "Pide",
-     "形に注目。Pido la"
+     "Pido はyo、Pide は三人称単数の形。"
     ],
     [
      "la",
@@ -1325,7 +1325,7 @@
     [
      "cuenta",
      "menú",
-     "この文での組み合わせは「la cuenta.」。"
+     "cuenta は会計、menú はメニュー。"
     ]
    ]
   },
@@ -1339,12 +1339,12 @@
     [
      "Pedimos",
      "Piden",
-     "この文での組み合わせは「Pedimos dos」。"
+     "Pedimos はnosotros、Piden は三人称複数の形。"
     ],
     [
      "dos",
      "tres",
-     "この文での組み合わせは「Pedimos dos cafés.」。"
+     "dos は2、tres は3。"
     ]
    ]
   },
@@ -1358,12 +1358,12 @@
     [
      "dos",
      "tres",
-     "この文での組み合わせは「Pedimos dos cafés.」。"
+     "dos は2、tres は3。"
     ],
     [
      "cafés",
      "tés",
-     "この文での組み合わせは「dos cafés.」。"
+     "cafés はコーヒー、tés は紅茶。"
     ]
    ]
   },
@@ -1382,7 +1382,7 @@
     [
      "sirven",
      "servimos",
-     "この文での組み合わせは「¿Qué sirven aquí?」。"
+     "sirven は三人称複数、servimos はnosotrosの形。"
     ]
    ]
   },
@@ -1396,12 +1396,12 @@
     [
      "sirven",
      "servimos",
-     "この文での組み合わせは「¿Qué sirven aquí?」。"
+     "sirven は三人称複数、servimos はnosotrosの形。"
     ],
     [
      "aquí",
      "allí",
-     "この文での組み合わせは「sirven aquí?」。"
+     "aquí はここ、allí はあそこ。"
     ]
    ]
   },
@@ -1415,12 +1415,12 @@
     [
      "El profesor",
      "La profesora",
-     "この文での組み合わせは「El profesor repite」。"
+     "El profesor は男性の先生、La profesora は女性の先生。"
     ],
     [
      "repite",
      "repiten",
-     "形に注目。El profesor repite la pregunta."
+     "repite は三人称単数、repiten は三人称複数の形。"
     ]
    ]
   },
@@ -1434,12 +1434,12 @@
     [
      "repite",
      "repiten",
-     "形に注目。El profesor repite la pregunta."
+     "repite は三人称単数、repiten は三人称複数の形。"
     ],
     [
      "la pregunta",
      "la respuesta",
-     "形に注目。repite la pregunta."
+     "la pregunta は質問、la respuesta は答え。"
     ]
    ]
   },
@@ -1458,7 +1458,7 @@
     [
      "pides",
      "pido",
-     "形に注目。¿Qué pides?"
+     "pides はtú、pido はyoの形。"
     ]
    ]
   },
@@ -1472,12 +1472,12 @@
     [
      "Mis amigos",
      "Mi amigo",
-     "形に注目。Mis amigos piden"
+     "amigosは複数。mi amigoなら一人。"
     ],
     [
      "piden",
      "pide",
-     "形に注目。Mis amigos piden pan."
+     "piden は三人称複数、pide は三人称単数の形。"
     ]
    ]
   },
@@ -1491,12 +1491,12 @@
     [
      "piden",
      "pide",
-     "形に注目。Mis amigos piden pan."
+     "piden は三人称複数、pide は三人称単数の形。"
     ],
     [
      "pan",
      "sal",
-     "この文での組み合わせは「piden pan.」。"
+     "pan はパン、sal は塩。"
     ]
    ]
   },
@@ -1510,12 +1510,12 @@
     [
      "Servimos",
      "Sirven",
-     "この文での組み合わせは「Servimos comida」。"
+     "Servimos はnosotros、Sirven は三人称複数の形。"
     ],
     [
      "comida",
      "bebidas",
-     "この文での組み合わせは「Servimos comida hasta las tres.」。"
+     "comida は食べ物、bebidas は飲み物。"
     ]
    ]
   },
@@ -1529,12 +1529,12 @@
     [
      "comida",
      "bebidas",
-     "この文での組み合わせは「Servimos comida hasta las tres.」。"
+     "comida は食べ物、bebidas は飲み物。"
     ],
     [
      "hasta las tres",
      "desde las tres",
-     "この文での組み合わせは「comida hasta las tres.」。"
+     "hasta las tres は3時まで、desde las tres は3時から。"
     ]
    ]
   },
@@ -1548,12 +1548,12 @@
     [
      "Pedís",
      "Piden",
-     "この文での組み合わせは「¿Pedís postre?」。"
+     "Pedís はvosotros、Piden は三人称複数の形。"
     ],
     [
      "postre",
      "pan",
-     "この文での組み合わせは「¿Pedís postre?」。"
+     "postre はデザート、pan はパン。"
     ]
    ]
   }

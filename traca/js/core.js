@@ -22,8 +22,19 @@
     function has(s) { return CORE.indexOf(s) >= 0; }
 
     function dueOf(c) { return Math.max(dn(c.ok) + 1, dn(c.ok + c.s * DUE * DAY)); }
-    /* 期限の早い順。同じ日の文はまぜる（1つの課にかたよらないように） */
-    function due() { return shuffle(Object.keys(S.sn)).filter(function (s) { return has(s) && dueOf(S.sn[s]) <= dn(now()); }).sort(function (a, b) { return dueOf(S.sn[a]) - dueOf(S.sn[b]); }); }
+    /* 期限の早い順。同じ期限なら今日まだ見ていない文、苦手な文の順 */
+    function due() {
+      var today = dn(now()), rank = {};
+      return shuffle(Object.keys(S.sn)).filter(function (s) {
+        if (!has(s) || S.sn[s].reviewDay === today) return false;
+        var day = dueOf(S.sn[s]);
+        if (day > today) return false;
+        rank[s] = { day: day, seen: +(S.seen[s] === today), weak: bad(s) };
+        return true;
+      }).sort(function (a, b) {
+        return rank[a].day - rank[b].day || rank[a].seen - rank[b].seen || rank[b].weak - rank[a].weak;
+      });
+    }
     function inL(s, n) { return !n || D.SENT[s].n === +n; }
     /* 苦手の度合い：その文をまちがえた分 ＋ その文の文法をまちがえた分 */
     function bad(s) { var ps = petals(s); return ((S.sn[s] || {}).w || 0) * 2 + (ps.length ? Math.max.apply(null, ps.map(function (p) { return S.miss[p] || 0; })) : 0); }
@@ -49,6 +60,16 @@
     /* 動詞など、意味の中心になる語か（短い働きの語は後回し） */
     function heavy(c) { return bare(c[0]).length > 4; }
 
+    // 訳からの別解。表示済みの句を除いた、元のカード位置。
+    var alternatives = {
+      '03t18': [1,2,0], '05t03': [2,3,1], '06t10': [1,2,0],
+      '08t01': [1,2,0], '09b05': [3,4,2], '09t12': [1,2,0],
+      '09t14': [1,2,0], '09t17': [1,2,0], '09t18': [1,2,0],
+      '09t20': [1,2,0], '09t21': [2,3,0], '10t17': [2,3,1],
+      '12b05': [2,3,0,1], '13t01': [2,1], '13t07': [2,1],
+      '13b02': [2,3,4,0,1], '13t20': [2,3,0,1], '13t21': [2,3,0,1],
+      '13t22': [1,2,0], '14b02': [2,3,0]
+    };
     var C = {
       S: S, D: D, PB: PB, save: save, petals: petals, bare: bare, why: why, bad: bad, isCore: has,
       due: function (n) { return due().filter(function (s) { return inL(s, n); }); },
@@ -75,7 +96,7 @@
       review: function (mode, n) {
         var all = C.learned(n), keep = Object.keys(S.save).filter(function (s) { return D.SENT[s] && inL(s, n); }), d = C.due(n), ids;
         if (mode === 'weak') ids = shuffle(all).sort(function (a, b) { return bad(b) - bad(a) || S.sn[a].s - S.sn[b].s; });
-        else { ids = d.slice(0, REVIEW); ids = ids.concat(shuffle(all).filter(function (s) { return ids.indexOf(s) < 0; }).sort(function (a, b) { return S.sn[a].ok - S.sn[b].ok; }).slice(0, Math.max(0, 5 - ids.length))); }
+        else { ids = d.slice(0, REVIEW); ids = ids.concat(shuffle(all).filter(function (s) { return ids.indexOf(s) < 0; }).sort(function (a, b) { return (S.seen[a] || 0) - (S.seen[b] || 0) || S.sn[a].ok - S.sn[b].ok; }).slice(0, Math.max(0, 5 - ids.length))); }
         ids = uniq(keep.concat(ids)).slice(0, REVIEW);
         return { ids: shuffle(ids), due: ids.filter(function (s) { return d.indexOf(s) >= 0; }).length, extra: ids.length ? C.extra(ids, 3).filter(function (s) { return ids.indexOf(s) < 0; }) : [] };
       },
@@ -92,12 +113,12 @@
         /* まぜる「まちがいの語」：文法の形を先に。文にある語と同じつづりは使わない */
         var words = ch.map(function (c) { return bare(c[0]).toLowerCase(); }), bad = shuffle(idx).filter(function (i) { return words.indexOf(bare(ch[i][1]).toLowerCase()) < 0; });
         bad = bad.filter(function (i) { return why(sid, ch[i][1]); }).concat(bad.filter(function (i) { return !why(sid, ch[i][1]); })).slice(0, idx.length > 8 ? 1 : 2);
-        return { hide: idx, cards: shuffle(idx.map(function (i) { return { t: bare(ch[i][0]), at: i }; }).concat(bad.map(function (i) { return { t: bare(ch[i][1]), at: -1 }; }))) };
+        return { hide: idx, alternative: full && alternatives[sid], cards: shuffle(idx.map(function (i) { return { t: bare(ch[i][0]), at: i }; }).concat(bad.map(function (i) { return { t: bare(ch[i][1]), at: -1, target: i }; }))) };
       },
       /* 文を置き終えた。test＝訳だけを見て置いた復習。戻り値 known：いま「覚えた」になった */
       built: function (sid, ok, o) {
         o = o || {};
-        var t = now(), c = S.sn[sid], r = {};
+        var t = now(), c = S.sn[sid], r = {}, fresh = S.seen[sid] !== dn(t);
         if (S.days[S.days.length - 1] !== dn(t)) { S.days.push(dn(t)); if (S.days.length > 400) S.days.shift(); }
         S.seen[sid] = dn(t); mark(sid, ok);
         if (!c) c = S.sn[sid] = { s: S0, ok: t, lv: 1, n: 0 };
@@ -105,9 +126,10 @@
         S.lit[sid] = S.lit[sid] || {}; petals(sid).forEach(function (p) { S.lit[sid][p] = 1; });
         if (!S.done[sid]) S.done[sid] = o.shape || 'peony';
         if (o.test) {
+          c.reviewDay = dn(t);
           delete S.save[sid];
           if (!ok) { c.s = Math.max(S0, Math.min(6, c.s * 0.4)); c.ok = t; }
-          else if (dn(t) > dn(c.ok)) {
+          else if (fresh && dn(t) > dn(c.ok)) {
             c.s = Math.min(MAX, c.s * (dueOf(c) <= dn(t) ? GROW : 1 + (GROW - 1) * 0.5 * Math.min(1, (t - c.ok) / (c.s * DUE * DAY)))); c.ok = t;
             if (c.lv < 2) { c.lv = 2; r.known = 1; }
           }

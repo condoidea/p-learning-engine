@@ -781,12 +781,12 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No tuvimos」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "tuvimos",
      "tuvieron",
-     "形に注目。No tuvimos tiempo"
+     "tuvimos はnosotros、tuvieron は三人称複数の形。"
     ]
    ]
   },
@@ -800,12 +800,12 @@
     [
      "tiempo",
      "dinero",
-     "この文での組み合わせは「tuvimos tiempo para」。"
+     "tiempo は時間、dinero はお金。"
     ],
     [
      "para",
      "sin",
-     "この文での組み合わせは「tiempo para ir」。"
+     "para は〜のために、sin は〜なしで。"
     ]
    ]
   },
@@ -819,12 +819,12 @@
     [
      "ir",
      "volver",
-     "この文での組み合わせは「para ir al zoológico.」。"
+     "ir は行く、volver は戻る。"
     ],
     [
      "al zoológico",
      "al museo",
-     "形に注目。ir al zoológico."
+     "al zoológico は動物園へ、al museo は博物館へ。"
     ]
    ]
   },
@@ -838,12 +838,12 @@
     [
      "Estuvimos",
      "Estuvieron",
-     "形に注目。Estuvimos cinco días"
+     "Estuvimos はnosotros、Estuvieron は三人称複数の形。"
     ],
     [
      "cinco días",
      "dos días",
-     "この文での組み合わせは「Estuvimos cinco días en」。"
+     "cinco días は5日、dos días は2日。"
     ]
    ]
   },
@@ -857,12 +857,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「cinco días en Perú.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ],
     [
      "Perú",
      "Chile",
-     "この文での組み合わせは「en Perú.」。"
+     "Perú はペルー、Chile はチリ。"
     ]
    ]
   },
@@ -876,12 +876,12 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No pude」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "pude",
      "pudo",
-     "形に注目。No pude dormir."
+     "pude はyo、pudo は三人称単数の形。"
     ]
    ]
   },
@@ -895,12 +895,12 @@
     [
      "pude",
      "pudo",
-     "形に注目。No pude dormir."
+     "pude はyo、pudo は三人称単数の形。"
     ],
     [
      "dormir",
      "salir",
-     "この文での組み合わせは「pude dormir.」。"
+     "dormir は眠る、salir は出かける。"
     ]
    ]
   },
@@ -919,7 +919,7 @@
     [
      "supe",
      "supo",
-     "形に注目。Lo supe ayer."
+     "supe はyo、supo は三人称単数の形。"
     ]
    ]
   },
@@ -933,12 +933,12 @@
     [
      "supe",
      "supo",
-     "形に注目。Lo supe ayer."
+     "supe はyo、supo は三人称単数の形。"
     ],
     [
      "ayer",
      "hoy",
-     "この文での組み合わせは「supe ayer.」。"
+     "ayer は昨日、hoy は今日。"
     ]
    ]
   },
@@ -957,7 +957,7 @@
     [
      "pusiste",
      "puso",
-     "形に注目。¿Dónde pusiste la llave?"
+     "pusiste はtú、puso は三人称単数の形。"
     ]
    ]
   },
@@ -971,12 +971,12 @@
     [
      "pusiste",
      "puso",
-     "形に注目。¿Dónde pusiste la llave?"
+     "pusiste はtú、puso は三人称単数の形。"
     ],
     [
      "la llave",
      "el libro",
-     "この文での組み合わせは「pusiste la llave?」。"
+     "la llave は鍵、el libro は本。"
     ]
    ]
   },
@@ -990,12 +990,12 @@
     [
      "Ana",
      "Eva",
-     "この文での組み合わせは「Ana vino」。"
+     "Ana はアナ、Eva はエバ。"
     ],
     [
      "vino",
      "vine",
-     "形に注目。Ana vino sola."
+     "vino は三人称単数、vine はyoの形。"
     ]
    ]
   },
@@ -1009,12 +1009,12 @@
     [
      "vino",
      "vine",
-     "形に注目。Ana vino sola."
+     "vino は三人称単数、vine はyoの形。"
     ],
     [
      "sola",
      "solo",
-     "形に注目。vino sola."
+     "女性単数に合わせると sola。"
     ]
    ]
   },
@@ -1033,7 +1033,7 @@
     [
      "hizo",
      "hice",
-     "形に注目。¿Qué hizo Luis?"
+     "hizo は三人称単数、hice はyoの形。"
     ]
    ]
   },
@@ -1047,12 +1047,12 @@
     [
      "hizo",
      "hice",
-     "形に注目。¿Qué hizo Luis?"
+     "hizo は三人称単数、hice はyoの形。"
     ],
     [
      "Luis",
      "Juan",
-     "この文での組み合わせは「hizo Luis?」。"
+     "Luis はルイス、Juan はフアン。"
     ]
    ]
   },
@@ -1066,12 +1066,12 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No quise」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "quise",
      "quiso",
-     "形に注目。No quise salir."
+     "quise はyo、quiso は三人称単数の形。"
     ]
    ]
   },
@@ -1085,12 +1085,12 @@
     [
      "quise",
      "quiso",
-     "形に注目。No quise salir."
+     "quise はyo、quiso は三人称単数の形。"
     ],
     [
      "salir",
      "comer",
-     "この文での組み合わせは「quise salir.」。"
+     "salir は出かける、comer は食べる。"
     ]
    ]
   },
@@ -1104,12 +1104,12 @@
     [
      "Hice",
      "Hizo",
-     "形に注目。Hice la cena."
+     "Hice はyo、Hizo は三人称単数の形。"
     ],
     [
      "la cena",
      "el desayuno",
-     "この文での組み合わせは「Hice la cena.」。"
+     "la cena は夕食、el desayuno は朝食。"
     ]
    ]
   },
@@ -1123,12 +1123,12 @@
     [
      "Tuvisteis",
      "Tuvieron",
-     "形に注目。¿Tuvisteis suerte?"
+     "Tuvisteis はvosotros、Tuvieron は三人称複数の形。"
     ],
     [
      "suerte",
      "tiempo",
-     "この文での組み合わせは「¿Tuvisteis suerte?」。"
+     "suerte は運、tiempo は時間。"
     ]
    ]
   },
@@ -1142,12 +1142,12 @@
     [
      "Mis amigos",
      "Mi amigo",
-     "形に注目。Mis amigos pudieron"
+     "amigosは複数。mi amigoなら一人。"
     ],
     [
      "pudieron",
      "pudo",
-     "形に注目。Mis amigos pudieron venir."
+     "pudieron は三人称複数、pudo は三人称単数の形。"
     ]
    ]
   },
@@ -1161,12 +1161,12 @@
     [
      "pudieron",
      "pudo",
-     "形に注目。Mis amigos pudieron venir."
+     "pudieron は三人称複数、pudo は三人称単数の形。"
     ],
     [
      "venir",
      "salir",
-     "この文での組み合わせは「pudieron venir.」。"
+     "venir は来る、salir は出る。"
     ]
    ]
   },
@@ -1185,7 +1185,7 @@
     [
      "trajeron",
      "trajimos",
-     "形に注目。Ellos trajeron vino."
+     "trajeron は三人称複数、trajimos はnosotrosの形。"
     ]
    ]
   },
@@ -1199,12 +1199,12 @@
     [
      "trajeron",
      "trajimos",
-     "形に注目。Ellos trajeron vino."
+     "trajeron は三人称複数、trajimos はnosotrosの形。"
     ],
     [
      "vino",
      "agua",
-     "この文での組み合わせは「trajeron vino.」。"
+     "vino はワイン、agua は水。"
     ]
    ]
   },
@@ -1223,7 +1223,7 @@
     [
      "dijeron",
      "dijo",
-     "形に注目。Me dijeron la verdad."
+     "dijeron は三人称複数、dijo は三人称単数の形。"
     ]
    ]
   },
@@ -1237,12 +1237,12 @@
     [
      "dijeron",
      "dijo",
-     "形に注目。Me dijeron la verdad."
+     "dijeron は三人称複数、dijo は三人称単数の形。"
     ],
     [
      "la verdad",
      "una mentira",
-     "この文での組み合わせは「dijeron la verdad.」。"
+     "la verdad は本当のこと、una mentira はうそ。"
     ]
    ]
   },
@@ -1256,12 +1256,12 @@
     [
      "Condujeron",
      "Condujimos",
-     "形に注目。Condujeron toda"
+     "Condujeron は三人称複数、Condujimos はnosotrosの形。"
     ],
     [
      "toda",
      "todo",
-     "形に注目。Condujeron toda la noche."
+     "女性単数に合わせると toda。"
     ]
    ]
   },
@@ -1275,12 +1275,12 @@
     [
      "toda",
      "todo",
-     "形に注目。Condujeron toda la noche."
+     "女性単数に合わせると toda。"
     ],
     [
      "la noche",
      "el día",
-     "この文での組み合わせは「toda la noche.」。"
+     "la noche は夜、el día は昼。"
     ]
    ]
   },
@@ -1299,7 +1299,7 @@
     [
      "dijiste",
      "dije",
-     "形に注目。¿Qué dijiste ayer?"
+     "dijiste はtú、dije はyoの形。"
     ]
    ]
   },
@@ -1313,12 +1313,12 @@
     [
      "dijiste",
      "dije",
-     "形に注目。¿Qué dijiste ayer?"
+     "dijiste はtú、dije はyoの形。"
     ],
     [
      "ayer",
      "hoy",
-     "この文での組み合わせは「dijiste ayer?」。"
+     "ayer は昨日、hoy は今日。"
     ]
    ]
   },
@@ -1332,12 +1332,12 @@
     [
      "Traje",
      "Trajo",
-     "形に注目。Traje las llaves."
+     "Traje はyo、Trajo は三人称単数の形。"
     ],
     [
      "las llaves",
      "los libros",
-     "この文での組み合わせは「Traje las llaves.」。"
+     "las llaves は鍵、los libros は本。"
     ]
    ]
   },
@@ -1351,12 +1351,12 @@
     [
      "Mi hermano",
      "Mi hermana",
-     "形に注目。Mi hermano condujo"
+     "hermanoは兄か弟、hermanaは姉か妹。"
     ],
     [
      "condujo",
      "conduje",
-     "形に注目。Mi hermano condujo hasta"
+     "condujo は三人称単数、conduje はyoの形。"
     ]
    ]
   },
@@ -1370,12 +1370,12 @@
     [
      "hasta",
      "desde",
-     "この文での組み合わせは「condujo hasta Madrid.」。"
+     "到達点はhasta、出発点はdesde。"
     ],
     [
      "Madrid",
      "Toledo",
-     "この文での組み合わせは「hasta Madrid.」。"
+     "Madrid はマドリード、Toledo はトレド。"
     ]
    ]
   },
@@ -1394,7 +1394,7 @@
     [
      "dije",
      "dijo",
-     "形に注目。Le dije que no."
+     "dije はyo、dijo は三人称単数の形。"
     ]
    ]
   },
@@ -1408,12 +1408,12 @@
     [
      "dije",
      "dijo",
-     "形に注目。Le dije que no."
+     "dije はyo、dijo は三人称単数の形。"
     ],
     [
      "que no",
      "que sí",
-     "形に注目。dije que no."
+     "que no はいいえと、que sí ははいと。"
     ]
    ]
   },
@@ -1427,12 +1427,12 @@
     [
      "Trajiste",
      "Trajo",
-     "形に注目。¿Trajiste el pasaporte?"
+     "Trajiste はtú、Trajo は三人称単数の形。"
     ],
     [
      "el pasaporte",
      "la maleta",
-     "この文での組み合わせは「¿Trajiste el pasaporte?」。"
+     "el pasaporte はパスポート、la maleta はスーツケース。"
     ]
    ]
   },
@@ -1446,12 +1446,12 @@
     [
      "Dijimos",
      "Dijeron",
-     "形に注目。Dijimos adiós."
+     "Dijimos はnosotros、Dijeron は三人称複数の形。"
     ],
     [
      "adiós",
      "hola",
-     "この文での組み合わせは「Dijimos adiós.」。"
+     "adiós はさようなら、hola はこんにちは。"
     ]
    ]
   },
@@ -1465,7 +1465,7 @@
     [
      "Quieres",
      "Quiero",
-     "形に注目。¿Quieres algo"
+     "Quieres はtú、Quiero はyoの形。"
     ],
     [
      "algo",
@@ -1484,12 +1484,12 @@
     [
      "de",
      "sin",
-     "この文での組み合わせは「algo de comer?」。"
+     "algo de comerで何か食べるもの。"
     ],
     [
      "comer",
      "beber",
-     "この文での組み合わせは「de comer?」。"
+     "comer は食べる、beber は飲む。"
     ]
    ]
   },
@@ -1503,7 +1503,7 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No hay」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "hay",
@@ -1527,7 +1527,7 @@
     [
      "en la nevera",
      "en la mesa",
-     "形に注目。nada en la nevera."
+     "en la nevera は冷蔵庫の中、en la mesa はテーブルの上。"
     ]
    ]
   },
@@ -1565,7 +1565,7 @@
     [
      "en el jardín",
      "en la casa",
-     "形に注目。alguien en el jardín."
+     "en el jardín は庭に、en la casa は家の中に。"
     ]
    ]
   },
@@ -1598,12 +1598,12 @@
     [
      "contestó",
      "contestaron",
-     "形に注目。nadie contestó a la"
+     "nadieに合わせて三人称単数のcontestó。"
     ],
     [
      "a la",
      "de la",
-     "この文での組み合わせは「contestó a la pregunta.」。"
+     "質問に答えるときはcontestar a。"
     ]
    ]
   },
@@ -1617,12 +1617,12 @@
     [
      "a la",
      "de la",
-     "この文での組み合わせは「contestó a la pregunta.」。"
+     "質問に答えるときはcontestar a。"
     ],
     [
      "pregunta",
      "respuesta",
-     "この文での組み合わせは「a la pregunta.」。"
+     "pregunta は質問、respuesta は答え。"
     ]
    ]
   },
@@ -1636,7 +1636,7 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No tengo」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "tengo",
@@ -1660,7 +1660,7 @@
     [
      "problema",
      "pregunta",
-     "形に注目。ningún problema."
+     "problema は問題、pregunta は質問。"
     ]
    ]
   },
@@ -1674,7 +1674,7 @@
     [
      "Viste",
      "Vio",
-     "形に注目。¿Viste alguna"
+     "Viste はtú、Vio は三人称単数の形。"
     ],
     [
      "alguna",
@@ -1693,12 +1693,12 @@
     [
      "obra",
      "libro",
-     "この文での組み合わせは「alguna obra de Gaudí」。"
+     "obra は作品、libro は本。"
     ],
     [
      "de Gaudí",
      "de Picasso",
-     "形に注目。obra de Gaudí en Barcelona?"
+     "de Gaudí はガウディの、de Picasso はピカソの。"
     ]
    ]
   },
@@ -1712,12 +1712,12 @@
     [
      "de Gaudí",
      "de Picasso",
-     "形に注目。obra de Gaudí en Barcelona?"
+     "de Gaudí はガウディの、de Picasso はピカソの。"
     ],
     [
      "en Barcelona",
      "en Madrid",
-     "形に注目。de Gaudí en Barcelona?"
+     "en Barcelona はバルセロナで、en Madrid はマドリードで。"
     ]
    ]
   },
@@ -1731,12 +1731,12 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No vino」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "vino",
      "vinieron",
-     "形に注目。No vino nadie."
+     "nadieは一人もいない意味で動詞は単数。"
     ]
    ]
   },
@@ -1750,7 +1750,7 @@
     [
      "vino",
      "vinieron",
-     "形に注目。No vino nadie."
+     "nadieは一人もいない意味で動詞は単数。"
     ],
     [
      "nadie",
@@ -1788,12 +1788,12 @@
     [
      "banco",
      "tienda",
-     "この文での組み合わせは「algún banco cerca?」。"
+     "banco は銀行、tienda は店。"
     ],
     [
      "cerca",
      "lejos",
-     "この文での組み合わせは「banco cerca?」。"
+     "cerca は近く、lejos は遠く。"
     ]
    ]
   },
@@ -1807,12 +1807,12 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No compré」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "compré",
      "compró",
-     "形に注目。No compré ninguna"
+     "compré はyo、compró は三人称単数の形。"
     ]
    ]
   },
@@ -1831,7 +1831,7 @@
     [
      "entrada",
      "billete",
-     "この文での組み合わせは「ninguna entrada.」。"
+     "entrada は入場券、billete は乗車券。"
     ]
    ]
   },
@@ -1864,12 +1864,12 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No quiero」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "quiero",
      "quiere",
-     "形に注目。No quiero ninguno."
+     "quiero はyo、quiere は三人称単数の形。"
     ]
    ]
   },
@@ -1883,7 +1883,7 @@
     [
      "quiero",
      "quiere",
-     "形に注目。No quiero ninguno."
+     "quiero はyo、quiere は三人称単数の形。"
     ],
     [
      "ninguno",

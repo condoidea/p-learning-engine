@@ -776,7 +776,7 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「Voy al mercado.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ]
    ]
   },
@@ -790,12 +790,12 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「Voy al mercado.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ],
     [
      "mercado",
      "cine",
-     "この文での組み合わせは「al mercado.」。"
+     "mercado は市場、cine は映画館。"
     ]
    ]
   },
@@ -814,7 +814,7 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「Vamos al cine.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ]
    ]
   },
@@ -828,12 +828,12 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「Vamos al cine.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ],
     [
      "cine",
      "teatro",
-     "この文での組み合わせは「al cine.」。"
+     "cine は映画館、teatro は劇場。"
     ]
    ]
   },
@@ -871,7 +871,7 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「Voy a hablar」。"
+     "予定を表すirと不定詞をつなぐのはa。"
     ]
    ]
   },
@@ -885,12 +885,12 @@
     [
      "hablar",
      "comer",
-     "この文での組み合わせは「a hablar con mi jefe.」。"
+     "hablar は話す、comer は食べる。"
     ],
     [
      "con mi jefe",
      "con mi hijo",
-     "形に注目。hablar con mi jefe."
+     "con mi jefe は上司と、con mi hijo は息子と。"
     ]
    ]
   },
@@ -923,12 +923,12 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「van a estudiar.」。"
+     "予定を表すirと不定詞をつなぐのはa。"
     ],
     [
      "estudiar",
      "trabajar",
-     "この文での組み合わせは「a estudiar.」。"
+     "estudiar は勉強する、trabajar は働く。"
     ]
    ]
   },
@@ -947,7 +947,7 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「¿Vais a la playa?」。"
+     "行き先にはa、出発地点にはde。"
     ]
    ]
   },
@@ -961,12 +961,12 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「¿Vais a la playa?」。"
+     "行き先にはa、出発地点にはde。"
     ],
     [
      "la playa",
      "la oficina",
-     "形に注目。a la playa?"
+     "la playa は海辺、la oficina はオフィス。"
     ]
    ]
   },
@@ -980,7 +980,7 @@
     [
      "Ana",
      "Eva",
-     "この文での組み合わせは「Ana va」。"
+     "Ana はアナ、Eva はエバ。"
     ],
     [
      "va",
@@ -999,12 +999,12 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「va al médico.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ],
     [
      "médico",
      "museo",
-     "この文での組み合わせは「al médico.」。"
+     "médico は医者、museo は博物館。"
     ]
    ]
   },
@@ -1037,12 +1037,12 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「vas a hacer?」。"
+     "予定を表すirと不定詞をつなぐのはa。"
     ],
     [
      "hacer",
      "comprar",
-     "この文での組み合わせは「a hacer?」。"
+     "hacer はする、comprar は買う。"
     ]
    ]
   },
@@ -1061,7 +1061,7 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「Vamos a bailar.」。"
+     "予定を表すirと不定詞をつなぐのはa。"
     ]
    ]
   },
@@ -1075,12 +1075,12 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「Vamos a bailar.」。"
+     "予定を表すirと不定詞をつなぐのはa。"
     ],
     [
      "bailar",
      "cantar",
-     "この文での組み合わせは「a bailar.」。"
+     "bailar は踊る、cantar は歌う。"
     ]
    ]
   },
@@ -1094,12 +1094,12 @@
     [
      "Qué",
      "Cuánta",
-     "この文での組み合わせは「¿Qué hora」。"
+     "時刻はqué hora、量ならcuánta。"
     ],
     [
      "hora",
      "fecha",
-     "この文での組み合わせは「¿Qué hora es?」。"
+     "hora は時刻、fecha は日付。"
     ]
    ]
   },
@@ -1113,7 +1113,7 @@
     [
      "hora",
      "fecha",
-     "この文での組み合わせは「¿Qué hora es?」。"
+     "hora は時刻、fecha は日付。"
     ],
     [
      "es",
@@ -1151,12 +1151,12 @@
     [
      "una",
      "dos",
-     "この文での組み合わせは「la una y」。"
+     "una は1時、dos は2時。"
     ],
     [
      "y",
      "menos",
-     "この文での組み合わせは「una y cuarto.」。"
+     "時刻のyは足す、menosは引く。"
     ]
    ]
   },
@@ -1170,12 +1170,12 @@
     [
      "y",
      "menos",
-     "この文での組み合わせは「una y cuarto.」。"
+     "時刻のyは足す、menosは引く。"
     ],
     [
      "cuarto",
      "media",
-     "この文での組み合わせは「y cuarto.」。"
+     "cuarto は15分、media は30分。"
     ]
    ]
   },
@@ -1208,12 +1208,12 @@
     [
      "nueve",
      "ocho",
-     "この文での組み合わせは「las nueve y」。"
+     "nueve は9、ocho は8。"
     ],
     [
      "y",
      "menos",
-     "この文での組み合わせは「nueve y media.」。"
+     "時刻のyは足す、menosは引く。"
     ]
    ]
   },
@@ -1227,12 +1227,12 @@
     [
      "y",
      "menos",
-     "この文での組み合わせは「nueve y media.」。"
+     "時刻のyは足す、menosは引く。"
     ],
     [
      "media",
      "cuarto",
-     "この文での組み合わせは「y media.」。"
+     "media は30分、cuarto は15分。"
     ]
    ]
   },
@@ -1265,12 +1265,12 @@
     [
      "diez",
      "once",
-     "この文での組み合わせは「las diez menos」。"
+     "diez は10、once は11。"
     ],
     [
      "menos",
      "y",
-     "この文での組み合わせは「diez menos cuarto.」。"
+     "何分前はmenos、何分過ぎはy。"
     ]
    ]
   },
@@ -1284,12 +1284,12 @@
     [
      "menos",
      "y",
-     "この文での組み合わせは「diez menos cuarto.」。"
+     "何分前はmenos、何分過ぎはy。"
     ],
     [
      "cuarto",
      "media",
-     "この文での組み合わせは「menos cuarto.」。"
+     "cuarto は15分、media は30分。"
     ]
    ]
   },
@@ -1303,12 +1303,12 @@
     [
      "A qué",
      "De qué",
-     "この文での組み合わせは「¿A qué hora」。"
+     "何時にと尋ねる時刻の前置詞はa。"
     ],
     [
      "hora",
      "día",
-     "この文での組み合わせは「¿A qué hora llega」。"
+     "hora は時刻、día は日。"
     ]
    ]
   },
@@ -1322,12 +1322,12 @@
     [
      "llega",
      "sale",
-     "この文での組み合わせは「hora llega el avión?」。"
+     "llega は到着する、sale は出発する。"
     ],
     [
      "el avión",
      "el tren",
-     "形に注目。llega el avión?"
+     "el avión は飛行機、el tren は列車。"
     ]
    ]
   },
@@ -1341,12 +1341,12 @@
     [
      "Las oficinas",
      "Los bancos",
-     "この文での組み合わせは「Las oficinas de correos」。"
+     "Las oficinas は事務所、Los bancos は銀行。"
     ],
     [
      "de correos",
      "de cambio",
-     "形に注目。Las oficinas de correos abren"
+     "de correosは郵便、de cambioは両替。"
     ]
    ]
   },
@@ -1360,7 +1360,7 @@
     [
      "abren",
      "abre",
-     "形に注目。de correos abren a las"
+     "abren は三人称複数、abre は三人称単数の形。"
     ],
     [
      "a las",
@@ -1384,7 +1384,7 @@
     [
      "nueve",
      "once",
-     "この文での組み合わせは「a las nueve.」。"
+     "nueve は9、once は11。"
     ]
    ]
   },
@@ -1422,7 +1422,7 @@
     [
      "una",
      "dos",
-     "この文での組み合わせは「la una.」。"
+     "una は1時、dos は2時。"
     ]
    ]
   },
@@ -1436,7 +1436,7 @@
     [
      "Salimos",
      "Salen",
-     "形に注目。Salimos a la"
+     "Salimos はnosotros、Salen は三人称複数の形。"
     ],
     [
      "a la",
@@ -1460,7 +1460,7 @@
     [
      "una",
      "dos",
-     "この文での組み合わせは「a la una.」。"
+     "una は1時、dos は2時。"
     ]
    ]
   },
@@ -1493,12 +1493,12 @@
     [
      "seis",
      "siete",
-     "この文での組み合わせは「las seis de la tarde.」。"
+     "seis は6、siete は7。"
     ],
     [
      "de la tarde",
      "de la mañana",
-     "形に注目。seis de la tarde."
+     "de la tarde は午後の、de la mañana は午前の。"
     ]
    ]
   },
@@ -1512,12 +1512,12 @@
     [
      "Tardo",
      "Tarda",
-     "形に注目。Tardo cuatro días"
+     "Tardo はyo、Tarda は三人称単数の形。"
     ],
     [
      "cuatro días",
      "dos días",
-     "この文での組み合わせは「Tardo cuatro días en」。"
+     "cuatro días は4日、dos días は2日。"
     ]
    ]
   },
@@ -1531,12 +1531,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「cuatro días en terminar」。"
+     "tardar＋時間＋en＋不定詞で所要時間。"
     ],
     [
      "terminar",
      "empezar",
-     "この文での組み合わせは「en terminar el trabajo.」。"
+     "terminar は終える、empezar は始める。"
     ]
    ]
   },
@@ -1550,12 +1550,12 @@
     [
      "terminar",
      "empezar",
-     "この文での組み合わせは「en terminar el trabajo.」。"
+     "terminar は終える、empezar は始める。"
     ],
     [
      "el trabajo",
      "el curso",
-     "形に注目。terminar el trabajo."
+     "el trabajo は仕事、el curso は講座。"
     ]
    ]
   },
@@ -1574,7 +1574,7 @@
     [
      "en",
      "a",
-     "この文での組み合わせは「Voy en tren.」。"
+     "乗り物での移動にはenを使う。"
     ]
    ]
   },
@@ -1588,12 +1588,12 @@
     [
      "en",
      "a",
-     "この文での組み合わせは「Voy en tren.」。"
+     "乗り物での移動にはenを使う。"
     ],
     [
      "tren",
      "coche",
-     "この文での組み合わせは「en tren.」。"
+     "tren は列車、coche は車。"
     ]
    ]
   },
@@ -1612,7 +1612,7 @@
     [
      "a",
      "en",
-     "この文での組み合わせは「Vamos a pie.」。"
+     "徒歩ではa pie。enは乗り物に使う。"
     ]
    ]
   },
@@ -1626,12 +1626,12 @@
     [
      "a",
      "en",
-     "この文での組み合わせは「Vamos a pie.」。"
+     "徒歩ではa pie。enは乗り物に使う。"
     ],
     [
      "pie",
      "casa",
-     "この文での組み合わせは「a pie.」。"
+     "a pieで徒歩。a casaなら家へ。"
     ]
    ]
   },
@@ -1645,12 +1645,12 @@
     [
      "Caminamos",
      "Caminan",
-     "形に注目。Caminamos desde"
+     "Caminamos はnosotros、Caminan は三人称複数の形。"
     ],
     [
      "desde",
      "sin",
-     "この文での組み合わせは「Caminamos desde la estación」。"
+     "起点を示すdesde。sinは「〜なしで」。"
     ]
    ]
   },
@@ -1664,12 +1664,12 @@
     [
      "la estación",
      "la playa",
-     "形に注目。desde la estación hasta"
+     "la estación は駅、la playa は海辺。"
     ],
     [
      "hasta",
      "por",
-     "この文での組み合わせは「la estación hasta el museo.」。"
+     "終点はhasta、通過点はpor。"
     ]
    ]
   },
@@ -1683,12 +1683,12 @@
     [
      "hasta",
      "por",
-     "この文での組み合わせは「la estación hasta el museo.」。"
+     "終点はhasta、通過点はpor。"
     ],
     [
      "el museo",
      "el banco",
-     "形に注目。hasta el museo."
+     "el museo は博物館、el banco は銀行。"
     ]
    ]
   },
@@ -1702,12 +1702,12 @@
     [
      "Pasamos",
      "Pasan",
-     "形に注目。Pasamos por"
+     "Pasamos はnosotros、Pasan は三人称複数の形。"
     ],
     [
      "por",
      "sin",
-     "この文での組み合わせは「Pasamos por el parque.」。"
+     "通り抜ける場所はpasar porで示す。"
     ]
    ]
   },
@@ -1721,12 +1721,12 @@
     [
      "por",
      "sin",
-     "この文での組み合わせは「Pasamos por el parque.」。"
+     "通り抜ける場所はpasar porで示す。"
     ],
     [
      "el parque",
      "el banco",
-     "形に注目。por el parque."
+     "el parque は公園、el banco は銀行。"
     ]
    ]
   },
@@ -1740,12 +1740,12 @@
     [
      "Tardo",
      "Tarda",
-     "形に注目。Tardo una hora"
+     "Tardo はyo、Tarda は三人称単数の形。"
     ],
     [
      "una hora",
      "dos horas",
-     "この文での組み合わせは「Tardo una hora en coche」。"
+     "una hora は1時間、dos horas は2時間。"
     ]
    ]
   },
@@ -1759,12 +1759,12 @@
     [
      "en coche",
      "en tren",
-     "形に注目。una hora en coche desde"
+     "en coche は車で、en tren は列車で。"
     ],
     [
      "desde",
      "por",
-     "この文での組み合わせは「en coche desde mi casa」。"
+     "出発地点はdesde、通る場所はpor。"
     ]
    ]
   },
@@ -1778,7 +1778,7 @@
     [
      "mi casa",
      "tu casa",
-     "この文での組み合わせは「desde mi casa hasta」。"
+     "mi casa は私の家、tu casa は君の家。"
     ],
     [
      "hasta",
@@ -1802,7 +1802,7 @@
     [
      "la oficina",
      "la tienda",
-     "形に注目。hasta la oficina."
+     "la oficina はオフィス、la tienda は店。"
     ]
    ]
   },
@@ -1816,12 +1816,12 @@
     [
      "Viajo",
      "Viaja",
-     "形に注目。Viajo con"
+     "Viajo はyo、Viaja は三人称単数の形。"
     ],
     [
      "con",
      "sin",
-     "この文での組み合わせは「Viajo con mi hermana.」。"
+     "con は一緒に、sin は〜なしで。"
     ]
    ]
   },
@@ -1835,12 +1835,12 @@
     [
      "con",
      "sin",
-     "この文での組み合わせは「Viajo con mi hermana.」。"
+     "con は一緒に、sin は〜なしで。"
     ],
     [
      "mi hermana",
      "mi hermano",
-     "形に注目。con mi hermana."
+     "hermanaは姉か妹、hermanoは兄か弟。"
     ]
    ]
   },
@@ -1854,12 +1854,12 @@
     [
      "Tardamos",
      "Tardan",
-     "形に注目。Tardamos media hora"
+     "Tardamos はnosotros、Tardan は三人称複数の形。"
     ],
     [
      "media hora",
      "dos horas",
-     "この文での組み合わせは「Tardamos media hora en」。"
+     "media hora は30分、dos horas は2時間。"
     ]
    ]
   },
@@ -1873,12 +1873,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「media hora en llegar.」。"
+     "tardar＋時間＋en＋不定詞で所要時間。"
     ],
     [
      "llegar",
      "salir",
-     "この文での組み合わせは「en llegar.」。"
+     "llegar は到着する、salir は出発する。"
     ]
    ]
   },
@@ -1892,12 +1892,12 @@
     [
      "Salgo",
      "Sale",
-     "形に注目。Salgo sin"
+     "Salgo はyo、Sale は三人称単数の形。"
     ],
     [
      "sin",
      "con",
-     "この文での組み合わせは「Salgo sin paraguas.」。"
+     "sin は〜なしで、con は〜と一緒に。"
     ]
    ]
   },
@@ -1911,12 +1911,12 @@
     [
      "sin",
      "con",
-     "この文での組み合わせは「Salgo sin paraguas.」。"
+     "sin は〜なしで、con は〜と一緒に。"
     ],
     [
      "paraguas",
      "dinero",
-     "この文での組み合わせは「sin paraguas.」。"
+     "paraguas は傘、dinero はお金。"
     ]
    ]
   },

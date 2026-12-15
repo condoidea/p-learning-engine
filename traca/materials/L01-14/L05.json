@@ -681,12 +681,12 @@
     [
      "español",
      "inglés",
-     "この文での組み合わせは「habla español muy bien.」。"
+     "español はスペイン語、inglés は英語。"
     ],
     [
      "muy bien",
      "muy mal",
-     "形に注目。español muy bien."
+     "muy bien はとても上手に、muy mal はとても下手に。"
     ]
    ]
   },
@@ -700,12 +700,12 @@
     [
      "Trabajo",
      "Trabajas",
-     "形に注目。Trabajo en un"
+     "Trabajo はyo、Trabajas はtúの形。"
     ],
     [
      "en un",
      "en una",
-     "形に注目。Trabajo en un banco."
+     "男性単数の場所を表す名詞にはun。"
     ]
    ]
   },
@@ -719,12 +719,12 @@
     [
      "en un",
      "en una",
-     "形に注目。Trabajo en un banco."
+     "男性単数の場所を表す名詞にはun。"
     ],
     [
      "banco",
      "escuela",
-     "この文での組み合わせは「en un banco.」。"
+     "banco は銀行、escuela は学校。"
     ]
    ]
   },
@@ -738,12 +738,12 @@
     [
      "Trabaja",
      "Trabajan",
-     "形に注目。Trabaja en una"
+     "Trabaja は三人称単数、Trabajan は三人称複数の形。"
     ],
     [
      "en una",
      "en un",
-     "形に注目。Trabaja en una escuela."
+     "女性単数の場所を表す名詞にはuna。"
     ]
    ]
   },
@@ -757,12 +757,12 @@
     [
      "en una",
      "en un",
-     "形に注目。Trabaja en una escuela."
+     "女性単数の場所を表す名詞にはuna。"
     ],
     [
      "escuela",
      "banco",
-     "この文での組み合わせは「en una escuela.」。"
+     "escuela は学校、banco は銀行。"
     ]
    ]
   },
@@ -781,7 +781,7 @@
     [
      "español",
      "inglés",
-     "この文での組み合わせは「¿Estudias español?」。"
+     "español はスペイン語、inglés は英語。"
     ]
    ]
   },
@@ -795,7 +795,7 @@
     [
      "Compramos",
      "Compran",
-     "形に注目。Compramos un"
+     "Compramos はnosotros、Compran は三人称複数の形。"
     ],
     [
      "un",
@@ -819,7 +819,7 @@
     [
      "regalo",
      "revista",
-     "形に注目。un regalo."
+     "regalo は贈り物、revista は雑誌。"
     ]
    ]
   },
@@ -833,12 +833,12 @@
     [
      "Habláis",
      "Hablan",
-     "形に注目。¿Habláis inglés?"
+     "Habláis はvosotros、Hablan は三人称複数の形。"
     ],
     [
      "inglés",
      "español",
-     "この文での組み合わせは「¿Habláis inglés?」。"
+     "inglés は英語、español はスペイン語。"
     ]
    ]
   },
@@ -852,12 +852,12 @@
     [
      "Mis padres",
      "Mi madre",
-     "形に注目。Mis padres trabajan"
+     "Mis padres は私の両親、Mi madre は私の母。"
     ],
     [
      "trabajan",
      "trabaja",
-     "形に注目。Mis padres trabajan en"
+     "trabajan は三人称複数、trabaja は三人称単数の形。"
     ]
    ]
   },
@@ -871,12 +871,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「trabajan en casa.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ],
     [
      "casa",
      "clase",
-     "この文での組み合わせは「en casa.」。"
+     "casa は家、clase は授業。"
     ]
    ]
   },
@@ -890,12 +890,12 @@
     [
      "Necesito",
      "Necesitas",
-     "形に注目。Necesito comer"
+     "Necesito はyo、Necesitas はtúの形。"
     ],
     [
      "comer",
      "vivir",
-     "この文での組み合わせは「Necesito comer ahora.」。"
+     "comer は食べる、vivir は暮らす。"
     ]
    ]
   },
@@ -909,12 +909,12 @@
     [
      "comer",
      "vivir",
-     "この文での組み合わせは「Necesito comer ahora.」。"
+     "comer は食べる、vivir は暮らす。"
     ],
     [
      "ahora",
      "mañana",
-     "この文での組み合わせは「comer ahora.」。"
+     "ahora は今、mañana は明日。"
     ]
    ]
   },
@@ -928,12 +928,12 @@
     [
      "Deseamos",
      "Desean",
-     "形に注目。Deseamos vivir"
+     "Deseamos はnosotros、Desean は三人称複数の形。"
     ],
     [
      "vivir",
      "comer",
-     "この文での組み合わせは「Deseamos vivir en España.」。"
+     "vivir は暮らす、comer は食べる。"
     ]
    ]
   },
@@ -947,12 +947,12 @@
     [
      "vivir",
      "comer",
-     "この文での組み合わせは「Deseamos vivir en España.」。"
+     "vivir は暮らす、comer は食べる。"
     ],
     [
      "en España",
      "en México",
-     "形に注目。vivir en España."
+     "en España はスペインで、en México はメキシコで。"
     ]
    ]
   },
@@ -966,12 +966,12 @@
     [
      "Visito",
      "Visitas",
-     "形に注目。Visito a mi"
+     "Visito はyo、Visitas はtúの形。"
     ],
     [
      "a mi",
      "de mi",
-     "この文での組み合わせは「Visito a mi abuelo.」。"
+     "訪ねる相手が人なのでmiの前にa。"
     ]
    ]
   },
@@ -985,12 +985,12 @@
     [
      "a mi",
      "de mi",
-     "この文での組み合わせは「Visito a mi abuelo.」。"
+     "訪ねる相手が人なのでmiの前にa。"
     ],
     [
      "abuelo",
      "abuela",
-     "形に注目。a mi abuelo."
+     "abuelo は祖父、abuela は祖母。"
     ]
    ]
   },
@@ -1004,12 +1004,12 @@
     [
      "Visito",
      "Visitas",
-     "形に注目。Visito el"
+     "Visito はyo、Visitas はtúの形。"
     ],
     [
      "el",
      "al",
-     "この文での組み合わせは「Visito el museo.」。"
+     "博物館は人ではないので目的語の前にaは不要。"
     ]
    ]
   },
@@ -1023,12 +1023,12 @@
     [
      "el",
      "al",
-     "この文での組み合わせは「Visito el museo.」。"
+     "博物館は人ではないので目的語の前にaは不要。"
     ],
     [
      "museo",
      "banco",
-     "この文での組み合わせは「el museo.」。"
+     "museo は博物館、banco は銀行。"
     ]
    ]
   },
@@ -1042,12 +1042,12 @@
     [
      "Regalo",
      "Regalas",
-     "形に注目。Regalo el bolso"
+     "Regalo はyo、Regalas はtúの形。"
     ],
     [
      "el bolso",
      "la carta",
-     "この文での組み合わせは「Regalo el bolso a mi madre.」。"
+     "el bolso はバッグ、la carta は手紙。"
     ]
    ]
   },
@@ -1061,12 +1061,12 @@
     [
      "el bolso",
      "la carta",
-     "この文での組み合わせは「Regalo el bolso a mi madre.」。"
+     "el bolso はバッグ、la carta は手紙。"
     ],
     [
      "a mi madre",
      "a mi padre",
-     "形に注目。el bolso a mi madre."
+     "a mi madre は私の母に、a mi padre は私の父に。"
     ]
    ]
   },
@@ -1080,12 +1080,12 @@
     [
      "A quién",
      "De quién",
-     "この文での組み合わせは「¿A quién regalas」。"
+     "A quién は誰に、De quién は誰の。"
     ],
     [
      "regalas",
      "regalo",
-     "形に注目。¿A quién regalas el bolso?"
+     "regalas はtú、regalo はyoの形。"
     ]
    ]
   },
@@ -1099,12 +1099,12 @@
     [
      "regalas",
      "regalo",
-     "形に注目。¿A quién regalas el bolso?"
+     "regalas はtú、regalo はyoの形。"
     ],
     [
      "el bolso",
      "el libro",
-     "形に注目。regalas el bolso?"
+     "el bolso はバッグ、el libro は本。"
     ]
    ]
   },
@@ -1118,12 +1118,12 @@
     [
      "Buscamos",
      "Buscan",
-     "形に注目。Buscamos a"
+     "Buscamos はnosotros、Buscan は三人称複数の形。"
     ],
     [
      "a",
      "de",
-     "この文での組み合わせは「Buscamos a Elena.」。"
+     "特定の人が目的語なので名前の前にa。"
     ]
    ]
   },
@@ -1137,12 +1137,12 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「Buscamos a Elena.」。"
+     "特定の人が目的語なので名前の前にa。"
     ],
     [
      "Elena",
      "Carmen",
-     "この文での組み合わせは「a Elena.」。"
+     "Elena はエレナ、Carmen はカルメン。"
     ]
    ]
   },
@@ -1156,7 +1156,7 @@
     [
      "Busco",
      "Buscas",
-     "形に注目。Busco las"
+     "Busco はyo、Buscas はtúの形。"
     ],
     [
      "las",
@@ -1180,7 +1180,7 @@
     [
      "llaves",
      "libros",
-     "この文での組み合わせは「las llaves.」。"
+     "llaves は鍵、libros は本。"
     ]
    ]
   },
@@ -1194,12 +1194,12 @@
     [
      "Saludo",
      "Saluda",
-     "形に注目。Saludo al"
+     "Saludo はyo、Saluda は三人称単数の形。"
     ],
     [
      "al",
      "del",
-     "この文での組み合わせは「Saludo al profesor.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ]
    ]
   },
@@ -1213,12 +1213,12 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「Saludo al profesor.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ],
     [
      "profesor",
      "profesora",
-     "形に注目。al profesor."
+     "profesor は男性の先生、profesora は女性の先生。"
     ]
    ]
   },
@@ -1232,12 +1232,12 @@
     [
      "Mandas",
      "Mando",
-     "形に注目。Mandas una carta"
+     "Mandas はtú、Mando はyoの形。"
     ],
     [
      "una carta",
      "un libro",
-     "形に注目。Mandas una carta a tu padre."
+     "una carta は手紙、un libro は本。"
     ]
    ]
   },
@@ -1251,12 +1251,12 @@
     [
      "una carta",
      "un libro",
-     "形に注目。Mandas una carta a tu padre."
+     "una carta は手紙、un libro は本。"
     ],
     [
      "a tu padre",
      "a tu hermana",
-     "形に注目。una carta a tu padre."
+     "a tu padre は君の父に、a tu hermana は君の姉妹に。"
     ]
    ]
   },
@@ -1270,12 +1270,12 @@
     [
      "A quién",
      "Con quién",
-     "この文での組み合わせは「¿A quién esperáis?」。"
+     "A quién は誰を、Con quién は誰と。"
     ],
     [
      "esperáis",
      "espero",
-     "形に注目。¿A quién esperáis?"
+     "esperáis はvosotros、espero はyoの形。"
     ]
    ]
   },
@@ -1289,12 +1289,12 @@
     [
      "Cuesta",
      "Cuestan",
-     "形に注目。Cuesta veintidós"
+     "値段を尋ねる対象が単数ならcuesta。"
     ],
     [
      "veintidós",
      "doce",
-     "この文での組み合わせは「Cuesta veintidós euros.」。"
+     "veintidós は22、doce は12。"
     ]
    ]
   },
@@ -1308,12 +1308,12 @@
     [
      "veintidós",
      "doce",
-     "この文での組み合わせは「Cuesta veintidós euros.」。"
+     "veintidós は22、doce は12。"
     ],
     [
      "euros",
      "dólares",
-     "この文での組み合わせは「veintidós euros.」。"
+     "euros はユーロ、dólares はドル。"
     ]
    ]
   },
@@ -1351,7 +1351,7 @@
     [
      "mesas",
      "libros",
-     "この文での組み合わせは「veintiuna mesas.」。"
+     "mesas はテーブル、libros は本。"
     ]
    ]
   },
@@ -1365,12 +1365,12 @@
     [
      "Necesito",
      "Necesitan",
-     "形に注目。Necesito treinta"
+     "Necesito はyo、Necesitan は三人称複数の形。"
     ],
     [
      "treinta",
      "trece",
-     "形に注目。Necesito treinta y"
+     "treinta は30、trece は13。"
     ]
    ]
   },
@@ -1384,12 +1384,12 @@
     [
      "y",
      "o",
-     "この文での組み合わせは「treinta y dos」。"
+     "数の十の位と一の位を結ぶのはy。oは「または」。"
     ],
     [
      "dos",
      "tres",
-     "この文での組み合わせは「y dos euros.」。"
+     "dos は2、tres は3。"
     ]
    ]
   },
@@ -1403,12 +1403,12 @@
     [
      "dos",
      "tres",
-     "この文での組み合わせは「y dos euros.」。"
+     "dos は2、tres は3。"
     ],
     [
      "euros",
      "días",
-     "この文での組み合わせは「dos euros.」。"
+     "euros はユーロ、días は日。"
     ]
    ]
   },
@@ -1427,7 +1427,7 @@
     [
      "quinientas",
      "quinientos",
-     "形に注目。Hay quinientas personas."
+     "personasは女性複数。500の語尾も-as。"
     ]
    ]
   },
@@ -1441,12 +1441,12 @@
     [
      "quinientas",
      "quinientos",
-     "形に注目。Hay quinientas personas."
+     "personasは女性複数。500の語尾も-as。"
     ],
     [
      "personas",
      "libros",
-     "この文での組み合わせは「quinientas personas.」。"
+     "personas は人、libros は本。"
     ]
    ]
   },
@@ -1460,12 +1460,12 @@
     [
      "Compramos",
      "Compran",
-     "形に注目。Compramos cien"
+     "Compramos はnosotros、Compran は三人称複数の形。"
     ],
     [
      "cien",
      "ciento",
-     "形に注目。Compramos cien entradas."
+     "ちょうど100で名詞の直前ならcien。"
     ]
    ]
   },
@@ -1479,12 +1479,12 @@
     [
      "cien",
      "ciento",
-     "形に注目。Compramos cien entradas."
+     "ちょうど100で名詞の直前ならcien。"
     ],
     [
      "entradas",
      "libros",
-     "この文での組み合わせは「cien entradas.」。"
+     "entradas は入場券、libros は本。"
     ]
    ]
   },
@@ -1503,7 +1503,7 @@
     [
      "ciento",
      "cien",
-     "形に注目。Hay ciento veinte"
+     "100の後に端数が続くのでciento。"
     ]
    ]
   },
@@ -1517,12 +1517,12 @@
     [
      "veinte",
      "doce",
-     "この文での組み合わせは「ciento veinte plazas.」。"
+     "veinte は20、doce は12。"
     ],
     [
      "plazas",
      "años",
-     "この文での組み合わせは「veinte plazas.」。"
+     "plazas は枠・席、años は年。"
     ]
    ]
   },
@@ -1536,12 +1536,12 @@
     [
      "Pago",
      "Pagas",
-     "形に注目。Pago setecientos"
+     "Pago はyo、Pagas はtúの形。"
     ],
     [
      "setecientos",
      "setecientas",
-     "形に注目。Pago setecientos euros."
+     "eurosは男性複数。700の語尾も-os。"
     ]
    ]
   },
@@ -1555,12 +1555,12 @@
     [
      "setecientos",
      "setecientas",
-     "形に注目。Pago setecientos euros."
+     "eurosは男性複数。700の語尾も-os。"
     ],
     [
      "euros",
      "horas",
-     "この文での組み合わせは「setecientos euros.」。"
+     "euros はユーロ、horas は時間。"
     ]
    ]
   },
@@ -1579,7 +1579,7 @@
     [
      "novecientas",
      "novecientos",
-     "形に注目。Hay novecientas sillas."
+     "sillasは女性複数。900の語尾も-as。"
     ]
    ]
   },
@@ -1593,12 +1593,12 @@
     [
      "novecientas",
      "novecientos",
-     "形に注目。Hay novecientas sillas."
+     "sillasは女性複数。900の語尾も-as。"
     ],
     [
      "sillas",
      "libros",
-     "この文での組み合わせは「novecientas sillas.」。"
+     "sillas は椅子、libros は本。"
     ]
    ]
   },
@@ -1612,12 +1612,12 @@
     [
      "Necesitamos",
      "Necesitan",
-     "形に注目。Necesitamos veintiún"
+     "Necesitamos はnosotros、Necesitan は三人称複数の形。"
     ],
     [
      "veintiún",
      "veintiuna",
-     "形に注目。Necesitamos veintiún libros."
+     "男性名詞の前でveintiunoはveintiún。"
     ]
    ]
   },
@@ -1631,12 +1631,12 @@
     [
      "veintiún",
      "veintiuna",
-     "形に注目。Necesitamos veintiún libros."
+     "男性名詞の前でveintiunoはveintiún。"
     ],
     [
      "libros",
      "mesas",
-     "この文での組み合わせは「veintiún libros.」。"
+     "libros は本、mesas はテーブル。"
     ]
    ]
   }

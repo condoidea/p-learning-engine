@@ -756,7 +756,7 @@
     [
      "Este",
      "Esta",
-     "形に注目。Este es"
+     "男性単数を指すのでeste。estaは女性単数。"
     ],
     [
      "es",
@@ -780,7 +780,7 @@
     [
      "señor",
      "señora",
-     "形に注目。el señor Gómez."
+     "señor は男性への敬称、señora は女性への敬称。"
     ]
    ]
   },
@@ -794,12 +794,12 @@
     [
      "señor",
      "señora",
-     "形に注目。el señor Gómez."
+     "señor は男性への敬称、señora は女性への敬称。"
     ],
     [
      "Gómez",
      "López",
-     "この文での組み合わせは「señor Gómez.」。"
+     "Gómez はゴメス、López はロペス。"
     ]
    ]
   },
@@ -813,12 +813,12 @@
     [
      "Este",
      "Ese",
-     "形に注目。Este ritmo"
+     "Este はこの、Ese はその。"
     ],
     [
      "ritmo",
      "libro",
-     "この文での組み合わせは「Este ritmo es」。"
+     "ritmo はリズム、libro は本。"
     ]
    ]
   },
@@ -837,7 +837,7 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「es de Cuba.」。"
+     "出身地はser＋de。enは場所を示す。"
     ]
    ]
   },
@@ -851,12 +851,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「es de Cuba.」。"
+     "出身地はser＋de。enは場所を示す。"
     ],
     [
      "Cuba",
      "Chile",
-     "この文での組み合わせは「de Cuba.」。"
+     "Cuba はキューバ、Chile はチリ。"
     ]
    ]
   },
@@ -894,7 +894,7 @@
     [
      "eso",
      "esto",
-     "形に注目。es eso?"
+     "eso はそれ、esto はこれ。"
     ]
    ]
   },
@@ -927,12 +927,12 @@
     [
      "aquel",
      "este",
-     "この文での組み合わせは「es aquel edificio?」。"
+     "aquel はあの、este はこの。"
     ],
     [
      "edificio",
      "museo",
-     "この文での組み合わせは「aquel edificio?」。"
+     "edificio は建物、museo は博物館。"
     ]
    ]
   },
@@ -946,12 +946,12 @@
     [
      "Esas",
      "Esos",
-     "形に注目。Esas llaves"
+     "女性複数に合わせると Esas。"
     ],
     [
      "llaves",
      "libros",
-     "この文での組み合わせは「Esas llaves son」。"
+     "llaves は鍵、libros は本。"
     ]
    ]
   },
@@ -970,7 +970,7 @@
     [
      "mías",
      "míos",
-     "形に注目。son mías."
+     "女性複数に合わせると mías。"
     ]
    ]
   },
@@ -1003,12 +1003,12 @@
     [
      "esa",
      "esta",
-     "形に注目。es esa chica?"
+     "esa はその、esta はこの。"
     ],
     [
      "chica",
      "chico",
-     "形に注目。esa chica?"
+     "chica は女の子、chico は男の子。"
     ]
    ]
   },
@@ -1022,12 +1022,12 @@
     [
      "Aquellas",
      "Aquellos",
-     "形に注目。Aquellas casas"
+     "女性複数に合わせると Aquellas。"
     ],
     [
      "casas",
      "pisos",
-     "この文での組み合わせは「Aquellas casas son」。"
+     "casas は家、pisos は集合住宅の住戸。"
     ]
    ]
   },
@@ -1046,7 +1046,7 @@
     [
      "blancas",
      "blancos",
-     "形に注目。son blancas."
+     "女性複数に合わせると blancas。"
     ]
    ]
   },
@@ -1060,7 +1060,7 @@
     [
      "Esto",
      "Eso",
-     "形に注目。Esto es"
+     "Esto はこれ、Eso はそれ。"
     ],
     [
      "es",
@@ -1084,7 +1084,7 @@
     [
      "importante",
      "caro",
-     "この文での組み合わせは「es importante.」。"
+     "importante は重要な、caro は値段が高い。"
     ]
    ]
   },
@@ -1098,12 +1098,12 @@
     [
      "Estos",
      "Estas",
-     "形に注目。Estos libros"
+     "男性複数に合わせると Estos。"
     ],
     [
      "libros",
      "mesas",
-     "この文での組み合わせは「Estos libros son」。"
+     "libros は本、mesas はテーブル。"
     ]
    ]
   },
@@ -1122,7 +1122,7 @@
     [
      "nuevos",
      "nuevas",
-     "形に注目。son nuevos."
+     "男性複数に合わせると nuevos。"
     ]
    ]
   },
@@ -1141,7 +1141,7 @@
     [
      "padres",
      "hermanos",
-     "この文での組み合わせは「Mis padres son」。"
+     "padres は両親、hermanos はきょうだい。"
     ]
    ]
   },
@@ -1160,7 +1160,7 @@
     [
      "profesores",
      "alumnos",
-     "この文での組み合わせは「son profesores.」。"
+     "profesores は先生、alumnos は生徒。"
     ]
    ]
   },
@@ -1174,7 +1174,7 @@
     [
      "La bici",
      "La maleta",
-     "形に注目。La bici es"
+     "La bici は自転車、La maleta はスーツケース。"
     ],
     [
      "es",
@@ -1193,12 +1193,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「es de Laura.」。"
+     "持ち主を示すときはser＋de＋人。"
     ],
     [
      "Laura",
      "Ana",
-     "この文での組み合わせは「de Laura.」。"
+     "Laura はラウラ、Ana はアナ。"
     ]
    ]
   },
@@ -1236,7 +1236,7 @@
     [
      "mochila",
      "libro",
-     "この文での組み合わせは「tu mochila?」。"
+     "mochila はリュック、libro は本。"
     ]
    ]
   },
@@ -1255,7 +1255,7 @@
     [
      "casa",
      "escuela",
-     "この文での組み合わせは「Nuestra casa es」。"
+     "casa は家、escuela は学校。"
     ]
    ]
   },
@@ -1274,7 +1274,7 @@
     [
      "pequeña",
      "pequeño",
-     "形に注目。es pequeña."
+     "女性単数に合わせると pequeña。"
     ]
    ]
   },
@@ -1288,7 +1288,7 @@
     [
      "De",
      "En",
-     "この文での組み合わせは「¿De quién」。"
+     "持ち主を聞く「誰の」はde quién。"
     ],
     [
      "quién",
@@ -1312,7 +1312,7 @@
     [
      "estas",
      "estos",
-     "形に注目。son estas gafas?"
+     "女性複数に合わせると estas。"
     ]
    ]
   },
@@ -1326,12 +1326,12 @@
     [
      "estas",
      "estos",
-     "形に注目。son estas gafas?"
+     "女性複数に合わせると estas。"
     ],
     [
      "gafas",
      "libros",
-     "この文での組み合わせは「estas gafas?」。"
+     "gafas は眼鏡、libros は本。"
     ]
    ]
   },
@@ -1350,7 +1350,7 @@
     [
      "hijos",
      "padres",
-     "この文での組み合わせは「Sus hijos son」。"
+     "hijos は子どもたち、padres は両親。"
     ]
    ]
   },
@@ -1369,7 +1369,7 @@
     [
      "estudiantes",
      "médicos",
-     "この文での組み合わせは「son estudiantes.」。"
+     "estudiantes は学生、médicos は医師。"
     ]
    ]
   },
@@ -1407,7 +1407,7 @@
     [
      "amigas",
      "amigos",
-     "形に注目。tus amigas?"
+     "amigas は女友達、amigos は男性を含む友達。"
     ]
    ]
   },
@@ -1421,7 +1421,7 @@
     [
      "Mi hermano",
      "Mi hermana",
-     "形に注目。Mi hermano es"
+     "hermanoは兄か弟、hermanaは姉か妹。"
     ],
     [
      "es",
@@ -1445,7 +1445,7 @@
     [
      "médico",
      "médica",
-     "形に注目。es médico."
+     "男性単数に合わせると médico。"
     ]
    ]
   },
@@ -1459,7 +1459,7 @@
     [
      "El bolso",
      "El reloj",
-     "形に注目。El bolso es"
+     "El bolso はバッグ、El reloj は時計。"
     ],
     [
      "es",
@@ -1478,12 +1478,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「es de Luis.」。"
+     "持ち主を示すときはser＋de＋人。"
     ],
     [
      "Luis",
      "Juan",
-     "この文での組み合わせは「de Luis.」。"
+     "Luis はルイス、Juan はフアン。"
     ]
    ]
   },
@@ -1516,12 +1516,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「estoy en casa.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ],
     [
      "casa",
      "clase",
-     "この文での組み合わせは「en casa.」。"
+     "casa は家、clase は授業。"
     ]
    ]
   },
@@ -1535,7 +1535,7 @@
     [
      "Carmen",
      "Eva",
-     "この文での組み合わせは「Carmen está」。"
+     "Carmen はカルメン、Eva はエバ。"
     ],
     [
      "está",
@@ -1559,7 +1559,7 @@
     [
      "enferma",
      "enfermo",
-     "形に注目。está enferma."
+     "女性単数に合わせると enferma。"
     ]
    ]
   },
@@ -1573,7 +1573,7 @@
     [
      "El café",
      "El té",
-     "形に注目。El café está"
+     "El café はコーヒー、El té は紅茶。"
     ],
     [
      "está",
@@ -1597,7 +1597,7 @@
     [
      "frío",
      "fría",
-     "形に注目。está frío."
+     "男性単数に合わせると frío。"
     ]
    ]
   },
@@ -1611,7 +1611,7 @@
     [
      "La reunión",
      "La oficina",
-     "形に注目。La reunión es"
+     "La reunión は会議、La oficina はオフィス。"
     ],
     [
      "es",
@@ -1630,12 +1630,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「es en Madrid.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ],
     [
      "Madrid",
      "Sevilla",
-     "この文での組み合わせは「en Madrid.」。"
+     "Madrid はマドリード、Sevilla はセビリア。"
     ]
    ]
   },
@@ -1673,7 +1673,7 @@
     [
      "ahora",
      "mañana",
-     "この文での組み合わせは「estáis ahora?」。"
+     "ahora は今、mañana は明日。"
     ]
    ]
   },
@@ -1692,7 +1692,7 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「Estamos en Madrid.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ]
    ]
   },
@@ -1706,12 +1706,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「Estamos en Madrid.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ],
     [
      "Madrid",
      "Toledo",
-     "この文での組み合わせは「en Madrid.」。"
+     "Madrid はマドリード、Toledo はトレド。"
     ]
    ]
   },
@@ -1725,12 +1725,12 @@
     [
      "Estás",
      "Eres",
-     "この文での組み合わせは「¿Estás cansada?」。"
+     "一時的な体調を聞くのでestarのtú形。"
     ],
     [
      "cansada",
      "cansado",
-     "形に注目。¿Estás cansada?"
+     "女性単数に合わせると cansada。"
     ]
    ]
   },
@@ -1744,7 +1744,7 @@
     [
      "Las llaves",
      "Los libros",
-     "この文での組み合わせは「Las llaves están」。"
+     "Las llaves は鍵、Los libros は本。"
     ],
     [
      "están",
@@ -1763,12 +1763,12 @@
     [
      "en la",
      "en el",
-     "形に注目。están en la mesa."
+     "場所の名詞が女性単数なのでen＋la。"
     ],
     [
      "mesa",
      "cama",
-     "この文での組み合わせは「en la mesa.」。"
+     "mesa はテーブル、cama はベッド。"
     ]
    ]
   },
@@ -1782,7 +1782,7 @@
     [
      "La fiesta",
      "El curso",
-     "この文での組み合わせは「La fiesta es」。"
+     "La fiesta はパーティー、El curso は講座。"
     ],
     [
      "es",
@@ -1801,12 +1801,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「es en casa.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ],
     [
      "casa",
      "clase",
-     "この文での組み合わせは「en casa.」。"
+     "casa は家、clase は授業。"
     ]
    ]
   }

@@ -806,12 +806,12 @@
     [
      "Hablé",
      "Habló",
-     "形に注目。Hablé con"
+     "Hablé はyo、Habló は三人称単数の形。"
     ],
     [
      "con",
      "sin",
-     "この文での組み合わせは「Hablé con mi jefe」。"
+     "con は一緒に、sin は〜なしで。"
     ]
    ]
   },
@@ -825,12 +825,12 @@
     [
      "mi jefe",
      "mi padre",
-     "形に注目。con mi jefe ayer."
+     "mi jefe は私の上司、mi padre は私の父。"
     ],
     [
      "ayer",
      "hoy",
-     "この文での組み合わせは「mi jefe ayer.」。"
+     "ayer は昨日、hoy は今日。"
     ]
    ]
   },
@@ -844,12 +844,12 @@
     [
      "Ayer",
      "Hoy",
-     "この文での組み合わせは「Ayer comí」。"
+     "Ayer は昨日、Hoy は今日。"
     ],
     [
      "comí",
      "comió",
-     "形に注目。Ayer comí aquí."
+     "comí はyo、comió は三人称単数の形。"
     ]
    ]
   },
@@ -863,12 +863,12 @@
     [
      "comí",
      "comió",
-     "形に注目。Ayer comí aquí."
+     "comí はyo、comió は三人称単数の形。"
     ],
     [
      "aquí",
      "allí",
-     "この文での組み合わせは「comí aquí.」。"
+     "aquí はここ、allí はあそこ。"
     ]
    ]
   },
@@ -882,12 +882,12 @@
     [
      "Anoche",
      "Ayer",
-     "この文での組み合わせは「Anoche salieron」。"
+     "Anoche は昨夜、Ayer は昨日。"
     ],
     [
      "salieron",
      "salimos",
-     "形に注目。Anoche salieron tarde."
+     "salieron は三人称複数、salimos はnosotrosの形。"
     ]
    ]
   },
@@ -901,12 +901,12 @@
     [
      "salieron",
      "salimos",
-     "形に注目。Anoche salieron tarde."
+     "salieron は三人称複数、salimos はnosotrosの形。"
     ],
     [
      "tarde",
      "temprano",
-     "この文での組み合わせは「salieron tarde.」。"
+     "tarde は遅く、temprano は早く。"
     ]
    ]
   },
@@ -920,7 +920,7 @@
     [
      "Compraste",
      "Compró",
-     "形に注目。¿Compraste el"
+     "Compraste はtú、Compró は三人称単数の形。"
     ],
     [
      "el",
@@ -944,7 +944,7 @@
     [
      "billete",
      "entrada",
-     "この文での組み合わせは「el billete?」。"
+     "billete は乗車券、entrada は入場券。"
     ]
    ]
   },
@@ -958,12 +958,12 @@
     [
      "El sábado",
      "El lunes",
-     "形に注目。El sábado pasado visitamos"
+     "El sábado は土曜日、El lunes は月曜日。"
     ],
     [
      "visitamos",
      "visitaron",
-     "形に注目。El sábado pasado visitamos el"
+     "visitamos はnosotros、visitaron は三人称複数の形。"
     ]
    ]
   },
@@ -982,7 +982,7 @@
     [
      "museo",
      "plaza",
-     "この文での組み合わせは「el museo.」。"
+     "museo は博物館、plaza は広場。"
     ]
    ]
   },
@@ -996,12 +996,12 @@
     [
      "Ana",
      "Eva",
-     "この文での組み合わせは「Ana escribió」。"
+     "Ana はアナ、Eva はエバ。"
     ],
     [
      "escribió",
      "escribí",
-     "形に注目。Ana escribió una carta."
+     "escribió は三人称単数、escribí はyoの形。"
     ]
    ]
   },
@@ -1015,12 +1015,12 @@
     [
      "escribió",
      "escribí",
-     "形に注目。Ana escribió una carta."
+     "escribió は三人称単数、escribí はyoの形。"
     ],
     [
      "una carta",
      "un libro",
-     "形に注目。escribió una carta."
+     "una carta は手紙、un libro は本。"
     ]
    ]
   },
@@ -1039,7 +1039,7 @@
     [
      "comisteis",
      "comieron",
-     "形に注目。¿Dónde comisteis ayer?"
+     "comisteis はvosotros、comieron は三人称複数の形。"
     ]
    ]
   },
@@ -1053,12 +1053,12 @@
     [
      "comisteis",
      "comieron",
-     "形に注目。¿Dónde comisteis ayer?"
+     "comisteis はvosotros、comieron は三人称複数の形。"
     ],
     [
      "ayer",
      "hoy",
-     "この文での組み合わせは「comisteis ayer?」。"
+     "ayer は昨日、hoy は今日。"
     ]
    ]
   },
@@ -1072,12 +1072,12 @@
     [
      "Mis padres",
      "Mi madre",
-     "形に注目。Mis padres llegaron"
+     "Mis padres は私の両親、Mi madre は私の母。"
     ],
     [
      "llegaron",
      "llegó",
-     "形に注目。Mis padres llegaron anoche."
+     "llegaron は三人称複数、llegó は三人称単数の形。"
     ]
    ]
   },
@@ -1091,12 +1091,12 @@
     [
      "llegaron",
      "llegó",
-     "形に注目。Mis padres llegaron anoche."
+     "llegaron は三人称複数、llegó は三人称単数の形。"
     ],
     [
      "anoche",
      "ayer",
-     "この文での組み合わせは「llegaron anoche.」。"
+     "anoche は昨夜、ayer は昨日。"
     ]
    ]
   },
@@ -1110,12 +1110,12 @@
     [
      "Viví",
      "Vivió",
-     "形に注目。Viví en"
+     "Viví はyo、Vivió は三人称単数の形。"
     ],
     [
      "en",
      "de",
-     "この文での組み合わせは「Viví en Chile」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ]
    ]
   },
@@ -1129,12 +1129,12 @@
     [
      "Chile",
      "Perú",
-     "この文での組み合わせは「en Chile dos años.」。"
+     "Chile はチリ、Perú はペルー。"
     ],
     [
      "dos años",
      "tres años",
-     "この文での組み合わせは「Chile dos años.」。"
+     "dos años は2年、tres años は3年。"
     ]
    ]
   },
@@ -1153,7 +1153,7 @@
     [
      "pidió",
      "pedí",
-     "この文での組み合わせは「Ella pidió café.」。"
+     "pidió は三人称単数、pedí はyoの形。"
     ]
    ]
   },
@@ -1167,7 +1167,7 @@
     [
      "pidió",
      "pedí",
-     "この文での組み合わせは「Ella pidió café.」。"
+     "pidió は三人称単数、pedí はyoの形。"
     ],
     [
      "café",
@@ -1191,7 +1191,7 @@
     [
      "durmieron",
      "dormimos",
-     "この文での組み合わせは「Ellos durmieron bien.」。"
+     "durmieron は三人称複数、dormimos はnosotrosの形。"
     ]
    ]
   },
@@ -1205,12 +1205,12 @@
     [
      "durmieron",
      "dormimos",
-     "この文での組み合わせは「Ellos durmieron bien.」。"
+     "durmieron は三人称複数、dormimos はnosotrosの形。"
     ],
     [
      "bien",
      "mal",
-     "この文での組み合わせは「durmieron bien.」。"
+     "bien はよく・うまく、mal は悪く・うまくいかず。"
     ]
    ]
   },
@@ -1224,12 +1224,12 @@
     [
      "Ayer",
      "Hoy",
-     "この文での組み合わせは「Ayer fui」。"
+     "Ayer は昨日、Hoy は今日。"
     ],
     [
      "fui",
      "fue",
-     "形に注目。Ayer fui al"
+     "fui はyo、fue は三人称単数の形。"
     ]
    ]
   },
@@ -1243,12 +1243,12 @@
     [
      "al",
      "del",
-     "この文での組み合わせは「fui al cine.」。"
+     "a＋elがal。delはde＋elの縮約。"
     ],
     [
      "cine",
      "museo",
-     "この文での組み合わせは「al cine.」。"
+     "cine は映画館、museo は博物館。"
     ]
    ]
   },
@@ -1262,12 +1262,12 @@
     [
      "La fiesta",
      "El viaje",
-     "この文での組み合わせは「La fiesta fue」。"
+     "La fiesta はパーティー、El viaje は旅行。"
     ],
     [
      "fue",
      "fueron",
-     "形に注目。La fiesta fue divertida."
+     "fue は三人称単数、fueron は三人称複数の形。"
     ]
    ]
   },
@@ -1281,12 +1281,12 @@
     [
      "fue",
      "fueron",
-     "形に注目。La fiesta fue divertida."
+     "fue は三人称単数、fueron は三人称複数の形。"
     ],
     [
      "divertida",
      "divertido",
-     "形に注目。fue divertida."
+     "女性単数に合わせると divertida。"
     ]
    ]
   },
@@ -1305,7 +1305,7 @@
     [
      "di",
      "dio",
-     "この文での組み合わせは「Le di las」。"
+     "di はyo、dio は三人称単数の形。"
     ]
    ]
   },
@@ -1324,7 +1324,7 @@
     [
      "gracias",
      "libros",
-     "この文での組み合わせは「las gracias.」。"
+     "dar las graciasで感謝を伝える。"
     ]
    ]
   },
@@ -1338,12 +1338,12 @@
     [
      "Pedí",
      "Pidió",
-     "この文での組み合わせは「Pedí agua.」。"
+     "Pedí はyo、Pidió は三人称単数の形。"
     ],
     [
      "agua",
      "leche",
-     "この文での組み合わせは「Pedí agua.」。"
+     "agua は水、leche は牛乳。"
     ]
    ]
   },
@@ -1357,12 +1357,12 @@
     [
      "Los niños",
      "El niño",
-     "この文での組み合わせは「Los niños pidieron」。"
+     "Los niños は子どもたち、El niño は男の子一人。"
     ],
     [
      "pidieron",
      "pidió",
-     "形に注目。Los niños pidieron helado."
+     "pidieron は三人称複数、pidió は三人称単数の形。"
     ]
    ]
   },
@@ -1376,12 +1376,12 @@
     [
      "pidieron",
      "pidió",
-     "形に注目。Los niños pidieron helado."
+     "pidieron は三人称複数、pidió は三人称単数の形。"
     ],
     [
      "helado",
      "pan",
-     "この文での組み合わせは「pidieron helado.」。"
+     "helado はアイスクリーム、pan はパン。"
     ]
    ]
   },
@@ -1395,12 +1395,12 @@
     [
      "Mi hija",
      "Mi hijo",
-     "形に注目。Mi hija durmió"
+     "Mi hija は私の娘、Mi hijo は私の息子。"
     ],
     [
      "durmió",
      "dormí",
-     "この文での組み合わせは「Mi hija durmió ocho」。"
+     "durmió は三人称単数、dormí はyoの形。"
     ]
    ]
   },
@@ -1414,12 +1414,12 @@
     [
      "ocho",
      "seis",
-     "この文での組み合わせは「durmió ocho horas.」。"
+     "ocho は8、seis は6。"
     ],
     [
      "horas",
      "meses",
-     "この文での組み合わせは「ocho horas.」。"
+     "horas は時間、meses はか月。"
     ]
    ]
   },
@@ -1433,12 +1433,12 @@
     [
      "Fuimos",
      "Fueron",
-     "形に注目。Fuimos a"
+     "Fuimos はnosotros、Fueron は三人称複数の形。"
     ],
     [
      "a",
      "de",
-     "この文での組み合わせは「Fuimos a Granada.」。"
+     "行き先にはa、出発地点にはde。"
     ]
    ]
   },
@@ -1452,12 +1452,12 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「Fuimos a Granada.」。"
+     "行き先にはa、出発地点にはde。"
     ],
     [
      "Granada",
      "Sevilla",
-     "この文での組み合わせは「a Granada.」。"
+     "Granada はグラナダ、Sevilla はセビリア。"
     ]
    ]
   },
@@ -1471,7 +1471,7 @@
     [
      "Mi padre",
      "Mis padres",
-     "形に注目。Mi padre me"
+     "Mi padre は私の父、Mis padres は私の両親。"
     ],
     [
      "me",
@@ -1490,12 +1490,12 @@
     [
      "dio",
      "dieron",
-     "形に注目。me dio un libro."
+     "dio は三人称単数、dieron は三人称複数の形。"
     ],
     [
      "un libro",
      "una carta",
-     "形に注目。dio un libro."
+     "un libro は本、una carta は手紙。"
     ]
    ]
   },
@@ -1509,12 +1509,12 @@
     [
      "Las vacaciones",
      "Los viajes",
-     "この文での組み合わせは「Las vacaciones fueron」。"
+     "Las vacaciones は休暇、Los viajes は旅行。"
     ],
     [
      "fueron",
      "fue",
-     "形に注目。Las vacaciones fueron cortas."
+     "fueron は三人称複数、fue は三人称単数の形。"
     ]
    ]
   },
@@ -1528,12 +1528,12 @@
     [
      "fueron",
      "fue",
-     "形に注目。Las vacaciones fueron cortas."
+     "fueron は三人称複数、fue は三人称単数の形。"
     ],
     [
      "cortas",
      "cortos",
-     "形に注目。fueron cortas."
+     "女性複数に合わせると cortas。"
     ]
    ]
   },
@@ -1547,12 +1547,12 @@
     [
      "Hace",
      "Desde",
-     "この文での組み合わせは「Hace dos días」。"
+     "今から〜前はhace。desdeは起点。"
     ],
     [
      "dos días",
      "tres días",
-     "この文での組み合わせは「Hace dos días compré」。"
+     "dos días は2日、tres días は3日。"
     ]
    ]
   },
@@ -1566,12 +1566,12 @@
     [
      "compré",
      "compró",
-     "形に注目。dos días compré este"
+     "compré はyo、compró は三人称単数の形。"
     ],
     [
      "este",
      "esta",
-     "形に注目。compré este coche."
+     "男性単数を指すのでeste。estaは女性単数。"
     ]
    ]
   },
@@ -1585,12 +1585,12 @@
     [
      "este",
      "esta",
-     "形に注目。compré este coche."
+     "男性単数を指すのでeste。estaは女性単数。"
     ],
     [
      "coche",
      "bici",
-     "この文での組み合わせは「este coche.」。"
+     "coche は車、bici は自転車。"
     ]
    ]
   },
@@ -1609,7 +1609,7 @@
     [
      "cinco meses",
      "dos años",
-     "この文での組み合わせは「Hace cinco meses que」。"
+     "cinco meses は5か月、dos años は2年。"
     ]
    ]
   },
@@ -1623,12 +1623,12 @@
     [
      "que",
      "de",
-     "この文での組み合わせは「cinco meses que estudio」。"
+     "hace＋期間＋queの後に続くのは文。"
     ],
     [
      "estudio",
      "estudia",
-     "形に注目。que estudio español."
+     "estudio はyo、estudia は三人称単数の形。"
     ]
    ]
   },
@@ -1642,12 +1642,12 @@
     [
      "estudio",
      "estudia",
-     "形に注目。que estudio español."
+     "estudio はyo、estudia は三人称単数の形。"
     ],
     [
      "español",
      "inglés",
-     "この文での組み合わせは「estudio español.」。"
+     "español はスペイン語、inglés は英語。"
     ]
    ]
   },
@@ -1661,12 +1661,12 @@
     [
      "Nací",
      "Nació",
-     "形に注目。Nací en mil"
+     "Nací はyo、Nació は三人称単数の形。"
     ],
     [
      "en mil",
      "en dos mil",
-     "形に注目。Nací en mil novecientos"
+     "年の千の位が1ならmil、2ならdos mil。"
     ]
    ]
   },
@@ -1680,12 +1680,12 @@
     [
      "novecientos",
      "cien",
-     "この文での組み合わせは「en mil novecientos setenta」。"
+     "novecientos は900、cien は100。"
     ],
     [
      "setenta",
      "sesenta",
-     "形に注目。novecientos setenta y cinco."
+     "setenta は70、sesenta は60。"
     ]
    ]
   },
@@ -1699,12 +1699,12 @@
     [
      "setenta",
      "sesenta",
-     "形に注目。novecientos setenta y cinco."
+     "setenta は70、sesenta は60。"
     ],
     [
      "y cinco",
      "y dos",
-     "形に注目。setenta y cinco."
+     "一の位が5なのでy cinco。"
     ]
    ]
   },
@@ -1718,12 +1718,12 @@
     [
      "Hace",
      "Desde",
-     "この文での組み合わせは「Hace un año」。"
+     "今から〜前はhace。desdeは起点。"
     ],
     [
      "un año",
      "un mes",
-     "形に注目。Hace un año vendimos"
+     "un año は1年、un mes は1か月。"
     ]
    ]
   },
@@ -1737,12 +1737,12 @@
     [
      "vendimos",
      "vendieron",
-     "形に注目。un año vendimos la casa."
+     "vendimos はnosotros、vendieron は三人称複数の形。"
     ],
     [
      "la casa",
      "el coche",
-     "この文での組み合わせは「vendimos la casa.」。"
+     "la casa は家、el coche は車。"
     ]
    ]
   },
@@ -1756,12 +1756,12 @@
     [
      "Abrí",
      "Abrió",
-     "形に注目。Abrí una tienda"
+     "Abrí はyo、Abrió は三人称単数の形。"
     ],
     [
      "una tienda",
      "un banco",
-     "形に注目。Abrí una tienda en"
+     "una tienda は店、un banco は銀行。"
     ]
    ]
   },
@@ -1775,12 +1775,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「una tienda en dos mil veinte.」。"
+     "出来事が起きた年はen＋西暦。"
     ],
     [
      "dos mil veinte",
      "dos mil doce",
-     "形に注目。en dos mil veinte."
+     "dos mil veinte は2020年、dos mil doce は2012年。"
     ]
    ]
   },
@@ -1799,7 +1799,7 @@
     [
      "cuatro años",
      "tres días",
-     "この文での組み合わせは「Hace cuatro años que」。"
+     "cuatro años は4年、tres días は3日。"
     ]
    ]
   },
@@ -1813,12 +1813,12 @@
     [
      "que",
      "de",
-     "この文での組み合わせは「cuatro años que vivo」。"
+     "hace＋期間＋queの後に続くのは文。"
     ],
     [
      "vivo",
      "vive",
-     "形に注目。que vivo aquí."
+     "vivo はyo、vive は三人称単数の形。"
     ]
    ]
   },
@@ -1832,12 +1832,12 @@
     [
      "vivo",
      "vive",
-     "形に注目。que vivo aquí."
+     "vivo はyo、vive は三人称単数の形。"
     ],
     [
      "aquí",
      "allí",
-     "この文での組み合わせは「vivo aquí.」。"
+     "aquí はここ、allí はあそこ。"
     ]
    ]
   },
@@ -1851,12 +1851,12 @@
     [
      "Llegamos",
      "Llegaron",
-     "形に注目。Llegamos hace"
+     "Llegamos はnosotros、Llegaron は三人称複数の形。"
     ],
     [
      "hace",
      "desde",
-     "この文での組み合わせは「Llegamos hace diez minutos.」。"
+     "今から〜前はhace。desdeは起点。"
     ]
    ]
   },
@@ -1870,12 +1870,12 @@
     [
      "hace",
      "desde",
-     "この文での組み合わせは「Llegamos hace diez minutos.」。"
+     "今から〜前はhace。desdeは起点。"
     ],
     [
      "diez minutos",
      "dos horas",
-     "この文での組み合わせは「hace diez minutos.」。"
+     "diez minutos は10分、dos horas は2時間。"
     ]
    ]
   },
@@ -1889,12 +1889,12 @@
     [
      "El año pasado",
      "El mes pasado",
-     "形に注目。El año pasado pagué"
+     "El año pasado は昨年、El mes pasado は先月。"
     ],
     [
      "pagué",
      "pagó",
-     "形に注目。El año pasado pagué mil"
+     "pagué はyo、pagó は三人称単数の形。"
     ]
    ]
   },
@@ -1908,12 +1908,12 @@
     [
      "mil",
      "dos mil",
-     "この文での組み合わせは「pagué mil euros.」。"
+     "mil は1000、dos mil は2000。"
     ],
     [
      "euros",
      "dólares",
-     "この文での組み合わせは「mil euros.」。"
+     "euros はユーロ、dólares はドル。"
     ]
    ]
   },
@@ -1932,7 +1932,7 @@
     [
      "tiempo",
      "años",
-     "この文での組み合わせは「¿Cuánto tiempo hace」。"
+     "tiempoは単数。añosならcuántosで尋ねる。"
     ]
    ]
   },
@@ -1951,7 +1951,7 @@
     [
      "que",
      "de",
-     "この文での組み合わせは「hace que vives」。"
+     "hace＋期間＋queの後に続くのは文。"
     ]
    ]
   },
@@ -1965,12 +1965,12 @@
     [
      "vives",
      "vivo",
-     "形に注目。que vives aquí?"
+     "vives はtú、vivo はyoの形。"
     ],
     [
      "aquí",
      "allí",
-     "この文での組み合わせは「vives aquí?」。"
+     "aquí はここ、allí はあそこ。"
     ]
    ]
   }

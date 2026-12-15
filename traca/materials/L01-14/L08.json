@@ -673,7 +673,7 @@
     [
      "Salgo",
      "Sales",
-     "形に注目。Salgo a las"
+     "Salgo はyo、Sales はtúの形。"
     ],
     [
      "a las",
@@ -697,7 +697,7 @@
     [
      "ocho",
      "nueve",
-     "この文での組み合わせは「a las ocho.」。"
+     "ocho は8、nueve は9。"
     ]
    ]
   },
@@ -711,7 +711,7 @@
     [
      "Hago",
      "Haces",
-     "形に注目。Hago la"
+     "Hago はyo、Haces はtúの形。"
     ],
     [
      "la",
@@ -735,7 +735,7 @@
     [
      "cena",
      "pan",
-     "この文での組み合わせは「la cena.」。"
+     "cena は夕食、pan はパン。"
     ]
    ]
   },
@@ -749,12 +749,12 @@
     [
      "Pongo",
      "Pones",
-     "形に注目。Pongo la mesa"
+     "Pongo はyo、Pones はtúの形。"
     ],
     [
      "la mesa",
      "el libro",
-     "この文での組み合わせは「Pongo la mesa ahora.」。"
+     "la mesa はテーブル、el libro は本。"
     ]
    ]
   },
@@ -768,12 +768,12 @@
     [
      "la mesa",
      "el libro",
-     "この文での組み合わせは「Pongo la mesa ahora.」。"
+     "la mesa はテーブル、el libro は本。"
     ],
     [
      "ahora",
      "mañana",
-     "この文での組み合わせは「la mesa ahora.」。"
+     "ahora は今、mañana は明日。"
     ]
    ]
   },
@@ -787,7 +787,7 @@
     [
      "Traigo",
      "Traes",
-     "形に注目。Traigo el"
+     "Traigo はyo、Traes はtúの形。"
     ],
     [
      "el",
@@ -811,7 +811,7 @@
     [
      "pan",
      "leche",
-     "この文での組み合わせは「el pan.」。"
+     "pan はパン、leche は牛乳。"
     ]
    ]
   },
@@ -830,7 +830,7 @@
     [
      "viene",
      "vienen",
-     "形に注目。Él viene de"
+     "viene は三人称単数、vienen は三人称複数の形。"
     ]
    ]
   },
@@ -844,12 +844,12 @@
     [
      "de",
      "a",
-     "この文での組み合わせは「viene de San José.」。"
+     "出発地はde、行き先はa。"
     ],
     [
      "San José",
      "Madrid",
-     "この文での組み合わせは「de San José.」。"
+     "San José はサンホセ、Madrid はマドリード。"
     ]
    ]
   },
@@ -863,12 +863,12 @@
     [
      "Vengo",
      "Vienes",
-     "この文での組み合わせは「Vengo de」。"
+     "Vengo はyo、Vienes はtúの形。"
     ],
     [
      "de",
      "con",
-     "この文での組み合わせは「Vengo de clase.」。"
+     "出発点を表すde。同伴ならcon。"
     ]
    ]
   },
@@ -882,12 +882,12 @@
     [
      "de",
      "con",
-     "この文での組み合わせは「Vengo de clase.」。"
+     "出発点を表すde。同伴ならcon。"
     ],
     [
      "clase",
      "casa",
-     "この文での組み合わせは「de clase.」。"
+     "clase は授業、casa は家。"
     ]
    ]
   },
@@ -906,7 +906,7 @@
     [
      "haces",
      "hago",
-     "形に注目。¿Qué haces?"
+     "haces はtú、hago はyoの形。"
     ]
    ]
   },
@@ -920,12 +920,12 @@
     [
      "A qué",
      "De qué",
-     "この文での組み合わせは「¿A qué hora」。"
+     "何時にと尋ねる時刻の前置詞はa。"
     ],
     [
      "hora",
      "día",
-     "この文での組み合わせは「¿A qué hora sales?」。"
+     "hora は時刻、día は日。"
     ]
    ]
   },
@@ -939,12 +939,12 @@
     [
      "hora",
      "día",
-     "この文での組み合わせは「¿A qué hora sales?」。"
+     "hora は時刻、día は日。"
     ],
     [
      "sales",
      "salgo",
-     "形に注目。hora sales?"
+     "sales はtú、salgo はyoの形。"
     ]
    ]
   },
@@ -958,12 +958,12 @@
     [
      "Oigo",
      "Oyes",
-     "この文での組み合わせは「Oigo música.」。"
+     "Oigo はyo、Oyes はtúの形。"
     ],
     [
      "música",
      "voces",
-     "この文での組み合わせは「Oigo música.」。"
+     "música は音楽、voces は声。"
     ]
    ]
   },
@@ -982,7 +982,7 @@
     [
      "tres",
      "dos",
-     "この文での組み合わせは「Tenemos tres hijos.」。"
+     "tres は3、dos は2。"
     ]
    ]
   },
@@ -996,12 +996,12 @@
     [
      "tres",
      "dos",
-     "この文での組み合わせは「Tenemos tres hijos.」。"
+     "tres は3、dos は2。"
     ],
     [
      "hijos",
      "hijas",
-     "形に注目。tres hijos."
+     "hijos は男の子を含む子ども、hijas は娘たち。"
     ]
    ]
   },
@@ -1015,7 +1015,7 @@
     [
      "Mi abuela",
      "Mi abuelo",
-     "形に注目。Mi abuela tiene"
+     "Mi abuela は私の祖母、Mi abuelo は私の祖父。"
     ],
     [
      "tiene",
@@ -1034,12 +1034,12 @@
     [
      "setenta y ocho",
      "sesenta y ocho",
-     "形に注目。tiene setenta y ocho años."
+     "setenta y ocho は78、sesenta y ocho は68。"
     ],
     [
      "años",
      "meses",
-     "この文での組み合わせは「setenta y ocho años.」。"
+     "años は年、meses は月。"
     ]
    ]
   },
@@ -1058,7 +1058,7 @@
     [
      "mucha",
      "mucho",
-     "形に注目。Tengo mucha sed."
+     "sedもhambreも女性名詞。muchaで量を示す。"
     ]
    ]
   },
@@ -1072,12 +1072,12 @@
     [
      "mucha",
      "mucho",
-     "形に注目。Tengo mucha sed."
+     "sedもhambreも女性名詞。muchaで量を示す。"
     ],
     [
      "sed",
      "hambre",
-     "この文での組み合わせは「mucha sed.」。"
+     "sed は喉の渇き、hambre は空腹。"
     ]
    ]
   },
@@ -1110,12 +1110,12 @@
     [
      "mucha",
      "mucho",
-     "形に注目。tengo mucha hambre."
+     "sedもhambreも女性名詞。muchaで量を示す。"
     ],
     [
      "hambre",
      "sed",
-     "この文での組み合わせは「mucha hambre.」。"
+     "hambre は空腹、sed は喉の渇き。"
     ]
    ]
   },
@@ -1148,12 +1148,12 @@
     [
      "que",
      "de",
-     "この文での組み合わせは「tiene que comer」。"
+     "義務を表すtenerと不定詞をqueでつなぐ。"
     ],
     [
      "comer",
      "beber",
-     "この文での組み合わせは「que comer bien.」。"
+     "comer は食べる、beber は飲む。"
     ]
    ]
   },
@@ -1167,12 +1167,12 @@
     [
      "comer",
      "beber",
-     "この文での組み合わせは「que comer bien.」。"
+     "comer は食べる、beber は飲む。"
     ],
     [
      "bien",
      "poco",
-     "この文での組み合わせは「comer bien.」。"
+     "bien はしっかり、poco は少し。"
     ]
    ]
   },
@@ -1191,7 +1191,7 @@
     [
      "diecisiete",
      "siete",
-     "この文での組み合わせは「Tiene diecisiete años.」。"
+     "diecisiete は17、siete は7。"
     ]
    ]
   },
@@ -1205,12 +1205,12 @@
     [
      "diecisiete",
      "siete",
-     "この文での組み合わせは「Tiene diecisiete años.」。"
+     "diecisiete は17、siete は7。"
     ],
     [
      "años",
      "meses",
-     "この文での組み合わせは「diecisiete años.」。"
+     "años は年、meses は月。"
     ]
    ]
   },
@@ -1229,7 +1229,7 @@
     [
      "frío",
      "calor",
-     "この文での組み合わせは「¿Tienes frío?」。"
+     "frío は寒さ、calor は暑さ。"
     ]
    ]
   },
@@ -1248,7 +1248,7 @@
     [
      "que",
      "de",
-     "この文での組み合わせは「Tenemos que salir」。"
+     "義務を表すtenerと不定詞をqueでつなぐ。"
     ]
    ]
   },
@@ -1262,12 +1262,12 @@
     [
      "salir",
      "entrar",
-     "この文での組み合わせは「que salir ya.」。"
+     "salir は出る、entrar は入る。"
     ],
     [
      "ya",
      "mañana",
-     "この文での組み合わせは「salir ya.」。"
+     "ya は今すぐ、mañana は明日。"
     ]
    ]
   },
@@ -1281,7 +1281,7 @@
     [
      "Los niños",
      "El niño",
-     "この文での組み合わせは「Los niños tienen」。"
+     "Los niños は子どもたち、El niño は男の子一人。"
     ],
     [
      "tienen",
@@ -1305,7 +1305,7 @@
     [
      "sueño",
      "sed",
-     "この文での組み合わせは「tienen sueño.」。"
+     "sueño は眠気、sed は喉の渇き。"
     ]
    ]
   },
@@ -1319,12 +1319,12 @@
     [
      "Sé",
      "Conozco",
-     "この文での組み合わせは「Sé nadar.」。"
+     "技能はsaber＋不定詞。ここはyo形。"
     ],
     [
      "nadar",
      "bailar",
-     "この文での組み合わせは「Sé nadar.」。"
+     "nadar は泳ぐ、bailar は踊る。"
     ]
    ]
   },
@@ -1362,7 +1362,7 @@
     [
      "Marta",
      "Ana",
-     "この文での組み合わせは「a Marta.」。"
+     "Marta はマルタ、Ana はアナ。"
     ]
    ]
   },
@@ -1376,7 +1376,7 @@
     [
      "Sabes",
      "Conoces",
-     "この文での組み合わせは「¿Sabes dónde」。"
+     "疑問詞で始まる情報を知っているかはsaber。"
     ],
     [
      "dónde",
@@ -1400,7 +1400,7 @@
     [
      "la estación",
      "el banco",
-     "この文での組み合わせは「está la estación?」。"
+     "la estación は駅、el banco は銀行。"
     ]
    ]
   },
@@ -1414,12 +1414,12 @@
     [
      "Doy",
      "Das",
-     "この文での組み合わせは「Doy clases」。"
+     "Doy はyo、Das はtúの形。"
     ],
     [
      "clases",
      "libros",
-     "この文での組み合わせは「Doy clases de」。"
+     "clases は授業、libros は本。"
     ]
    ]
   },
@@ -1438,7 +1438,7 @@
     [
      "inglés",
      "francés",
-     "この文での組み合わせは「de inglés.」。"
+     "inglés は英語、francés はフランス語。"
     ]
    ]
   },
@@ -1452,7 +1452,7 @@
     [
      "Veo",
      "Ves",
-     "形に注目。Veo el"
+     "Veo はyo、Ves はtúの形。"
     ],
     [
      "el",
@@ -1476,7 +1476,7 @@
     [
      "mar",
      "luna",
-     "この文での組み合わせは「el mar.」。"
+     "mar は海、luna は月。"
     ]
    ]
   },
@@ -1490,7 +1490,7 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No sé」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "sé",
@@ -1514,7 +1514,7 @@
     [
      "la respuesta",
      "el mapa",
-     "この文での組み合わせは「sé la respuesta.」。"
+     "la respuesta は答え、el mapa は地図。"
     ]
    ]
   },
@@ -1528,12 +1528,12 @@
     [
      "Conoces",
      "Sabes",
-     "この文での組み合わせは「¿Conoces a」。"
+     "人との面識を聞くときはconocer。"
     ],
     [
      "a",
      "de",
-     "この文での組み合わせは「¿Conoces a Luis?」。"
+     "特定の人が目的語なので名前の前にa。"
     ]
    ]
   },
@@ -1547,12 +1547,12 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「¿Conoces a Luis?」。"
+     "特定の人が目的語なので名前の前にa。"
     ],
     [
      "Luis",
      "Juan",
-     "この文での組み合わせは「a Luis?」。"
+     "Luis はルイス、Juan はフアン。"
     ]
    ]
   },
@@ -1571,7 +1571,7 @@
     [
      "saben",
      "sabemos",
-     "形に注目。Ellas saben cocinar."
+     "saben は三人称複数、sabemos はnosotrosの形。"
     ]
    ]
   },
@@ -1585,12 +1585,12 @@
     [
      "saben",
      "sabemos",
-     "形に注目。Ellas saben cocinar."
+     "saben は三人称複数、sabemos はnosotrosの形。"
     ],
     [
      "cocinar",
      "nadar",
-     "この文での組み合わせは「saben cocinar.」。"
+     "cocinar は料理する、nadar は泳ぐ。"
     ]
    ]
   },
@@ -1604,12 +1604,12 @@
     [
      "Conozco",
      "Sé",
-     "この文での組み合わせは「Conozco bien」。"
+     "ある街をよく知っているときはconocer。"
     ],
     [
      "bien",
      "mal",
-     "この文での組み合わせは「Conozco bien Madrid.」。"
+     "bien はよく・うまく、mal は悪く・うまくいかず。"
     ]
    ]
   },
@@ -1623,12 +1623,12 @@
     [
      "bien",
      "mal",
-     "この文での組み合わせは「Conozco bien Madrid.」。"
+     "bien はよく・うまく、mal は悪く・うまくいかず。"
     ],
     [
      "Madrid",
      "París",
-     "この文での組み合わせは「bien Madrid.」。"
+     "Madrid はマドリード、París はパリ。"
     ]
    ]
   }

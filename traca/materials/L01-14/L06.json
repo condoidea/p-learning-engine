@@ -686,7 +686,7 @@
     [
      "aprendo",
      "aprendes",
-     "形に注目。Yo aprendo español."
+     "aprendo はyo、aprendes はtúの形。"
     ]
    ]
   },
@@ -700,12 +700,12 @@
     [
      "aprendo",
      "aprendes",
-     "形に注目。Yo aprendo español."
+     "aprendo はyo、aprendes はtúの形。"
     ],
     [
      "español",
      "francés",
-     "この文での組み合わせは「aprendo español.」。"
+     "español はスペイン語、francés はフランス語。"
     ]
    ]
   },
@@ -719,12 +719,12 @@
     [
      "Comemos",
      "Comen",
-     "形に注目。¿Comemos juntos?"
+     "Comemos はnosotros、Comen は三人称複数の形。"
     ],
     [
      "juntos",
      "solos",
-     "この文での組み合わせは「¿Comemos juntos?」。"
+     "juntos は一緒に、solos はそれぞれ一人で。"
     ]
    ]
   },
@@ -743,7 +743,7 @@
     [
      "bebes",
      "bebo",
-     "形に注目。¿Qué bebes?"
+     "bebes はtú、bebo はyoの形。"
     ]
    ]
   },
@@ -757,12 +757,12 @@
     [
      "Ana",
      "Eva",
-     "この文での組み合わせは「Ana come」。"
+     "Ana はアナ、Eva はエバ。"
     ],
     [
      "come",
      "comen",
-     "形に注目。Ana come pescado."
+     "come は三人称単数、comen は三人称複数の形。"
     ]
    ]
   },
@@ -776,12 +776,12 @@
     [
      "come",
      "comen",
-     "形に注目。Ana come pescado."
+     "come は三人称単数、comen は三人称複数の形。"
     ],
     [
      "pescado",
      "carne",
-     "この文での組み合わせは「come pescado.」。"
+     "pescado は魚、carne は肉。"
     ]
    ]
   },
@@ -795,7 +795,7 @@
     [
      "Leéis",
      "Leen",
-     "形に注目。¿Leéis el"
+     "Leéis はvosotros、Leen は三人称複数の形。"
     ],
     [
      "el",
@@ -819,7 +819,7 @@
     [
      "periódico",
      "revista",
-     "この文での組み合わせは「el periódico?」。"
+     "periódico は新聞、revista は雑誌。"
     ]
    ]
   },
@@ -833,12 +833,12 @@
     [
      "Bebo",
      "Bebes",
-     "形に注目。Bebo agua."
+     "Bebo はyo、Bebes はtúの形。"
     ],
     [
      "agua",
      "leche",
-     "この文での組み合わせは「Bebo agua.」。"
+     "agua は水、leche は牛乳。"
     ]
    ]
   },
@@ -857,7 +857,7 @@
     [
      "venden",
      "vendemos",
-     "形に注目。Ellos venden fruta."
+     "venden は三人称複数、vendemos はnosotrosの形。"
     ]
    ]
   },
@@ -871,12 +871,12 @@
     [
      "venden",
      "vendemos",
-     "形に注目。Ellos venden fruta."
+     "venden は三人称複数、vendemos はnosotrosの形。"
     ],
     [
      "fruta",
      "pan",
-     "この文での組み合わせは「venden fruta.」。"
+     "fruta は果物、pan はパン。"
     ]
    ]
   },
@@ -895,7 +895,7 @@
     [
      "coméis",
      "come",
-     "形に注目。¿Dónde coméis?"
+     "coméis はvosotros、come は三人称単数の形。"
     ]
    ]
   },
@@ -909,12 +909,12 @@
     [
      "Aprendemos",
      "Aprenden",
-     "形に注目。Aprendemos italiano."
+     "Aprendemos はnosotros、Aprenden は三人称複数の形。"
     ],
     [
      "italiano",
      "español",
-     "この文での組み合わせは「Aprendemos italiano.」。"
+     "italiano はイタリア語、español はスペイン語。"
     ]
    ]
   },
@@ -933,7 +933,7 @@
     [
      "vivís",
      "vivimos",
-     "形に注目。¿Dónde vivís?"
+     "vivís はvosotros、vivimos はnosotrosの形。"
     ]
    ]
   },
@@ -947,12 +947,12 @@
     [
      "El señor",
      "La señora",
-     "この文での組み合わせは「El señor Gómez」。"
+     "El señor は男性への敬称、La señora は女性への敬称。"
     ],
     [
      "Gómez",
      "López",
-     "この文での組み合わせは「El señor Gómez vive」。"
+     "Gómez はゴメス、López はロペス。"
     ]
    ]
   },
@@ -966,12 +966,12 @@
     [
      "vive",
      "viven",
-     "形に注目。Gómez vive solo."
+     "vive は三人称単数、viven は三人称複数の形。"
     ],
     [
      "solo",
      "sola",
-     "形に注目。vive solo."
+     "男性単数に合わせると solo。"
     ]
    ]
   },
@@ -990,7 +990,7 @@
     [
      "viven",
      "vive",
-     "形に注目。Ellas viven solas."
+     "viven は三人称複数、vive は三人称単数の形。"
     ]
    ]
   },
@@ -1004,12 +1004,12 @@
     [
      "viven",
      "vive",
-     "形に注目。Ellas viven solas."
+     "viven は三人称複数、vive は三人称単数の形。"
     ],
     [
      "solas",
      "solos",
-     "形に注目。viven solas."
+     "女性複数に合わせると solas。"
     ]
    ]
   },
@@ -1023,12 +1023,12 @@
     [
      "Vivimos",
      "Viven",
-     "形に注目。Vivimos en"
+     "Vivimos はnosotros、Viven は三人称複数の形。"
     ],
     [
      "en",
      "de",
-     "この文での組み合わせは「Vivimos en Sevilla.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ]
    ]
   },
@@ -1042,12 +1042,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「Vivimos en Sevilla.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ],
     [
      "Sevilla",
      "Madrid",
-     "この文での組み合わせは「en Sevilla.」。"
+     "Sevilla はセビリア、Madrid はマドリード。"
     ]
    ]
   },
@@ -1061,12 +1061,12 @@
     [
      "Escribo",
      "Escribes",
-     "形に注目。Escribo cartas."
+     "Escribo はyo、Escribes はtúの形。"
     ],
     [
      "cartas",
      "libros",
-     "この文での組み合わせは「Escribo cartas.」。"
+     "cartas は手紙、libros は本。"
     ]
    ]
   },
@@ -1080,12 +1080,12 @@
     [
      "Vivo",
      "Vive",
-     "形に注目。Vivo solo."
+     "Vivo はyo、Vive は三人称単数の形。"
     ],
     [
      "solo",
      "sola",
-     "形に注目。Vivo solo."
+     "男性単数に合わせると solo。"
     ]
    ]
   },
@@ -1099,7 +1099,7 @@
     [
      "Ana",
      "Juan",
-     "この文での組み合わせは「Ana vive」。"
+     "Ana はアナ、Juan はフアン。"
     ],
     [
      "vive",
@@ -1123,7 +1123,7 @@
     [
      "contenta",
      "contento",
-     "形に注目。vive contenta."
+     "女性単数に合わせると contenta。"
     ]
    ]
   },
@@ -1137,7 +1137,7 @@
     [
      "Recibís",
      "Reciben",
-     "形に注目。¿Recibís mis"
+     "Recibís はvosotros、Reciben は三人称複数の形。"
     ],
     [
      "mis",
@@ -1161,7 +1161,7 @@
     [
      "mensajes",
      "llamadas",
-     "この文での組み合わせは「mis mensajes?」。"
+     "mensajes はメッセージ、llamadas は電話。"
     ]
    ]
   },
@@ -1175,7 +1175,7 @@
     [
      "Abrimos",
      "Abren",
-     "形に注目。Abrimos la"
+     "Abrimos はnosotros、Abren は三人称複数の形。"
     ],
     [
      "la",
@@ -1199,7 +1199,7 @@
     [
      "tienda",
      "libro",
-     "この文での組み合わせは「la tienda.」。"
+     "tienda は店、libro は本。"
     ]
    ]
   },
@@ -1213,12 +1213,12 @@
     [
      "Vivo",
      "Vive",
-     "形に注目。Vivo en el"
+     "Vivo はyo、Vive は三人称単数の形。"
     ],
     [
      "en el",
      "en la",
-     "形に注目。Vivo en el primer"
+     "男性単数の名詞を受けてen＋el。"
     ]
    ]
   },
@@ -1237,7 +1237,7 @@
     [
      "piso",
      "calle",
-     "この文での組み合わせは「primer piso.」。"
+     "piso は階、calle は通り。"
     ]
    ]
   },
@@ -1251,12 +1251,12 @@
     [
      "La profesora",
      "El profesor",
-     "この文での組み合わせは「La profesora García」。"
+     "La profesora は女性の先生、El profesor は男性の先生。"
     ],
     [
      "García",
      "López",
-     "この文での組み合わせは「La profesora García vive」。"
+     "García はガルシア、López はロペス。"
     ]
    ]
   },
@@ -1270,12 +1270,12 @@
     [
      "vive",
      "viven",
-     "形に注目。García vive en el"
+     "vive は三人称単数、viven は三人称複数の形。"
     ],
     [
      "en el",
      "en la",
-     "形に注目。vive en el quinto"
+     "男性単数の名詞を受けてen＋el。"
     ]
    ]
   },
@@ -1289,12 +1289,12 @@
     [
      "quinto",
      "quinta",
-     "形に注目。en el quinto piso."
+     "男性単数に合わせると quinto。"
     ],
     [
      "piso",
      "puerta",
-     "この文での組み合わせは「quinto piso.」。"
+     "piso は階、puerta はドア。"
     ]
    ]
   },
@@ -1327,12 +1327,12 @@
     [
      "primera",
      "primer",
-     "形に注目。mi primera clase."
+     "女性名詞の前ではprimeraを短縮しない。"
     ],
     [
      "clase",
      "curso",
-     "この文での組み合わせは「primera clase.」。"
+     "clase は授業、curso は講座。"
     ]
    ]
   },
@@ -1346,7 +1346,7 @@
     [
      "Leemos",
      "Leen",
-     "形に注目。Leemos el"
+     "Leemos はnosotros、Leen は三人称複数の形。"
     ],
     [
      "el",
@@ -1370,7 +1370,7 @@
     [
      "capítulo",
      "página",
-     "この文での組み合わせは「tercer capítulo.」。"
+     "capítulo は章、página はページ。"
     ]
    ]
   },
@@ -1384,7 +1384,7 @@
     [
      "La oficina",
      "El banco",
-     "この文での組み合わせは「La oficina está」。"
+     "La oficina はオフィス、El banco は銀行。"
     ],
     [
      "está",
@@ -1403,12 +1403,12 @@
     [
      "en la",
      "en el",
-     "形に注目。está en la segunda"
+     "場所の名詞が女性単数なのでen＋la。"
     ],
     [
      "segunda",
      "segundo",
-     "形に注目。en la segunda planta."
+     "女性単数に合わせると segunda。"
     ]
    ]
   },
@@ -1422,12 +1422,12 @@
     [
      "segunda",
      "segundo",
-     "形に注目。en la segunda planta."
+     "女性単数に合わせると segunda。"
     ],
     [
      "planta",
      "piso",
-     "この文での組み合わせは「segunda planta.」。"
+     "建物の階を表すplantaは女性、pisoは男性。"
     ]
    ]
   },
@@ -1460,12 +1460,12 @@
     [
      "cuarto",
      "cuarta",
-     "形に注目。el cuarto día."
+     "男性単数に合わせると cuarto。"
     ],
     [
      "día",
      "semana",
-     "この文での組み合わせは「cuarto día.」。"
+     "día は日、semana は週。"
     ]
    ]
   },
@@ -1479,7 +1479,7 @@
     [
      "Mi hermana",
      "Mi hermano",
-     "形に注目。Mi hermana es"
+     "hermanaは姉か妹、hermanoは兄か弟。"
     ],
     [
      "es",
@@ -1503,7 +1503,7 @@
     [
      "tercera",
      "tercero",
-     "形に注目。la tercera."
+     "女性単数に合わせると tercera。"
     ]
    ]
   },
@@ -1517,7 +1517,7 @@
     [
      "Abrimos",
      "Abren",
-     "形に注目。Abrimos la"
+     "Abrimos はnosotros、Abren は三人称複数の形。"
     ],
     [
      "la",
@@ -1536,12 +1536,12 @@
     [
      "sexta",
      "sexto",
-     "形に注目。la sexta puerta."
+     "女性単数に合わせると sexta。"
     ],
     [
      "puerta",
      "libro",
-     "この文での組み合わせは「sexta puerta.」。"
+     "puerta はドア、libro は本。"
     ]
    ]
   },
@@ -1555,7 +1555,7 @@
     [
      "Leo",
      "Lees",
-     "形に注目。Leo la"
+     "Leo はyo、Lees はtúの形。"
     ],
     [
      "la",
@@ -1574,12 +1574,12 @@
     [
      "décima",
      "décimo",
-     "形に注目。la décima página."
+     "女性単数に合わせると décima。"
     ],
     [
      "página",
      "capítulo",
-     "この文での組み合わせは「décima página.」。"
+     "página はページ、capítulo は章。"
     ]
    ]
   }

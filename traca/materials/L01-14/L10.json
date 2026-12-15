@@ -758,7 +758,7 @@
     [
      "para",
      "sin",
-     "この文での組み合わせは「Es para mí.」。"
+     "para は〜のために、sin は〜なしで。"
     ]
    ]
   },
@@ -772,12 +772,12 @@
     [
      "para",
      "sin",
-     "この文での組み合わせは「Es para mí.」。"
+     "para は〜のために、sin は〜なしで。"
     ],
     [
      "mí",
      "ti",
-     "この文での組み合わせは「para mí.」。"
+     "前置詞の後でmíは私、tiは君。"
     ]
    ]
   },
@@ -791,12 +791,12 @@
     [
      "Vienes",
      "Vengo",
-     "この文での組み合わせは「¿Vienes conmigo?」。"
+     "Vienes はtú、Vengo はyoの形。"
     ],
     [
      "conmigo",
      "contigo",
-     "形に注目。¿Vienes conmigo?"
+     "conmigo は私と一緒に、contigo は君と一緒に。"
     ]
    ]
   },
@@ -815,7 +815,7 @@
     [
      "contigo",
      "conmigo",
-     "形に注目。Voy contigo."
+     "contigo は君と一緒に、conmigo は私と一緒に。"
     ]
    ]
   },
@@ -829,7 +829,7 @@
     [
      "La carta",
      "El regalo",
-     "この文での組み合わせは「La carta es」。"
+     "La carta は手紙、El regalo は贈り物。"
     ],
     [
      "es",
@@ -848,7 +848,7 @@
     [
      "para",
      "sin",
-     "この文での組み合わせは「es para ella.」。"
+     "para は〜のために、sin は〜なしで。"
     ],
     [
      "ella",
@@ -867,12 +867,12 @@
     [
      "Hablan",
      "Hablamos",
-     "形に注目。Hablan de"
+     "Hablan は三人称複数、Hablamos はnosotrosの形。"
     ],
     [
      "de",
      "con",
-     "この文での組み合わせは「Hablan de nosotros.」。"
+     "話題はhablar de、話し相手はhablar con。"
     ]
    ]
   },
@@ -886,7 +886,7 @@
     [
      "de",
      "con",
-     "この文での組み合わせは「Hablan de nosotros.」。"
+     "話題はhablar de、話し相手はhablar con。"
     ],
     [
      "nosotros",
@@ -905,12 +905,12 @@
     [
      "Pienso",
      "Piensas",
-     "形に注目。Pienso en"
+     "Pienso はyo、Piensas はtúの形。"
     ],
     [
      "en",
      "sin",
-     "この文での組み合わせは「Pienso en ti.」。"
+     "考えている対象はpensar enで示す。"
     ]
    ]
   },
@@ -924,12 +924,12 @@
     [
      "en",
      "sin",
-     "この文での組み合わせは「Pienso en ti.」。"
+     "考えている対象はpensar enで示す。"
     ],
     [
      "ti",
      "mí",
-     "この文での組み合わせは「en ti.」。"
+     "前置詞の後でtiは君、míは私。"
     ]
    ]
   },
@@ -948,7 +948,7 @@
     [
      "para",
      "sin",
-     "この文での組み合わせは「¿Es para usted?」。"
+     "para は〜のために、sin は〜なしで。"
     ]
    ]
   },
@@ -962,7 +962,7 @@
     [
      "para",
      "sin",
-     "この文での組み合わせは「¿Es para usted?」。"
+     "para は〜のために、sin は〜なしで。"
     ],
     [
      "usted",
@@ -981,12 +981,12 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No puedo」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "puedo",
      "puedes",
-     "形に注目。No puedo vivir"
+     "puedo はyo、puedes はtúの形。"
     ]
    ]
   },
@@ -1000,12 +1000,12 @@
     [
      "vivir",
      "comer",
-     "この文での組み合わせは「puedo vivir sin ti.」。"
+     "vivir は暮らす、comer は食べる。"
     ],
     [
      "sin ti",
      "sin él",
-     "形に注目。vivir sin ti."
+     "sin ti は君なしで、sin él は彼なしで。"
     ]
    ]
   },
@@ -1019,12 +1019,12 @@
     [
      "Esto",
      "Eso",
-     "形に注目。Esto queda"
+     "Esto はこれ、Eso はそれ。"
     ],
     [
      "queda",
      "sale",
-     "この文での組み合わせは「Esto queda entre」。"
+     "queda はとどまる、sale は外に出る。"
     ]
    ]
   },
@@ -1038,12 +1038,12 @@
     [
      "entre",
      "para",
-     "この文での組み合わせは「queda entre tú y yo.」。"
+     "二人の間で、という意味にはentre。"
     ],
     [
      "tú y yo",
      "él y ella",
-     "この文での組み合わせは「entre tú y yo.」。"
+     "tú y yo は君と私、él y ella は彼と彼女。"
     ]
    ]
   },
@@ -1057,7 +1057,7 @@
     [
      "Carlos",
      "Pedro",
-     "この文での組み合わせは「Carlos nos」。"
+     "Carlos はカルロス、Pedro はペドロ。"
     ],
     [
      "nos",
@@ -1076,12 +1076,12 @@
     [
      "espera",
      "esperan",
-     "形に注目。nos espera en la cafetería."
+     "espera は三人称単数、esperan は三人称複数の形。"
     ],
     [
      "en la cafetería",
      "en el parque",
-     "形に注目。espera en la cafetería."
+     "en la cafetería はカフェで、en el parque は公園で。"
     ]
    ]
   },
@@ -1119,7 +1119,7 @@
     [
      "espero",
      "esperas",
-     "形に注目。la espero."
+     "espero はyo、esperas はtúの形。"
     ]
    ]
   },
@@ -1138,7 +1138,7 @@
     [
      "presto",
      "prestas",
-     "形に注目。Le presto a usted"
+     "presto はyo、prestas はtúの形。"
     ]
    ]
   },
@@ -1152,12 +1152,12 @@
     [
      "a usted",
      "a ustedes",
-     "形に注目。presto a usted mi paraguas."
+     "a usted はあなた一人に、a ustedes はあなた方に。"
     ],
     [
      "mi paraguas",
      "mi libro",
-     "形に注目。a usted mi paraguas."
+     "mi paraguas は私の傘、mi libro は私の本。"
     ]
    ]
   },
@@ -1190,12 +1190,12 @@
     [
      "doy",
      "das",
-     "この文での組み合わせは「lo doy a Ana.」。"
+     "doy はyo、das はtúの形。"
     ],
     [
      "a Ana",
      "a Eva",
-     "形に注目。doy a Ana."
+     "a Ana はアナに、a Eva はエバに。"
     ]
    ]
   },
@@ -1233,7 +1233,7 @@
     [
      "Luis",
      "Juan",
-     "この文での組み合わせは「manda Luis.」。"
+     "Luis はルイス、Juan はフアン。"
     ]
    ]
   },
@@ -1252,7 +1252,7 @@
     [
      "compro",
      "compras",
-     "形に注目。Los compro hoy."
+     "compro はyo、compras はtúの形。"
     ]
    ]
   },
@@ -1266,12 +1266,12 @@
     [
      "compro",
      "compras",
-     "形に注目。Los compro hoy."
+     "compro はyo、compras はtúの形。"
     ],
     [
      "hoy",
      "mañana",
-     "この文での組み合わせは「compro hoy.」。"
+     "hoy は今日、mañana は明日。"
     ]
    ]
   },
@@ -1290,7 +1290,7 @@
     [
      "escribo",
      "escribes",
-     "形に注目。Les escribo a mis padres."
+     "escribo はyo、escribes はtúの形。"
     ]
    ]
   },
@@ -1304,12 +1304,12 @@
     [
      "escribo",
      "escribes",
-     "形に注目。Les escribo a mis padres."
+     "escribo はyo、escribes はtúの形。"
     ],
     [
      "a mis padres",
      "a mi padre",
-     "形に注目。escribo a mis padres."
+     "a mis padres は両親に、a mi padre は父に。"
     ]
    ]
   },
@@ -1342,12 +1342,12 @@
     [
      "regalo",
      "regalas",
-     "形に注目。las regalo a mis hijas."
+     "regalo はyo、regalas はtúの形。"
     ],
     [
      "a mis hijas",
      "a mi hijo",
-     "形に注目。regalo a mis hijas."
+     "a mis hijas は娘たちに、a mi hijo は息子に。"
     ]
    ]
   },
@@ -1366,7 +1366,7 @@
     [
      "prestas",
      "presto",
-     "形に注目。¿Me prestas el libro?"
+     "prestas はtú、presto はyoの形。"
     ]
    ]
   },
@@ -1380,12 +1380,12 @@
     [
      "prestas",
      "presto",
-     "形に注目。¿Me prestas el libro?"
+     "prestas はtú、presto はyoの形。"
     ],
     [
      "el libro",
      "la revista",
-     "この文での組み合わせは「prestas el libro?」。"
+     "el libro は本、la revista は雑誌。"
     ]
    ]
   },
@@ -1399,7 +1399,7 @@
     [
      "Hoy",
      "Ayer",
-     "この文での組み合わせは「Hoy es」。"
+     "Hoy は今日、Ayer は昨日。"
     ],
     [
      "es",
@@ -1423,7 +1423,7 @@
     [
      "lunes",
      "martes",
-     "この文での組み合わせは「es lunes.」。"
+     "lunes は月曜日、martes は火曜日。"
     ]
    ]
   },
@@ -1442,7 +1442,7 @@
     [
      "a",
      "con",
-     "この文での組み合わせは「Estamos a catorce」。"
+     "日付を言うEstamosの後はa＋日付。"
     ]
    ]
   },
@@ -1456,12 +1456,12 @@
     [
      "catorce",
      "cuatro",
-     "この文での組み合わせは「a catorce de」。"
+     "catorce は14、cuatro は4。"
     ],
     [
      "de",
      "en",
-     "この文での組み合わせは「catorce de febrero.」。"
+     "日と月の間にはde。例はuno de enero。"
     ]
    ]
   },
@@ -1475,12 +1475,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「catorce de febrero.」。"
+     "日と月の間にはde。例はuno de enero。"
     ],
     [
      "febrero",
      "enero",
-     "この文での組み合わせは「de febrero.」。"
+     "febrero は2月、enero は1月。"
     ]
    ]
   },
@@ -1494,12 +1494,12 @@
     [
      "El curso",
      "La clase",
-     "この文での組み合わせは「El curso de verano」。"
+     "El curso は講座、La clase は授業。"
     ],
     [
      "de verano",
      "de invierno",
-     "形に注目。El curso de verano empieza"
+     "de verano は夏の、de invierno は冬の。"
     ]
    ]
   },
@@ -1513,7 +1513,7 @@
     [
      "empieza",
      "empiezan",
-     "形に注目。de verano empieza el"
+     "empieza は三人称単数、empiezan は三人称複数の形。"
     ],
     [
      "el",
@@ -1532,12 +1532,12 @@
     [
      "cinco",
      "quince",
-     "この文での組み合わせは「el cinco de julio.」。"
+     "cinco は5、quince は15。"
     ],
     [
      "de julio",
      "de junio",
-     "形に注目。cinco de julio."
+     "de julio は7月の、de junio は6月の。"
     ]
    ]
   },
@@ -1551,7 +1551,7 @@
     [
      "Hoy",
      "Ayer",
-     "この文での組み合わせは「Hoy es」。"
+     "Hoy は今日、Ayer は昨日。"
     ],
     [
      "es",
@@ -1570,12 +1570,12 @@
     [
      "uno",
      "dos",
-     "この文での組み合わせは「es uno de」。"
+     "uno は1、dos は2。"
     ],
     [
      "de",
      "en",
-     "この文での組み合わせは「uno de enero.」。"
+     "日と月の間にはde。例はuno de enero。"
     ]
    ]
   },
@@ -1589,12 +1589,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「uno de enero.」。"
+     "日と月の間にはde。例はuno de enero。"
     ],
     [
      "enero",
      "febrero",
-     "この文での組み合わせは「de enero.」。"
+     "enero は1月、febrero は2月。"
     ]
    ]
   },
@@ -1608,12 +1608,12 @@
     [
      "Los lunes",
      "Los martes",
-     "形に注目。Los lunes trabajo"
+     "Los lunes は毎週月曜、Los martes は毎週火曜。"
     ],
     [
      "trabajo",
      "trabajas",
-     "形に注目。Los lunes trabajo en"
+     "trabajo はyo、trabajas はtúの形。"
     ]
    ]
   },
@@ -1627,12 +1627,12 @@
     [
      "en",
      "de",
-     "この文での組み合わせは「trabajo en casa.」。"
+     "場所を示すときはen。deは「〜の・〜から」。"
     ],
     [
      "casa",
      "clase",
-     "この文での組み合わせは「en casa.」。"
+     "casa は家、clase は授業。"
     ]
    ]
   },
@@ -1646,7 +1646,7 @@
     [
      "Hoy",
      "Ayer",
-     "この文での組み合わせは「Hoy es」。"
+     "Hoy は今日、Ayer は昨日。"
     ],
     [
      "es",
@@ -1670,7 +1670,7 @@
     [
      "martes",
      "lunes",
-     "この文での組み合わせは「es martes.」。"
+     "martes は火曜日、lunes は月曜日。"
     ]
    ]
   },
@@ -1689,7 +1689,7 @@
     [
      "a",
      "con",
-     "この文での組み合わせは「Estamos a veintitrés」。"
+     "日付を言うEstamosの後はa＋日付。"
     ]
    ]
   },
@@ -1703,12 +1703,12 @@
     [
      "veintitrés",
      "trece",
-     "この文での組み合わせは「a veintitrés de」。"
+     "veintitrés は23、trece は13。"
     ],
     [
      "de",
      "en",
-     "この文での組み合わせは「veintitrés de junio.」。"
+     "日と月の間にはde。例はuno de enero。"
     ]
    ]
   },
@@ -1722,12 +1722,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「veintitrés de junio.」。"
+     "日と月の間にはde。例はuno de enero。"
     ],
     [
      "junio",
      "julio",
-     "形に注目。de junio."
+     "junio は6月、julio は7月。"
     ]
    ]
   },
@@ -1741,7 +1741,7 @@
     [
      "La fiesta",
      "El curso",
-     "この文での組み合わせは「La fiesta es」。"
+     "La fiesta はパーティー、El curso は講座。"
     ],
     [
      "es",
@@ -1765,7 +1765,7 @@
     [
      "sábado",
      "domingo",
-     "この文での組み合わせは「el sábado.」。"
+     "sábado は土曜日、domingo は日曜日。"
     ]
    ]
   },
@@ -1779,7 +1779,7 @@
     [
      "Mi cumpleaños",
      "Tu cumpleaños",
-     "この文での組み合わせは「Mi cumpleaños es」。"
+     "Mi cumpleaños は私の誕生日、Tu cumpleaños は君の誕生日。"
     ],
     [
      "es",
@@ -1803,7 +1803,7 @@
     [
      "ocho",
      "dieciocho",
-     "この文での組み合わせは「el ocho de agosto.」。"
+     "ocho は8、dieciocho は18。"
     ]
    ]
   },
@@ -1817,12 +1817,12 @@
     [
      "ocho",
      "dieciocho",
-     "この文での組み合わせは「el ocho de agosto.」。"
+     "ocho は8、dieciocho は18。"
     ],
     [
      "de agosto",
      "de abril",
-     "形に注目。ocho de agosto."
+     "de agosto は8月の、de abril は4月の。"
     ]
    ]
   }

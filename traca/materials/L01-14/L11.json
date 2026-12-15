@@ -821,12 +821,12 @@
     [
      "el baile",
      "la música",
-     "この文での組み合わせは「gusta el baile flamenco.」。"
+     "el baile は踊り、la música は音楽。"
     ],
     [
      "flamenco",
      "flamenca",
-     "形に注目。el baile flamenco."
+     "男性単数に合わせると flamenco。"
     ]
    ]
   },
@@ -864,7 +864,7 @@
     [
      "deportes",
      "películas",
-     "この文での組み合わせは「los deportes.」。"
+     "deportes はスポーツ、películas は映画。"
     ]
    ]
   },
@@ -902,7 +902,7 @@
     [
      "el fútbol",
      "los libros",
-     "この文での組み合わせは「gusta el fútbol?」。"
+     "el fútbol はサッカー、los libros は本。"
     ]
    ]
   },
@@ -940,7 +940,7 @@
     [
      "comer",
      "bailar",
-     "この文での組み合わせは「gusta comer.」。"
+     "comer は食べる、bailar は踊る。"
     ]
    ]
   },
@@ -978,7 +978,7 @@
     [
      "bailar y cantar",
      "leer y escribir",
-     "この文での組み合わせは「gusta bailar y cantar.」。"
+     "bailar y cantar は踊って歌う、leer y escribir は読み書きする。"
     ]
    ]
   },
@@ -1016,7 +1016,7 @@
     [
      "el cine",
      "la música",
-     "この文での組み合わせは「gusta el cine.」。"
+     "el cine は映画、la música は音楽。"
     ]
    ]
   },
@@ -1054,7 +1054,7 @@
     [
      "estas fotos",
      "este libro",
-     "形に注目。gustan estas fotos?"
+     "estas fotos はこれらの写真、este libro はこの本。"
     ]
    ]
   },
@@ -1068,7 +1068,7 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No me」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "me",
@@ -1092,7 +1092,7 @@
     [
      "madrugar",
      "correr",
-     "この文での組み合わせは「gusta madrugar.」。"
+     "madrugar は早起きする、correr は走る。"
     ]
    ]
   },
@@ -1130,7 +1130,7 @@
     [
      "las flores",
      "el café",
-     "この文での組み合わせは「gustan las flores.」。"
+     "las flores は花、el café はコーヒー。"
     ]
    ]
   },
@@ -1144,7 +1144,7 @@
     [
      "A Luis",
      "A Ana",
-     "形に注目。A Luis le"
+     "A Luis はルイスにとって、A Ana はアナにとって。"
     ],
     [
      "le",
@@ -1168,7 +1168,7 @@
     [
      "el arte",
      "las ciencias",
-     "この文での組み合わせは「interesa el arte.」。"
+     "el arte は芸術、las ciencias は科学。"
     ]
    ]
   },
@@ -1182,7 +1182,7 @@
     [
      "A mí",
      "A ti",
-     "形に注目。A mí me"
+     "A mí は私にとって、A ti は君にとって。"
     ],
     [
      "me",
@@ -1206,7 +1206,7 @@
     [
      "viajar",
      "estudiar",
-     "この文での組み合わせは「encanta viajar.」。"
+     "viajar は旅行する、estudiar は勉強する。"
     ]
    ]
   },
@@ -1244,7 +1244,7 @@
     [
      "la cabeza",
      "los pies",
-     "この文での組み合わせは「duele la cabeza.」。"
+     "la cabeza は頭、los pies は足。"
     ]
    ]
   },
@@ -1258,7 +1258,7 @@
     [
      "A mis padres",
      "A mi padre",
-     "形に注目。A mis padres les"
+     "A mis padres は両親に、A mi padre は父に。"
     ],
     [
      "les",
@@ -1282,7 +1282,7 @@
     [
      "los idiomas",
      "el cine",
-     "この文での組み合わせは「interesan los idiomas.」。"
+     "los idiomas は言語、el cine は映画。"
     ]
    ]
   },
@@ -1320,7 +1320,7 @@
     [
      "los pies",
      "la cabeza",
-     "この文での組み合わせは「duelen los pies?」。"
+     "los pies は足、la cabeza は頭。"
     ]
    ]
   },
@@ -1334,7 +1334,7 @@
     [
      "A Marta",
      "A Juan",
-     "形に注目。A Marta le"
+     "A Marta はマルタにとって、A Juan はフアンにとって。"
     ],
     [
      "le",
@@ -1358,7 +1358,7 @@
     [
      "los gatos",
      "el perro",
-     "この文での組み合わせは「encantan los gatos.」。"
+     "los gatos は猫たち、el perro は犬。"
     ]
    ]
   },
@@ -1396,7 +1396,7 @@
     [
      "la historia",
      "los deportes",
-     "この文での組み合わせは「interesa la historia.」。"
+     "la historia は歴史、los deportes はスポーツ。"
     ]
    ]
   },
@@ -1434,7 +1434,7 @@
     [
      "dos euros",
      "un euro",
-     "この文での組み合わせは「faltan dos euros.」。"
+     "dos euros は2ユーロ、un euro は1ユーロ。"
     ]
    ]
   },
@@ -1448,7 +1448,7 @@
     [
      "A ti",
      "A mí",
-     "形に注目。A ti te"
+     "A ti は君にとって、A mí は私にとって。"
     ],
     [
      "te",
@@ -1472,7 +1472,7 @@
     [
      "leer",
      "correr",
-     "この文での組み合わせは「gusta leer.」。"
+     "leer は読む、correr は走る。"
     ]
    ]
   },
@@ -1486,7 +1486,7 @@
     [
      "Ana",
      "Luis",
-     "この文での組み合わせは「Ana es」。"
+     "Ana はアナ、Luis はルイス。"
     ],
     [
      "es",
@@ -1510,7 +1510,7 @@
     [
      "alta",
      "alto",
-     "形に注目。más alta que"
+     "女性単数に合わせると alta。"
     ]
    ]
   },
@@ -1562,7 +1562,7 @@
     [
      "cansado",
      "cansada",
-     "形に注目。tan cansado como"
+     "男性単数に合わせると cansado。"
     ],
     [
      "como",
@@ -1600,7 +1600,7 @@
     [
      "Este",
      "Esta",
-     "形に注目。Este es"
+     "男性単数を指すのでeste。estaは女性単数。"
     ],
     [
      "es",
@@ -1643,7 +1643,7 @@
     [
      "ese",
      "aquel",
-     "この文での組み合わせは「que ese.」。"
+     "ese はそれ、aquel はあれ。"
     ]
    ]
   },
@@ -1657,7 +1657,7 @@
     [
      "Francisco",
      "Pedro",
-     "この文での組み合わせは「Francisco es」。"
+     "Francisco はフランシスコ、Pedro はペドロ。"
     ],
     [
      "es",
@@ -1695,12 +1695,12 @@
     [
      "alto",
      "bajo",
-     "この文での組み合わせは「más alto de la familia.」。"
+     "alto は背が高い、bajo は背が低い。"
     ],
     [
      "de la familia",
      "de la clase",
-     "形に注目。alto de la familia."
+     "de la familia は家族の中で、de la clase はクラスの中で。"
     ]
    ]
   },
@@ -1733,7 +1733,7 @@
     [
      "tiempo",
      "dinero",
-     "この文での組み合わせは「menos tiempo que」。"
+     "tiempo は時間、dinero はお金。"
     ],
     [
      "que",
@@ -1757,7 +1757,7 @@
     [
      "antes",
      "ahora",
-     "この文での組み合わせは「que antes.」。"
+     "antes は以前、ahora は今。"
     ]
    ]
   },
@@ -1771,12 +1771,12 @@
     [
      "Sergio",
      "Pablo",
-     "この文での組み合わせは「Sergio trabaja」。"
+     "Sergio はセルヒオ、Pablo はパブロ。"
     ],
     [
      "trabaja",
      "trabajan",
-     "形に注目。Sergio trabaja más."
+     "trabaja は三人称単数、trabajan は三人称複数の形。"
     ]
    ]
   },
@@ -1790,7 +1790,7 @@
     [
      "trabaja",
      "trabajan",
-     "形に注目。Sergio trabaja más."
+     "trabaja は三人称単数、trabajan は三人称複数の形。"
     ],
     [
      "más",
@@ -1809,7 +1809,7 @@
     [
      "Pablo",
      "Juan",
-     "この文での組み合わせは「Pablo es」。"
+     "Pablo はパブロ、Juan はフアン。"
     ],
     [
      "es",
@@ -1833,7 +1833,7 @@
     [
      "aplicado",
      "aplicada",
-     "形に注目。más aplicado que"
+     "男性単数に合わせると aplicado。"
     ]
    ]
   },
@@ -1852,7 +1852,7 @@
     [
      "Carlos",
      "Luis",
-     "この文での組み合わせは「que Carlos.」。"
+     "Carlos はカルロス、Luis はルイス。"
     ]
    ]
   },
@@ -1866,7 +1866,7 @@
     [
      "Esta máquina",
      "Este coche",
-     "形に注目。Esta máquina es"
+     "Esta máquina はこの機械、Este coche はこの車。"
     ],
     [
      "es",
@@ -1909,7 +1909,7 @@
     [
      "vieja",
      "viejo",
-     "形に注目。más vieja."
+     "女性単数に合わせると vieja。"
     ]
    ]
   },
@@ -1928,7 +1928,7 @@
     [
      "tantos",
      "tan",
-     "形に注目。Tengo tantos libros"
+     "名詞librosの数量比較はtantos。tanは程度。"
     ]
    ]
   },
@@ -1942,7 +1942,7 @@
     [
      "libros",
      "mesas",
-     "この文での組み合わせは「tantos libros como」。"
+     "libros は本、mesas はテーブル。"
     ],
     [
      "como",
@@ -1999,7 +1999,7 @@
     [
      "caro",
      "barato",
-     "この文での組み合わせは「tan caro como」。"
+     "caro は高価な、barato は安い。"
     ],
     [
      "como",
@@ -2023,7 +2023,7 @@
     [
      "el otro",
      "la otra",
-     "この文での組み合わせは「como el otro.」。"
+     "男性単数を受けるのでel otro。"
     ]
    ]
   }

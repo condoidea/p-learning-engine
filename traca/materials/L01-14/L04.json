@@ -718,7 +718,7 @@
     [
      "una cafetería",
      "un hotel",
-     "形に注目。Hay una cafetería cerca de"
+     "una cafetería はカフェ、un hotel はホテル。"
     ]
    ]
   },
@@ -732,12 +732,12 @@
     [
      "cerca de",
      "lejos de",
-     "この文での組み合わせは「cerca de」。"
+     "cerca de は〜の近く、lejos de は〜から遠く。"
     ],
     [
      "la estación",
      "la playa",
-     "形に注目。cerca de la estación."
+     "la estación は駅、la playa は海辺。"
     ]
    ]
   },
@@ -756,7 +756,7 @@
     [
      "una farmacia",
      "un banco",
-     "形に注目。¿Hay una farmacia cerca de"
+     "una farmacia は薬局、un banco は銀行。"
     ]
    ]
   },
@@ -770,12 +770,12 @@
     [
      "cerca de",
      "lejos de",
-     "この文での組み合わせは「una farmacia cerca de aquí?」。"
+     "cerca de は〜の近く、lejos de は〜から遠く。"
     ],
     [
      "aquí",
      "allí",
-     "この文での組み合わせは「cerca de aquí?」。"
+     "aquí はここ、allí はあそこ。"
     ]
    ]
   },
@@ -789,7 +789,7 @@
     [
      "La farmacia",
      "El banco",
-     "この文での組み合わせは「La farmacia está」。"
+     "La farmacia は薬局、El banco は銀行。"
     ],
     [
      "está",
@@ -808,12 +808,12 @@
     [
      "al lado",
      "delante",
-     "この文での組み合わせは「está al lado del banco.」。"
+     "al lado は隣、delante は前。"
     ],
     [
      "del banco",
      "del parque",
-     "形に注目。al lado del banco."
+     "del banco は銀行の、del parque は公園の。"
     ]
    ]
   },
@@ -832,7 +832,7 @@
     [
      "una farmacia",
      "un hotel",
-     "形に注目。Hay una farmacia al lado"
+     "una farmacia は薬局、un hotel はホテル。"
     ]
    ]
   },
@@ -846,12 +846,12 @@
     [
      "al lado",
      "delante",
-     "この文での組み合わせは「una farmacia al lado del banco.」。"
+     "al lado は隣、delante は前。"
     ],
     [
      "del banco",
      "del museo",
-     "形に注目。al lado del banco."
+     "del banco は銀行の、del museo は博物館の。"
     ]
    ]
   },
@@ -865,7 +865,7 @@
     [
      "Dónde",
      "Cuántos",
-     "この文での組み合わせは「¿Dónde están」。"
+     "Dónde はどこ、Cuántos はいくつ。"
     ],
     [
      "están",
@@ -889,7 +889,7 @@
     [
      "los baños",
      "las llaves",
-     "この文での組み合わせは「están los baños?」。"
+     "los baños はトイレ、las llaves は鍵。"
     ]
    ]
   },
@@ -903,12 +903,12 @@
     [
      "Esta tarde",
      "Esta noche",
-     "形に注目。Esta tarde no"
+     "Esta tarde は今日の午後、Esta noche は今夜。"
     ],
     [
      "no",
      "ya",
-     "この文での組み合わせは「Esta tarde no hay」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ]
    ]
   },
@@ -927,7 +927,7 @@
     [
      "clase",
      "fiesta",
-     "この文での組み合わせは「hay clase.」。"
+     "clase は授業、fiesta はパーティー。"
     ]
    ]
   },
@@ -941,7 +941,7 @@
     [
      "El mapa",
      "La foto",
-     "この文での組み合わせは「El mapa está」。"
+     "El mapa は地図、La foto は写真。"
     ],
     [
      "está",
@@ -960,12 +960,12 @@
     [
      "encima",
      "debajo",
-     "この文での組み合わせは「está encima de la mesa.」。"
+     "encima は上、debajo は下。"
     ],
     [
      "de la mesa",
      "de la cama",
-     "形に注目。encima de la mesa."
+     "de la mesa はテーブルの、de la cama はベッドの。"
     ]
    ]
   },
@@ -984,7 +984,7 @@
     [
      "dos tiendas",
      "tres bancos",
-     "この文での組み合わせは「Hay dos tiendas frente a」。"
+     "dos tiendas は店が2軒、tres bancos は銀行が3軒。"
     ]
    ]
   },
@@ -998,12 +998,12 @@
     [
      "frente a",
      "lejos de",
-     "この文での組み合わせは「dos tiendas frente a la escuela.」。"
+     "frente a は〜の向かい、lejos de は〜から遠く。"
     ],
     [
      "la escuela",
      "la casa",
-     "形に注目。frente a la escuela."
+     "la escuela は学校、la casa は家。"
     ]
    ]
   },
@@ -1017,7 +1017,7 @@
     [
      "Las maletas",
      "Los libros",
-     "この文での組み合わせは「Las maletas están」。"
+     "Las maletas はスーツケース、Los libros は本。"
     ],
     [
      "están",
@@ -1036,12 +1036,12 @@
     [
      "debajo",
      "encima",
-     "この文での組み合わせは「están debajo de la cama.」。"
+     "debajo は下、encima は上。"
     ],
     [
      "de la cama",
      "de la mesa",
-     "形に注目。debajo de la cama."
+     "de la cama はベッドの、de la mesa はテーブルの。"
     ]
    ]
   },
@@ -1060,7 +1060,7 @@
     [
      "que",
      "de",
-     "この文での組み合わせは「Hay que solicitar」。"
+     "義務を表すhayと不定詞をつなぐのはque。"
     ]
    ]
   },
@@ -1074,12 +1074,12 @@
     [
      "solicitar",
      "comprar",
-     "この文での組み合わせは「que solicitar el visado.」。"
+     "solicitar は申請する、comprar は買う。"
     ],
     [
      "el visado",
      "el billete",
-     "形に注目。solicitar el visado."
+     "el visado はビザ、el billete は切符。"
     ]
    ]
   },
@@ -1112,12 +1112,12 @@
     [
      "que",
      "de",
-     "この文での組み合わせは「hay que hacer?」。"
+     "義務を表すhayと不定詞をつなぐのはque。"
     ],
     [
      "hacer",
      "leer",
-     "この文での組み合わせは「que hacer?」。"
+     "hacer はする、leer は読む。"
     ]
    ]
   },
@@ -1155,7 +1155,7 @@
     [
      "pagar",
      "comer",
-     "この文での組み合わせは「hay que pagar?」。"
+     "pagar は支払う、comer は食べる。"
     ]
    ]
   },
@@ -1193,7 +1193,7 @@
     [
      "llegar",
      "salir",
-     "この文での組み合わせは「hay que llegar?」。"
+     "llegar は到着する、salir は出発する。"
     ]
    ]
   },
@@ -1212,7 +1212,7 @@
     [
      "esperar",
      "trabajar",
-     "この文での組み合わせは「Hay que esperar aquí.」。"
+     "esperar は待つ、trabajar は働く。"
     ]
    ]
   },
@@ -1226,12 +1226,12 @@
     [
      "esperar",
      "trabajar",
-     "この文での組み合わせは「Hay que esperar aquí.」。"
+     "esperar は待つ、trabajar は働く。"
     ],
     [
      "aquí",
      "allí",
-     "この文での組み合わせは「esperar aquí.」。"
+     "aquí はここ、allí はあそこ。"
     ]
    ]
   },
@@ -1264,12 +1264,12 @@
     [
      "escribir",
      "leer",
-     "この文での組み合わせは「hay que escribir el nombre?」。"
+     "escribir は書く、leer は読む。"
     ],
     [
      "el nombre",
      "el número",
-     "形に注目。escribir el nombre?"
+     "el nombre は名前、el número は番号。"
     ]
    ]
   },
@@ -1283,7 +1283,7 @@
     [
      "Por qué",
      "Para quién",
-     "この文での組み合わせは「¿Por qué hay que」。"
+     "Por qué はなぜ、Para quién は誰のために。"
     ],
     [
      "hay que",
@@ -1302,12 +1302,12 @@
     [
      "cambiar",
      "comprar",
-     "この文での組み合わせは「hay que cambiar de tren?」。"
+     "cambiar は変える、comprar は買う。"
     ],
     [
      "de tren",
      "de tema",
-     "形に注目。cambiar de tren?"
+     "de trenは乗り換え、de temaは話題の変更。"
     ]
    ]
   },
@@ -1326,7 +1326,7 @@
     [
      "llevar",
      "dejar",
-     "この文での組み合わせは「Hay que llevar el pasaporte.」。"
+     "llevar は持っていく、dejar は置いていく。"
     ]
    ]
   },
@@ -1340,12 +1340,12 @@
     [
      "llevar",
      "dejar",
-     "この文での組み合わせは「Hay que llevar el pasaporte.」。"
+     "llevar は持っていく、dejar は置いていく。"
     ],
     [
      "el pasaporte",
      "el libro",
-     "形に注目。llevar el pasaporte."
+     "el pasaporte はパスポート、el libro は本。"
     ]
    ]
   },
@@ -1383,7 +1383,7 @@
     [
      "en la oficina",
      "en la calle",
-     "形に注目。está en la oficina?"
+     "en la oficina は事務所で、en la calle は通りで。"
     ]
    ]
   },
@@ -1402,7 +1402,7 @@
     [
      "mesas",
      "libros",
-     "この文での組み合わせは「¿Cuántas mesas hay?」。"
+     "mesas はテーブル、libros は本。"
     ]
    ]
   },
@@ -1416,7 +1416,7 @@
     [
      "mesas",
      "libros",
-     "この文での組み合わせは「¿Cuántas mesas hay?」。"
+     "mesas はテーブル、libros は本。"
     ],
     [
      "hay",
@@ -1440,7 +1440,7 @@
     [
      "dieciséis",
      "diecisiete",
-     "形に注目。Hay dieciséis sillas."
+     "dieciséis は16、diecisiete は17。"
     ]
    ]
   },
@@ -1454,12 +1454,12 @@
     [
      "dieciséis",
      "diecisiete",
-     "形に注目。Hay dieciséis sillas."
+     "dieciséis は16、diecisiete は17。"
     ],
     [
      "sillas",
      "mesas",
-     "この文での組み合わせは「dieciséis sillas.」。"
+     "sillas は椅子、mesas はテーブル。"
     ]
    ]
   },
@@ -1478,7 +1478,7 @@
     [
      "tres",
      "dos",
-     "この文での組み合わせは「Hay tres líneas」。"
+     "tres は3、dos は2。"
     ]
    ]
   },
@@ -1492,12 +1492,12 @@
     [
      "líneas",
      "plazas",
-     "この文での組み合わせは「tres líneas de metro」。"
+     "líneas は路線、plazas は広場。"
     ],
     [
      "de metro",
      "de autobús",
-     "形に注目。líneas de metro en esta ciudad."
+     "de metro は地下鉄の、de autobús はバスの。"
     ]
    ]
   },
@@ -1511,12 +1511,12 @@
     [
      "de metro",
      "de autobús",
-     "形に注目。líneas de metro en esta ciudad."
+     "de metro は地下鉄の、de autobús はバスの。"
     ],
     [
      "en esta ciudad",
      "en esa ciudad",
-     "形に注目。de metro en esta ciudad."
+     "en esta ciudad はこの街で、en esa ciudad はその街で。"
     ]
    ]
   },
@@ -1554,7 +1554,7 @@
     [
      "hotel",
      "tienda",
-     "この文での組み合わせは「un hotel.」。"
+     "hotel はホテル、tienda は店。"
     ]
    ]
   },
@@ -1573,7 +1573,7 @@
     [
      "diecinueve",
      "nueve",
-     "この文での組み合わせは「Hay diecinueve personas.」。"
+     "diecinueve は19、nueve は9。"
     ]
    ]
   },
@@ -1587,12 +1587,12 @@
     [
      "diecinueve",
      "nueve",
-     "この文での組み合わせは「Hay diecinueve personas.」。"
+     "diecinueve は19、nueve は9。"
     ],
     [
      "personas",
      "mesas",
-     "この文での組み合わせは「diecinueve personas.」。"
+     "personas は人、mesas はテーブル。"
     ]
    ]
   },
@@ -1611,7 +1611,7 @@
     [
      "libros",
      "mesas",
-     "この文での組み合わせは「¿Cuántos libros hay?」。"
+     "libros は本、mesas はテーブル。"
     ]
    ]
   },
@@ -1625,7 +1625,7 @@
     [
      "libros",
      "mesas",
-     "この文での組み合わせは「¿Cuántos libros hay?」。"
+     "libros は本、mesas はテーブル。"
     ],
     [
      "hay",
@@ -1649,7 +1649,7 @@
     [
      "tres",
      "trece",
-     "形に注目。Hay tres kilómetros."
+     "tres は3、trece は13。"
     ]
    ]
   },
@@ -1663,12 +1663,12 @@
     [
      "tres",
      "trece",
-     "形に注目。Hay tres kilómetros."
+     "tres は3、trece は13。"
     ],
     [
      "kilómetros",
      "metros",
-     "この文での組み合わせは「tres kilómetros.」。"
+     "kilómetros はキロメートル、metros はメートル。"
     ]
    ]
   },
@@ -1687,7 +1687,7 @@
     [
      "doce",
      "dos",
-     "形に注目。Hay doce ventanas."
+     "doce は12、dos は2。"
     ]
    ]
   },
@@ -1701,12 +1701,12 @@
     [
      "doce",
      "dos",
-     "形に注目。Hay doce ventanas."
+     "doce は12、dos は2。"
     ],
     [
      "ventanas",
      "puertas",
-     "この文での組み合わせは「doce ventanas.」。"
+     "ventanas は窓、puertas はドア。"
     ]
    ]
   },
@@ -1725,7 +1725,7 @@
     [
      "quince",
      "cinco",
-     "この文での組み合わせは「Hay quince alumnos.」。"
+     "quince は15、cinco は5。"
     ]
    ]
   },
@@ -1739,12 +1739,12 @@
     [
      "quince",
      "cinco",
-     "この文での組み合わせは「Hay quince alumnos.」。"
+     "quince は15、cinco は5。"
     ],
     [
      "alumnos",
      "profesores",
-     "この文での組み合わせは「quince alumnos.」。"
+     "alumnos は生徒、profesores は先生。"
     ]
    ]
   }

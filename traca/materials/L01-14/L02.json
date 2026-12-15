@@ -767,7 +767,7 @@
     [
      "japonés",
      "japonesa",
-     "形に注目。soy japonés."
+     "男性複数に合わせると japonés。"
     ]
    ]
   },
@@ -781,7 +781,7 @@
     [
      "Carmen",
      "Ana",
-     "この文での組み合わせは「Carmen es」。"
+     "Carmen はカルメン、Ana はアナ。"
     ],
     [
      "es",
@@ -800,12 +800,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「es de España.」。"
+     "出身地はser＋de。enは場所を示す。"
     ],
     [
      "España",
      "Italia",
-     "この文での組み合わせは「de España.」。"
+     "España はスペイン、Italia はイタリア。"
     ]
    ]
   },
@@ -824,7 +824,7 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「Somos de Tokio.」。"
+     "出身地はser＋de。enは場所を示す。"
     ]
    ]
   },
@@ -838,12 +838,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「Somos de Tokio.」。"
+     "出身地はser＋de。enは場所を示す。"
     ],
     [
      "Tokio",
      "Madrid",
-     "この文での組み合わせは「de Tokio.」。"
+     "Tokio は東京、Madrid はマドリード。"
     ]
    ]
   },
@@ -862,7 +862,7 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「¿Sois de Chile?」。"
+     "出身地はser＋de。enは場所を示す。"
     ]
    ]
   },
@@ -876,12 +876,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「¿Sois de Chile?」。"
+     "出身地はser＋de。enは場所を示す。"
     ],
     [
      "Chile",
      "Perú",
-     "この文での組み合わせは「de Chile?」。"
+     "Chile はチリ、Perú はペルー。"
     ]
    ]
   },
@@ -919,7 +919,7 @@
     [
      "españolas",
      "españoles",
-     "形に注目。son españolas."
+     "女性複数に合わせると españolas。"
     ]
    ]
   },
@@ -957,7 +957,7 @@
     [
      "Makoto Tanaka",
      "Ana García",
-     "この文での組み合わせは「soy Makoto Tanaka.」。"
+     "Makoto Tanaka はタナカ・マコト、Ana García はガルシア・アナ。"
     ]
    ]
   },
@@ -976,7 +976,7 @@
     [
      "italiana",
      "italiano",
-     "形に注目。¿Eres italiana?"
+     "女性単数に合わせると italiana。"
     ]
    ]
   },
@@ -995,7 +995,7 @@
     [
      "amigo",
      "amiga",
-     "形に注目。Mi amigo es"
+     "amigo は男友達、amiga は女友達。"
     ]
    ]
   },
@@ -1014,7 +1014,7 @@
     [
      "francés",
      "francesa",
-     "形に注目。es francés."
+     "男性複数に合わせると francés。"
     ]
    ]
   },
@@ -1033,7 +1033,7 @@
     [
      "dos",
      "tres",
-     "この文での組み合わせは「Somos dos japonesas.」。"
+     "dos は2、tres は3。"
     ]
    ]
   },
@@ -1047,12 +1047,12 @@
     [
      "dos",
      "tres",
-     "この文での組み合わせは「Somos dos japonesas.」。"
+     "dos は2、tres は3。"
     ],
     [
      "japonesas",
      "japoneses",
-     "形に注目。dos japonesas."
+     "女性複数に合わせると japonesas。"
     ]
    ]
   },
@@ -1066,7 +1066,7 @@
     [
      "Ana",
      "Eva",
-     "この文での組み合わせは「Ana es」。"
+     "Ana はアナ、Eva はエバ。"
     ],
     [
      "es",
@@ -1085,12 +1085,12 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「es de México.」。"
+     "出身地はser＋de。enは場所を示す。"
     ],
     [
      "México",
      "Cuba",
-     "この文での組み合わせは「de México.」。"
+     "México はメキシコ、Cuba はキューバ。"
     ]
    ]
   },
@@ -1123,12 +1123,12 @@
     [
      "casa",
      "coche",
-     "この文での組み合わせは「una casa blanca.」。"
+     "casa は家、coche は車。"
     ],
     [
      "blanca",
      "blanco",
-     "形に注目。casa blanca."
+     "女性単数に合わせると blanca。"
     ]
    ]
   },
@@ -1147,7 +1147,7 @@
     [
      "dos",
      "tres",
-     "この文での組み合わせは「Son dos libros」。"
+     "dos は2、tres は3。"
     ]
    ]
   },
@@ -1161,12 +1161,12 @@
     [
      "libros",
      "mesas",
-     "この文での組み合わせは「dos libros rojos.」。"
+     "libros は本、mesas はテーブル。"
     ],
     [
      "rojos",
      "rojas",
-     "形に注目。libros rojos."
+     "男性複数に合わせると rojos。"
     ]
    ]
   },
@@ -1199,7 +1199,7 @@
     [
      "coche",
      "bici",
-     "この文での組み合わせは「un coche verde.」。"
+     "coche は車、bici は自転車。"
     ],
     [
      "verde",
@@ -1218,7 +1218,7 @@
     [
      "Las mesas",
      "Las sillas",
-     "形に注目。Las mesas son"
+     "Las mesas はテーブル、Las sillas は椅子。"
     ],
     [
      "son",
@@ -1256,7 +1256,7 @@
     [
      "Los ojos",
      "Las manos",
-     "この文での組み合わせは「Los ojos son」。"
+     "Los ojos は目、Las manos は手。"
     ],
     [
      "son",
@@ -1280,7 +1280,7 @@
     [
      "azules",
      "azul",
-     "形に注目。son azules."
+     "ojosは複数。子音で終わるazulには-es。"
     ]
    ]
   },
@@ -1313,12 +1313,12 @@
     [
      "bici",
      "coche",
-     "この文での組み合わせは「una bici roja.」。"
+     "bici は自転車、coche は車。"
     ],
     [
      "roja",
      "rojo",
-     "形に注目。bici roja."
+     "女性単数に合わせると roja。"
     ]
    ]
   },
@@ -1351,7 +1351,7 @@
     [
      "sillas",
      "libros",
-     "この文での組み合わせは「unas sillas verdes.」。"
+     "sillas は椅子、libros は本。"
     ],
     [
      "verdes",
@@ -1370,7 +1370,7 @@
     [
      "El gato",
      "La gata",
-     "この文での組み合わせは「El gato es」。"
+     "El gato は雄猫、La gata は雌猫。"
     ],
     [
      "es",
@@ -1394,7 +1394,7 @@
     [
      "negro",
      "negra",
-     "形に注目。es negro."
+     "男性単数に合わせると negro。"
     ]
    ]
   },
@@ -1408,7 +1408,7 @@
     [
      "Las flores",
      "Los libros",
-     "この文での組み合わせは「Las flores son」。"
+     "Las flores は花、Los libros は本。"
     ],
     [
      "son",
@@ -1432,7 +1432,7 @@
     [
      "blancas",
      "blancos",
-     "形に注目。son blancas."
+     "女性複数に合わせると blancas。"
     ]
    ]
   },
@@ -1470,7 +1470,7 @@
     [
      "amigo",
      "amiga",
-     "形に注目。buen amigo."
+     "amigo は男友達、amiga は女友達。"
     ]
    ]
   },
@@ -1508,7 +1508,7 @@
     [
      "mujer",
      "hombre",
-     "この文での組み合わせは「gran mujer.」。"
+     "mujer は女性、hombre は男性。"
     ]
    ]
   },
@@ -1541,7 +1541,7 @@
     [
      "casa",
      "mesa",
-     "この文での組み合わせは「una casa grande.」。"
+     "casa は家、mesa はテーブル。"
     ],
     [
      "grande",
@@ -1565,7 +1565,7 @@
     [
      "no",
      "ya",
-     "この文での組み合わせは「Yo no soy」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ]
    ]
   },
@@ -1584,7 +1584,7 @@
     [
      "estudiante",
      "profesor",
-     "この文での組み合わせは「soy estudiante.」。"
+     "estudiante は学生、profesor は先生。"
     ]
    ]
   },
@@ -1660,7 +1660,7 @@
     [
      "día",
      "noche",
-     "この文での組み合わせは「mal día.」。"
+     "día は日、noche は夜。"
     ]
    ]
   },
@@ -1698,7 +1698,7 @@
     [
      "idea",
      "libro",
-     "この文での組み合わせは「buena idea?」。"
+     "idea は考え、libro は本。"
     ]
    ]
   },
@@ -1712,7 +1712,7 @@
     [
      "No",
      "Ya",
-     "この文での組み合わせは「No somos」。"
+     "否定のnoは動詞の前。yaは「もう」。"
     ],
     [
      "somos",
@@ -1736,7 +1736,7 @@
     [
      "hermanos",
      "hermanas",
-     "形に注目。somos hermanos."
+     "hermanos は男性を含むきょうだい、hermanas は姉妹。"
     ]
    ]
   },
@@ -1774,7 +1774,7 @@
     [
      "músico",
      "música",
-     "形に注目。gran músico."
+     "músico は男性の音楽家、música は音楽。"
     ]
    ]
   }

@@ -269,7 +269,7 @@
   /*  s.ear＝音声を聞いて／s.full＝訳から（動かせる句は先に置いてある）／s.test＝別の日の復習（記憶に入れる）／s.fast＝まちがえなければ止まらず次へ
    *  文の中の語を置く順だけがちがうときは、3回まではまちがいに数えない（ほかの語順でも通じることがあるため） */
   function place(s) {
-    var run = R, my = ++R.tk, se = D.SENT[s.s], ch = se.build, set = C.cards(s.s, s.full), q = set.hide.slice(), miss = 0, order = 0, over = false, put = 0, cs = cols(s.s), errs = [], hue = Math.floor(Math.random() * 8);
+    var run = R, my = ++R.tk, se = D.SENT[s.s], ch = se.build, set = C.cards(s.s, s.full), q = set.hide.slice(), miss = 0, alternate = false, over = false, put = 0, cs = cols(s.s), errs = [], hue = Math.floor(Math.random() * 8);
     show('play'); if (s.fast) document.body.classList.add('fever');
     var late = performance.now() - R.shot < 900;
     $('play').style.setProperty('--c', cs[0]);
@@ -295,17 +295,20 @@
     function tap(b) {
       if (over || R !== run || R.tk !== my || b.disabled) return;
       var c = set.cards[b.dataset.i];
+      if (set.alternative && q.length === set.hide.length && c.at === set.alternative[0]) {
+        q = set.alternative.slice(); alternate = true;
+      }
       if (c.t !== C.bare(ch[q[0]][0])) {
         b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 160 });
-        if (c.at >= 0) { Snd.half(); if (++order < 4) return hint('この文では、先に別の語が来ます'); }
+        if (c.at >= 0) { Snd.half(); return hint(s.ear ? '聞こえた順に選んでみよう' : 'お手本では、先に別の語が来ます'); }
         else { b.disabled = true; b.classList.add('ng'); }
-        if (c.at < 0) errs.push('<span class="you">✕ ' + esc(c.t) + '</span> → <span class="it">○ ' + esc(C.bare(ch[q[0]][0])) + '</span><br>' + C.why(s.s, c.t));
+        if (c.at < 0) errs.push('<span class="you">✕ ' + esc(c.t) + '</span> → <span class="it">○ ' + esc(C.bare(ch[c.target][0])) + '</span><br>' + C.why(s.s, c.t));
         miss++; Snd.ng(); R.combo = 0; combo();
-        return hint(c.at < 0 ? C.why(s.s, c.t) || '「' + esc(c.t) + '」は、この文には入りません' : 'この文では、先に別の語が来ます');
+        return hint(C.why(s.s, c.t) || '「' + esc(c.t) + '」は、この文には入りません');
       }
       var r = b.getBoundingClientRect();
       b.disabled = true; b.classList.add('gone'); slot(q.shift()).classList.add('in');
-      R.combo++; R.best = Math.max(R.best, R.combo); combo(); hint('');
+      R.combo++; R.best = Math.max(R.best, R.combo); combo(); hint(alternate ? 'その語順も正解。表示はお手本の順です' : '');
       if (!q.length) return win(r);
       Snd.word(put++); R.pops++;
       Sky.shoot({ quick: true, x0: r.left + r.width / 2, y0: r.top, x: innerWidth * (0.1 + 0.8 * Math.random()), y: skyY() * (0.7 + Math.random() * 0.6), cols: [D.POINTS[(hue + put) % D.POINTS.length].col, '#fff3c4'], size: 0.34 + 0.02 * put, shape: put % 3 === 2 ? 'double' : 'ring' });

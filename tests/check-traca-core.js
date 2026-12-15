@@ -58,3 +58,26 @@ console.log('OK');
   C.met(S15[0].ids);
   A.equal(C.S.seen[S15[0].ids[0]], C.today()); A.equal(Object.keys(C.S.sn).length, 0); A.equal(C.known(), 0);
 })();
+
+(function () {
+  var T = t, C = make(D, { load: function () {}, save: function () {} }, function () { return T; });
+  Object.keys(D.SENT).forEach(function (s) {
+    var v = C.cards(s, true);
+    if (v.alternative) {
+      A.deepStrictEqual(v.alternative.slice().sort(), v.hide.slice().sort(), s);
+      A(!C.cards(s, false).alternative);
+    }
+    v.cards.filter(function (c) { return c.at < 0; }).forEach(function (c) {
+      A.equal(c.t, C.bare(D.SENT[s].build[c.target][1]));
+    });
+  });
+  A.deepStrictEqual(C.cards('13t07', true).alternative, [2, 1]);
+  var x = ALL[0], y = ALL[1];
+  C.built(x, true); C.built(y, false); T += 3 * DAY;
+  A.equal(C.due()[0], y);
+  C.met([y]); A.equal(C.due()[0], x);
+  var before = C.S.sn[y].s;
+  C.built(y, true, { test: 1 });
+  A.equal(C.S.sn[y].s, before); A.equal(C.known(), 0); A(!C.due().includes(y));
+  T += DAY; A(C.due().includes(y)); A(C.built(y, true, { test: 1 }).known);
+})();

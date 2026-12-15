@@ -638,7 +638,7 @@
     [
      "Buenos",
      "Buenas",
-     "形に注目。¡Buenos días!"
+     "díasは男性複数。朝の挨拶はbuenos。"
     ],
     [
      "días",
@@ -657,7 +657,7 @@
     [
      "Buenas",
      "Buenos",
-     "形に注目。¡Buenas tardes!"
+     "tardesもnochesも女性複数。buenasを使う。"
     ],
     [
      "tardes",
@@ -700,7 +700,7 @@
     [
      "por favor",
      "señor",
-     "この文での組み合わせは「Sí, por favor.」。"
+     "por favor はお願いします、señor は男性への呼びかけ。"
     ]
    ]
   },
@@ -719,7 +719,7 @@
     [
      "gracias",
      "por favor",
-     "この文での組み合わせは「No, gracias.」。"
+     "gracias はありがとう、por favor はお願いします。"
     ]
    ]
   },
@@ -733,7 +733,7 @@
     [
      "Buenas",
      "Buenos",
-     "形に注目。¡Buenas noches!"
+     "tardesもnochesも女性複数。buenasを使う。"
     ],
     [
      "noches",
@@ -752,12 +752,12 @@
     [
      "Muchas",
      "Muchos",
-     "形に注目。¡Muchas gracias!"
+     "graciasは女性複数。muchasで強める。"
     ],
     [
      "gracias",
      "días",
-     "この文での組み合わせは「¡Muchas gracias!」。"
+     "gracias は感謝、días は日々。"
     ]
    ]
   },
@@ -771,12 +771,12 @@
     [
      "Todo",
      "Nada",
-     "この文での組み合わせは「¿Todo bien?」。"
+     "Todo はすべて、Nada は何も〜ない。"
     ],
     [
      "bien",
      "mal",
-     "この文での組み合わせは「¿Todo bien?」。"
+     "bien はよく・うまく、mal は悪く・うまくいかず。"
     ]
    ]
   },
@@ -790,12 +790,12 @@
     [
      "Muy",
      "Poco",
-     "この文での組み合わせは「Muy bien,」。"
+     "Muy はとても、Poco はあまり〜ない。"
     ],
     [
      "bien",
      "mal",
-     "この文での組み合わせは「Muy bien, gracias.」。"
+     "bien はよく・うまく、mal は悪く・うまくいかず。"
     ]
    ]
   },
@@ -809,12 +809,12 @@
     [
      "bien",
      "mal",
-     "この文での組み合わせは「Muy bien, gracias.」。"
+     "bien はよく・うまく、mal は悪く・うまくいかず。"
     ],
     [
      "gracias",
      "señor",
-     "この文での組み合わせは「bien, gracias.」。"
+     "gracias はありがとう、señor は男性への呼びかけ。"
     ]
    ]
   },
@@ -852,7 +852,7 @@
     [
      "por favor",
      "también",
-     "この文での組み合わせは「café, por favor.」。"
+     "por favor はお願いします、también は〜も。"
     ]
    ]
   },
@@ -871,7 +871,7 @@
     [
      "mesa",
      "silla",
-     "この文での組み合わせは「Una mesa, por favor.」。"
+     "mesa はテーブル、silla は椅子。"
     ]
    ]
   },
@@ -885,12 +885,12 @@
     [
      "mesa",
      "silla",
-     "この文での組み合わせは「Una mesa, por favor.」。"
+     "mesa はテーブル、silla は椅子。"
     ],
     [
      "por favor",
      "también",
-     "この文での組み合わせは「mesa, por favor.」。"
+     "por favor はお願いします、también は〜も。"
     ]
    ]
   },
@@ -909,7 +909,7 @@
     [
      "churros",
      "mesas",
-     "この文での組み合わせは「Unos churros también,」。"
+     "churros はチュロス、mesas はテーブル。"
     ]
    ]
   },
@@ -923,12 +923,12 @@
     [
      "también",
      "solo",
-     "この文での組み合わせは「churros también, por favor.」。"
+     "también は〜も、solo は〜だけ。"
     ],
     [
      "por favor",
      "gracias",
-     "この文での組み合わせは「también, por favor.」。"
+     "por favor はお願いします、gracias はありがとう。"
     ]
    ]
   },
@@ -947,7 +947,7 @@
     [
      "cafés",
      "mesas",
-     "この文での組み合わせは「Los cafés, por favor.」。"
+     "cafés はコーヒー、mesas はテーブル。"
     ]
    ]
   },
@@ -961,12 +961,12 @@
     [
      "cafés",
      "mesas",
-     "この文での組み合わせは「Los cafés, por favor.」。"
+     "cafés はコーヒー、mesas はテーブル。"
     ],
     [
      "por favor",
      "también",
-     "この文での組み合わせは「cafés, por favor.」。"
+     "por favor はお願いします、también は〜も。"
     ]
    ]
   },
@@ -985,7 +985,7 @@
     [
      "llaves",
      "libros",
-     "この文での組み合わせは「Las llaves, por favor.」。"
+     "llaves は鍵、libros は本。"
     ]
    ]
   },
@@ -999,12 +999,12 @@
     [
      "llaves",
      "libros",
-     "この文での組み合わせは「Las llaves, por favor.」。"
+     "llaves は鍵、libros は本。"
     ],
     [
      "por favor",
      "también",
-     "この文での組み合わせは「llaves, por favor.」。"
+     "por favor はお願いします、también は〜も。"
     ]
    ]
   },
@@ -1023,7 +1023,7 @@
     [
      "menú",
      "cuenta",
-     "この文での組み合わせは「El menú, por favor.」。"
+     "menú はメニュー、cuenta は会計。"
     ]
    ]
   },
@@ -1037,12 +1037,12 @@
     [
      "menú",
      "cuenta",
-     "この文での組み合わせは「El menú, por favor.」。"
+     "menú はメニュー、cuenta は会計。"
     ],
     [
      "por favor",
      "también",
-     "この文での組み合わせは「menú, por favor.」。"
+     "por favor はお願いします、también は〜も。"
     ]
    ]
   },
@@ -1061,7 +1061,7 @@
     [
      "cuenta",
      "menú",
-     "この文での組み合わせは「La cuenta, por favor.」。"
+     "cuenta は会計、menú はメニュー。"
     ]
    ]
   },
@@ -1075,12 +1075,12 @@
     [
      "cuenta",
      "menú",
-     "この文での組み合わせは「La cuenta, por favor.」。"
+     "cuenta は会計、menú はメニュー。"
     ],
     [
      "por favor",
      "también",
-     "この文での組み合わせは「cuenta, por favor.」。"
+     "por favor はお願いします、también は〜も。"
     ]
    ]
   },
@@ -1099,7 +1099,7 @@
     [
      "flores",
      "libros",
-     "この文での組み合わせは「Unas flores, por favor.」。"
+     "flores は花、libros は本。"
     ]
    ]
   },
@@ -1113,12 +1113,12 @@
     [
      "flores",
      "libros",
-     "この文での組み合わせは「Unas flores, por favor.」。"
+     "flores は花、libros は本。"
     ],
     [
      "por favor",
      "también",
-     "この文での組み合わせは「flores, por favor.」。"
+     "por favor はお願いします、también は〜も。"
     ]
    ]
   },
@@ -1137,7 +1137,7 @@
     [
      "papeles",
      "papel",
-     "形に注目。Los papeles, por favor."
+     "書類が複数なのでpapelに-esを付ける。"
     ]
    ]
   },
@@ -1151,12 +1151,12 @@
     [
      "papeles",
      "papel",
-     "形に注目。Los papeles, por favor."
+     "書類が複数なのでpapelに-esを付ける。"
     ],
     [
      "por favor",
      "también",
-     "この文での組み合わせは「papeles, por favor.」。"
+     "por favor はお願いします、también は〜も。"
     ]
    ]
   },
@@ -1170,7 +1170,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y tú?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "tú",
@@ -1189,7 +1189,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y usted?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "usted",
@@ -1208,7 +1208,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y vosotras?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "vosotras",
@@ -1232,7 +1232,7 @@
     [
      "señor",
      "señora",
-     "形に注目。Sí, señor."
+     "señor は男性への敬称、señora は女性への敬称。"
     ]
    ]
   },
@@ -1246,7 +1246,7 @@
     [
      "Buenos",
      "Buenas",
-     "形に注目。Buenos días,"
+     "díasは男性複数。朝の挨拶はbuenos。"
     ],
     [
      "días",
@@ -1265,12 +1265,12 @@
     [
      "señora",
      "señor",
-     "形に注目。días, señora García."
+     "señora は女性への敬称、señor は男性への敬称。"
     ],
     [
      "García",
      "López",
-     "この文での組み合わせは「señora García.」。"
+     "García はガルシア、López はロペス。"
     ]
    ]
   },
@@ -1284,7 +1284,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y ustedes?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "ustedes",
@@ -1303,7 +1303,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y ella?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "ella",
@@ -1322,7 +1322,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y nosotros?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "nosotros",
@@ -1341,7 +1341,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y ellos?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "ellos",
@@ -1360,7 +1360,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y yo?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "yo",
@@ -1379,7 +1379,7 @@
     [
      "Y",
      "Pero",
-     "この文での組み合わせは「¿Y nosotras?」。"
+     "Yは相手に問い返す「では」。peroは逆接。"
     ],
     [
      "nosotras",
@@ -1403,7 +1403,7 @@
     [
      "señorita",
      "señor",
-     "形に注目。Sí, señorita."
+     "señorita は若い女性への呼びかけ、señor は男性への呼びかけ。"
     ]
    ]
   }

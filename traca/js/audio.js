@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var bytes = {}, bufs = {}, cur = null, tok = 0, rate = 1;
-  function src(id) { return 'traca/audio/' + id + '.mp3'; }
+  function src(id) { return 'traca/audio/' + id + '.mp3' + (/^13t1[0-3]$/.test(id) ? '?v=2' : ''); }
   function get(id) {
     return bytes[id] || (bytes[id] = fetch(src(id)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(function (e) { delete bytes[id]; throw e; }));
   }
