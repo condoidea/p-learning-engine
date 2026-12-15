@@ -734,29 +734,29 @@
   },
   "09t21": {
    "id": "09t21",
-   "es": "Este regalo es para ti.",
-   "ja": "この贈り物は君のためのものです。",
+   "es": "Voy al trabajo en autobús.",
+   "ja": "私はバスで職場へ行きます。",
    "src": "tts",
    "build": [
     [
-     "Este regalo",
-     "Esta carta"
+     "Voy",
+     "Vas"
     ],
     [
-     "es",
-     "son"
+     "al trabajo",
+     "al mercado"
     ],
     [
-     "para",
-     "sin"
+     "en",
+     "a"
     ],
     [
-     "ti.",
-     "mí."
+     "autobús.",
+     "tren."
     ]
    ],
    "pre": [
-    0
+    1
    ]
   }
  },
@@ -1928,14 +1928,14 @@
    "s": "09t21",
    "bl": [
     [
-     "Este regalo",
-     "Esta carta",
-     "形に注目。Este regalo es"
+     "Voy",
+     "Vas",
+     "ir の活用。yo → voy。vas は tú の形。"
     ],
     [
-     "es",
-     "son",
-     "ser の活用。él / ella / usted → es。"
+     "al trabajo",
+     "al mercado",
+     "el trabajo は「職場・仕事」。el mercado は「市場」。"
     ]
    ]
   },
@@ -1947,14 +1947,14 @@
    "s": "09t21",
    "bl": [
     [
-     "para",
-     "sin",
-     "この文での組み合わせは「es para ti.」。"
+     "en",
+     "a",
+     "乗り物の手段は en。en autobús で「バスで」。a を使うのは a pie（徒歩で）。"
     ],
     [
-     "ti",
-     "mí",
-     "この文での組み合わせは「para ti.」。"
+     "autobús",
+     "tren",
+     "autobús は「バス」、tren は「電車」。"
     ]
    ]
   }

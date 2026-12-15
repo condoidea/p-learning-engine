@@ -96,7 +96,7 @@ window.LE_COURSES = [
     id: 'traca', entry: 'traca.html', storageKey: 'traca.v1',
     title: 'スペイン語 例文', brand: '¡TRACA!', icon: '🎆',
     desc: '例文を聞いて覚え、シャドウイングし、ディクテーションで語のカードを置くたびに花火が上がる。締めは訳だけを見て連発。聞き流しの移動中モードつき。あいさつから線過去までの15課。西検5〜4級。',
-    color: '#f0364f', color2: '#ffd35c', lessons: 60
+    color: '#f0364f', color2: '#ffd35c', lessons: 225
   },
   /* CHARLA（charla/）：会話の音声と台本のプレーヤー（道具）。lessons[ダイアログ].done＝最後まで聞いた。lessons はダイアログの数（charla/dialogs/list.js と合わせる） */
   {

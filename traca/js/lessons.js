@@ -6,7 +6,7 @@
   'use strict';
   var TITLES = ['挨拶と名詞', '形容詞と ser', '指示・所有と estar', '存在と場所', '動詞と目的語', '現在形の規則動詞', '現在形の不規則動詞①', '現在形の不規則動詞②', '現在形の不規則動詞③', '人称代名詞と日付', 'gustar 型動詞と比較', '再帰動詞と無人称表現', '点過去と不規則動詞①', '点過去の不規則動詞②', '線過去'];
   /* 目次に出す課（音声がそろった課だけ。traca.html の読み込みとそろえる） */
-  var FILES = [2, 3, 4, 15];
+  var FILES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
   if (typeof module !== 'undefined') FILES.forEach(function (n) { require('./data-l' + n + '.js'); if (n === 15) require('./build-l15.js'); });
   var T = { SENT: {}, POINTS: [], QS: [], PAIRS: [], SETS: [], LESSONS: [] }, src = root.TRACA_LESSONS || {};
   TITLES.forEach(function (title, i) {

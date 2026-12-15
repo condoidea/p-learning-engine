@@ -57,7 +57,7 @@
    ],
    "note": [
     "lunes, martes, miércoles, jueves, viernes, sábado, domingo。今日の曜日は Hoy es lunes、月曜日に、なら el lunes、毎週月曜日なら los lunes。",
-    "日＋de＋月。enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre。予定の日付には el を付ける。1日は uno。日付は Estamos a catorce de febrero とも言う。"
+    "日＋de＋月。enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre。「〜日に」と日付を指定するときは el を付ける（El curso empieza el cinco de julio.）。スペインでは1日は通常 uno de …。日付は Estamos a catorce de febrero とも言う。"
    ],
    "col": "#ef9bba",
    "ico": "✺"
@@ -1285,7 +1285,7 @@
     [
      "Les",
      "Le",
-     "Les。複数の人に。1人なら le。"
+     "Les。標準的な書き方では a mis padres（複数）に合わせて les。"
     ],
     [
      "escribo",

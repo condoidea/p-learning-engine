@@ -587,7 +587,7 @@
     ],
     [
      "sé",
-     "conozco"
+     "sabe"
     ],
     [
      "la respuesta.",
@@ -1338,12 +1338,12 @@
     [
      "Conozco",
      "Sé",
-     "この文での組み合わせは「Conozco a」。"
+     "人と面識があるのは conocer。saber は情報や技能を知っていること。"
     ],
     [
      "a",
      "de",
-     "この文での組み合わせは「Conozco a Marta.」。"
+     "conocer の目的語が特定の人のときは a を付ける。"
     ]
    ]
   },
@@ -1357,7 +1357,7 @@
     [
      "a",
      "de",
-     "この文での組み合わせは「Conozco a Marta.」。"
+     "conocer の目的語が特定の人のときは a を付ける。"
     ],
     [
      "Marta",
@@ -1433,7 +1433,7 @@
     [
      "de",
      "en",
-     "この文での組み合わせは「clases de inglés.」。"
+     "clases de inglés で「英語の授業」。en inglés だと「英語で」。"
     ],
     [
      "inglés",
@@ -1457,7 +1457,7 @@
     [
      "el",
      "los",
-     "el。mar は男性名詞（el mar）。"
+     "el。ここでは一般的な el mar。los は複数形。"
     ]
    ]
   },
@@ -1471,7 +1471,7 @@
     [
      "el",
      "los",
-     "el。mar は男性名詞（el mar）。"
+     "el。ここでは一般的な el mar。los は複数形。"
     ],
     [
      "mar",
@@ -1494,8 +1494,8 @@
     ],
     [
      "sé",
-     "conozco",
-     "この文での組み合わせは「No sé la respuesta.」。"
+     "sabe",
+     "sé は yo（私）の形。sabe は él・ella・usted の形。"
     ]
    ]
   },
@@ -1508,8 +1508,8 @@
    "bl": [
     [
      "sé",
-     "conozco",
-     "この文での組み合わせは「No sé la respuesta.」。"
+     "sabe",
+     "sé は yo（私）の形。sabe は él・ella・usted の形。"
     ],
     [
      "la respuesta",

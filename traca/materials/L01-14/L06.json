@@ -453,7 +453,7 @@
   "06b05": {
    "id": "06b05",
    "es": "La profesora García vive en el quinto piso.",
-   "ja": "ガルシア先生（女性）は地上階から5つ上の階（日本の6階）に住んでいます。",
+   "ja": "ガルシア先生（女性）は5階（日本の6階）に住んでいます。",
    "src": "book",
    "build": [
     [
@@ -539,7 +539,7 @@
   "06t18": {
    "id": "06t18",
    "es": "La oficina está en la segunda planta.",
-   "ja": "オフィスは地上階から2つ上の階（日本の3階）にあります。",
+   "ja": "オフィスは2階（日本の3階）にあります。",
    "src": "tts",
    "build": [
     [

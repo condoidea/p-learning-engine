@@ -355,7 +355,7 @@
     ],
     [
      "hay que",
-     "tiene que"
+     "hay"
     ],
     [
      "pagar?",
@@ -376,7 +376,7 @@
     ],
     [
      "hay que",
-     "quiero"
+     "hay"
     ],
     [
      "llegar?",
@@ -393,7 +393,7 @@
    "build": [
     [
      "Hay que",
-     "Quiero"
+     "Hay"
     ],
     [
      "esperar",
@@ -420,7 +420,7 @@
     ],
     [
      "hay que",
-     "quieres"
+     "hay"
     ],
     [
      "escribir",
@@ -445,7 +445,7 @@
     ],
     [
      "hay que",
-     "vamos a"
+     "hay"
     ],
     [
      "cambiar",
@@ -466,7 +466,7 @@
    "build": [
     [
      "Hay que",
-     "Quiero"
+     "Hay"
     ],
     [
      "llevar",
@@ -1135,8 +1135,8 @@
     ],
     [
      "hay que",
-     "tiene que",
-     "この文での組み合わせは「¿Dónde hay que pagar?」。"
+     "hay",
+     "hay que ＋不定詞で「〜する必要がある」。hay だけだと「〜がある」。"
     ]
    ]
   },
@@ -1149,8 +1149,8 @@
    "bl": [
     [
      "hay que",
-     "tiene que",
-     "この文での組み合わせは「¿Dónde hay que pagar?」。"
+     "hay",
+     "hay que ＋不定詞で「〜する必要がある」。hay だけだと「〜がある」。"
     ],
     [
      "pagar",
@@ -1173,8 +1173,8 @@
     ],
     [
      "hay que",
-     "quiero",
-     "この文での組み合わせは「¿Cuándo hay que llegar?」。"
+     "hay",
+     "hay que ＋不定詞で「〜する必要がある」。hay だけだと「〜がある」。"
     ]
    ]
   },
@@ -1187,8 +1187,8 @@
    "bl": [
     [
      "hay que",
-     "quiero",
-     "この文での組み合わせは「¿Cuándo hay que llegar?」。"
+     "hay",
+     "hay que ＋不定詞で「〜する必要がある」。hay だけだと「〜がある」。"
     ],
     [
      "llegar",
@@ -1206,8 +1206,8 @@
    "bl": [
     [
      "Hay que",
-     "Quiero",
-     "この文での組み合わせは「Hay que esperar」。"
+     "Hay",
+     "hay que ＋不定詞で「〜する必要がある」。hay だけだと「〜がある」。"
     ],
     [
      "esperar",
@@ -1249,8 +1249,8 @@
     ],
     [
      "hay que",
-     "quieres",
-     "この文での組み合わせは「¿Cómo hay que escribir」。"
+     "hay",
+     "hay que ＋不定詞で「〜する必要がある」。hay だけだと「〜がある」。"
     ]
    ]
   },
@@ -1287,8 +1287,8 @@
     ],
     [
      "hay que",
-     "vamos a",
-     "この文での組み合わせは「¿Por qué hay que cambiar」。"
+     "hay",
+     "hay que ＋不定詞で「〜する必要がある」。hay だけだと「〜がある」。"
     ]
    ]
   },
@@ -1320,8 +1320,8 @@
    "bl": [
     [
      "Hay que",
-     "Quiero",
-     "この文での組み合わせは「Hay que llevar」。"
+     "Hay",
+     "hay que ＋不定詞で「〜する必要がある」。hay だけだと「〜がある」。"
     ],
     [
      "llevar",

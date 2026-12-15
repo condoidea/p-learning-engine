@@ -582,7 +582,7 @@
    "build": [
     [
      "Hace",
-     "Tiene"
+     "Hacen"
     ],
     [
      "cinco meses",
@@ -690,7 +690,7 @@
    "build": [
     [
      "Hace",
-     "Tiene"
+     "Hacen"
     ],
     [
      "cuatro años",
@@ -775,7 +775,7 @@
     ],
     [
      "hace",
-     "tiene"
+     "hacen"
     ],
     [
      "que",
@@ -1603,8 +1603,8 @@
    "bl": [
     [
      "Hace",
-     "Tiene",
-     "この文での組み合わせは「Hace cinco meses」。"
+     "Hacen",
+     "hace ＋期間。時の経過を表す hace は、期間が複数でもいつも hace。"
     ],
     [
      "cinco meses",
@@ -1793,8 +1793,8 @@
    "bl": [
     [
      "Hace",
-     "Tiene",
-     "この文での組み合わせは「Hace cuatro años」。"
+     "Hacen",
+     "hace ＋期間。時の経過を表す hace は、期間が複数でもいつも hace。"
     ],
     [
      "cuatro años",
@@ -1945,8 +1945,8 @@
    "bl": [
     [
      "hace",
-     "tiene",
-     "この文での組み合わせは「tiempo hace que」。"
+     "hacen",
+     "hace ＋期間。時の経過を表す hace は、期間が複数でもいつも hace。"
     ],
     [
      "que",
