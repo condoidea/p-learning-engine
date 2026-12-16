@@ -160,9 +160,9 @@
   function combo() { var e = $('combo'); e.textContent = R.combo > 1 ? R.combo : ''; e.className = R.combo > 1 ? 'on' : ''; if (R.combo > 1) e.animate([{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'ease-out' }); }
   function fuse() { var i = $('rope').children[R.n++]; if (i) i.className = 'out'; }
   function skyY() { var a = $('air').getBoundingClientRect(); return Math.max(47, a.top + a.height * 0.42); }
-  function launch(x0, y0, cols, size, shape, y) {
+  function launch(x0, y0, cols, size, shape, y, study) {
     R.shot = performance.now(); R.pops++;
-    Sky.shoot({ x0: x0, y0: y0, x: innerWidth * (0.28 + Math.random() * 0.44), y: y || skyY(), cols: cols.concat('#fff3c4'), size: size, shape: shape || pick(Sky.SOLO) });
+    Sky.shoot({ study: !!study, x0: x0, y0: y0, x: innerWidth * (0.28 + Math.random() * 0.44), y: y || skyY(), cols: cols.concat('#fff3c4'), size: size, shape: shape || pick(Sky.SOLO) });
   }
   function cols(sid) { return C.petals(sid).map(col); }
   function bar(t, right) { return '<header class="bar"><button class="x" aria-label="もどる">✕</button><b class="nt">' + esc(t) + '</b>' + (right || '') + '</header>'; }
@@ -323,7 +323,7 @@
       /* まちがえた文は、その回のうちにもう一度（正解するまで。3回まで） */
       if (miss && (s.full || s.extra) && (s.again || 0) < 2) R.steps.push({ s: s.s, full: s.full, ear: s.ear, extra: s.extra, again: (s.again || 0) + 1 });
       if (res.known) { R.known++; Snd.grand(); $('ask').innerHTML = '<b>覚えた！</b>日をあけても、組み立てられました'; } else Snd.ok(6);
-      launch(r.left + r.width / 2, r.top, cs, res.known ? 1.7 : 1.25, shape);
+      launch(r.left + r.width / 2, r.top, cs, res.known ? 1.7 : 1.25, shape, undefined, true);
       if (s.fast && !miss) return wait(520).then(function () { if (R === run && R.tk === my) step(); });
       /* 置けたら終わりではなく、ここで覚える：できた文を聞く。くり返し聞けて、自分で次へ */
       wait(360).then(function () {

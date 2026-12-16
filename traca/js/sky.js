@@ -140,7 +140,7 @@
     raf=shells.length?requestAnimationFrame(frame):0;
   }
   function shoot(o){
-    if(!o.small && !o.quick && SfxOn()) warm();
+    if(!o.small && !o.quick && SfxOn()) warm(!!o.study);
     const w=innerWidth,h=innerHeight;
     const small=!!o.small,quick=!!o.quick,calm=reduced(),size=o.size||1;
     if(small&&calm) return;
@@ -148,7 +148,7 @@
     const group=!quick&&document.body.classList.contains('at-done')||!quick&&document.body.classList.contains('fever');
     const k=o.shape||pick(group?SHAPES:solo);
     const r=small?18:Math.min(w*.30,h*.155,140)*Math.sqrt(size)* (group ? .84:1);
-    const shell={preview:!!o.preview,x,y,x0:o.x0??x+rnd(-24,24),y0:o.y0??h,k,r,small,quick,calm,group,size,
+    const shell={study:!!o.study,preview:!!o.preview,x,y,x0:o.x0??x+rnd(-24,24),y0:o.y0??h,k,r,small,quick,calm,group,size,
       start:performance.now()+(o.delay||0),duration:small||calm?0:quick ? .15:group ? .49:.39,
       stars:stars(k,o.cols||[gold,ivory],small)};
     shell.end=Math.max(...shell.stars.map(p=>p.life));
@@ -172,60 +172,148 @@
   }
   // 約120m先。開花を描いたフレームから音の伝播時間を数える。
   const travel = 120 / 343;
-  const active = new Set(), bank = [];
+  const active = new Set(), bank = [], studyBank = [];
   function silence(){
     for(const src of active) src.stop();
     active.clear();
     lastBang = -Infinity;
   }
-  // 一度だけ合成。低い胴鳴り、短い反射音、遅れて散る火の粉。
+  // 大輪の芯、散開する小さな破裂、夜空に残る反射を一度だけ合成。
   function makeReport(ctx){
-    const sr=24000, buffer=ctx.createBuffer(1,sr*1.7,sr);
-    const wave=buffer.getChannelData(0), tau=2*Math.PI;
-    let lo=0,mid=0,hi=0,peak=0;
-    for(let i=0;i<wave.length;i++){
+    const sr=24000, n=sr*2.5, frames=n+Math.round(.38*sr), buffer=ctx.createBuffer(2,frames,sr);
+    const L=buffer.getChannelData(0), Rch=buffer.getChannelData(1), tau=Math.PI*2;
+    const family=rnd(.963,1.037);
+    let bass=0, body=0, air=0, edge=0, sub=0;
+    for(let i=0;i<n;i++){
       const t=i/sr, w=rnd(-1,1);
-      lo+=.033*(w-lo); mid+=.14*(w-mid); hi+=.54*(w-hi);
-      const phase=tau*(54*t+1.4*(1-Math.exp(-42*t)));
-      const core=.51*Math.sin(phase)+.19*Math.sin(phase*2.08)+.11*Math.sin(phase*3.14);
-      const thud=core*Math.exp(-8*t)+1.25*lo*Math.exp(-3.5*t);
-      const attack=1.55*(mid-lo)*Math.exp(-16*t)+.84*(hi-mid)*Math.exp(-55*t);
-      wave[i]=Math.min(1,i/33)*(thud+attack);
+      edge+=.76*(w-edge); air+=.27*(w-air); body+=.067*(w-body);
+      bass+=.035*(body-bass); sub+=.009*(bass-sub);
+      const phase=tau*family*(39*t+.72*(1-Math.exp(-59*t))+1.7*(1-Math.exp(-10*t)));
+      const impact=.69*(edge-air)*Math.exp(-58*t)+1.48*(air-body)*Math.exp(-19*t);
+      const rolling=3.2*(body-bass)*Math.exp(-6.2*t)+5.8*(bass-sub)*Math.exp(-3.35*t);
+      const depth=(.98*Math.sin(phase)+.26*Math.sin(phase*2.046)+.145*Math.sin(phase*3.08))*Math.exp(-4.8*t);
+      L[i]=Rch[i]=Math.min(1,i/14)*(impact+rolling+depth);
     }
-    for(const [delay,gain] of [[.053,.32],[.119,.22],[.204,.13],[.366,.075]]){
-      const offset=Math.round(sr*delay);
-      for(let i=wave.length-1;i>=offset;i--) wave[i]+=gain*wave[i-offset];
-    }
-    for(const [start,count,level] of [[.19,7,.36],[.365,10,.31],[.59,8,.24],[.84,5,.15],[1.08,3,.075]]){
-      for(let j=0;j<count;j++){
-        const offset=Math.floor(sr*(start+j*.017+rnd(0,.014)));
-        const v=level*rnd(.5,1.22), decay=rnd(65,155), pitch=tau*rnd(480,1450);
-        let smooth=0;
-        for(let i=0;i<sr*.12;i++){
-          const t=i/sr, w=rnd(-1,1);
-          smooth+=.42*(w-smooth);
-          wave[offset+i]+=v*Math.exp(-decay*t)*(w-.6*smooth+.48*Math.sin(pitch*t));
-        }
+    // 火の粉ごとに帯域・広がり・余韻を変える。
+    function spark(at,pan,level,scale){
+      const start=Math.round(sr*at), length=Math.ceil(sr*.046*scale);
+      const low=rnd(.065,.19)/scale, high=Math.min(.97,rnd(.43,.88)/scale);
+      const gl=level*Math.sqrt(1-pan), gr=level*Math.sqrt(1+pan);
+      const skew=Math.round(9*pan), pulse=rnd(400,920)/scale;
+      let a=0,b=0,c=0,fast=1,slow=1,snap=1;
+      const dt=1/(sr*scale), df=Math.exp(-299*dt), ds=Math.exp(-116*dt), dp=Math.exp(-720*dt);
+      const len=Math.round(.007*sr*scale);
+      for(let k=0;k<length && start+k<n-12;k++){
+        const w=rnd(-1,1);
+        a+=high*(w-a); b+=low*(a-b); c+=.055*(b-c);
+        const x=(a-b)*fast+1.53*(b-c)*slow
+                 +(k<len ? .29*Math.sin(tau*pulse*k/sr)*snap : 0);
+        fast*=df; slow*=ds; snap*=dp;
+        L[start+k]+=gl*x; Rch[start+k-skew]+=gr*x;
       }
     }
-    for(let i=0;i<wave.length;i++){
-      wave[i]=Math.tanh(1.45*wave[i])*Math.min(1,(wave.length-i)/1800);
-      peak=Math.max(peak,Math.abs(wave[i]));
+    for(let j=0;j<22;j++){
+      const at=.22+Math.pow(rnd(0,1),1.21)*.88, pan=rnd(-.78,.78);
+      const v=rnd(.15,.35)*Math.exp(-.64*at);
+      for(let k=0;k<7;k++){
+        const lag=-.096*Math.log(Math.max(.001,rnd(0,1)));
+        spark(at+lag,pan+rnd(-.15,.15),v*rnd(.21,1.19),rnd(.66,1.46));
+      }
     }
-    for(let i=0;i<wave.length;i++) wave[i]*=.94/peak;
+    for(let j=0;j<270;j++){
+      const t=rnd(.24,1.68);
+      spark(t,rnd(-.8,.8),rnd(.012,.107)*Math.exp(-1.24*(t-.45)),rnd(.61,1.3));
+    }
+    for(let j=0;j<22;j++){
+      const t=rnd(.30,1.24);
+      spark(t,rnd(-.57,.57),rnd(.25,.52)*Math.exp(-.88*(t-.42)),rnd(1.04,1.85));
+    }
+    // 遅い反射ほど高域を丸め、左右の到達時間を少しずらす。
+    for(const [delay,amp,cut] of [[.043,.23,.36],[.087,.31,.43],[.131,.25,.33],[.211,.2,.29],[.332,.16,.25],[.49,.14,.19],[.683,.092,.13]]){
+      const dl=Math.round(sr*delay*rnd(.94,1.06)), dr=Math.round(sr*delay*rnd(.94,1.06));
+      let a=0,b=0;
+      for(let i=Math.max(dl,dr);i<n;i++){
+        a+=cut*(Rch[i-dl]-a); b+=cut*(L[i-dr]-b);
+        L[i]+=amp*a; Rch[i]+=amp*b;
+      }
+    }
+    let peak=0;
+    for(const ch of [L,Rch]) for(let i=0;i<n;i++){
+      ch[i]=Math.tanh(ch[i]*1.07)*Math.min(1,(n-i)/5400);
+      peak=Math.max(peak,Math.abs(ch[i]));
+    }
+    for(const ch of [L,Rch]) for(let i=0;i<n;i++) ch[i]*=.92/peak;
+    // 遠方から一度だけ戻る反射。近接した到達を重ね、はっきりした反復音にしない。
+    const echoL=new Float32Array(frames), echoR=new Float32Array(frames);
+    for(const [left,right,amp] of [[.582,.611,.28],[.632,.671,.48],[.68,.648,1],[.704,.731,.62],[.762,.731,.31],[.829,.791,.17]]){
+      const dl=Math.round(left*sr), dr=Math.round(right*sr);
+      let fl=0,fr=0,sl=0,ss=0;
+      for(let i=0;i<n;i++){
+        fl+=.082*((L[i]*.74+Rch[i]*.26)-fl);
+        fr+=.076*((Rch[i]*.74+L[i]*.26)-fr);
+        sl+=.006*(fl-sl); ss+=.006*(fr-ss);
+        const t=i/sr, env=Math.min(1,t/.036)*Math.exp(-1.15*t);
+        if(i+dl<frames) echoL[i+dl]+=(fl-.60*sl)*amp*env;
+        if(i+dr<frames) echoR[i+dr]+=(fr-.60*ss)*amp*env;
+      }
+    }
+    for(let i=0;i<frames;i++){
+      const wet=.132*Math.min(1,(frames-1-i)/(sr*.26));
+      L[i]+=wet*echoL[i]; Rch[i]+=wet*echoR[i];
+    }
     return buffer;
   }
-  function warm(){
+  // 文ができたときの小さな花火。短い胴鳴りに、音高のない火の粉を重ねる。
+  function makeStudyReport(ctx){
+    const sr=24000, n=Math.round(sr*.62), buffer=ctx.createBuffer(2,n,sr);
+    const L=buffer.getChannelData(0), Rch=buffer.getChannelData(1);
+    let f=0,b=0,l=0, peak=0;
+    for(let i=0;i<n;i++){
+      const t=i/sr,w=rnd(-1,1);
+      f+=.26*(w-f); b+=.081*(w-b); l+=.012*(w-l);
+      const attack=(f-b)*.64*Math.exp(-48*t);
+      const body=(b-l)*1.3*Math.exp(-22*t)+l*.85*Math.exp(-11*t);
+      L[i]=Rch[i]=(attack+body)*Math.min(1,i/44);
+    }
+    for(let j=0;j<8;j++){
+      const d=rnd(.044,.092)+Math.pow(j/7,1.7)*rnd(.092,.205), k0=Math.round(d*sr);
+      const gain=rnd(.105,.285)*Math.exp(-3*d), pan=rnd(-.65,.65), soften=rnd(.16,.36);
+      let a=0,b=0;
+      for(let i=0;i<sr*.072 && i+k0<n;i++){
+        const t=i/sr,w=rnd(-1,1);
+        a+=soften*(w-a); b+=.055*(a-b);
+        const x=(a-b)*Math.exp(-92*t)*gain*Math.min(1,i/9);
+        L[k0+i]+=x*(1-pan); Rch[k0+i]+=x*(1+pan);
+      }
+    }
+    for(const [dl,dr,g] of [[.039,.053,.17],[.078,.097,.125],[.154,.138,.075]]){
+      const il=Math.round(dl*sr),ir=Math.round(dr*sr);
+      let a=0,b=0;
+      for(let i=Math.max(il,ir);i<n;i++){
+        a+=.19*(Rch[i-il]-a); b+=.165*(L[i-ir]-b);
+        L[i]+=g*a; Rch[i]+=g*b;
+      }
+    }
+    for(const c of [L,Rch]) for(let i=0;i<n;i++){
+      c[i]*=Math.min(1,(n-i-1)/(sr*.12));
+      peak=Math.max(peak,Math.abs(c[i]));
+    }
+    if(peak) for(const c of [L,Rch]) for(let i=0;i<n;i++) c[i]*=.48/peak;
+    return buffer;
+  }
+  function warm(study){
     const ctx=R.ctx();
-    if(ctx && bank.length<3) bank.push(makeReport(ctx));
+    const pool=study ? studyBank : bank;
+    if(ctx && pool.length<3) pool.push(study ? makeStudyReport(ctx) : makeReport(ctx));
   }
   function bang(s){
     R.play(now=>{
       const ctx=R.ctx();
-      if(!bank.length) warm();
+      const study=!!s.study && !s.preview && !s.group, pool=study ? studyBank : bank;
+      if(!pool.length) warm(study);
       const src=ctx.createBufferSource(), gain=ctx.createGain();
       const at=now+travel;
-      src.buffer=pick(bank);
+      src.buffer=pick(pool);
       src.playbackRate.value=rnd(.97,1.03)*(s.size>1.45 ? .92:1);
       const level=s.group ? .54 : s.size>1.45 ? 1.12 : .96;
       gain.gain.setValueAtTime(level,at);
