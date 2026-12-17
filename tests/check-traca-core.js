@@ -81,3 +81,12 @@ console.log('OK');
   A.equal(C.S.sn[y].s, before); A.equal(C.known(), 0); A(!C.due().includes(y));
   T += DAY; A(C.due().includes(y)); A(C.built(y, true, { test: 1 }).known);
 })();
+
+/* やった練習の記録：まとめて全部と各セットは、たがいに反映する */
+(function () {
+  var C = make(D, { load: function () {}, save: function () {} });
+  A.equal(C.part(3), 0); C.tick(3, 0, 0); A.equal(C.did(3, 0), 1); A.equal(C.did(3, 1), 0); A.equal(C.did(3, 3), 0); A.equal(C.part(3), 1 / 12);
+  C.tick(3, 1, 0); C.tick(3, 2, 0); A.equal(C.did(3, 3), 1);
+  C.tick(3, 3, 1); A.equal(C.did(3, 1), 3); A.equal(C.part(3), 0.5);
+  C.tick(3, 3, 2); C.tick(3, 3, 3); A.equal(C.part(3), 1); A.equal(C.part(4), 0);
+})();

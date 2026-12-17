@@ -62,14 +62,16 @@
       '<h1>¡TRACA!</h1><button id="toConf" class="rnd" aria-label="設定">' + ICO.gear + '</button></div>' +
       (pages.length > 1 ? '<div class="seg" id="pg" style="grid-template-columns:repeat(' + pages.length + ',1fr)">' + pages.map(function (p) { return '<button data-p="' + p + '"' + (p === PAGE ? ' class="on"' : '') + '>' + (p * 10 - 9) + '〜' + p * 10 + '</button>'; }).join('') + '</div>' : '') +
       '<div class="rows">' + ls.filter(function (L) { return Math.ceil(L.n / 10) === PAGE; }).map(function (L) {
-        return '<button data-n="' + L.n + '"' + (L === last ? ' class="last"' : '') + '><b>' + L.n + '</b><span>' + esc(L.title) + '</span>' + meter(C.known(L.n), L.core.length) + '</button>'; }).join('') + '</div>' +
+        return '<button data-n="' + L.n + '"' + (L === last ? ' class="last"' : '') + '><b>' + L.n + '</b><span>' + esc(L.title) + '</span>' + ring(C.part(L.n)) + '</button>'; }).join('') + '</div>' +
       (left ? '<p class="cap">ほかの' + left + '課は準備中です。</p>' : '');
     $('toConf').onclick = conf;
     if ($('pg')) each('home', '#pg button', function (b) { b.onclick = function () { PAGE = +b.dataset.p; Snd.tap(); home(); }; });
     each('home', '.rows button', function (b) { b.onclick = function () { Snd.tap(); lesson(+b.dataset.n); }; });
   }
-  /* 覚えた文の数：輪と数字 */
-  function meter(k, n) { return '<em class="mt" aria-label="覚えた ' + k + '／' + n + '"><i style="--p:' + k / n * 100 + '%"></i>' + k + '<small>／' + n + '</small></em>'; }
+  /* やった・やってない：課は輪（全部やると ✓）、セットは練習4つ分の丸。「覚えた」は別の日にできた文の数で、課の中だけ、1文でもあるときに出す */
+  function known(k) { return k ? '<em class="kn">覚えた' + k + '</em>' : ''; }
+  function ring(p) { return '<em class="rg' + (p >= 1 ? ' full' : '') + '" role="img" aria-label="' + (p >= 1 ? '練習は全部やった' : p ? '練習は' + Math.round(p * 100) + '％やった' : 'まだやっていない') + '" style="--p:' + p * 100 + '%"></em>'; }
+  function pips(st) { return '<em class="pp" role="img" aria-label="やった練習：' + (WAYS.filter(function (w, i) { return st >> i & 1; }).map(function (w) { return w[1]; }).join('、') || 'なし') + '">' + WAYS.map(function (w, i) { return '<i' + (st >> i & 1 ? ' class="on"' : '') + '></i>'; }).join('') + '</em>'; }
   var ICO = {
     gear: '<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>',
     play: '<svg viewBox="0 0 24 24" class="f"><path d="M7 4.5v15l13-7.5z"/></svg>', stop: '<svg viewBox="0 0 24 24" class="f"><path d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg>',
@@ -109,13 +111,14 @@
     if (sets.length > 1) sets.push({ name: 'まとめて全部', ids: L.core });
     if (PICK[n] == null) PICK[n] = Math.max(0, L.sets.map(function (x) { return x.ids.some(function (s) { return !S.sn[s]; }); }).indexOf(true));
     $('lesson').innerHTML = bar('第' + n + '課　' + L.title, '<button class="lnk" id="lMemo">文法メモ</button>') +
-      '<div class="scroll"><div class="rows pick" role="radiogroup" aria-label="セット">' + sets.map(function (x, i) { return '<button role="radio" data-i="' + i + '"><i class="rd"></i><span>' + esc(x.name) + '</span>' + meter(x.ids.filter(function (s) { return S.sn[s] && S.sn[s].lv === 2; }).length, x.ids.length) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="scroll"><div class="rows pick" role="radiogroup" aria-label="セット">' + sets.map(function (x, i) { return '<button role="radio" data-i="' + i + '"><i class="rd"></i><span>' + esc(x.name) + '</span>' + known(x.ids.filter(function (s) { return S.sn[s] && S.sn[s].lv === 2; }).length) + pips(C.did(n, i)) + '</button>'; }).join('') + '</div>' +
+      '<p class="cap">4つの丸は、やった練習（左から 1〜4）。<br>「覚えた」は、別の日に訳から組めた文の数。</p></div>' +
       '<div class="ways">' + WAYS.map(function (w, i) { return '<button data-w="' + w[0] + '"><b>' + (i + 1) + '</b>' + w[1] + '</button>'; }).join('') + '</div>';
     $('lesson').querySelector('.x').onclick = home; $('lMemo').onclick = function () { memo(n); };
     function face() {
-      var st = S.st[n + ':' + PICK[n]] || 0, go = false;
+      var st = C.did(n, PICK[n]), go = false;
       each('lesson', '.pick button', function (b) { b.setAttribute('aria-checked', String(+b.dataset.i === PICK[n])); });
-      each('lesson', '.ways button', function (b, i) { var due = !go && !(st >> i & 1); if (due) go = true; b.className = due ? 'due' : ''; b.disabled = !S.set.snd && b.dataset.w === 'ear'; });
+      each('lesson', '.ways button', function (b, i) { var due = !go && !(st >> i & 1); if (due) go = true; b.className = due ? 'due' : st >> i & 1 ? 'did' : ''; b.disabled = !S.set.snd && b.dataset.w === 'ear'; });
     }
     each('lesson', '.pick button', function (b) { b.onclick = function () { PICK[n] = +b.dataset.i; Snd.tap(); face(); }; });
     each('lesson', '.ways button', function (b) { b.onclick = function () { way(n, sets[PICK[n]], PICK[n], b.dataset.w); }; });
@@ -129,7 +132,10 @@
       if (!S.set.snd && WAYS[k] && WAYS[k][0] === 'ear') k++;
       if (WAYS[k]) way(n, x, i, WAYS[k][0]); else lesson(n);
     };
-    R.mark = function () { var k = n + ':' + i; S.st[k] = (S.st[k] || 0) | 1 << wayNo(w); C.save(); };
+    R.mark = function () { C.tick(n, i, wayNo(w)); };
+    /* 聞く・シャドウイング：どの文も1回は最後まで流れたら、「つぎ」を押さずに✕でもどっても、やったことにする */
+    var left = x.ids.slice();
+    R.heard = function (j) { var a = left.indexOf(x.ids[j]); if (a >= 0) { left.splice(a, 1); if (!left.length) C.tick(n, i, wayNo(w)); } };
     R.more = w === 'ear' ? C.extra(x.ids, 3) : [];
     Voice.preload(x.ids.concat(R.more));
     ({ learn: learn, voice: voice, ear: toCards, full: burst })[w]();
@@ -230,7 +236,7 @@
     $('learn').classList.remove('noja');
     $('lJa').onclick = function () { this.textContent = $('learn').classList.toggle('noja') ? '訳を出す' : '訳をかくす'; };
     $('learn').querySelector('.x').onclick = leave; $('go2').onclick = function () { run.mark(); run.next(); };
-    deck('learn', ids, function (i, on) { follow($('lList'), i, on); });
+    deck('learn', ids, function (i, on, pass) { follow($('lList'), i, on); if (pass) run.heard(i); });
   }
 
   /* ---------- 2. シャドウイング：1文を大きく出す。1文言い終えるごとに1発（声と重ならないよう、音は鳴らさない） ---------- */
@@ -247,7 +253,7 @@
     deck('voice', ids, function (i, on, pass) {
       if (i !== cur) { cur = i; n = 0; $('vEs').innerHTML = words(D.SENT[ids[i]].es); $('vJa').textContent = D.SENT[ids[i]].ja; }
       if (pass) {
-        n++; R.pops++;
+        n++; run.pops++; run.heard(i);
         var b = $('dPlay').getBoundingClientRect();
         Sky.shoot({ quick: true, x0: b.left + b.width / 2, y0: b.top, x: innerWidth * (0.2 + Math.random() * 0.6), y: innerHeight * (0.14 + Math.random() * 0.08), cols: cols(ids[i]).concat('#fff3c4'), size: 0.9, shape: pick(Sky.SOLO) });
       }

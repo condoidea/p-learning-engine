@@ -148,7 +148,22 @@
         if (mode === 'weak') return uniq(keep.concat(met.filter(function (s) { return S.sn[s]; }).sort(function (a, b) { return bad(b) - bad(a) || S.sn[a].s - S.sn[b].s; }))).slice(0, 12);
         return shuffle(met).slice(0, 40);
       },
-      today: function () { return dn(now()); }
+      today: function () { return dn(now()); },
+      /* やった練習。S.st['課:セット'] のビット（1 聞く・2 シャドウイング・4 ディクテーション・8 訳から）。
+       *  最後の番号のセットは「まとめて全部」：まとめてやれば各セットも、各セットをみなやればまとめても、やったことになる */
+      tick: function (n, i, w) { var k = n + ':' + i; S.st[k] = (S.st[k] || 0) | 1 << w; save(); },
+      did: function (n, i) {
+        var k = D.LESSONS[n - 1].sets.length, whole = S.st[n + ':' + k] || 0, and = 15;
+        if (i < k) return (S.st[n + ':' + i] || 0) | whole;
+        for (var j = 0; j < k; j++) and &= S.st[n + ':' + j] || 0;
+        return whole | and;
+      },
+      /* 課のうち、やった練習の割合（0〜1） */
+      part: function (n) {
+        var k = D.LESSONS[n - 1].sets.length, c = 0;
+        for (var i = 0; i < k; i++) for (var w = 0; w < 4; w++) c += C.did(n, i) >> w & 1;
+        return c / (k * 4);
+      }
     };
     return C;
   }
