@@ -72,6 +72,7 @@
   - 文の id は `01t01`（課・TTS）／`01b01`（課・教材の原音）。音声 traca/audio/<id>.mp3：b は ECO の素材から book.tsv の区間で切り出し、t は Gemini TTS（10文ずつ1回で作り、無音で切り分け。頭に指示文を読み上げることがあるので、長い区間は落とす）。
   - 校閲（2026-12-15、Sonnet）で直したもの：和訳のあいまいさ（数・性・人称）、正しくなってしまう誤答（Hay|Son→Hay|Es、hasta|a、tiempo|día など）、文中の語と同じつづりの誤答、ヒントの説明（人称を「単複」と書いていた・hay que・le/les）、= の付け方、13t04 に pasado を足した（-ar の nosotros は現在と同じ形）。**TSV は `node traca/materials/L01-14/sync.js` で JSON から書き戻す**（`--check` で差だけ見る）。
   - 音声の確認（試聴・文字起こし）は Astra が行う。
+  - 音声を差し替えたら traca/js/audio.js の NEW に id を足す（端末に残った古い音声を使わせない）。録り直しは、同じ文を間をあけて5回読ませて選ぶと、頭と終わりがきれいに切れる。平叙文は「the pitch falls at the end」と指示し、語尾の高さを測って下がっているテイクを選ぶ（Issue #10 の14本）。
   - 文法メモの note は文字だけ（第15課のような表はない）。語は shared/es-words.js の「第1〜14課」の節に足した。
 - `traca/js/lessons.js`：課の目次。登録された課を1つの TRACA にまとめる。
 - **課を足すとき**（第16課以降）：data-lXX.js（第15課は build-l15.js も）を作り（文と文法の id は他の課と重ならない名前）、traca.html に読み込みを、lessons.js の FILES に番号を足す。app.js・core.js は直さなくてよい。courses/registry.js の lessons（覚える文の合計）も増やす。

@@ -5,7 +5,10 @@
 (function () {
   'use strict';
   var bytes = {}, bufs = {}, cur = null, tok = 0, rate = 1;
-  function src(id) { return 'traca/audio/' + id + '.mp3' + (/^13t1[0-3]$/.test(id) ? '?v=2' : ''); }
+  /* 録り直した音声は、端末に残った古い音声を使わないように番号を付ける。次に差し替えるときは、ここに足す */
+  var NEW = { 2: '13t10 13t11 13t12 13t13 02t08 09t04 14t13 t14 t29 04t06 10t15 03t14 04t17 t03 t06 t20 t22 t27' }, VER = {};
+  Object.keys(NEW).forEach(function (v) { NEW[v].split(' ').forEach(function (id) { VER[id] = v; }); });
+  function src(id) { return 'traca/audio/' + id + '.mp3' + (VER[id] ? '?v=' + VER[id] : ''); }
   function get(id) {
     return bytes[id] || (bytes[id] = fetch(src(id)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(function (e) { delete bytes[id]; throw e; }));
   }
