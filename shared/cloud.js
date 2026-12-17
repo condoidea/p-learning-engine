@@ -23,6 +23,7 @@
 
   var AUTH_KEY = 'cloud.auth', META_KEY = 'cloud.meta';
   var PAGE_START = Date.now();
+  var LOGIN_URL = document.currentScript && document.currentScript.src ? new URL('../cloud.html', document.currentScript.src).href : 'cloud.html';
   var LS = null;
   try { LS = window.localStorage; } catch (e) { /* 保存領域が使えない環境 */ }
   var getRaw = LS ? Storage.prototype.getItem : null;
@@ -424,6 +425,33 @@
       });
     }
   };
+
+  /* ---------- ☁ ログイン切れの知らせ（全アプリ共通。2026-12-17） ----------
+   *  ログインしていた端末で、知らないうちに切れていたときだけ出す（自分でログアウトした・ログインしたことがない端末には出さない）。
+   *  出すのは、開いた直後で、まだ何もさわっていないときだけ（学習の途中では出さず、次に開いたときに出す）。「あとで」で、その日は出さない。
+   *  ホームに自前の知らせ（#hCloud）がある単語アプリ・WORD PLAZA と、ログインの画面（cloud.html）では出さない */
+  var SNOOZE_KEY = 'cloud.snooze', used = false;
+  function dayStr() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function notice() {
+    if (!auth || !auth.broken || testPage || used || Date.now() - PAGE_START > 15000) return;
+    if (!document.body || document.getElementById('hCloud') || document.getElementById('fLogin') || document.getElementById('leCloudNote')) return;
+    if (lsGet(SNOOZE_KEY) === dayStr()) return;
+    var b = document.createElement('div');
+    b.id = 'leCloudNote'; b.setAttribute('role', 'alert');
+    b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;max-width:480px;margin:0 auto;box-sizing:border-box;padding:14px 16px;border-radius:14px;background:#fff;color:#222;border:2px solid #1f6f8b;box-shadow:0 6px 24px rgba(0,0,0,.3);font:15px/1.6 system-ui,sans-serif;text-align:left';
+    b.innerHTML = '<b style="font-size:16px">☁ クラウドのログインが切れています</b><br>この端末の記録が、ほかの端末に届いていません。' +
+      '<div style="display:flex;gap:10px;margin-top:10px"><a style="flex:1;padding:10px;border-radius:10px;background:#1f6f8b;color:#fff;text-align:center;font-weight:700;text-decoration:none">ログインする</a>' +
+      '<button type="button" style="padding:10px 16px;border-radius:10px;border:1px solid #999;background:#fff;color:#333;font:inherit">あとで</button></div>';
+    b.querySelector('a').href = LOGIN_URL;
+    b.querySelector('button').addEventListener('click', function () { try { LS.setItem(SNOOZE_KEY, dayStr()); } catch (e) { /* */ } b.remove(); });
+    document.body.appendChild(b);
+  }
+  if (configured && auth) {
+    window.addEventListener('pointerdown', function () { used = true; }, true);
+    window.addEventListener('keydown', function () { used = true; }, true);
+    window.addEventListener('le-cloud-broken', notice);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', notice); else notice();
+  }
 
   if (active() && !auth.broken) start();
 })();
