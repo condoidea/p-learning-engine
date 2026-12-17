@@ -271,16 +271,16 @@
   }
   /* しおれ始める時刻 */
   function wiltAt(c) { return c.ok + strength(c) * DUE * DAY; }
-  function dayNo(t) { var d = new Date(t); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
+  function wiltDay(t) { var d = new Date(t); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); }
   /* 次にしおれる日を、0.85〜1.25倍の中でいちばん空いている日に（2日以上先のときだけ） */
   function balance(id, c) {
     c.j = 1;
     if (c.s * DUE < 2) return;
     var load = {};
-    Object.keys(S.cards).forEach(function (k) { var o = S.cards[k]; if (k === id || o.grad || isCj(k) && !cjLive(k)) return; var d = dayNo(wiltAt(o)); load[d] = (load[d] || 0) + 1; });
+    Object.keys(S.cards).forEach(function (k) { var o = S.cards[k]; if (k === id || o.grad || isCj(k) && !cjLive(k)) return; var d = wiltDay(wiltAt(o)); load[d] = (load[d] || 0) + 1; });
     var best = 1, bestN = Infinity;
     [1, 0.95, 1.05, 0.9, 1.1, 0.85, 1.15, 1.2, 1.25].forEach(function (j) {
-      var n = load[dayNo(c.ok + c.s * j * DUE * DAY)] || 0;
+      var n = load[wiltDay(c.ok + c.s * j * DUE * DAY)] || 0;
       if (n < bestN) { bestN = n; best = j; }
     });
     c.j = best;
