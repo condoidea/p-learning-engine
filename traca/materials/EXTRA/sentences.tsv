@@ -1,0 +1,401 @@
+id	set	role	es	ja	audioId	source
+XT01M1	T01	core	Sonó el teléfono cuando comíamos.	私たちが食事をしていたとき、電話が鳴りました。	b03	book
+XT01M2	T01	core	Sonó el teléfono y comimos.	電話が鳴り、それから食事をした。	XT01M2	new
+XT01M3	T01	core	Cuando entré, Ana leía.	私が入ると、アナは読書中だった。	XT01M3	new
+XT01M4	T01	core	Cuando entré, Ana cerró el libro.	私が入ると、アナは本を閉じた。	XT01M4	new
+XT01M5	T01	core	Mientras mi madre cocinaba, yo estudiaba.	母が料理をしているあいだ、私は勉強していました。	b04	book
+XT01C1	T01	check	Llovía cuando salí del metro.	地下鉄を出ると雨が降っていた。	XT01C1	new
+XT01C2	T01	check	Al salir del metro, empezó a llover.	地下鉄を出たら雨が降り始めた。	XT01C2	new
+XT01C3	T01	check	Mientras dormías, llegó un paquete.	君が寝ている間に小包が届いた。	XT01C3	new
+XT01C4	T01	check	Apagué la luz y salí.	電気を消して外に出た。	XT01C4	new
+XT01C5	T01	check	Los niños jugaban mientras yo hacía la cena.	私が夕食を作る間、子どもたちは遊んでいた。	XT01C5	new
+XT02M1	T02	core	De niño, Carlos vivía en Colombia.	カルロスは子どものころ、コロンビアに住んでいました。	b02	book
+XT02M2	T02	core	Carlos vivió en Colombia tres años.	カルロスはコロンビアに3年間住んだ。	XT02M2	new
+XT02M3	T02	core	Cada sábado iba al mercado.	毎週土曜は市場へ行っていた。	XT02M3	new
+XT02M4	T02	core	El mes pasado fui al mercado cuatro veces.	先月は市場へ4回行った。	XT02M4	new
+XT02M5	T02	core	Estuvimos cinco días en Perú.	私たちはペルーに5日間滞在しました。	14b02	book
+XT02C1	T02	check	En verano solíamos nadar en el río.	夏にはよく川で泳いだものだ。	XT02C1	new
+XT02C2	T02	check	El verano pasado nadé allí diez veces.	去年の夏はそこで10回泳いだ。	XT02C2	new
+XT02C3	T02	check	Antes mi hermana trabajaba de noche.	以前、姉は夜働いていた。	XT02C3	new
+XT02C4	T02	check	Mi hermana trabajó allí hasta mayo.	姉は5月までそこで働いた。	XT02C4	new
+XT02C5	T02	check	De pequeño siempre llevaba gorra.	子どもの頃はいつも帽子をかぶっていた。	XT02C5	new
+XT03M1	T03	core	Ya sabía la verdad.	私はすでに真実を知っていた。	XT03M1	new
+XT03M2	T03	core	Ayer supe la verdad.	昨日、真実を知った。	XT03M2	new
+XT03M3	T03	core	Ya conocía a Laura.	ラウラとはもう知り合いだった。	XT03M3	new
+XT03M4	T03	core	Conocí a Laura en Lima.	リマでラウラと知り合った。	XT03M4	new
+XT03M5	T03	core	Al fin pude abrir la puerta.	ようやくドアを開けることができた。	XT03M5	new
+XT03C1	T03	check	Por fin supimos el resultado.	ついに結果が分かった。	XT03C1	new
+XT03C2	T03	check	¿Conocías a mi padre antes de la boda?	結婚式の前から父を知っていたの？	XT03C2	new
+XT03C3	T03	check	De joven podía correr diez kilómetros sin parar.	若い頃は休まず10キロ走れた。	XT03C3	new
+XT03C4	T03	check	Lo intentó, pero no pudo entrar.	彼は試したが入れなかった。	XT03C4	new
+XT03C5	T03	check	No quise firmar y me fui.	署名を拒んで立ち去った。	XT03C5	new
+XT04M1	T04	core	Esta semana ha llovido mucho.	今週は雨がたくさん降った。	16b14	book
+XT04M2	T04	core	La semana pasada llovió mucho.	先週は雨がたくさん降った。	16t15	tts
+XT04M3	T04	core	He estado en España dos veces.	スペインに2回行ったことがある。	16b11	book
+XT04M4	T04	core	El año pasado estuve en España dos veces.	去年スペインに2回行った。	XT04M4	new
+XT04M5	T04	core	¿Usted ha estado en Panamá?	パナマに行ったことがありますか？	16b12	book
+XT04C1	T04	check	Este mes hemos vendido tres coches.	今月は車を3台売った。	XT04C1	new
+XT04C2	T04	check	En marzo vendimos cinco coches.	3月に車を5台売った。	XT04C2	new
+XT04C3	T04	check	¿Has probado alguna vez la comida peruana?	ペルー料理を食べたことはある？	XT04C3	new
+XT04C4	T04	check	Probé ese plato en mi último viaje.	この前の旅行でその料理を食べた。	XT04C4	new
+XT04C5	T04	check	Todavía no he recibido tu carta.	君の手紙はまだ届いていない。	XT04C5	new
+XT05M1	T05	core	Cuando llegué al estadio, ya había empezado el partido.	私がスタジアムに着いたとき、試合はもう始まっていた。	17b01	book
+XT05M2	T05	core	Cuando llegué al estadio, empezó el partido.	私がスタジアムに着いたとき試合が始まった。	XT05M2	new
+XT05M3	T05	core	Cuando entramos, la película ya había empezado.	私たちが入ったとき、映画はもう始まっていた。	17t07	tts
+XT05M4	T05	core	Cuando nos sentamos, empezó la película.	私たちが座ると映画が始まった。	17t08	tts
+XT05M5	T05	core	¿Ya se había despertado Jorge cuando lo llamaste?	君が電話したときホルヘはもう目を覚ましていた？	17b03	book
+XT05C1	T05	check	No pude pagar porque había olvidado la cartera.	財布を忘れていたので払えなかった。	XT05C1	new
+XT05C2	T05	check	Cuando abrimos la tienda, entraron dos clientes.	店を開けると客が2人入った。	XT05C2	new
+XT05C3	T05	check	Al abrir la tienda, vimos que alguien había roto la puerta.	店を開けたとき、誰かがドアを壊していたと分かった。	XT05C3	new
+XT05C4	T05	check	Nunca había viajado solo hasta aquel verano.	あの夏まで一人旅をしたことがなかった。	XT05C4	new
+XT05C5	T05	check	¿Habíais cenado cuando llegó el médico?	医師が来たとき君たちは夕食を済ませていた？	XT05C5	new
+XT06M1	T06	core	Mañana voy al cine.	明日は映画に行く予定だ。	XT06M1	new
+XT06M2	T06	core	Voy a ir al cine mañana.	明日映画を見に行くつもりだ。	21b11	book
+XT06M3	T06	core	Mañana iré al cine.	明日は映画に行くよ。	XT06M3	new
+XT06M4	T06	core	¿A qué hora volverás?	何時に戻るの？	21b02	book
+XT06M5	T06	core	Volveré a las cinco.	5時に戻るよ。	21b03	book
+XT06C1	T06	check	El curso empieza el lunes.	講座は月曜に始まる。	XT06C1	new
+XT06C2	T06	check	Este año vamos a cambiar de casa.	今年は引っ越すつもりだ。	XT06C2	new
+XT06C3	T06	check	No te preocupes, yo pagaré la cena.	心配しないで、夕食は私が払うよ。	XT06C3	new
+XT06C4	T06	check	¿A qué hora sale mañana el barco?	明日船は何時に出る？	XT06C4	new
+XT06C5	T06	check	El cielo está negro. Va a llover.	空が真っ暗だ。雨が降りそうだ。	XT06C5	new
+XT07M1	T07	core	¿Dónde estará Felipe?	フェリペはどこにいるんだろう？	21b14	book
+XT07M2	T07	core	Estará en la oficina.	職場にいるだろう。	21b15	book
+XT07M3	T07	core	Felipe está en la oficina.	フェリペは職場にいる。	XT07M3	new
+XT07M4	T07	core	Mañana Felipe estará en la oficina.	明日フェリペは職場にいるだろう。	XT07M4	new
+XT07M5	T07	core	Ahora, mi madre no estará en casa.	今、母は家にいないだろう。	21b13	book
+XT07C1	T07	check	¿Cuántos años tendrá ese perro?	あの犬は何歳くらいだろう？	XT07C1	new
+XT07C2	T07	check	No contestan. Estarán ocupados.	返事がない。忙しいのだろう。	XT07C2	new
+XT07C3	T07	check	¿Quién será a estas horas?	こんな時間に誰だろう？	XT07C3	new
+XT07C4	T07	check	Mañana sabremos el resultado.	明日結果が分かる。	XT07C4	new
+XT07C5	T07	check	¡Qué ruido! ¿Qué pasará en la calle?	すごい音だ。通りで何が起きているんだろう？	XT07C5	new
+XT08M1	T08	core	¿A qué hora volvió a casa Tomás?	トマスは何時に帰宅しましたか？	22b04	book
+XT08M2	T08	core	Serían las once de la noche.	夜の11時ごろだったでしょう。	22b05	book
+XT08M3	T08	core	Eran las once en punto.	ちょうど11時だった。	XT08M3	new
+XT08M4	T08	core	Serían las once de la noche cuando Tomás regresó a casa.	トマスが帰宅したのは夜の11時ごろだっただろう。	22b03	book
+XT08M5	T08	core	Antonio me dijo que llegaría a las seis.	アントニオは私に6時に着くと言った。	22b01	book
+XT08C1	T08	check	Cuando lo conocí, tendría treinta años.	知り合った頃、彼は30歳くらいだっただろう。	XT08C1	new
+XT08C2	T08	check	Me prometió que volvería pronto.	彼はすぐ戻ると約束した。	XT08C2	new
+XT08C3	T08	check	No conté las sillas. Habría unas veinte.	椅子は数えなかった。20脚くらいあったと思う。	XT08C3	new
+XT08C4	T08	check	¿Dónde estaría Ana mientras la buscábamos?	私たちが探していた間、アナはどこにいたんだろう？	XT08C4	new
+XT08C5	T08	check	El guía explicó que llegaríamos antes de comer.	ガイドは昼食前に着くと説明した。	XT08C5	new
+XT09M1	T09	core	Mañana a las once llegaré a Quito.	明日の11時にキトに着く。	23t01	tts
+XT09M2	T09	core	Mañana a las once habré llegado a Quito.	明日の11時にはキトに着いているだろう。	23b02	book
+XT09M3	T09	core	Para las siete habré terminado el trabajo.	7時までには仕事を終えているだろう。	XT09M3	new
+XT09M4	T09	core	Juan me dijo que habría terminado el trabajo para las siete de la tarde.	フアンは私に夕方7時までには仕事を終えているだろうと言った。	23b12	book
+XT09M5	T09	core	Carmen ya habrá llegado a la estación.	カルメンはもう駅に着いただろう。	23b05	book
+XT09C1	T09	check	Para el martes habremos vendido todas las entradas.	火曜までにはチケットが完売しているだろう。	XT09C1	new
+XT09C2	T09	check	Dijo que para mayo ya habría vuelto a casa.	5月までには帰宅しているだろうと言った。	XT09C2	new
+XT09C3	T09	check	No veo mi móvil. ¿Dónde lo habré puesto?	スマホが見当たらない。どこに置いたんだろう？	XT09C3	new
+XT09C4	T09	check	Ayer no había luz. Se habría ido la gente.	昨日は明かりが消えていた。みんな帰っていたのだろう。	XT09C4	new
+XT09C5	T09	check	¿Habréis leído el informe para el lunes?	君たちは月曜までに報告書を読み終えているかな？	XT09C5	new
+XT10M1	T10	core	¿Puede usted pasarme el pan?	パンを取ってくださいますか？	XT10M1	new
+XT10M2	T10	core	¿Podría usted pasarme el pan?	パンを取っていただけますか？	22b11	book
+XT10M3	T10	core	Quiero una habitación individual.	シングルルームが欲しいです。	XT10M3	new
+XT10M4	T10	core	Me gustaría una habitación individual.	シングルルームをお願いしたいのですが。	XT10M4	new
+XT10M5	T10	core	Si yo fuera usted, no compraría este coche.	私があなたならこの車は買いません。	30b04	book
+XT10C1	T10	check	¿Podría repetir la última frase?	最後の文を繰り返していただけますか？	XT10C1	new
+XT10C2	T10	check	Me encantaría aprender a bailar.	ぜひ踊りを習ってみたい。	XT10C2	new
+XT10C3	T10	check	Yo en tu lugar pediría ayuda.	私が君の立場なら助けを求めるよ。	XT10C3	new
+XT10C4	T10	check	¿Te importaría bajar la música?	音楽の音量を下げてもらえるかな？	XT10C4	new
+XT10C5	T10	check	Deberías hablar con tu médico.	医師と話したほうがいいよ。	XT10C5	new
+XT11M1	T11	core	Deseo estudiar más.	私はもっと勉強したい。	24t01	tts
+XT11M2	T11	core	Deseo que estudies más.	君にもっと勉強してほしい。	24b02	book
+XT11M3	T11	core	Deseo que Ana estudie más.	アナにもっと勉強してほしい。	24t03	tts
+XT11M4	T11	core	Me dice que cierra la puerta.	彼は自分がドアを閉めると私に言う。	XT11M4	new
+XT11M5	T11	core	Me dice que cierre la puerta.	彼は私にドアを閉めるように言う。	XT11M5	new
+XT11C1	T11	check	Mi madre dice que llega a las ocho.	母は8時に着くと言っている。	XT11C1	new
+XT11C2	T11	check	Mi madre me dice que llegue a las ocho.	母は私に8時に着くように言っている。	XT11C2	new
+XT11C3	T11	check	Queremos salir antes de comer.	私たちは食事前に出たい。	XT11C3	new
+XT11C4	T11	check	¿Quieres que te acompañe al hospital?	私に病院までついてきてほしい？	XT11C4	new
+XT11C5	T11	check	El profesor nos pide que apaguemos los móviles.	先生は私たちに携帯の電源を切るように頼む。	XT11C5	new
+XT12M1	T12	core	Creo que ellos terminarán el trabajo para mañana.	彼らは明日までに仕事を終えると思う。	24t11	tts
+XT12M2	T12	core	No creo que ellos terminen el trabajo para mañana.	彼らが明日までに仕事を終えるとは思わない。	24b12	book
+XT12M3	T12	core	Creo que ellos no terminarán el trabajo para mañana.	彼らは明日までに仕事を終えないと思う。	XT12M3	new
+XT12M4	T12	core	Sé que Pedro sabe la respuesta.	ペドロが答えを知っていることを私は知っている。	XT12M4	new
+XT12M5	T12	core	Dudo que Pedro sepa la respuesta.	ペドロが答えを知っているかどうかは疑わしい。	28t27	tts
+XT12C1	T12	check	No creo que la tienda esté abierta.	店が開いているとは思わない。	XT12C1	new
+XT12C2	T12	check	Creo que la tienda no está abierta.	店は開いていないと思う。	XT12C2	new
+XT12C3	T12	check	Dudo que podamos volver hoy.	今日帰れるか疑わしい。	XT12C3	new
+XT12C4	T12	check	Estoy seguro de que no tienen coche.	彼らが車を持っていないのは確かだ。	XT12C4	new
+XT12C5	T12	check	No estoy seguro de que sea su hermano.	彼がその人の兄かどうか確信がない。	XT12C5	new
+XT13M1	T13	core	Sé que vives cerca.	君が近くに住んでいると知っている。	XT13M1	new
+XT13M2	T13	core	Me alegro de que vivas cerca.	君が近くに住んでいてうれしい。	24t18	tts
+XT13M3	T13	core	Trabajamos juntos.	私たちは一緒に働いている。	XT13M3	new
+XT13M4	T13	core	Es necesario que trabajemos juntos.	私たちは一緒に働く必要がある。	24t25	tts
+XT13M5	T13	core	Siento mucho que siempre llegues tarde a la clase.	君がいつも授業に遅れるのがとても残念だ。	24b14	book
+XT13C1	T13	check	Me sorprende que hables ruso.	君がロシア語を話すので驚いている。	XT13C1	new
+XT13C2	T13	check	Es verdad que el alquiler es caro.	家賃が高いのは事実だ。	XT13C2	new
+XT13C3	T13	check	Es una pena que el alquiler sea tan caro.	家賃がこんなに高いのは残念だ。	XT13C3	new
+XT13C4	T13	check	Me preocupa que mi hijo duerma tan poco.	息子の睡眠時間がとても短いのが心配だ。	XT13C4	new
+XT13C5	T13	check	Es mejor que salgáis ahora.	君たちは今出発したほうがいい。	XT13C5	new
+XT14M1	T14	core	Conozco a un médico que habla español.	スペイン語を話す医師を知っている。	25t11	tts
+XT14M2	T14	core	No conozco a ningún médico que hable español.	スペイン語を話せる医師は一人も知らない。	25b12	book
+XT14M3	T14	core	Busco el libro que dejé aquí ayer.	昨日ここに置いた本を探している。	25t19	tts
+XT14M4	T14	core	Busco un libro que sea fácil de leer.	読みやすい本を何か探している。	25t20	tts
+XT14M5	T14	core	Busco una secretaria que sepa inglés y español.	英語とスペイン語ができる秘書を探している。	25b04	book
+XT14C1	T14	check	Tengo una amiga que toca el violín.	バイオリンを弾く女友達がいる。	XT14C1	new
+XT14C2	T14	check	Necesito a alguien que toque el violín.	バイオリンを弾ける人が必要だ。	XT14C2	new
+XT14C3	T14	check	Busco a la enfermera que me atendió ayer.	昨日対応してくれた看護師を探している。	XT14C3	new
+XT14C4	T14	check	¿Conoces algún restaurante que abra los lunes?	月曜に開いているレストランをどこか知っている？	XT14C4	new
+XT14C5	T14	check	No hay ningún autobús que vaya al puerto.	港へ行くバスは1本もない。	XT14C5	new
+XT15M1	T15	core	Abro la ventana para respirar mejor.	自分がもっと楽に呼吸できるように窓を開ける。	26t01	tts
+XT15M2	T15	core	Abro la ventana para que entre el aire fresco.	新鮮な空気が入るように窓を開ける。	26b02	book
+XT15M3	T15	core	En caso de que no pueda llegar a tiempo, te llamaré al móvil.	間に合わない場合は君の携帯に電話する。	26b04	book
+XT15M4	T15	core	Aunque llueve, voy a salir.	実際に雨が降っているけれど、出かけるつもりだ。	XT15M4	new
+XT15M5	T15	core	Aunque llueva, iré a verte.	たとえ雨が降っても君に会いに行くよ。	26b21	book
+XT15C1	T15	check	Te escribo para que sepas la verdad.	君に真実を知ってもらうために手紙を書く。	XT15C1	new
+XT15C2	T15	check	Llevo agua para no tener sed.	のどが渇かないように水を持っていく。	XT15C2	new
+XT15C3	T15	check	Iremos a pie a menos que haga mucho calor.	とても暑くなければ私たちは歩いて行く。	XT15C3	new
+XT15C4	T15	check	Puedes salir con tal de que vuelvas a las diez.	10時に戻るなら出かけていいよ。	XT15C4	new
+XT15C5	T15	check	Aunque me digan que no, lo intentaré.	たとえだめだと言われても試してみる。	XT15C5	new
+XT16M1	T16	core	Cuando tengo tiempo, visito el Museo del Prado.	時間があるときはプラド美術館を訪ねる。	26t11	tts
+XT16M2	T16	core	Cuando tenga tiempo, visitaré el Museo del Prado.	時間ができたらプラド美術館を訪ねる。	26b12	book
+XT16M3	T16	core	Te llamaré cuando salga el tren.	列車が出発したら電話する。	XT16M3	new
+XT16M4	T16	core	No sé cuándo saldrá el tren.	列車がいつ出発するか分からない。	XT16M4	new
+XT16M5	T16	core	No saldremos hasta que deje de llover.	雨がやむまで私たちは出かけない。	26t20	tts
+XT16C1	T16	check	Cuando termina la clase, suelo ir a la biblioteca.	授業が終わるとたいてい図書館へ行く。	XT16C1	new
+XT16C2	T16	check	Cuando termine la clase, iré a verte.	授業が終わったら君に会いに行くよ。	XT16C2	new
+XT16C3	T16	check	¿Sabes cuándo abrirán el museo?	博物館がいつ開くか知っている？	XT16C3	new
+XT16C4	T16	check	Espera hasta que vuelva tu padre.	お父さんが帰るまで待って。	XT16C4	new
+XT16C5	T16	check	En cuanto lleguemos, te mandaremos una foto.	私たちが着いたらすぐ写真を送るよ。	XT16C5	new
+XT17M1	T17	core	Espero que el paquete llegue mañana.	荷物が明日届くといいな。	28t07	tts
+XT17M2	T17	core	Espero que el paquete ya haya llegado.	荷物がもう届いているといいな。	28t08	tts
+XT17M3	T17	core	Siento mucho que no puedas venir.	君が来られないのがとても残念だ。	28t01	tts
+XT17M4	T17	core	Siento mucho que no hayas podido venir.	君が来られなかったのがとても残念だ。	28b02	book
+XT17M5	T17	core	Te llamaré cuando haya leído tu mensaje.	君のメッセージを読み終えたら電話するよ。	28t26	tts
+XT17C1	T17	check	Espero que me contesten mañana.	明日返事をくれるといいな。	XT17C1	new
+XT17C2	T17	check	Espero que ya hayan recibido mi carta.	私の手紙がもう届いているといいな。	XT17C2	new
+XT17C3	T17	check	Me alegro de que estés mejor.	具合がよくなっていてうれしい。	XT17C3	new
+XT17C4	T17	check	Me alegro de que hayas encontrado trabajo.	君の仕事が見つかってうれしい。	XT17C4	new
+XT17C5	T17	check	Cuando hayas comido, podrás tomar esta pastilla.	食事を済ませたらこの錠剤を飲めるよ。	XT17C5	new
+XT18M1	T18	core	Sentí mucho que no pudieras venir.	君が来られなくてとても残念だった。	27b01	book
+XT18M2	T18	core	Sentí mucho que no hubieras podido venir.	君が来られなかったのがとても残念だった。	28b11	book
+XT18M3	T18	core	Esperaba que me llamaras esa noche.	君がその夜電話をくれることを期待していた。	28t17	tts
+XT18M4	T18	core	Esperaba que ya hubieras llamado al médico.	君がすでに医者に電話してくれていることを期待していた。	28t18	tts
+XT18M5	T18	core	Temíamos que hubiera empezado la guerra.	私たちは戦争がもう始まってしまったのではと恐れていた。	28b12	book
+XT18C1	T18	check	Quería que vinieras conmigo al día siguiente.	翌日私と一緒に来てほしかった。	XT18C1	new
+XT18C2	T18	check	Me extrañó que ya hubieras vendido el coche.	君がすでに車を売っていたので驚いた。	XT18C2	new
+XT18C3	T18	check	No creía que el avión hubiera aterrizado todavía.	飛行機がもう着陸したとは思っていなかった。	XT18C3	new
+XT18C4	T18	check	Era importante que todos entendieran la pregunta.	全員が質問を理解することが大切だった。	XT18C4	new
+XT18C5	T18	check	Le sorprendió que yo supiera su nombre.	私が名前を知っていたので彼は驚いた。	XT18C5	new
+XT19M1	T19	core	No hay nadie que estudie español.	スペイン語を勉強している人は誰もいない。	28t21	tts
+XT19M2	T19	core	No hay nadie que haya estudiado español.	スペイン語を勉強したことがある人は誰もいない。	28b22	book
+XT19M3	T19	core	No había nadie que estudiara español.	スペイン語を勉強していた人は誰もいなかった。	28t23	tts
+XT19M4	T19	core	No había nadie que hubiera estudiado español.	スペイン語を勉強したことがあった人は誰もいなかった。	28b24	book
+XT19M5	T19	core	Tal vez no hayas oído lo que te voy a contar.	これから話すことは、君はまだ聞いたことがないかもしれない。	28b05	book
+XT19C1	T19	check	Dudo que Luis esté en la oficina.	ルイスが今職場にいるか疑わしい。	XT19C1	new
+XT19C2	T19	check	Dudo que Luis haya salido de la oficina.	ルイスがもう職場を出たか疑わしい。	XT19C2	new
+XT19C3	T19	check	Dudaba que Luis estuviera en la oficina.	ルイスが当時職場にいたか疑わしかった。	XT19C3	new
+XT19C4	T19	check	Dudaba que Luis hubiera salido de la oficina.	ルイスがその時すでに職場を出たか疑わしかった。	XT19C4	new
+XT19C5	T19	check	Te avisaré cuando haya hablado con ella.	彼女と話し終えたら知らせるよ。	XT19C5	new
+XT20M1	T20	core	Si llueve mañana, estaré en casa.	明日雨が降ったら家にいるよ。	30b01	book
+XT20M2	T20	core	Si lloviera mañana, estaría en casa.	仮に明日雨なら家にいるだろう。	XT20M2	new
+XT20M3	T20	core	Si tengo tiempo, visitaré a mi amigo.	時間があれば友達を訪ねるよ。	XT20M3	new
+XT20M4	T20	core	Si tuviera tiempo, visitaría a mi amigo.	時間があったら友達を訪ねるんだけど。	XT20M4	new
+XT20M5	T20	core	¿Qué harías si tuvieras tiempo? Visitaría a mi amigo.	時間があったら君は何をする？　友人を訪ねるだろうね。	30b05	book
+XT20C1	T20	check	Si encuentras mis gafas, llámame.	私の眼鏡を見つけたら電話して。	XT20C1	new
+XT20C2	T20	check	Si no tuviera que trabajar, iría contigo.	仕事がなければ一緒に行けるんだけど。	XT20C2	new
+XT20C3	T20	check	Si mañana hace sol, comeremos fuera.	明日晴れたら外で食べよう。	XT20C3	new
+XT20C4	T20	check	¿Qué comprarías si ganaras la lotería?	宝くじに当たったら何を買う？	XT20C4	new
+XT20C5	T20	check	Si vienes en tren, puedo ir a buscarte.	列車で来るなら迎えに行けるよ。	XT20C5	new
+XT21M1	T21	core	Si hubiera salido antes, habría llegado a tiempo.	もっと早く出ていれば間に合ったのに。	XT21M1	new
+XT21M2	T21	core	Si hubiera salido antes, ahora estaría en casa.	もっと早く出ていれば今ごろ家にいるのに。	XT21M2	new
+XT21M3	T21	core	Si yo hubiera tenido tiempo, habría visitado Granada.	時間があったらグラナダを訪ねていたのに。	30b11	book
+XT21M4	T21	core	Si tuviera tiempo, visitaría Granada.	今時間があればグラナダに行くのに。	XT21M4	new
+XT21M5	T21	core	Me trataban como si fuese hijo suyo.	彼らは私をまるで自分の息子のように扱った。	30b14	book
+XT21C1	T21	check	Si hubieras reservado mesa, habríamos cenado allí.	席を予約してくれていたらそこで夕食を食べたのに。	XT21C1	new
+XT21C2	T21	check	Si hubiera aceptado el trabajo, ahora viviría en Madrid.	あの仕事を引き受けていたら今はマドリードに住んでいるだろう。	XT21C2	new
+XT21C3	T21	check	Habríamos ganado si hubieras jugado tú.	君がプレーしていたら私たちは勝ったのに。	XT21C3	new
+XT21C4	T21	check	Habla como si lo supiera todo.	彼は何でも知っているかのように話す。	XT21C4	new
+XT21C5	T21	check	Si no hubiera perdido el tren, ya estaría allí.	列車に乗り遅れていなければもうそこにいるのに。	XT21C5	new
+XT22M1	T22	core	Luis me dijo: «Te llamaré mañana».	ルイスは私に「明日君に電話するよ」と言った。	30t21	tts
+XT22M2	T22	core	Luis me dijo que me llamaría al día siguiente.	ルイスは翌日私に電話すると言った。	30t22	tts
+XT22M3	T22	core	Pablo dijo: «Hoy trabajo en casa».	パブロは「今日は家で仕事をする」と言った。	30t27	tts
+XT22M4	T22	core	Pablo dijo que ese día trabajaba en casa.	パブロはその日は家で仕事をすると言った。	30t28	tts
+XT22M5	T22	core	Carlos me preguntó si quería tomar vino.	カルロスは私にワインを飲みたいかと尋ねた。	30b23	book
+XT22C1	T22	check	Lucía dijo que había llegado el día anterior.	ルシアは前日に着いたと言った。	XT22C1	new
+XT22C2	T22	check	Pedro me preguntó dónde vivía yo.	ペドロは私にどこに住んでいるのか尋ねた。	XT22C2	new
+XT22C3	T22	check	Marta me pidió que la esperara fuera.	マルタは外で待っていてほしいと私に頼んだ。	XT22C3	new
+XT22C4	T22	check	El lunes dijo que volvería dos días después.	月曜に彼は2日後に戻ると言った。	XT22C4	new
+XT22C5	T22	check	Mi hermana me preguntó si había visto sus llaves.	姉は私に自分の鍵を見なかったかと尋ねた。	XT22C5	new
+XT23M1	T23	core	Llegué al hotel a las nueve.	9時にホテルに着いた。	XT23M1	new
+XT23M2	T23	core	Cuando llegué al hotel, todos dormían.	ホテルに着くと全員寝ていた。	XT23M2	new
+XT23M3	T23	core	Cuando bajé, el taxi ya se había ido.	下に降りるとタクシーはもう行ってしまっていた。	XT23M3	new
+XT23M4	T23	core	El taxi se fue cuando bajé.	私が下に降りたときタクシーが出発した。	XT23M4	new
+XT23M5	T23	core	¿Dónde habré dejado el pasaporte?	パスポートをどこに置いたんだろう？	XT23M5	new
+XT23C1	T23	check	Mientras buscaba la entrada, empezó el concierto.	入場券を探しているうちに演奏会が始まった。	XT23C1	new
+XT23C2	T23	check	Esa noche habría unas cien personas en la sala.	その晩は会場に100人くらいいただろう。	XT23C2	new
+XT23C3	T23	check	Nunca había oído esa canción antes del concierto.	その演奏会までその曲を聞いたことがなかった。	XT23C3	new
+XT23C4	T23	check	Este año he ido a tres conciertos.	今年は演奏会に3回行った。	XT23C4	new
+XT23C5	T23	check	La cantante anunció que volvería en mayo.	歌手は5月に戻ると発表した。	XT23C5	new
+XT24M1	T24	core	Ana dice que vendrá mañana.	アナは明日来ると言っている。	XT24M1	new
+XT24M2	T24	core	Ana me pide que venga mañana.	アナは私に明日来てほしいと頼んでいる。	XT24M2	new
+XT24M3	T24	core	Espero que Ana pueda venir.	アナが来られるといいな。	XT24M3	new
+XT24M4	T24	core	Esperaba que Ana pudiera venir.	アナが来られるといいと思っていた。	XT24M4	new
+XT24M5	T24	core	Si Ana hubiera venido, te la habría presentado.	アナが来ていたら君に紹介したのに。	XT24M5	new
+XT24C1	T24	check	Avísame cuando sepas la fecha.	日付が分かったら知らせて。	XT24C1	new
+XT24C2	T24	check	No sé si me darán permiso.	許可してもらえるかどうか分からない。	XT24C2	new
+XT24C3	T24	check	¿Podrías cambiar la hora de la reunión?	会議の時間を変えてもらえるかな？	XT24C3	new
+XT24C4	T24	check	Es una pena que no hayáis llegado a tiempo.	君たちが間に合わなくて残念だ。	XT24C4	new
+XT24C5	T24	check	Si estuvieras aquí, podríamos hablar en persona.	君がここにいれば直接話せるんだけど。	XT24C5	new
+XR01M1	R01	core	Este es el coche que compré el mes pasado.	これが先月買った車だ。	17b11	book
+XR01M2	R01	core	El coche que compré el mes pasado es azul.	先月買った車は青い。	17t15	tts
+XR01M3	R01	core	El coche que compré tiene cuatro puertas.	私が買った車はドアが4つある。	XR01M3	new
+XR01M4	R01	core	Compré un coche que tiene cuatro puertas.	ドアが4つある車を買った。	XR01M4	new
+XR01M5	R01	core	¿Conoce usted al señor que está allí?	あそこにいる男性をご存じですか？	17b12	book
+XR01C1	R01	check	El pan que hiciste está muy bueno.	君が焼いたパンはとてもおいしい。	XR01C1	new
+XR01C2	R01	check	Vivo en un piso que tiene dos baños.	私はバスルームが2つある部屋に住んでいる。	XR01C2	new
+XR01C3	R01	check	La niña que canta es mi sobrina.	歌っている女の子は私の姪だ。	XR01C3	new
+XR01C4	R01	check	¿Has leído la nota que dejé en la mesa?	テーブルに残したメモを読んだ？	XR01C4	new
+XR01C5	R01	check	Las llaves que estaban aquí han desaparecido.	ここにあった鍵がなくなった。	XR01C5	new
+XR02M1	R02	core	El perro que sigue a Ana es mío.	アナの後をついていく犬は私の犬だ。	XR02M1	new
+XR02M2	R02	core	El perro que Ana busca es mío.	アナが探している犬は私の犬だ。	XR02M2	new
+XR02M3	R02	core	El tren que sale a las ocho va a Madrid.	8時発の列車はマドリード行きだ。	19t29	tts
+XR02M4	R02	core	El tren que tomamos a las ocho va a Madrid.	私たちが8時に乗る列車はマドリード行きだ。	XR02M4	new
+XR02M5	R02	core	Las flores que compramos son para ti.	私たちが買った花は君へのプレゼントだ。	17t18	tts
+XR02C1	R02	check	Los niños que saludan son mis alumnos.	手を振っている子どもたちは私の生徒だ。	XR02C1	new
+XR02C2	R02	check	Los dibujos que hicieron los niños están aquí.	子どもたちが描いた絵はここにある。	XR02C2	new
+XR02C3	R02	check	La empresa que vende esos móviles es española.	その携帯電話を売る会社はスペインの会社だ。	XR02C3	new
+XR02C4	R02	check	El café que prepara Luis siempre está bueno.	ルイスがいれるコーヒーはいつもおいしい。	XR02C4	new
+XR02C5	R02	check	¿Quién es la mujer que llamó ayer?	昨日電話をかけてきた女性は誰？	XR02C5	new
+XR03M1	R03	core	La chica que vi ayer es Laura.	昨日見かけた女の子はラウラだ。	XR03M1	new
+XR03M2	R03	core	La chica a la que vi ayer es Laura.	昨日見かけた女の子はラウラだ。	XR03M2	new
+XR03M3	R03	core	La chica a quien vi ayer es Laura.	昨日見かけた女の子はラウラだ。	XR03M3	new
+XR03M4	R03	core	El chico que me escribió vive aquí.	私に手紙を書いた男の子はここに住んでいる。	XR03M4	new
+XR03M5	R03	core	¿Es este el chico al que escribiste?	君が手紙を書いたのはこの男の子？	18t08	tts
+XR03C1	R03	check	La actriz a la que admiro vive en Chile.	私が尊敬する女優はチリに住んでいる。	XR03C1	new
+XR03C2	R03	check	Los amigos a quienes invité vienen en tren.	私が招待した友達は列車で来る。	XR03C2	new
+XR03C3	R03	check	El hombre que conocí en el curso es médico.	講座で知り合った男性は医師だ。	XR03C3	new
+XR03C4	R03	check	La señora a la que le presté el libro es mi vecina.	私が本を貸した女性は近所の人だ。	XR03C4	new
+XR03C5	R03	check	El profesor que nos ayudó se llama Raúl.	私たちを助けてくれた先生はラウルという。	XR03C5	new
+XR04M1	R04	core	La mujer con la que hablé es profesora.	私が話をした女性は教師だ。	XR04M1	new
+XR04M2	R04	core	La mujer de la que hablé es profesora.	私が話題にした女性は教師だ。	XR04M2	new
+XR04M3	R04	core	Esta es la hija de Carlos de la que te hablé ayer.	こちらが昨日君に話したカルロスの娘さんだ。	18b01	book
+XR04M4	R04	core	¿Cómo se llama la chica con la que baila Carlos? Se llama Carmen López.	カルロスが一緒に踊っている女の子の名前は何？　カルメン・ロペスという名前です。	18b02	book
+XR04M5	R04	core	Esta es la calle por la que pasa el autobús.	これがバスの通る道だ。	17t28	tts
+XR04C1	R04	check	Este es el viaje en el que pienso todos los días.	これが毎日思いを巡らせている旅行だ。	XR04C1	new
+XR04C2	R04	check	El amigo con el que cuento está de vacaciones.	私が頼りにしている友達は休暇中だ。	XR04C2	new
+XR04C3	R04	check	La escuela a la que voy está cerca.	私が通う学校は近い。	XR04C3	new
+XR04C4	R04	check	El puente por el que cruzamos es de piedra.	私たちが渡った橋は石造りだ。	XR04C4	new
+XR04C5	R04	check	¿Es ese el asunto del que querías hablar?	話したかったのはその件？	XR04C5	new
+XR05M1	R05	core	¿Dónde está la casa en que nació el poeta?	その詩人が生まれた家はどこにありますか？	17b24	book
+XR05M2	R05	core	¿Dónde está la casa en la que nació el poeta?	その詩人の生まれた家はどこにありますか？	XR05M2	new
+XR05M3	R05	core	Esta tarde ponen la película de que nos hablaba el profesor Moreno.	今日の午後、モレノ先生が話していた映画が上映される。	17b21	book
+XR05M4	R05	core	Esta tarde ponen la película de la que nos hablaba el profesor Moreno.	今日の午後、モレノ先生が話していた映画が上映される。	XR05M4	new
+XR05M5	R05	core	Me robaron el bolso dentro del cual guardaba dinero.	お金をしまっていたバッグを盗まれた。	18b11	book
+XR05C1	R05	check	El año en que nos mudamos fue muy difícil.	私たちが引っ越した年はとても大変だった。	XR05C1	new
+XR05C2	R05	check	La sala en la que ensayamos tiene dos ventanas.	私たちが練習する部屋には窓が2つある。	XR05C2	new
+XR05C3	R05	check	Esa es la razón por la que volví.	それが私が戻った理由だ。	XR05C3	new
+XR05C4	R05	check	El tema de que trata el libro es la amistad.	その本が扱うテーマは友情だ。	XR05C4	new
+XR05C5	R05	check	El edificio delante del cual esperamos era enorme.	私たちが前で待った建物は巨大だった。	XR05C5	new
+XR06M1	R06	core	El informe que leí era breve.	読んだ報告書は短かった。	XR06M1	new
+XR06M2	R06	core	El informe del que te hablé era breve.	君に話した報告書は短かった。	XR06M2	new
+XR06M3	R06	core	La mesa sobre la que está el libro es nueva.	本が載っているテーブルは新しい。	XR06M3	new
+XR06M4	R06	core	La mesa sobre la cual está el libro es nueva.	本が載っているテーブルは新しい。	XR06M4	new
+XR06M5	R06	core	Ellos subieron a la azotea del palacio, desde la cual pudieron ver toda la ciudad.	彼らは宮殿の屋上に上り、そこから街全体を見渡すことができた。	18b12	book
+XR06C1	R06	check	Las fotos que enviaste ayer son preciosas.	昨日送ってくれた写真はとてもきれいだ。	XR06C1	new
+XR06C2	R06	check	Los temas de los cuales hablamos eran difíciles.	私たちが話し合ったテーマはどれも難しかった。	XR06C2	new
+XR06C3	R06	check	Esta es la puerta por la cual entraron.	これが彼らが入ったドアだ。	XR06C3	new
+XR06C4	R06	check	El banco al que fui estaba cerrado.	私が行った銀行は閉まっていた。	XR06C4	new
+XR06C5	R06	check	El pueblo desde el que te llamo está en la costa.	今君に電話している村は海辺にある。	XR06C5	new
+XR07M1	R07	core	El médico a quien vamos a consultar es respetado por todos.	私たちが相談する予定の医師はみんなから尊敬されている。	18b13	book
+XR07M2	R07	core	Los médicos a quienes vamos a consultar trabajan aquí.	私たちが相談する医師たちはここで働いている。	XR07M2	new
+XR07M3	R07	core	El médico con quien hablé fue muy amable.	話をした医師はとても親切だった。	18t18	tts
+XR07M4	R07	core	¿De dónde son los profesores con quienes usted estudia inglés?	あなたが英語を習っている先生方はどちらのご出身ですか？	18b14	book
+XR07M5	R07	core	Mi tío, quien vive en Sevilla, es músico.	セビリアに住んでいる叔父は音楽家だ。	18t17	tts
+XR07C1	R07	check	La compañera con quien viajo es de Cádiz.	一緒に旅行する同僚はカディス出身だ。	XR07C1	new
+XR07C2	R07	check	Mis vecinos, quienes tienen dos perros, salen temprano.	隣人たちは犬を2匹飼っていて、早く家を出る。	XR07C2	new
+XR07C3	R07	check	¿Dónde están los chicos a quienes llamaste?	君が電話した男の子たちはどこにいるの？	XR07C3	new
+XR07C4	R07	check	El entrenador de quien te hablé ya ha llegado.	話していたコーチがもう着いた。	XR07C4	new
+XR07C5	R07	check	Las amigas en quienes confío viven lejos.	私が信頼している女友達は遠くに住んでいる。	XR07C5	new
+XR08M1	R08	core	Los alumnos que llegaron tarde se quedaron fuera.	遅刻した生徒たちは外に残された。	XR08M1	new
+XR08M2	R08	core	Los alumnos, que llegaron tarde, se quedaron fuera.	生徒たちは全員遅れて来て、外に残された。	XR08M2	new
+XR08M3	R08	core	Mis hermanos que viven en Madrid vienen hoy.	私のきょうだいのうちマドリードに住む人たちが今日来る。	XR08M3	new
+XR08M4	R08	core	Mis hermanos, que viven en Madrid, vienen hoy.	きょうだいはみんなマドリードに住んでいて、今日来る。	XR08M4	new
+XR08M5	R08	core	La señora García, que es de Monterrey, trabaja en la Ciudad de México.	モンテレイ出身のガルシアさんはメキシコ市で働いている。	17b14	book
+XR08C1	R08	check	Los libros que están en el suelo son viejos.	床にある本は古い。	XR08C1	new
+XR08C2	R08	check	Los libros, que están en el suelo, son viejos.	その本は全部床に置いてあり、古いものだ。	XR08C2	new
+XR08C3	R08	check	Mi abuela, que tiene noventa años, sigue nadando.	祖母は90歳で、今も泳いでいる。	XR08C3	new
+XR08C4	R08	check	Las tiendas que abren los domingos venden pan.	日曜に開く店はパンを売っている。	XR08C4	new
+XR08C5	R08	check	Marta, que trabaja conmigo, habla alemán.	一緒に働いているマルタはドイツ語を話す。	XR08C5	new
+XR09M1	R09	core	Los que viven aquí son ricos.	ここに住んでいる人たちは裕福だ。	18b03	book
+XR09M2	R09	core	Quienes viven aquí son ricos.	ここに住む人たちは裕福だ。	XR09M2	new
+XR09M3	R09	core	¿Quién es el que está al lado de María? Es Miguel.	マリアの隣にいるのは誰ですか？　ミゲルです。	18b04	book
+XR09M4	R09	core	La que está al lado de Miguel es María.	ミゲルの隣にいる女性はマリアだ。	XR09M4	new
+XR09M5	R09	core	Quien sabe mucho habla poco.	多くを知る人はあまり話さない。	18b21	book
+XR09C1	R09	check	Los que quieran salir pueden hacerlo.	出たい人は出てもいい。	XR09C1	new
+XR09C2	R09	check	De estas dos camisas, prefiero la que tiene rayas.	このシャツ2枚なら縞のあるほうが好きだ。	XR09C2	new
+XR09C3	R09	check	Quien llegue primero tendrá premio.	最初に着いた人に賞品がある。	XR09C3	new
+XR09C4	R09	check	Las que están junto a la puerta son mis maletas.	ドアのそばにあるのが私のスーツケースだ。	XR09C4	new
+XR09C5	R09	check	El que paga hoy soy yo.	今日払うのは私だ。	XR09C5	new
+XR10M1	R10	core	No entiendo lo que dices.	君の言っていることが分からない。	18t05	tts
+XR10M2	R10	core	Lo que dices me preocupa.	君の言うことが心配だ。	XR10M2	new
+XR10M3	R10	core	Mario volvió de repente de Roma, lo que nos sorprendió mucho.	マリオが突然ローマから戻ってきて、私たちはとても驚いた。	18b23	book
+XR10M4	R10	core	Mario volvió de repente de Roma, lo cual nos sorprendió mucho.	マリオが突然ローマから戻ってきて、私たちはとても驚いた。	18t24	tts
+XR10M5	R10	core	Mi abuelo está enfermo, lo que me preocupa mucho.	祖父が病気で、そのことがとても心配だ。	18b25	book
+XR10C1	R10	check	Lo que más echo de menos es el mar.	一番恋しいのは海だ。	XR10C1	new
+XR10C2	R10	check	No oí lo que dijo la guía.	ガイドが言ったことが聞こえなかった。	XR10C2	new
+XR10C3	R10	check	Se fue sin despedirse, lo cual me dolió.	彼はあいさつもせずに去ってしまい、私は傷ついた。	XR10C3	new
+XR10C4	R10	check	El vuelo salió a tiempo, lo que nos tranquilizó.	飛行機が予定どおり出て私たちは安心した。	XR10C4	new
+XR10C5	R10	check	¿Es eso lo que buscabas?	それが探していたものなの？	XR10C5	new
+XR11M1	R11	core	Este es el hotel donde Hemingway se alojaba.	これがヘミングウェイが泊まっていたホテルだ。	19b01	book
+XR11M2	R11	core	Este es el hotel en el que Hemingway se alojaba.	これがヘミングウェイの泊まっていたホテルだ。	XR11M2	new
+XR11M3	R11	core	Me enamoré de ti el día cuando te conocí.	君と出会った日に君に恋をした。	19b11	book
+XR11M4	R11	core	Me enamoré de ti el día que te conocí.	君に出会った日に恋をした。	XR11M4	new
+XR11M5	R11	core	Esta es la manera como el ladrón entró en el banco.	これが泥棒が銀行に侵入した方法だ。	19b21	book
+XR11C1	R11	check	Ese es el café donde nos vimos por última vez.	あれが私たちが最後に会ったカフェだ。	XR11C1	new
+XR11C2	R11	check	Fue en mayo cuando abrió la tienda.	お店が開いたのは5月だった。	XR11C2	new
+XR11C3	R11	check	Hazlo como te enseñó tu padre.	お父さんに教わったようにやってごらん。	XR11C3	new
+XR11C4	R11	check	Me gusta la forma en que explicas las cosas.	君の説明の仕方が好きだ。	XR11C4	new
+XR11C5	R11	check	No recuerdo dónde aparqué el coche.	車をどこに止めたか思い出せない。	XR11C5	new
+XR12M1	R12	core	Conozco a un escritor cuyo padre es médico.	父親が医師の作家を知っている。	19t23	tts
+XR12M2	R12	core	Conozco a un escritor cuya madre es médica.	母親が医師の作家を知っている。	19t24	tts
+XR12M3	R12	core	Conozco a una escritora cuyos hijos son médicos.	息子たちが医師の女性作家を知っている。	XR12M3	new
+XR12M4	R12	core	Conozco a una escritora cuyas hijas son médicas.	娘たちが医師の女性作家を知っている。	XR12M4	new
+XR12M5	R12	core	Visitamos un pueblo cuyas calles eran muy estrechas.	通りがとても狭い村を私たちは訪れた。	19t28	tts
+XR12C1	R12	check	Busco al estudiante cuya bici está en la entrada.	自転車を入り口に置いている学生を探している。	XR12C1	new
+XR12C2	R12	check	Es una ciudad cuyo nombre no recuerdo.	名前を思い出せない町だ。	XR12C2	new
+XR12C3	R12	check	Tengo un tío cuyas recetas son famosas.	料理のレシピが有名な叔父がいる。	XR12C3	new
+XR12C4	R12	check	Visitamos un museo cuyos cuadros son muy antiguos.	非常に古い絵を所蔵する美術館を訪れた。	XR12C4	new
+XR12C5	R12	check	Hablé con una mujer cuyo marido es piloto.	夫がパイロットの女性と話した。	XR12C5	new
+XR13M1	R13	core	Tengo un vecino que sabe cocinar.	料理ができる隣人がいる。	XR13M1	new
+XR13M2	R13	core	Busco a alguien que sepa cocinar.	料理ができる人を探している。	25t09	tts
+XR13M3	R13	core	Busco al guía que habla francés.	フランス語を話す例のガイドを探している。	XR13M3	new
+XR13M4	R13	core	Busco un guía que hable francés.	フランス語を話せるガイドを誰か探している。	XR13M4	new
+XR13M5	R13	core	No hay nada que quiera comer.	私が食べたいものは何もない。	25b21	book
+XR13C1	R13	check	Quiero comprar el vestido que vi ayer.	昨日見たあのワンピースを買いたい。	XR13C1	new
+XR13C2	R13	check	Quiero comprar un vestido que no sea caro.	高くないワンピースを買いたい。	XR13C2	new
+XR13C3	R13	check	No hay nadie que entienda este mapa.	この地図を理解できる人は誰もいない。	XR13C3	new
+XR13C4	R13	check	¿Conoces a la chica que canta en ese grupo?	あのグループで歌っている女の子を知っている？	XR13C4	new
+XR13C5	R13	check	Necesito una mesa que quepa en mi cocina.	台所に収まるテーブルが必要だ。	XR13C5	new
+XR14M1	R14	core	El amigo con quien viajo vive en Toledo.	一緒に旅をする男友達はトレドに住んでいる。	XR14M1	new
+XR14M2	R14	core	El amigo con el que viajo vive en Toledo.	一緒に旅をする男友達はトレドに住んでいる。	XR14M2	new
+XR14M3	R14	core	El amigo con el cual viajo vive en Toledo.	一緒に旅をする男友達はトレドに住んでいる。	XR14M3	new
+XR14M4	R14	core	Esta es la casa donde crecí.	これが私の育った家だ。	XR14M4	new
+XR14M5	R14	core	Esta es la casa en la que crecí.	これが私の育った家だ。	XR14M5	new
+XR14C1	R14	check	El tema del cual hablamos me interesa.	私たちが話したテーマに興味がある。	XR14C1	new
+XR14C2	R14	check	Las personas con las que trabajo son amables.	一緒に働く人たちは親切だ。	XR14C2	new
+XR14C3	R14	check	Los alumnos a quienes escribí ya han contestado.	私が手紙を書いた生徒たちはもう返事をくれた。	XR14C3	new
+XR14C4	R14	check	Esta es la oficina en que trabajaba mi madre.	ここが母が働いていたオフィスだ。	XR14C4	new
+XR14C5	R14	check	No llegó el pedido, lo cual fue un problema.	注文の品が届かず困った。	XR14C5	new
+XR15M1	R15	core	Estos son los libros de los que te hablé.	これが君に話した本だよ（複数）。	18t06	tts
+XR15M2	R15	core	Estos son los libros de los cuales te hablé.	これが君に話した本だよ（複数）。	XR15M2	new
+XR15M3	R15	core	Las amigas con las que viajo son italianas.	一緒に旅行する女友達はイタリア人だ。	18t09	tts
+XR15M4	R15	core	Las amigas con quienes viajo son italianas.	一緒に旅をする女友達はイタリア人だ。	XR15M4	new
+XR15M5	R15	core	Esta es la razón por la cual me fui.	これが私が立ち去った理由だ。	18t19	tts
+XR15C1	R15	check	El problema al que me refiero es distinto.	私が言っている問題は別のものだ。	XR15C1	new
+XR15C2	R15	check	Las cartas de las que te hablé están aquí.	君に話していた手紙はここにある。	XR15C2	new
+XR15C3	R15	check	Esa es la plaza por la que pasamos.	あれが私たちが通った広場だ。	XR15C3	new
+XR15C4	R15	check	La puerta detrás de la cual se escondió era roja.	彼が後ろに隠れたドアは赤かった。	XR15C4	new
+XR15C5	R15	check	Los niños con los que juega mi hijo viven cerca.	息子と遊ぶ子どもたちは近くに住んでいる。	XR15C5	new
+XR16M1	R16	core	El tren que perdimos era el último.	乗り遅れた列車は最終だった。	XR16M1	new
+XR16M2	R16	core	Perdimos el último tren, lo cual fue un problema.	終電を逃したので困った。	XR16M2	new
+XR16M3	R16	core	No entendí lo que explicó la profesora.	先生が説明したことを理解できなかった。	XR16M3	new
+XR16M4	R16	core	La profesora, cuya explicación fue clara, respondió a todos.	先生は説明が明快で、全員に答えた。	XR16M4	new
+XR16M5	R16	core	A quien madruga Dios le ayuda.	早起きする人には神様が力を貸してくれる。	18b22	book
+XR16C1	R16	check	El hombre cuya hija ganó está muy contento.	娘が優勝した男性はとても喜んでいる。	XR16C1	new
+XR16C2	R16	check	No llegó nadie, lo que me pareció extraño.	誰も来なかったので不思議に思った。	XR16C2	new
+XR16C3	R16	check	No sé lo que falta en esta lista.	この一覧に何が足りないのか分からない。	XR16C3	new
+XR16C4	R16	check	Quien tenga dudas puede llamarme.	疑問のある人は私に電話していい。	XR16C4	new
+XR16C5	R16	check	Mis primos, que viven en México, llegan el lunes.	いとこたちはメキシコ在住で、月曜に来る。	XR16C5	new
