@@ -483,11 +483,20 @@
     paintOpts(); paint(true);
   }
 
+  /* 「最後まで聞いた」✓：どのモードでも、最後のセリフを聞き終えたら付く */
+  function markDone() {
+    var id = C.D.id;
+    if (S.lessons[id] && S.lessons[id].done) return;
+    S.lessons[id] = { done: true }; save();
+  }
+
   /* ---------- 時間の進行（再生中は毎フレーム、画面が消えているあいだは timeupdate） ---------- */
   function tick() {
     if (!C) return;
     var t = nowMs();
     if (mode === 'listen' && !au.paused) {
+      /* セリフのくり返しは音声の終わり（ended）まで行かないので、最後のセリフの終わりで見る */
+      if (t >= C.D.lines[C.D.lines.length - 1].endMs) markDone();
       if (P.loop === 'ab' && P.ab && t >= P.ab.b) { repeatFrom(P.ab.a); t = P.ab.a; }
       else if (P.loop === 'ab' && P.ab && t < P.ab.a - 400) { seekMs(P.ab.a); t = P.ab.a; }
       else if (P.stopAt != null && t >= P.stopAt) { au.pause(); P.stopAt = null; }
@@ -517,7 +526,7 @@
   au.addEventListener('ended', function () {
     if (!C) return;
     if (mode === 'listen') {
-      S.lessons[C.D.id] = { done: true }; save();
+      markDone();
       if (P.loop === 'all') repeatFrom(0);
       else if (P.loop === 'ab' && P.ab) repeatFrom(P.ab.a);
     }
@@ -562,7 +571,8 @@
     if (d < 0 && mode === 'listen' && base >= 0 && nowMs() - seg(base).a > 1000 && !(P.loop === 'ab')) { seekMs(seg(base).a); play(); return; }
     var i = Math.max(0, Math.min(n - 1, (base < 0 ? 0 : base) + d));
     if (stepMode()) { var k = stepTo(base < 0 ? 0 : base + d, d < 0 ? -1 : 1); if (k < 0) k = stepTo(Math.max(0, base), d < 0 ? 1 : -1); if (k >= 0) shStart(k); return; }
-    if (P.loop === 'ab') { lineTap(i); return; }
+    /* セリフのくり返し：最後のセリフで ⏭ → 先頭のセリフへ */
+    if (P.loop === 'ab') { lineTap(d > 0 && base >= n - 1 ? 0 : i); return; }
     P.cur = i; seekMs(seg(i).a); play(); paint(true);
   }
   $('#cPlay').addEventListener('click', function () { togglePlay(); });
@@ -728,6 +738,7 @@
   function shDone() {
     var c = cfg(), i = P.sh.i;
     if (mode === 'dict' && !P.heard[i]) { P.heard[i] = true; if (textMode() === 'after') refreshLine(i); }
+    if (stepTo(i + 1, 1) < 0) markDone();
     if (!c.auto) {
       P.sh = null; P.cur = i;
       shLabelAt(i, c.done, 0);
@@ -739,7 +750,7 @@
   function shNext() {
     var i = stepTo(P.sh.i + 1, 1);
     shLabel('', 0);
-    if (i < 0) { P.sh = null; S.lessons[C.D.id] = { done: true }; save(); paint(); $('#tState').textContent = '✔ 最後まで'; return; }
+    if (i < 0) { P.sh = null; paint(); $('#tState').textContent = '✔ 最後まで'; return; }
     shStart(i);
   }
   function shPause() {
