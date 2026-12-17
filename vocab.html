@@ -2,7 +2,7 @@
 <html lang="ja" data-skin="espana">
 <head>
 <meta charset="UTF-8">
-<script src="shared/cloud.js?v=4"></script>
+<script src="shared/cloud.js?v=5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>html{touch-action:manipulation}</style><script>document.addEventListener('gesturestart',function(e){e.preventDefault()})</script>
 <title>単語アプリ</title>
@@ -28,7 +28,7 @@
 </script>
 <script src="shared/smooth-fonts.js?v=1"></script>
 <script src="shared/speech-fix.js?v=2"></script>
-<link rel="stylesheet" href="vocab/css/vocab.css?v=76">
+<link rel="stylesheet" href="vocab/css/vocab.css?v=77">
 <link rel="stylesheet" href="vocab/css/skin-espana.css?v=37">
 <link rel="stylesheet" href="vocab/css/skin-avenue.css?v=37">
 </head>
@@ -43,6 +43,7 @@
       <div class="brand"><b id="hBrand"></b><small id="hSub"></small></div>
       <button class="deck-btn" id="hDeck"></button>
     </header>
+    <a class="cloud-note anim" id="hCloud" href="cloud.html" hidden>☁ クラウドのログインが切れています<small>この端末の記録が、ほかの端末に届いていません。<b>ログインする ›</b></small></a>
     <div class="nite-morning anim" id="hMorning" hidden><button class="nite-go" id="hMorningGo"></button><button class="nite-later" id="hMorningLater">あとで</button></div>
     <button class="boss-alert anim" id="hBoss" hidden></button>
 
@@ -168,7 +169,7 @@
 <script src="vocab/js/sound-es.js?v=40"></script>
 <script src="vocab/js/sound-us.js?v=38"></script>
 <script src="vocab/js/word-fix.js?v=2"></script>
-<script src="vocab/js/ui.js?v=100"></script>
+<script src="vocab/js/ui.js?v=101"></script>
 <script src="shared/perf-meter.js?v=1"></script>
 <script src="news/news.js?v=10"></script>
 </body>

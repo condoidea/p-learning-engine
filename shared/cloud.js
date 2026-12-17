@@ -10,7 +10,10 @@
  *  クラウドの単位は localStorage のキー1つ（値は文字列のまま）。
  *    cloud.auth   ログイン情報（この端末だけ）
  *    cloud.meta   キーごとに「最後にクラウドとそろえたときの中身（ハッシュ）と、クラウド側の更新時刻」
- *  両方で変わっていたら、あとで変えたほうを残し、負けたほうはクラウドの履歴（kv_history）に置く。
+ *  両方で変わっていたら、
+ *    ・単語アプリの進み具合（vocab.〜.v1・plaza.〜.v1）は、単語ごとに合わせる（どちらで覚えた語も残る）
+ *    ・ほかの記録は、あとで変えたほうを残す
+ *  合わせる前・負けたほうの版は、クラウドの履歴（kv_history）に置く。
  * ========================================================= */
 (function () {
   'use strict';
@@ -25,6 +28,9 @@
   var getRaw = LS ? Storage.prototype.getItem : null;
   function lsGet(k) { try { return getRaw.call(LS, k); } catch (e) { return null; } }
   function lsSet(k, v) { if (v == null) LS.removeItem(k); else LS.setItem(k, v); }
+  /* start() で差しかえる前の書きこみ（取りこんだ記録を、そのまま置くとき） */
+  var setRaw = LS ? Storage.prototype.setItem : null, remRaw = LS ? Storage.prototype.removeItem : null;
+  function lsPut(k, v) { if (v == null) remRaw.call(LS, k); else setRaw.call(LS, k, v); }
   function readJSON(k) { try { return JSON.parse(lsGet(k)) || null; } catch (e) { return null; } }
   function writeJSON(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { /* 容量不足 */ } }
 
@@ -35,6 +41,53 @@
     try { for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k && tracked(k)) a.push(k); } } catch (e) { /* */ }
     return a;
   }
+  /* ---------- 単語アプリの進み具合を、単語ごとに合わせる（2026-12-17） ----------
+   *  以前は記録を丸ごとどちらか一方にしていたので、2台で学ぶと、片方で覚えた語が消えて、また新しい語として出ていた。
+   *  a・b は保存の文字列。合わせられない（形がちがう・片方がない）ときは null */
+  function mergeable(k) { return /^(vocab|plaza)\.(?!deck\.|with\.|decks\.v1$).+\.v1$/.test(k); }
+  function uniq(a, b) { var o = {}; return (a || []).concat(b || []).filter(function (x) { if (o[x]) return false; o[x] = 1; return true; }); }
+  function dayNum(d) { var m = /^(\d+)-(\d+)-(\d+)$/.exec(String(d)); return m ? m[1] * 10000 + m[2] * 100 + +m[3] : 0; }
+  function maxOf(out, x, y, ks) { ks.forEach(function (k) { var n = Math.max((x || {})[k] || 0, (y || {})[k] || 0); if (n) out[k] = n; }); }
+  function mergeCard(x, y) {
+    if (!x || !y) return x || y;
+    /* 最後に答えたほうを使う（同じ時刻なら、強いほう）。ランクと経験値は下げない */
+    var n = (y.last || 0) > (x.last || 0) || (y.last || 0) === (x.last || 0) && (y.s || 0) > (x.s || 0) ? y : x, o = n === x ? y : x;
+    var c = Object.assign({}, n);
+    maxOf(c, x, y, ['lv', 'exp']);
+    /* 同期できていない間に、もう一度「新しい語」として出会っていた：まちがえていなければ、前に育てた強さを残す */
+    if (x.cap !== y.cap && !(n.miss > 0) && (o.s || 0) > (n.s || 0)) c.s = o.s;
+    if (x.cap && y.cap) c.cap = Math.min(x.cap, y.cap);
+    return c;
+  }
+  function mergeProgress(a, b) {
+    var A, B;
+    try { A = JSON.parse(a); B = JSON.parse(b); } catch (e) { return null; }
+    if (!A || !B || !A.cards || !B.cards) return null;
+    var N = (B.lastSeen || 0) > (A.lastSeen || 0) ? B : A, O = N === A ? B : A;   /* N：あとで学んだほう（設定などはこちら） */
+    var R = Object.assign({}, N);
+    Object.keys(O).forEach(function (k) { if (!(k in R) && k !== 'road') R[k] = O[k]; });   /* road（目標）は、やめたときに消えるので足さない */
+    R.cards = {};
+    Object.keys(N.cards).concat(Object.keys(O.cards)).forEach(function (id) { if (!R.cards[id]) R.cards[id] = mergeCard(N.cards[id], O.cards[id]); });
+    if (N.meet || O.meet) R.meet = uniq(N.meet, O.meet).filter(function (id) { return !R.cards[id]; });
+    ['notes', 'mix'].forEach(function (k) { if (N[k] || O[k]) R[k] = Object.assign({}, O[k], N[k]); });
+    if (N.total && O.total) { R.total = Object.assign({}, N.total); maxOf(R.total, N.total, O.total, ['exp', 'answered', 'correct']); }
+    if (N.day && O.day) {
+      var dn = dayNum(N.day.date), od = dayNum(O.day.date);
+      if (dn === od) {
+        R.day = Object.assign({}, O.day, N.day, { grown: uniq(N.day.grown, O.day.grown), caught: uniq(N.day.caught, O.day.caught) });
+        maxOf(R.day, N.day, O.day, ['exp', 'chunks', 'learn']);
+      } else R.day = od > dn ? O.day : N.day;
+    }
+    if (N.streak && O.streak) {
+      R.streak = Object.assign({}, N.streak, { d: uniq(N.streak.d, O.streak.d).sort(function (x, y) { return dayNum(x) - dayNum(y); }) });
+      maxOf(R.streak, N.streak, O.streak, ['best']);
+    }
+    if (dayNum(O.cameDay) > dayNum(N.cameDay)) R.cameDay = O.cameDay;
+    maxOf(R, N, O, ['cameN', 'lastSeen']);
+    return JSON.stringify(R);
+  }
+  function merged(k, a, b) { return mergeable(k) && a != null && b != null ? mergeProgress(a, b) : null; }
+
   /* 中身の指紋（FNV-1a 32bit＋長さ）。null は「キーがない」 */
   function hv(s) {
     if (s == null) return null;
@@ -84,6 +137,8 @@
     auth = { user: d.user.id, email: d.user.email, access: d.access_token, refresh: d.refresh_token, exp: d.expires_at || (Date.now() / 1000 + d.expires_in) };
     writeJSON(AUTH_KEY, auth);
   }
+  /* ログインが切れたことを、開いているアプリに知らせる（単語アプリのホームで出す） */
+  function tellBroken() { try { window.dispatchEvent(new Event('le-cloud-broken')); } catch (e) { /* */ } }
   var refreshing = null;
   function token() {
     if (!auth) return Promise.reject(new Error('ログインしていません'));
@@ -94,7 +149,11 @@
       if (a && a.user === auth.user && a.exp * 1000 - Date.now() > 60000) { auth = a; return Promise.resolve(auth.access); }
       refreshing = req('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: auth.refresh } })
         .then(function (d) { setAuth(d); return auth.access; })
-        .catch(function (e) { if (e.status === 400 || e.status === 401) { setStatus('ログインし直してください'); auth.broken = true; writeJSON(AUTH_KEY, auth); } throw e; })
+        .catch(function (e) {
+          /* ほかのタブが同時に更新していたら、そちらのログイン情報を使う（ログイン切れにしない） */
+          var b = readJSON(AUTH_KEY);
+          if (b && b.user === auth.user && b.refresh !== auth.refresh && !b.broken) { auth = b; return auth.access; }
+          if (e.status === 400 || e.status === 401) { setStatus('ログインし直してください'); auth.broken = true; writeJSON(AUTH_KEY, auth); tellBroken(); } throw e; })
         .then(function (t) { refreshing = null; return t; }, function (e) { refreshing = null; throw e; });
     }
     return refreshing;
@@ -120,12 +179,17 @@
   }
 
   /* ---------- 同期 ---------- */
-  /* 前回そろえたときから変わったキーに、変わった時刻（最初に気づいた時刻）を付ける */
+  /* 前回そろえたときから変わったキーに印を付ける。
+   *    d  最初に変わったと気づいた時刻
+   *    x  いま気づいている中身の指紋　　l  最後に変わった時刻（どちらがあとかは、これでくらべる。開いた直後の書きこみは数えない）
+   *    p  クラウドへ送った中身の指紋（返事がまだのもの）。クラウドがこれと同じなら、ほかの端末ではなく自分が送った分 */
   function mark(k, now) {
     var m = meta.keys[k], h = hk(k, lsGet(k)), changed = false;
     if (!m) { meta.keys[k] = m = { h: null, t: null }; changed = true; }
-    if (m.h !== h) { if (!m.d) { m.d = now; changed = true; } }
-    else if (m.d) { delete m.d; changed = true; }
+    if (m.h !== h) {
+      if (!m.d) { m.d = now; changed = true; }
+      if (m.x !== h) { m.x = h; if (firstPulled || now - PAGE_START > 10000) m.l = now; changed = true; }
+    } else if (m.d) { delete m.d; delete m.l; delete m.x; delete m.p; changed = true; }
     return changed;
   }
   function pending() { return Object.keys(meta.keys).filter(function (k) { return meta.keys[k].d; }); }
@@ -173,17 +237,30 @@
         if (m.t === r.updated_at) return;
         var v = lsGet(r.key), h = hk(r.key, v), rh = hv(r.value);
         if (h === rh) { meta.keys[r.key] = { h: rh, t: r.updated_at }; return; }
+        /* 送ったのに返事だけ届かなかった分：この端末の記録は、その続き（前は「ほかの端末の新しい記録」とまちがえて、続きを消していた） */
+        if (m.p && m.p.indexOf(rh) >= 0) { meta.keys[r.key] = { h: rh, t: r.updated_at, d: m.d || Date.now(), l: m.l, x: m.x }; return; }
         var localDirty = h !== m.h;
+        var mg = localDirty ? merged(r.key, v, r.value) : null;
+        if (mg != null) {
+          if (mg !== v) {
+            losers.push({ key: r.key, value: v, reason: 'merge-device' });
+            try { lsPut(r.key, mg); } catch (e) { return; }
+            applied.push(r.key); stale(r.key);
+          }
+          if (mg !== r.value) losers.push({ key: r.key, value: r.value, reason: 'merge-cloud' });
+          meta.keys[r.key] = mg === r.value ? { h: rh, t: r.updated_at } : { h: rh, t: r.updated_at, d: Date.now() };
+          return;
+        }
         /* ページを開いた直後にアプリが書いた分は「古い記録を読んだうえでの変化」なので、クラウドを優先 */
-        var fresh = m.d && m.d >= PAGE_START && !firstPulled;
-        if (localDirty && m.d && !fresh && m.d > Date.parse(r.updated_at)) {
+        var fresh = m.d && m.d >= PAGE_START && !firstPulled && !m.l;
+        if (localDirty && m.d && !fresh && (m.l || m.d) > Date.parse(r.updated_at)) {
           losers.push({ key: r.key, value: r.value, reason: 'conflict-cloud' });
           m.t = r.updated_at;            // 次の push でこの端末の中身を上書きで置く
         } else {
           if (localDirty) losers.push({ key: r.key, value: v, reason: 'conflict-device' });
-          try { lsSet(r.key, r.value); } catch (e) { return; }
+          try { lsPut(r.key, r.value); } catch (e) { return; }
           meta.keys[r.key] = { h: rh, t: r.updated_at };
-          applied.push(r.key);
+          applied.push(r.key); stale(r.key);
         }
       });
       firstPulled = true;
@@ -198,9 +275,10 @@
     return dirty.reduce(function (p, k) {
       return p.then(function () {
         var v = lsGet(k), h = hk(k, v), m = meta.keys[k];
+        if (!m.p || m.p.indexOf(h) < 0) { m.p = (m.p || []).concat([h]).slice(-300); saveMeta(); }
         return put(k, v, m.t, keepalive).then(function (t) {
           if (t == null) { conflict = true; return; }
-          meta.keys[k] = hk(k, lsGet(k)) === h ? { h: h, t: t } : { h: h, t: t, d: m.d };
+          meta.keys[k] = hk(k, lsGet(k)) === h ? { h: h, t: t } : { h: h, t: t, d: m.d, l: m.l, x: m.x };
           saveMeta();
         });
       });
@@ -217,14 +295,20 @@
   }
   /* アプリがすでに読んだキーが他の端末の記録で入れかわったら、読み直す（画面の中の記録と食い違わないように） */
   var readKeys = {};
+  /* 画面の中の記録が古くなったキー（アプリが読んだあとで、取りこみやほかのタブで入れかわった）。
+   *  読み直すまでにアプリが書いたら、丸ごと上書きせずに単語ごとに合わせる（前は、この間に1問答えると取りこんだ分が消えた） */
+  var staleKeys = {};
+  function stale(k) { if (readKeys[k] && mergeable(k)) staleKeys[k] = 1; }
   function reloadIfNeeded(applied) {
-    if (!applied || !applied.some(function (k) { return readKeys[k]; })) return;
+    if (!applied || !applied.some(function (k) { return readKeys[k]; })) return false;
     var last = 0;
     try { last = +sessionStorage.getItem('cloud.reloadAt') || 0; sessionStorage.setItem('cloud.reloadAt', Date.now()); } catch (e) { /* */ }
-    if (Date.now() - last > 15000) location.reload();
+    if (Date.now() - last <= 15000) return false;
+    location.reload(); return true;
   }
-  function syncNow() {
-    return queue(function () { return pull().then(function (a) { lastPush = Date.now(); return push(false).then(function (b) { return a.concat(b); }); }); });
+  /* auto：取りこんだら、上げるより先に読み直す（残りは meta に印があるので、読み直したあとに上がる） */
+  function syncNow(auto) {
+    return queue(function () { return pull().then(function (a) { if (auto && reloadIfNeeded(a)) return []; lastPush = Date.now(); return push(false).then(function (b) { return a.concat(b); }); }); });
   }
 
   function start() {
@@ -233,12 +317,17 @@
     Storage.prototype.getItem = function (k) { if (this === LS) readKeys[k] = 1; return orig.apply(this, arguments); };
     /* 書きかえたキーを覚える（見回りはそのキーだけ） */
     var oSet = Storage.prototype.setItem, oRem = Storage.prototype.removeItem, oClr = Storage.prototype.clear;
-    Storage.prototype.setItem = function (k) { if (this === LS) touch(String(k)); return oSet.apply(this, arguments); };
+    Storage.prototype.setItem = function (k, v) {
+      if (this !== LS) return oSet.apply(this, arguments);
+      touch(String(k));
+      if (staleKeys[k]) { var m = merged(k, String(v), lsGet(k)); if (m != null) return oSet.call(this, k, m); }
+      return oSet.apply(this, arguments);
+    };
     Storage.prototype.removeItem = function (k) { if (this === LS) touch(String(k)); return oRem.apply(this, arguments); };
     Storage.prototype.clear = function () { if (this === LS) touch(null); return oClr.apply(this, arguments); };
-    window.addEventListener('storage', function (e) { touch(e.key); });   /* ほかのタブの書きかえ */
+    window.addEventListener('storage', function (e) { touch(e.key); if (e.key != null) stale(e.key); });   /* ほかのタブの書きかえ */
     touched = {};
-    function open() { syncNow().then(reloadIfNeeded); clearTimeout(sweepT); sweepT = setTimeout(sweep, 3000); }
+    function open() { syncNow(true).then(reloadIfNeeded); clearTimeout(sweepT); sweepT = setTimeout(sweep, 3000); }
     open();
     setInterval(function () {
       if (document.hidden || Date.now() - lastPush < 15000) return;
@@ -276,7 +365,7 @@
       return rowsSince(null).then(function (rows) {
         var remote = {}, both = [];
         rows.forEach(function (r) { if (tracked(r.key)) remote[r.key] = r; });
-        localKeys().forEach(function (k) { var r = remote[k]; if (r && r.value != null && hv(r.value) !== hv(lsGet(k))) both.push(k); });
+        localKeys().forEach(function (k) { var r = remote[k]; if (r && r.value != null && hv(r.value) !== hv(lsGet(k)) && merged(k, lsGet(k), r.value) == null) both.push(k); });   /* 単語ごとに合わせられる記録は、どちらを残すか聞かない */
         return { rows: rows, cloud: Object.keys(remote).filter(function (k) { return remote[k].value != null; }).length, device: localKeys().length, differ: both };
       });
     },
@@ -290,8 +379,13 @@
           if (!tracked(r.key)) return;
           remote[r.key] = 1;
           var v = lsGet(r.key), rh = hv(r.value);
+          var mg = hv(v) === rh ? null : merged(r.key, v, r.value);
           if (hv(v) === rh) meta.keys[r.key] = { h: rh, t: r.updated_at };
-          else if (v == null || r.value != null && prefer === 'cloud') {
+          else if (mg != null) {
+            losers.push({ key: r.key, value: v, reason: 'merge-device' }, { key: r.key, value: r.value, reason: 'merge-cloud' });
+            lsSet(r.key, mg);
+            meta.keys[r.key] = { h: rh, t: r.updated_at, d: now };
+          } else if (v == null || r.value != null && prefer === 'cloud') {
             if (v != null) losers.push({ key: r.key, value: v, reason: 'link-device' });
             lsSet(r.key, r.value);
             meta.keys[r.key] = { h: rh, t: r.updated_at };
@@ -313,13 +407,18 @@
     history: function (k) {
       return api('/rest/v1/kv_history?select=id,key,reason,saved_at&order=saved_at.desc&limit=60&key=eq.' + encodeURIComponent(k));
     },
-    /* 履歴の版をこの端末に戻し、クラウドにも置く（今の中身は履歴に残す） */
-    restore: function (id) {
+    mergeable: mergeable,
+    /* 履歴の版をこの端末に戻し、クラウドにも置く（今の中身は履歴に残す）。
+     *  add：入れかえずに、今の記録に足す（単語アプリの進み具合だけ。単語ごとに合わせる） */
+    restore: function (id, add) {
       return api('/rest/v1/kv_history?select=key,value&id=eq.' + encodeURIComponent(id)).then(function (rows) {
         var r = rows[0]; if (!r) throw new Error('履歴が見つかりません');
         var cur = lsGet(r.key);
         return backup([{ key: r.key, value: cur, reason: 'before-restore' }]).then(function () {
-          lsSet(r.key, r.value);
+          /* 通信の間に変わっているかもしれないので、今の中身を読み直して足す */
+          var val = add ? merged(r.key, lsGet(r.key), r.value) : r.value;
+          if (add && val == null) throw new Error('この記録は足せません');
+          lsSet(r.key, val);
           return queue(function () { return push(false); });
         }).then(function () { if (meta && meta.err) throw new Error(meta.err); return r.key; });
       });

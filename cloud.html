@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<script src="shared/cloud.js?v=4"></script>
+<script src="shared/cloud.js?v=5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>html{touch-action:manipulation}</style><script>document.addEventListener('gesturestart',function(e){e.preventDefault()})</script>
 <title>LEARNING ENGINE｜クラウド保存</title>
@@ -191,7 +191,7 @@
     $('hKey').innerHTML = '<option value="">（えらぶ）</option>' + ks.map(function (k) { return '<option value="' + esc(k) + '">' + esc(label(k)) + '</option>'; }).join('');
     $('hKey').value = cur;
   }
-  var REASON = { auto: '自動で保存', 'conflict-device': 'この端末で使わなかった版', 'conflict-cloud': 'ほかの端末で使わなかった版', 'link-device': 'つないだとき残さなかった端末の版', 'link-cloud': 'つないだとき残さなかったクラウドの版', 'before-restore': '戻す前の版' };
+  var REASON = { 'merge-device': '合わせる前の、この端末の版', 'merge-cloud': '合わせる前の、クラウドの版', auto: '自動で保存', 'conflict-device': 'この端末で使わなかった版', 'conflict-cloud': 'ほかの端末で使わなかった版', 'link-device': 'つないだとき残さなかった端末の版', 'link-cloud': 'つないだとき残さなかったクラウドの版', 'before-restore': '戻す前の版' };
   $('hKey').addEventListener('change', loadHist);
   function loadHist() {
     var k = $('hKey').value;
@@ -199,14 +199,15 @@
     if (!k) return;
     C.history(k).then(function (rows) {
       $('hList').innerHTML = rows.length ? rows.map(function (r) {
-        return '<li><span>' + when(r.saved_at) + '<br><small>' + esc(REASON[r.reason] || r.reason || '') + '</small></span><button class="b sub" data-restore="' + r.id + '">この版に戻す</button></li>';
+        return '<li><span>' + when(r.saved_at) + '<br><small>' + esc(REASON[r.reason] || r.reason || '') + '</small></span><button class="b sub" data-restore="' + r.id + '">この版に戻す</button>' + (C.mergeable(k) ? '<button class="b sub" data-restore="' + r.id + '" data-add="1">今の記録に足す</button>' : '') + '</li>';
       }).join('') : '<li><small>まだ履歴はありません（1時間以上たって記録が変わると残ります）</small></li>';
     }).catch(fail);
   }
   $('hList').addEventListener('click', function (e) {
     var b = e.target.closest('[data-restore]'); if (!b) return;
-    if (!confirm('「' + label($('hKey').value) + '」をこの版に戻しますか？\n今の記録も履歴に残すので、あとでまた戻せます。')) return;
-    C.restore(b.dataset.restore).then(function (k) { msg('「' + label(k) + '」を戻しました。'); loadHist(); }).catch(fail);
+    var add = !!b.dataset.add;
+    if (!confirm('「' + label($('hKey').value) + (add ? '」の今の記録に、この版で覚えた単語を足しますか？' : '」をこの版に戻しますか？') + '\n今の記録も履歴に残すので、あとでまた戻せます。')) return;
+    C.restore(b.dataset.restore, add).then(function (k) { msg('「' + label(k) + (add ? '」に足しました。' : '」を戻しました。')); loadHist(); }).catch(fail);
   });
 
   render();

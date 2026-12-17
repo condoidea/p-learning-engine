@@ -298,7 +298,11 @@
   /* =========================================================
    * ホーム
    * ========================================================= */
+  /* ☁ クラウドのログインが切れていたら、ホームで知らせる（気づかずに2台で学ぶと、同じ語がまた新しい語として出る。2026-12-17） */
+  function renderCloud() { var c = window.LECloud && LECloud.state(); if ($('#hCloud')) $('#hCloud').hidden = !(c && c.email && c.broken); }
+  window.addEventListener('le-cloud-broken', renderCloud);
   function renderHome() {
+    renderCloud();
     var soon = careAll().length;
     var total = D.words.length, got = V.caughtCount(), wild = V.wildList().length, face = V.faceList().length, meet = V.meetList().length;
     $('#hBrand').textContent = D.brand;

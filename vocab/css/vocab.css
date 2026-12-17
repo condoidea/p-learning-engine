@@ -941,3 +941,9 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 .pair-ns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .pair-ns button { min-height: 44px; padding: 8px 4px; font-size: 16px; }
 .pair-ns button:disabled { opacity: .45; }
+
+/* ☁ クラウドのログイン切れの知らせ（ホーム） */
+.cloud-note { display: block; margin: 0 0 8px; padding: 10px 14px; border-radius: 14px; background: var(--card); border: 2px solid var(--accent2); color: inherit; font-size: 15px; font-weight: 700; text-decoration: none; }
+.cloud-note[hidden] { display: none; }
+.cloud-note small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; }
+.cloud-note small b { color: var(--accent2); white-space: nowrap; }
