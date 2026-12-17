@@ -97,7 +97,7 @@
 
   /* 練習の1回分。back＝やめたとき・終わったときにもどる画面 */
   function fresh(back) {
-    R = { steps: [], n: 0, total: 0, combo: 0, best: 0, pops: 0, sents: [], known: 0, tk: 0, shot: 0, back: back };
+    R = { steps: [], log: [], heat: 0, n: 0, total: 0, combo: 0, best: 0, pops: 0, sents: [], known: 0, tk: 0, shot: 0, back: back };
   }
   function leave() { if (R && R.back) R.back(); else home(); }
 
@@ -135,7 +135,7 @@
     R.mark = function () { C.tick(n, i, wayNo(w)); };
     /* 聞く・シャドウイング：どの文も1回は最後まで流れたら、「つぎ」を押さずに✕でもどっても、やったことにする */
     var left = x.ids.slice();
-    R.heard = function (j) { var a = left.indexOf(x.ids[j]); if (a >= 0) { left.splice(a, 1); if (!left.length) C.tick(n, i, wayNo(w)); } };
+    R.heard = function (j) { var a = left.indexOf(x.ids[j]); if (a >= 0) { left.splice(a, 1); if (!left.length) { C.tick(n, i, wayNo(w)); document.body.classList.add('heard'); } } };
     R.more = w === 'ear' ? C.extra(x.ids, 3) : [];
     Voice.preload(x.ids.concat(R.more));
     ({ learn: learn, voice: voice, ear: toCards, full: burst })[w]();
@@ -169,6 +169,13 @@
   function launch(x0, y0, cols, size, shape, y, study) {
     R.shot = performance.now(); R.pops++;
     Sky.shoot({ study: !!study, x0: x0, y0: y0, x: innerWidth * (0.28 + Math.random() * 0.44), y: y || skyY(), cols: cols.concat('#fff3c4'), size: size, shape: shape || pick(Sky.SOLO) });
+  }
+  /* 訳からの連発：まちがえずに続けるほど、大きく、数も増える（traca＝だんだん激しくなる爆竹）。まちがえると1発から。last＝最後の文は、いちばん派手に。
+   *  足す分は、文とカードにかくれない画面の下に上げる */
+  function salvo(x0, y0, cs, shape, heat, last) {
+    var h = Math.min(heat, 5), n = last ? 6 : Math.max(0, h - 1), big = pick(Sky.RARE);
+    launch(x0, y0, cs, last ? 1.9 : 1 + 0.15 * h, last ? big : shape, undefined, true);
+    for (var i = 0; i < n; i++) { R.pops++; Sky.shoot({ x: innerWidth * (i % 2 ? 0.74 : 0.26) + (Math.random() - 0.5) * innerWidth * 0.22, y: innerHeight * (0.72 + Math.random() * 0.12), y0: innerHeight, cols: cs.concat(pick(D.POINTS).col, '#fff3c4'), size: last ? 1.5 : 0.7 + 0.1 * h, shape: last && i > 3 ? big : pick(Sky.SOLO), delay: 90 + i * 95 }); }
   }
   function cols(sid) { return C.petals(sid).map(col); }
   function bar(t, right) { return '<header class="bar"><button class="x" aria-label="もどる">✕</button><b class="nt">' + esc(t) + '</b>' + (right || '') + '</header>'; }
@@ -279,12 +286,13 @@
     show('play'); if (s.fast) document.body.classList.add('fever');
     var late = performance.now() - R.shot < 900;
     $('play').style.setProperty('--c', cs[0]);
-    $('ask').innerHTML = s.ear ? '<b>' + (s.extra && !S.va[s.s] ? '初めて聞く文' : 'ディクテーション') + '</b>' : '<b>' + (s.again ? 'もう一度' : '訳から') + '</b>あいている所を、順にタップ';
+    $('ask').innerHTML = s.ear ? '<b>' + (s.extra && !S.va[s.s] ? '初めて聞く文' : 'ディクテーション') + '</b>聞こえた順にタップ' : '<b>' + (s.again ? 'もう一度' : '訳から') + '</b>あいている所を、順にタップ';
     /* 聞き直しは、いつも画面の下の同じ所。文ができたら、その右が「つぎへ」になる */
     $('pbar').innerHTML = s.ear ? '<button class="pl" id="again">' + ICO.play + 'もう一度</button>' + stepBtn('pRate', '速さ') : '';
     rate();
     if (s.ear) { $('again').onclick = function () { Voice.play(s.s); }; bindStep('pRate', RATES, 'speed', '', function () { rate(); Voice.play(s.s); }); }
-    $('ja').textContent = se.ja;
+    /* ディクテーションは音だけで置く。訳は、文ができてから出す */
+    $('ja').innerHTML = '<span>' + esc(se.ja) + '</span>'; $('ja').className = s.ear ? 'wait' : '';
     $('es').className = 'build' + (se.es.length > 80 ? ' long' : '');
     $('es').innerHTML = '<p>' + ch.map(function (c, i) { return '<span class="ck' + (q.indexOf(i) < 0 ? ' in' : '') + '"><span>' + words(c[0]) + '</span></span>'; }).join(' ') + '</p>';
     $('deck').className = 'cards' + (set.cards.length > 9 ? ' many' : '');
@@ -309,6 +317,7 @@
         if (c.at >= 0) { Snd.half(); return hint(s.ear ? '聞こえた順に選んでみよう' : 'お手本では、先に別の語が来ます'); }
         else { b.disabled = true; b.classList.add('ng'); }
         if (c.at < 0) errs.push('<span class="you">✕ ' + esc(c.t) + '</span> → <span class="it">○ ' + esc(C.bare(ch[c.target][0])) + '</span><br>' + C.why(s.s, c.t));
+        if (C.why(s.s, c.t).indexOf('訳') >= 0) $('ja').className = '';   /* 理由が訳にふれるときは、訳も見せる */
         miss++; Snd.ng(); R.combo = 0; combo();
         return hint(C.why(s.s, c.t) || '「' + esc(c.t) + '」は、この文には入りません');
       }
@@ -322,15 +331,17 @@
     }
     function hint(t) { $('actions').innerHTML = t ? '<p class="hint">' + t + '</p>' : ''; }
     function win(r) {
-      over = true; cursor();
+      over = true; cursor(); $('ja').className = '';
       var shape = Math.random() < 0.12 ? pick(Sky.RARE) : pick(Sky.SOLO), res = s.again ? {} : s.extra ? C.tried(s.s, !miss) || {} : C.built(s.s, !miss, { test: s.test, shape: shape });
       if (R.sents.indexOf(s.s) < 0) R.sents.push(s.s);
       if (!s.again) fuse();
       /* まちがえた文は、その回のうちにもう一度（正解するまで。3回まで） */
       if (miss && (s.full || s.extra) && (s.again || 0) < 2) R.steps.push({ s: s.s, full: s.full, ear: s.ear, extra: s.extra, again: (s.again || 0) + 1 });
       if (res.known) { R.known++; Snd.grand(); $('ask').innerHTML = '<b>覚えた！</b>日をあけても、組み立てられました'; } else Snd.ok(6);
-      launch(r.left + r.width / 2, r.top, cs, res.known ? 1.7 : 1.25, shape, undefined, true);
-      if (s.fast && !miss) return wait(520).then(function () { if (R === run && R.tk === my) step(); });
+      if (run.way === 'full' && !s.again) run.log.push({ s: s.s, ok: !miss, known: res.known });
+      if (!s.fast) launch(r.left + r.width / 2, r.top, cs, res.known ? 1.7 : 1.25, shape, undefined, true);
+      else { run.heat = miss ? 0 : run.heat + 1; salvo(r.left + r.width / 2, r.top, cs, shape, run.heat, !miss && !run.steps.length); }
+      if (s.fast && !miss) return wait(run.steps.length ? 520 : 1150).then(function () { if (R === run && R.tk === my) step(); });
       /* 置けたら終わりではなく、ここで覚える：できた文を聞く。くり返し聞けて、自分で次へ */
       wait(360).then(function () {
         if (R !== run || R.tk !== my) return;
@@ -378,24 +389,37 @@
   }
 
   /* ---------- フィナーレ ---------- */
+  /* 訳からの終わり：花火1発ごとに、組んだ文が1つずつ出る。タップすると聞ける */
+  function roll(r) {
+    return '<h1>¡Qué traca!</h1><p class="big"><b>' + r.pops + '</b>発' + (r.best >= 5 ? '　最高 ' + r.best + ' 連続' : '') + '</p><div id="got">' + r.log.map(function (g) {
+      var e = D.SENT[g.s];
+      return '<button data-s="' + g.s + '"' + (S.set.snd ? '' : ' disabled') + ' style="--c:' + col(C.petals(g.s)[0]) + '"><i class="' + (g.ok ? 'ok' : 'ng') + '" role="img" aria-label="' + (g.ok ? '正解' : 'まちがえた') + '"></i><span><b lang="es">' + esc(e.es) + '</b><small>' + esc(e.ja) + '</small></span>' + (g.known ? '<em>覚えた</em>' : '') + ICO.play + '</button>'; }).join('') + '</div>' +
+      '<p class="cap">明日から、復習に出ます</p><button class="cta" id="hm">第' + r.n0 + '課へもどる</button>';
+  }
   function finish() {
     var r = R; R = null; document.body.classList.remove('fever');
     wait(500).then(function () {
       if (R || $('play').hidden) return;   /* 待つあいだに✕で戻った */
       show('done');
-      $('done').innerHTML = '<h1>¡Qué traca!</h1><p class="big"><b>' + r.pops + '</b>発、打ち上げました</p>' +
+      var got = r.way === 'full';
+      $('done').classList.toggle('lst', got);
+      $('done').innerHTML = got ? roll(r) : '<h1>¡Qué traca!</h1><p class="big"><b>' + r.pops + '</b>発、打ち上げました</p>' +
         (r.best >= 5 ? '<p class="bst">最高 ' + r.best + ' 連続</p>' : '') +
-        '<div class="ups">' + (r.known ? '<p style="--c:#ffd35c"><i></i>覚えた例文<small>＋' + r.known + '</small></p>' : '') + (r.way === 'full' ? '<p style="--c:#a1efc6"><i></i>「' + esc(r.set.name) + '」<small>明日から、復習に出ます</small></p>' : '') + '</div>' +
-        '<button class="cta" id="hm">' + (r.way === 'ear' ? 'つぎ：訳から' : r.rev ? 'もっと復習' : '第' + r.n0 + '課へもどる') + '</button>' + (r.way === 'full' ? '' : '<button class="lnk" id="mo">おわる</button>');
+        '<div class="ups">' + (r.known ? '<p style="--c:#ffd35c"><i></i>覚えた例文<small>＋' + r.known + '</small></p>' : '') + '</div>' +
+        '<button class="cta" id="hm">' + (r.way === 'ear' ? 'つぎ：訳から' : r.rev ? 'もっと復習' : '第' + r.n0 + '課へもどる') + '</button><button class="lnk" id="mo">おわる</button>';
       if (r.mark) r.mark();
       $('hm').onclick = function () { Snd.tap(); if (r.next) r.next(); else r.back(); };
       if ($('mo')) $('mo').onclick = function () { Snd.tap(); if (r.rev) home(); else r.back(); };
-      var show1 = r.sents.slice(0, 14);
+      if (got) each('got', 'button', function (b) {
+        b.onclick = function () { each('got', '.on', function (x) { x.classList.remove('on'); }); b.classList.add('on'); Voice.play(b.dataset.s).then(function (end) { if (end) b.classList.remove('on'); }); };
+      });
+      var show1 = r.sents.slice(0, 15);
       var big = pick(Sky.RARE);   /* 最後の4発は、同じ形でそろえる（仕掛け花火） */
       show1.forEach(function (s, i) {
         var solo = Math.max(0, show1.length - 4);
         var dl = i < solo ? i * 310 : solo * 310 + (solo ? 350 : 0) + (i - solo) * 125;
-        Sky.shoot({ x: innerWidth * (0.14 + (i * 0.31) % 0.72), y: innerHeight * (0.1 + (i * 0.17) % 0.2), cols: C.petals(s).map(col).concat('#fff3c4'), size: i < show1.length - 4 ? 1 : 1.6, shape: i < solo ? S.done[s] || Sky.SOLO[i % Sky.SOLO.length] : big, delay: dl });
+        if (got) wait(dl + 480).then(function () { var b = $('got') && $('got').children[i]; if (!b || R) return; b.classList.add('up'); $('got').scrollTo({ top: b.offsetTop + b.offsetHeight - $('got').clientHeight, behavior: 'smooth' }); });
+        Sky.shoot({ x: innerWidth * (0.14 + (i * 0.31) % 0.72), y: innerHeight * (0.1 + (i * 0.17) % (got ? 0.13 : 0.2)), cols: C.petals(s).map(col).concat('#fff3c4'), size: i < show1.length - 4 ? 1 : 1.6, shape: i < solo ? S.done[s] || Sky.SOLO[i % Sky.SOLO.length] : big, delay: dl });
       });
     });
   }
