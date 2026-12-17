@@ -1,6 +1,6 @@
 # ¡TRACA!（traca/）— 例文の花火
 
-私用。例文を覚える。西検対策。**第1〜15課**（2026-12-14 に第15課の試作、2026-12-15 に第1〜14課のデータを追加。各課15文を覚える）。**目次に出すのは音声がそろった課だけ**：lessons.js の FILES と traca.html の data-lN.js の読み込みをそろえ、courses/registry.js の lessons（覚える文の合計）も合わせる。2026-12-15 に音声が全部そろい、第1〜15課が出ている。
+私用。例文を覚える。西検対策。**第1〜30課**（2026-12-14 に第15課の試作、2026-12-15 に第1〜14課、2026-12-17 に第16〜30課。各課15文を覚える）。**目次に出すのは音声がそろった課だけ**：lessons.js の FILES と traca.html の data-lN.js の読み込みをそろえ、courses/registry.js の lessons（覚える文の合計）も合わせる。全30課が出ている。
 チェック：`node tests/check-traca.js`（`--words`＝単語帳にない語、`--dump`＝校閲用の全文）、`node tests/check-traca-core.js`（流れと記憶を60日×40回）。
 通しテスト：`traca.html?sandbox` で `tests/e2e-traca.js` をコンソールに貼り `await E2E.run(0.85, 0)`（第15課の0番のセットを、1から4まで）、`await E2E.review(0.85, 'mix')`（復習）、`E2E.deck()`（再生盤。約40秒、結果は `E2E.out`）、`await E2E.pick()`（流す文の付け外し）、`E2E.many()`（30課ある状態の見た目）、`await E2E.fits()`（全文のカードのはみ出し。約1分）。`TR.day(n)`＝日付を進める、`TR.reset()`。
 
@@ -78,4 +78,10 @@
   - 音声を差し替えたら traca/js/audio.js の NEW に id を足す（端末に残った古い音声を使わせない）。録り直しは、同じ文を間をあけて5回読ませて選ぶと、頭と終わりがきれいに切れる。平叙文は「the pitch falls at the end」と指示し、語尾の高さを測って下がっているテイクを選ぶ（Issue #10 の14本）。
   - 文法メモの note は文字だけ（第15課のような表はない）。語は shared/es-words.js の「第1〜14課」の節に足した。
 - `traca/js/lessons.js`：課の目次。登録された課を1つの TRACA にまとめる。
-- **課を足すとき**（第16課以降）：data-lXX.js（第15課は build-l15.js も）を作り（文と文法の id は他の課と重ならない名前）、traca.html に読み込みを、lessons.js の FILES に番号を足す。app.js・core.js は直さなくてよい。courses/registry.js の lessons（覚える文の合計）も増やす。
+- **第16〜30課**：原稿は Astra が作った `traca/materials/L16-30/`（README.md・sentences.tsv＝本文と和訳・sets.tsv・pairs.tsv・book.tsv・tts.tsv）。カードと文法メモは `cards-16-20.txt`・`cards-21-25.txt`・`cards-26-30.txt`（書き方は make.js の頭）、その文だけの語の意味は `gloss.tsv`（fui＝ir／irse など）。**`node traca/materials/L16-30/make.js` が `data-l16.js`〜`data-l30.js` を作る**（本文との一致、誤答が文の中にないかも見る。data-lN.js を手で直さない）。
+  - 1課は 5文×3セット＋確認用の文5つ×3。文 id は第1〜14課と同じ決まり。`16intro`〜`30intro` は課の見本（課のページの上。押したときだけ鳴る・記録しない）。
+  - **誤答は文法の要になるカードだけ**（1文に2〜4枚。ほかのカードは誤答なし）。「別の言い方として正しくなるもの」は入れない。校閲で外した例：consultar con、estuvo amable、está dormido、cómo estuvo el examen、dijo que llegará、¿Ha llamado nadie?、se abre fácil。
+  - 問いと答えの組（pairs.tsv）の答えの文は、「訳から」で問いを上に出す（SENT の q。make.js が付ける）。移動中は、対の文を続けて流す。
+  - 1文に文法の形が空欄の数より多いときは、回ごとに抜く形をずらす。
+  - 音声：b＝教材から切り出し、t＝Gemini TTS（271文）。
+- **課を足すとき**：data-lXX.js（第15課は build-l15.js も）を作り（文と文法の id は他の課と重ならない名前）、traca.html に読み込みを、lessons.js の FILES に番号を足す。app.js・core.js は直さなくてよい。courses/registry.js の lessons（覚える文の合計）も増やす。

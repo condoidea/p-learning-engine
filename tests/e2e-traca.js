@@ -1,5 +1,5 @@
 /* ¡TRACA! の通しテスト（ブラウザのコンソールで。traca.html?sandbox を開いて貼る）
- *  await E2E.run(0.85, 0) … 第15課の0番のセットを、1 聞く から順に最後まで。await E2E.review(0.85, 'mix'|'weak') … 復習を最後まで
+ *  await E2E.run(0.85, 0) … 第15課の0番のセットを、1 聞く から順に最後まで（4つ目の引数で課を変える：E2E.run(0.85, 0, 60000, 30)）。await E2E.review(0.85, 'mix'|'weak') … 復習を最後まで
  *  await E2E.deck() … 再生盤：勝手に鳴らないか・1文のくり返し・全体・2回ずつ・速さ・文間・途中からの再開（本当に鳴らすので約40秒。await せずに結果を E2E.out で見る）
  *  await E2E.pick() … 移動中：文の付け外し。E2E.many() … 30課ある状態にする（見た目の確認用。再読み込みでもどる）
  *  bad に画面の問題（はみ出し・重なり・あふれ・箱のずれ）がたまる。TR.day(n) で日付を進める。E2E.fits() … 全部の文のカードが画面に入るか */
@@ -9,8 +9,8 @@ window.E2E = (function () {
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function all(s) { return [].slice.call(document.querySelectorAll(s)); }
   function note(t) { if (bad.indexOf(t) < 0) bad.push(t); }
-  function now() { var ja = $('ja').textContent; return Object.keys(TRACA.SENT).filter(function (k) { return TRACA.SENT[k].ja === ja; })[0]; }
-  function bare(t) { return t.replace(/[.,?!¿¡]/g, ''); }
+  function now() { var q = $('ja').querySelector('small'), ja = $('ja').textContent.slice(q ? q.textContent.length : 0); return Object.keys(TRACA.SENT).filter(function (k) { return TRACA.SENT[k].ja === ja; })[0]; }
+  function bare(t) { return t.replace(/[.,?!¿¡«»:]/g, ''); }
   function look(tag) {
     ['ask', 'ja', 'es', 'deck', 'actions', 'pbar'].forEach(function (id, i, a) {
       var e = $(id), r = e.getBoundingClientRect();
@@ -56,8 +56,8 @@ window.E2E = (function () {
   }
   return {
     /* 全部の文を、5語・全部の語の両方で出して、はみ出しを調べる */
-    fits: async function () {
-      var ids = Object.keys(TRACA.SENT), n = 0;
+    fits: async function (re) {   /* re＝調べる文の id（例 /^(1[6-9]|2|3)/） */
+      var ids = Object.keys(TRACA.SENT).filter(function (k) { return !re || re.test(k); }), n = 0;
       for (var i = 0; i < ids.length; i++) for (var full = 0; full < 2; full++) {
         TR.cards([{ s: ids[i], full: full, ear: full ? 0 : 1 }]); await wait(15); look(ids[i] + (full ? ' 全部' : ' 5語')); n++;
         while (document.querySelector('.ck.now')) { var t = bare(TRACA.SENT[ids[i]].build[all('.ck').indexOf(document.querySelector('.ck.now'))][0]); var ng = all('#deck .op:not(.gone):not(.ng)').filter(function (b) { return TRACA.SENT[ids[i]].build.every(function (c) { return bare(c[0]) !== b.textContent; }); })[0]; if (ng) { tap(ng); look(ids[i] + ' 理由'); } tap(all('#deck .op:not(.gone):not(.ng)').filter(function (b) { return b.textContent === t; })[0]); }
@@ -66,7 +66,7 @@ window.E2E = (function () {
       return { n: n, bad: bad };
     },
     bad: bad, place: place, look: look, now: now,
-    run: function (acc, set, ms) { TR.lesson(15); look2('lesson'); all('#lesson .pick button')[set || 0].click(); document.querySelector('#lesson [data-w=learn]').click(); return go(acc, ms); },
+    run: function (acc, set, ms, n) { TR.lesson(n || 15); look2('lesson'); all('#lesson .pick button')[set || 0].click(); document.querySelector('#lesson [data-w=learn]').click(); return go(acc, ms); },
     review: function (acc, mode, ms) { TR.rev(); look2('rev'); document.querySelector('#vMode [data-m=' + mode + ']').click(); $('vStart').click(); return go(acc, ms); },
     look2: look2, out: [],
     deck: async function () {

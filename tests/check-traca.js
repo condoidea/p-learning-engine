@@ -22,7 +22,7 @@ Object.keys(D.SENT).forEach(function (id) {
   /* 組み立ての2択：つなぐと元の文になる・2つが別の語・文の頭と記号の形がそろう（形で答えが分からないように） */
   var b = s.build || [], mark = function (x) { return x.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, '') + (/^[¿¡]?[A-ZÁÉÍÓÚÑ]/.test(x) ? 'A' : 'a'); };
   if (b.map(function (c) { return c[0]; }).join(' ') !== s.es) err('組み立てが文と合わない: ' + id);
-  b.forEach(function (c) { if (c.length !== 2 || c[0] === c[1] || mark(c[0]) !== mark(c[1])) err('組み立ての2択: ' + id + ' ' + c.join('|')); });
+  b.forEach(function (c) { if (c.length > 2 || !c[0] || c.length === 2 && (c[0] === c[1] || mark(c[0]) !== mark(c[1]))) err('組み立ての2択: ' + id + ' ' + c.join('|')); });
   words(s.es).forEach(function (w) { if (EW.names.indexOf(w) < 0 && !DICT[w.toLowerCase()]) missing[w] = id; });
 });
 function count(es, w) { return (' ' + words(es).join(' ') + ' ').split(' ' + w + ' ').length - 1; }
@@ -39,6 +39,12 @@ D.QS.forEach(function (q) {
   if (ids[q.id]) err('id が重なる: ' + q.id);
   ids[q.id] = 1;
   if (!s || !P[q.p]) { err('文・ツボがない: ' + q.id); return; }
+  /* 第16課から：カードごとの誤答と理由 */
+  if (q.k === 'card') {
+    if (!q.bl.length) err('誤答がない: ' + q.id);
+    q.bl.forEach(function (b) { if (!b[0] || !b[1] || b[0] === b[1] || !b[2] || s.es.indexOf(b[0]) < 0) err('選択肢・理由: ' + q.id + ' ' + b.join('|')); });
+    return;
+  }
   if (q.k === 'two') {
     q.bl.forEach(function (b) {
       if (count(s.es, b[0]) !== 1) err('空所が1つに決まらない: ' + q.id + ' ' + b[0]);
@@ -61,10 +67,11 @@ D.POINTS.forEach(function (p) {
   if (!DUMP) console.log(p.id, '見本', m.length, '別の文', x.length);
 });
 D.PAIRS.forEach(function (p) { p.forEach(function (s) { if (!D.SENT[s]) err('対の文がない: ' + s); }); });
-/* 目次：15課が番号順。データのある課は、覚える文が15まで。読み込みが traca.html にある */
+/* 目次：30課が番号順。データのある課は、覚える文が15まで。読み込みが traca.html にある */
 var HTML = fs.readFileSync(path.join(__dirname, '../traca.html'), 'utf8');
-if (D.LESSONS.length !== 15) err('目次が15課でない');
+if (D.LESSONS.length !== 30) err('目次が30課でない');
 D.LESSONS.forEach(function (L, i) {
+  if (L.intro && !fs.existsSync(path.join(__dirname, '../traca/audio', L.intro.id + '.mp3'))) err('見本の音声がない: 第' + L.n + '課');
   if (L.n !== i + 1 || !L.title) err('目次の番号・名前: ' + L.n);
   if (L.ready && (!L.core.length || L.core.length > 15)) err('覚える文の数: 第' + L.n + '課');
   if ((HTML.indexOf('traca/js/data-l' + L.n + '.js') >= 0) !== L.ready) err('traca.html の読み込み: 第' + L.n + '課');

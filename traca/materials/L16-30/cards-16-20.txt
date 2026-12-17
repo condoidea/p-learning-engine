@@ -1,0 +1,227 @@
+@16 過去分詞・現在完了・受身
+#1 estar・haber ＋過去分詞
+- 過去分詞は、-ar → -ado、-er / -ir → -ido（jugar → jugado、comer → comido）。
+- 不規則：hacer → hecho、abrir → abierto、decir → dicho、poner → puesto、romper → roto、ver → visto、escribir → escrito。
+- estar ＋過去分詞は「〜している・〜してある」という状態。主語の性・数に合わせる（El museo está abierto. / Carmen está sentada.）。
+- haber ＋過去分詞は現在完了。この過去分詞は、主語が変わっても -o のまま（Ellas han jugado.）。
+16b01 =El museo / está|es|abierto（開いている）のような状態は estar。 / abierto|abierta|主語 el museo に合わせて男性単数。 / desde|en|「〜から」は desde。hasta（〜まで）と組にする。 / las nueve / de la mañana / hasta / las siete / de la tarde.
+16b02 ¿Dónde / está|es|「座っている」という状態は estar。 / sentada|sentado|主語 Carmen（女性）に合わせて sentada。 / =Carmen?
+16b03 Está|Es|「座っている」という状態は estar。 / sentada|sentado|主語は Carmen（女性）なので sentada。 / en la primera fila.|en la última fila|primera fila は一番前の列、última fila は一番後ろの列。
+16b04 ¿Qué / han|has|~ellos/tú / hecho|haciendo|haber のあとは過去分詞。hacer → hecho。haciendo は現在分詞。 / =ellos / =esta tarde?
+16b05 Han|Has|~ellos/tú / jugado|jugando|haber のあとは過去分詞。jugando は現在分詞。 / al|del|スポーツをするのは jugar a。a ＋ el は al。 / fútbol.
+16t06 =Todavía / no / he|estoy|「〜していない」は現在完了。haber の現在＋過去分詞。 / puesto|poniendo|haber のあとは過去分詞。poner → puesto。 / la mesa.|la cama|poner la mesa で「食卓の準備をする」。la cama はベッド。
+16t07 ¿Quién / ha|han|quién は1人として扱うので ha。 / roto|rompiendo|haber のあとは過去分詞。romper → roto。 / el vaso?|el plato|vaso はコップ、plato は皿。
+16t08 =Las dos chicas / están|son|「座っている」という状態は estar。 / sentadas|sentados|主語 las dos chicas に合わせて女性複数。 / junto a|dentro de|junto a は「〜のそばに」、dentro de は「〜の中に」。 / la ventana.
+16t09 No / hemos|he|~nos/yo / dicho|diciendo|haber のあとは過去分詞。decir → dicho。 / nada.|nunca|nada は「何も」、nunca は「一度も」。
+16t10 ¿Habéis|Has|~vos/tú / abierto|abriendo|haber のあとは過去分詞。abrir → abierto。 / las ventanas?|las puertas|ventana は窓、puerta はドア。
+#2 現在完了と点過去
+- 現在完了は「haber の現在＋過去分詞」。否定の no や代名詞は haber の前に置く。
++ haber の現在 || yo | he || tú | has || él・ella・usted | ha || nosotros | hemos || vosotros | habéis || ellos・ustedes | han
+- 「〜したことがある」という経験と、今日・今週のように今につながる期間の出来事に使う（Esta semana ha llovido mucho.）。
+- 先週・昨日のように終わった期間の出来事は点過去（La semana pasada llovió mucho.）。中南米では、今日のことも点過去で言う地域が多い。
+16b11 He|Estoy|経験は現在完了。haber の現在＋過去分詞。 / estado|estando|haber のあとは過去分詞。estando は現在分詞。 / en|a|estar のあとの場所は en。a は ir といっしょに使う。 / España / =dos veces.
+16b12 =¿Usted / ha|has|usted には él・ella と同じ形を使う。 / estado|estando|haber のあとは過去分詞。estando は現在分詞。 / en|a|estar のあとの場所は en。a は ir といっしょに使う。 / Panamá?
+16b13 =No, / no / he|estoy|経験は現在完了。haber の現在＋過去分詞。 / estado|estando|haber のあとは過去分詞。estando は現在分詞。 / nunca.|nada|nunca は「一度も」、nada は「何も」。
+16b14 =Esta semana / ha|han|天気の動詞は él・ella の形だけを使う。 / llovido|lloviendo|haber のあとは過去分詞。lloviendo は現在分詞。 / mucho.|poco|mucho は「たくさん」、poco は「少し」。
+16t15 =La semana pasada / llovió|ha llovido|先週はもう終わった期間なので、点過去。 / mucho.|poco|mucho は「たくさん」、poco は「少し」。
+16t16 ¿Has|Estás|経験は現在完了。haber の現在＋過去分詞。 / visto|viendo|haber のあとは過去分詞。ver → visto。 / =alguna vez / la nieve?|la lluvia|nieve は雪、lluvia は雨。
+16t17 =Esta semana / he|estoy|今週のことは現在完了。haber の現在＋過去分詞。 / ido|yendo|haber のあとは過去分詞。ir → ido。 / al|del|行き先には a。a ＋ el は al。 / cine / =dos veces.
+16t18 =La semana pasada / fui|he ido|先週はもう終わった期間なので、点過去。 / al|del|行き先には a。a ＋ el は al。 / teatro.|museo|teatro は劇場、museo は博物館。
+16t19 =Mi hijo / nunca|nada|nunca は「一度も〜ない」、nada は「何も」。 / ha|he|~él/yo / viajado|viajando|haber のあとは過去分詞。viajando は現在分詞。 / en avión.|en tren|avión は飛行機、tren は列車。
+16t20 =¿Ya / habéis|has|~vos/tú / desayunado?|desayunando|haber のあとは過去分詞。desayunando は現在分詞。
+#3 能動・受身・結果の状態
+- 受身は ser ＋過去分詞。「〜によって」は por（La puerta fue abierta por Ana.）。
+- estar ＋過去分詞は、その結果として今どうなっているか（La puerta está abierta. ＝開いている）。
+- どちらの過去分詞も、主語の性・数に合わせる（la ley → aprobada、los puentes → construidos）。
+- 会話では、受身よりも「アナが開けた」のような能動の文をよく使う。
+16t21 Ana / abrió|abrí|~él/yo / la puerta.|la ventana|puerta はドア、ventana は窓。
+16t22 =La puerta / fue|está|「開けられた」という受身は ser ＋過去分詞。 / abierta|abierto|主語 la puerta に合わせて女性単数。 / por|para|受身の「〜によって」は por。 / Ana.
+16t23 =La puerta / está|fue|「開いている」という結果の状態は estar。 / abierta.|abierto|主語 la puerta に合わせて女性単数。
+16b24 =El Guernica / fue|está|「描かれた」という受身は ser ＋過去分詞。 / pintado|pintando|受身は ser ＋過去分詞。pintando は現在分詞。 / por|para|受身の「〜によって」は por。 / Picasso.
+16b25 =La ley de divorcio / fue|está|「可決された」という受身は ser ＋過去分詞。 / aprobada|aprobado|主語 la ley に合わせて女性単数。 / por|para|受身の「〜によって」は por。 / el Congreso.
+16t26 =Las entradas / fueron|fue|主語 las entradas は複数なので fueron。 / vendidas|vendidos|主語 las entradas に合わせて女性複数。 / en una hora.|a la una|en una hora は「1時間で」、a la una は「1時に」。
+16t27 Un médico / escribió|escribí|~él/yo / este|esta|libro は男性名詞なので este。 / libro.
+16t28 =Esta canción / fue|está|「書かれた」という受身は ser ＋過去分詞。 / escrita|escrito|主語 esta canción に合わせて女性単数。 / por|para|受身の「〜によって」は por。 / mi abuela.|mi abuelo|abuela は祖母、abuelo は祖父。
+16t29 =Los museos / están|son|「閉まっている」という状態は estar。 / cerrados|cerradas|主語 los museos に合わせて男性複数。 / =hoy.
+16t30 =Los dos puentes / fueron|están|「建設された」という受身は ser ＋過去分詞。 / construidos|construidas|主語 los puentes に合わせて男性複数。 / en mayo.|en marzo|mayo は5月、marzo は3月。
+
+@17 過去完了と関係代名詞 que
+#1 過去完了
+- 過去のある時点より、さらに前に終わっていたことを言う。形は「haber の線過去＋過去分詞」。
++ haber の線過去 || yo | había || tú | habías || él・ella・usted | había || nosotros | habíamos || vosotros | habíais || ellos・ustedes | habían
+- 着いたとき（llegué）には、試合はもう始まっていた（ya había empezado）。「着いたとき」が基準の時点になる。
+- 基準の時点のあとに起きたことは点過去（Cuando nos sentamos, empezó la película.）。ya があるかどうかでは決まらない。
+17b01 =Cuando / llegué|llegó|~yo/él / al|del|行き先には a。a ＋ el は al。 / estadio, / =ya / había|ha|「着いたとき」より前のことなので、過去完了の había。 / empezado|empezando|haber のあとは過去分詞。empezando は現在分詞。 / =el partido.
+17b02 =Hemingway / no / había|ha|「それまで」という過去の時点より前のことなので、過去完了の había。 / visto|viendo|haber のあとは過去分詞。ver → visto。 / una playa / tan|más|tan hermosa は「そんなに美しい」。más は「もっと」。 / hermosa / =hasta entonces.
+17b03 =¿Ya / se|te|主語は Jorge。despertarse の代名詞は se。 / había|ha|「電話したとき」より前のことなので、過去完了の había。 / despertado / =Jorge / cuando / lo|la|電話した相手は Jorge（男性）なので lo。 / llamaste?|llamé|~tú/yo
+17b04 =Sí, / =ya / se|me|ホルヘのことを答えているので se。 / había|ha|「電話したとき」より前のことなので、過去完了の había。 / despertado.|despertando|haber のあとは過去分詞。despertando は現在分詞。
+17b05 ¿Habías|Habéis|~tú/vos / estudiado / español / antes de|después de|antes de は「〜する前に」、después de は「〜したあとに」。 / venir / a México? / =Sí, / =ya / lo|la|español（男性）を受けるので lo。 / había / estudiado.
+17t06 =Cuando / empezó|empecé|主語は la clase なので empezó。empecé は yo の形。 / la clase, / =todavía / no / había|he|「授業が始まったとき」より前のことなので、過去完了の había。 / desayunado.|desayunando|haber のあとは過去分詞。desayunando は現在分詞。
+17t07 =Cuando / entramos,|entraron|~nos/ellos / =la película / =ya / había|ha|「入ったとき」より前のことなので、過去完了の había。 / empezado.|empezando|haber のあとは過去分詞。empezando は現在分詞。
+17t08 =Cuando / nos|se|主語は「私たち」。sentarse の代名詞は nos。 / sentamos, / empezó|había empezado|座ったあとに始まったので、点過去。 / =la película.
+17t09 ¿Habías|Estabas|過去完了は「haber の線過去＋過去分詞」。 / estado|ido|en París に続くのは estar。ir なら a París になる。 / en París / antes de|después de|antes de は「〜の前に」、después de は「〜のあとに」。 / ese viaje?
+17t10 No / teníamos|tenían|~nos/ellos / hambre|sueño|hambre は空腹、sueño は眠気。 / porque / =ya / habíamos|habían|~nos/ellos / comido.|comiendo|haber のあとは過去分詞。comiendo は現在分詞。
+#2 関係代名詞 que
+- 名詞のすぐ後ろに que ＋文を置いて、その名詞を説明する。人にも物にも使う。
+- 説明する名詞が、que の後ろで主語になる場合と（el señor que está allí ＝男性がいる）、目的語になる場合がある（el coche que compré ＝車を買った）。
+- 1人しかいない人などに説明を足すだけのときは、コンマではさむ（La señora García, que es de Monterrey, ...）。
+- 英語とちがって、que は省略できない。quien は物には使わない。
+17b11 Este|Esta|coche は男性名詞なので este。 / es / el coche / que|quien|物（el coche）には quien を使わない。 / compré / el mes pasado.|el mes que viene|el mes pasado は先月、el mes que viene は来月。
+17b12 ¿Conoce|Conoces|usted には él・ella と同じ形を使う。 / usted / al|el|人を目的語にするときは a が要る。a ＋ el は al。 / señor / que / está|es|いる場所を言うので estar。 / allí?
+17b13 No, / no / lo|la|el señor（男性）を受けるので lo。 / conozco.|conoce|~yo/él
+17b14 =La señora García, / que|quienes|説明する相手は1人。quienes は複数の人に使う。 / es|está|出身は ser de。 / de Monterrey, / trabaja|trabajan|主語は la señora García（1人）なので trabaja。 / en la Ciudad de México.
+17t15 =El coche / que|quien|物（el coche）には quien を使わない。 / compré / =el mes pasado / es|está|色のような性質は ser。 / azul.|rojo|azul は青、rojo は赤。
+17t16 =La foto / que|quien|物（la foto）には quien を使わない。 / buscas|busco|~tú/yo / está|es|どこにあるかは estar。 / en mi móvil.|en tu móvil|mi は「私の」、tu は「君の」。
+17t17 =El autobús / que|quien|物（el autobús）には quien を使わない。 / va|viene|va は「行く」、viene は「来る」。 / al|del|行き先には a。a ＋ el は al。 / centro / pasa|pasan|主語は el autobús（単数）なので pasa。 / =por aquí.
+17t18 =Las flores / que|quienes|物（las flores）には quienes を使わない。 / compramos|compraron|~nos/ellos / son|es|主語は las flores（複数）なので son。 / para|por|「〜への・〜のための」は para。 / ti.
+17t19 =Los vecinos / que / viven|vive|主語は los vecinos（複数）なので viven。 / arriba|abajo|arriba は上、abajo は下。 / tienen|tiene|主語は los vecinos（複数）なので tienen。 / un perro.
+17t20 ¿Te / gusta|gustas|主語は la canción なので gusta。 / la canción / que|quien|物（la canción）には quien を使わない。 / estoy|estás|~yo/tú / escuchando?
+#3 前置詞＋ que
+- 説明の文に前置詞が要るときは、前置詞を que の前に出す。hablar de → la película de que habló、nacer en → la casa en que nació。
+- 冠詞を入れて en la que、por la que の形もよく使う。冠詞は、説明する名詞の性・数に合わせる。
+- 日本語には出てこない前置詞なので、「映画について話す」「家で生まれる」のように元の文に戻して考える。
+17b21 =Esta tarde / ponen|ponemos|「上映される」は、主語を言わない ellos の形 ponen。 / la película / de que|en que|「映画について話す」は hablar de。その de が que の前に出る。 / nos|les|nos は「私たちに」、les は「彼らに」。 / hablaba|hablaban|主語は el profesor Moreno なので hablaba。 / =el profesor Moreno.
+17b22 ¿Dónde / se|le|「売られている」は se ＋動詞。 / vende|venden|売られるのは el diccionario（単数）なので vende。 / el diccionario / de que|en que|「辞書について話す」は hablar de。その de が que の前に出る。 / habló / =el profesor Moreno?
+17b23 Se|Le|「売られている」は se ＋動詞。 / vende|venden|売られるのは el diccionario（単数）なので vende。 / en|a|売っている場所は en。 / la librería|la biblioteca|librería は書店、biblioteca は図書館。 / de la universidad.
+17b24 ¿Dónde / está|es|どこにあるかは estar。 / la casa / en que|de que|「家で生まれる」は nacer en。その en が que の前に出る。 / nació|nací|~él/yo / =el poeta?
+17b25 Está|Es|どこにあるかは estar。 / en|a|ある場所は en。 / Granada.
+17t26 =La ciudad / en que|de que|「街に住む」は vivir en。その en が que の前に出る。 / vivía|vivían|主語は mi abuela なので vivía。 / =mi abuela / está|es|遠い・近いという位置は estar。 / lejos.|cerca|lejos は「遠くに」、cerca は「近くに」。
+17t27 =El problema / de que|en que|「問題について話す」は hablar de。その de が que の前に出る。 / hablamos / =ayer / es|está|「重要だ」という性質は ser。 / importante.
+17t28 Esta|Este|la calle は女性名詞なので esta。 / es / la calle / por la que|por el que|la calle は女性名詞なので por la que。 / pasa|pasan|主語は el autobús（単数）なので pasa。 / =el autobús.
+17t29 =La casa / en la que|en el que|la casa は女性名詞なので en la que。 / crecí|creció|~yo/él / ya no|todavía no|ya no は「もう〜ない」、todavía no は「まだ〜ない」。 / existe.
+17t30 ¿Dónde / dejaste|dejé|~tú/yo / la bolsa / que|quien|物（la bolsa）には quien を使わない。 / te|me|te は「君に」、me は「私に」。 / había / dado?|dando|haber のあとは過去分詞。dando は現在分詞。
+
+@18 関係代名詞のまとめ
+#1 定冠詞＋ que・lo que
+- 前置詞のあとでは、定冠詞＋ que をよく使う（de la que、con la que、en la que）。冠詞は、説明する名詞の性・数に合わせる。
+- 前置詞は、説明の文の動詞で決まる。hablar de（〜について話す）、bailar con（〜と踊る）、escribir a（〜に手紙を書く）。
+- 前に名詞がない el que・los que は「〜する人・人たち」（Los que viven aquí ＝ここに住む人たち）。
+- lo que は「〜すること・もの」（No entiendo lo que dices.）。人ではなく、内容を指す。
+18b01 =Esta / es / la hija de Carlos / de la que|con la que|「娘について話す」は hablar de。con なら「〜といっしょに」。 / te|me|te は「君に」、me は「私に」。 / hablé|habló|~yo/él / =ayer.
+18b02 ¿Cómo / se llama|te llamas|主語は la chica なので se llama。 / la chica / con la que|con el que|la chica は女性なので con la que。 / baila|bailan|踊っているのは Carlos（1人）なので baila。 / =Carlos? / Se llama / Carmen López.
+18b03 Los que|Lo que|「人たち」は los que。lo que は「〜すること」。 / viven|vive|主語は los que（複数）なので viven。 / aquí / son|está|「裕福だ」という性質は ser。 / ricos.|rico|主語は los que（複数）なので ricos。
+18b04 ¿Quién / es / el que|lo que|人は el que。lo que は「〜すること」。 / está / al lado de|lejos de|al lado de は「〜の隣に」、lejos de は「〜から遠くに」。 / María? / Es / Miguel.
+18t05 No / entiendo|entiende|~yo/él / lo que|el que|言っている内容は lo que。el que は「〜する人」。 / dices.|digo|~tú/yo
+18t06 Estos|Estas|libros は男性名詞なので estos。 / son / los libros / de los que|de las que|los libros は男性複数なので de los que。 / te|me|te は「君に」、me は「私に」。 / hablé.
+18t07 =La tienda / en la que|en el que|la tienda は女性名詞なので en la que。 / trabajo|trabaja|~yo/él / abre|abren|主語は la tienda（単数）なので abre。 / =a las diez.
+18t08 ¿Es / =este / el chico / al que|con el que|「〜に手紙を書く」は escribir a。a ＋ el que は al que。 / escribiste?|escribí|~tú/yo
+18t09 =Las amigas / con las que|con los que|las amigas は女性複数なので con las que。 / viajo|viaja|~yo/él / son|están|国籍は ser。 / italianas.|italianos|主語 las amigas に合わせて女性複数。
+18t10 Los que|Lo que|「人たち」は los que。lo que は「〜すること」。 / llegaron|llegó|主語は los que（複数）なので llegaron。 / tarde|temprano|tarde は「遅く」、temprano は「早く」。 / no / pudieron|pudo|主語は los que（複数）なので pudieron。 / entrar.
+#2 定冠詞＋ cual・quien(es)
+- el cual・la cual・los cuales・las cuales は、定冠詞＋ que のあらたまった言い方。dentro de や desde のような前置詞のあとによく出る。
+- quien は人だけに使う。複数の人なら quienes（los profesores con quienes estudia inglés）。
+- quien は、前置詞のあと（con quien, a quien）か、コンマで補足するとき（Mi tío, quien vive en Sevilla, ...）に使う。
+18b11 Me / robaron|robó|だれが盗んだか言わないときは、ellos の形 robaron。 / el bolso / dentro del cual|dentro de la cual|el bolso は男性名詞なので del cual。 / guardaba|guardaban|~yo/ellos / dinero.
+18b12 =Ellos / subieron|subió|~ellos/él / a|en|上って行く先は a。 / la azotea del palacio, / desde la cual|desde el cual|la azotea は女性名詞なので la cual。 / pudieron|pudo|~ellos/él / =ver / =toda la ciudad.
+18b13 =El médico / a quien|a quienes|el médico は1人なので quien。 / vamos|van|~nos/ellos / a consultar / es|está|「尊敬されている」という受身は ser ＋過去分詞。 / respetado|respetada|主語 el médico に合わせて男性単数。 / por todos.
+18b14 ¿De dónde|Dónde|出身は ser de。de が疑問詞の前に出る。 / son|es|主語は los profesores（複数）なので son。 / los profesores / con quienes|con quien|los profesores は複数なので quienes。 / =usted / estudia|estudias|usted には él・ella と同じ形を使う。 / inglés?
+18b15 Son|Están|出身は ser de。 / de|en|出身は de。 / Australia.
+18t16 =Las chicas / con quienes|con quien|las chicas は複数なので quienes。 / estudio|estudia|~yo/él / viven|vive|主語は las chicas（複数）なので viven。 / cerca.|lejos|cerca は「近くに」、lejos は「遠くに」。
+18t17 =Mi tío, / quien|quienes|mi tío は1人なので quien。 / vive|viven|主語は mi tío（1人）なので vive。 / en Sevilla, / es|está|職業は ser。 / músico.|médico|músico は音楽家、médico は医師。
+18t18 =El médico / con quien|con quienes|el médico は1人なので quien。 / hablé|habló|~yo/él / fue|fueron|主語は el médico（1人）なので fue。 / muy amable.
+18t19 Esta|Este|la razón は女性名詞なので esta。 / es / la razón / por la cual|por el cual|la razón は女性名詞なので la cual。 / me / fui.
+18t20 =Los hoteles / en los cuales|en las cuales|los hoteles は男性名詞なので los cuales。 / dormimos|durmieron|~nos/ellos / eran|estaban|大きい・小さいという性質は ser。 / pequeños.|pequeñas|主語 los hoteles に合わせて男性複数。
+#3 quien・lo que・lo cual
+- 前に名詞がない quien は「〜する人はだれでも」。ことわざに多い（Quien sabe mucho habla poco.）。
+- 前の文の内容全体を「そのことが…」と受けるときは、コンマ＋ lo que または lo cual。どちらも使える。
+- 内容全体を受けるので、男性・女性に関係なくいつも lo。
+18b21 Quien|Quienes|後ろの動詞が sabe（単数）なので quien。 / sabe|saben|quien は1人として扱うので sabe。 / mucho / habla|hablan|quien は1人として扱うので habla。 / poco.
+18b22 A quien|Quien|「早起きする人を助ける」の「人を」なので a quien。 / madruga|madrugan|quien は1人として扱うので madruga。 / Dios / le|te|a quien madruga（その人）を受けるので le。 / ayuda.|ayudan|主語は Dios（単数）なので ayuda。
+18b23 =Mario / volvió|volví|~él/yo / =de repente / de|a|「〜から」は de。a は「〜へ」。 / Roma, / lo que|el que|戻ってきたこと全体を受けるので lo que。 / nos|les|nos は「私たちを」、les は「彼らを」。 / sorprendió / mucho.
+18t24 =Mario / volvió|volví|~él/yo / =de repente / de|a|「〜から」は de。a は「〜へ」。 / Roma, / lo cual|el cual|戻ってきたこと全体を受けるので lo cual。 / nos|les|nos は「私たちを」、les は「彼らを」。 / sorprendió / mucho.
+18b25 =Mi abuelo / está|es|病気という状態は estar。 / enfermo, / lo que|el que|病気だということ全体を受けるので lo que。 / me|te|me は「私を」、te は「君を」。 / preocupa|preocupo|心配させる側（lo que）が主語なので preocupa。 / mucho.
+18t26 Se|Le|「中止される」は se ＋動詞。 / canceló|cancelaron|主語は el partido（単数）なので canceló。 / el partido, / lo cual|el cual|中止になったこと全体を受けるので lo cual。 / nos|les|nos は「私たちを」、les は「彼らを」。 / sorprendió.
+18t27 Quien|Quienes|後ろの動詞が trabaja（単数）なので quien。 / trabaja|trabajan|quien は1人として扱うので trabaja。 / aquí / conoce|conocen|quien は1人として扱うので conoce。 / bien / el barrio.
+18t28 ¿Recuerdas|Recuerdo|~tú/yo / lo que|el que|起きたこと（内容）なので lo que。 / pasó|pasé|主語は「起きたこと」なので pasó。 / =ayer?
+18t29 =El tren / llegó|llegué|~él/yo / antes,|después|antes は「前に・早めに」、después は「あとで」。 / lo que|el que|早く着いたこと全体を受けるので lo que。 / nos|les|nos は「私たちに」、les は「彼らに」。 / vino / muy bien.
+18t30 No / había|habían|「〜があった」の haber は、いつも単数形の había。 / agua, / lo cual|la cual|水がなかったこと全体を受けるので lo cual。 / fue|estuvo|「問題だった」は ser。 / un problema.|una problema|problema は -a で終わるが男性名詞。
+
+@19 関係副詞・cuyo・接続詞 que
+#1 関係副詞 donde
+- 場所を表す名詞のあとに donde ＋文を置いて説明する（el hotel donde se alojaba）。en que、en el que とも言える。
+- 前に名詞を置かずに「〜する場所」の意味でも使える（Este bar es donde ... / Trabajo donde vivía mi padre.）。
+- 疑問詞の dónde とちがって、アクセント記号は付かない。
+19b01 Este|Esta|hotel は男性名詞なので este。 / es / el hotel / donde|cuando|場所の説明は donde。cuando は時。 / =Hemingway / se|te|主語は Hemingway。alojarse の代名詞は se。 / alojaba.|alojaban|~él/ellos
+19b02 =Este bar / es / donde|cuando|場所の説明は donde。cuando は時。 / =Hemingway / solía|solían|~él/ellos / tomar|tomaba|soler のあとは不定詞。 / daiquiris.
+19b03 ¿Es|Está|「古い」という性質は ser。 / antiguo|antigua|主語 el edificio に合わせて男性単数。 / el edificio / donde|cuando|場所の説明は donde。cuando は時。 / celebran / el simposio? / =Sí, / es / del|al|「〜世紀の」は de。de ＋ el は del。 / siglo diecisiete.
+19b04 =¿Esta casa / es / donde|cuando|場所の説明は donde。cuando は時。 / nació|nací|~él/yo / =Picasso?
+19b05 =Sí, / lo|la|前の文の内容を受けるときは、いつも lo。 / es.|está|質問が ser の文なので es。
+19t06 =Allí / está|es|どこにあるかは estar。 / el parque / donde|cuando|場所の説明は donde。cuando は時。 / jugábamos|jugaban|~nos/ellos / =de niños.
+19t07 Trabajo|Trabaja|~yo/él / donde|cuando|場所の説明は donde。cuando は時。 / =antes / vivía|vivían|主語は mi padre なので vivía。 / =mi padre.
+19t08 ¿Dónde / está|es|どこにあるかは estar。 / la tienda / donde|cuando|場所の説明は donde。cuando は時。 / compraste / el pan?|el vino|pan はパン、vino はワイン。
+19t09 Este|Esta|río は男性名詞なので este。 / es / el río / donde|cuando|場所の説明は donde。cuando は時。 / aprendí|aprendió|~yo/él / a|de|「〜することを覚える」は aprender a ＋不定詞。 / nadar.
+19t10 ¿Conoces|Conozco|~tú/yo / el barrio / donde|cuando|場所の説明は donde。cuando は時。 / vive|viven|主語は Marta（1人）なので vive。 / =Marta?
+#2 関係副詞 cuando
+- 時を表す語のあとに cuando ＋文を置いて説明する（el día cuando te conocí）。el día que とも言い、会話では que のほうが多い。
+- コンマのあとの cuando は「そのとき…」と説明を足す（en 1964, cuando se inauguró el tren）。
+- es cuando・fue ... cuando は「〜なのは…だ」と、時を取り立てて言う形（Fue en enero cuando empezó el curso.）。
+19b11 Me / enamoré|enamoraste|~yo/tú / de|con|enamorarse de 〜で「〜に恋をする」。 / ti / el día / cuando|donde|時の説明は cuando。donde は場所。 / te / conocí.
+19b12 ¿Recuerdas|Recuerdo|~tú/yo / el día / cuando|donde|時の説明は cuando。donde は場所。 / nos|se|主語は「私たち」。「たがいに」の代名詞は nos。 / conocimos? / Sí, / por supuesto.
+19b13 =Los Juegos Olímpicos de Tokio / se|le|「開かれた」は se ＋動詞。 / celebraron|celebró|主語は los Juegos（複数）なので celebraron。 / =en / =mil novecientos sesenta y cuatro, / cuando|donde|時の説明は cuando。donde は場所。 / se inauguró|se inauguraron|主語は el tren（単数）なので se inauguró。 / el tren expreso / Shinkansen.
+19b14 =Un día, / cuando|donde|時の説明は cuando。donde は場所。 / llovía|llovían|天気の動詞は él・ella の形だけを使う。 / mucho, / me|te|me は「私を」、te は「君を」。 / visitó|visité|~él/yo / =Miguel.
+19b15 =Ahora / es / cuando|donde|時の説明は cuando。donde は場所。 / tenemos|tienen|~nos/ellos / que|de|「〜しなければならない」は tener que ＋不定詞。 / luchar / contra|por|luchar contra は「〜と闘う」、luchar por は「〜のために闘う」。 / la pobreza.
+19t16 Fue|Estuvo|「〜なのは1月だった」と時を取り立てる形は ser。 / en|a|月には en。 / enero / cuando|donde|時の説明は cuando。donde は場所。 / empezó|empecé|主語は el curso なので empezó。 / =el curso.
+19t17 Recuerdo|Recuerda|~yo/él / el día / que|quien|日などの時の説明には que も使える。quien は人だけ。 / llegamos|llegaron|~nos/ellos / a|en|着く先は a。llegar a 〜。 / Madrid.
+19t18 Era|Estaba|「夜だった」は ser de noche。 / de|en|「夜だ」は ser de noche。 / noche / cuando|donde|時の説明は cuando。donde は場所。 / volvimos.|volvieron|~nos/ellos
+19t19 Fue|Estuvo|「〜なのはそのときだった」と時を取り立てる形は ser。 / entonces / cuando|donde|時の説明は cuando。donde は場所。 / entendí|entendió|~yo/él / la pregunta.|la respuesta|pregunta は質問、respuesta は答え。
+19t20 =En verano, / cuando|donde|時の説明は cuando。donde は場所。 / hace|está|暑い・寒いという天候は hacer calor・frío。 / calor,|frío|calor は暑さ、frío は寒さ。 / dormimos|duermen|~nos/ellos / poco.
+#3 como・cuyo・接続詞 que
+- la manera como ＋文は「〜するやり方」。como だけなら「〜するように」（como esperábamos ＝私たちの期待どおりに）。
+- cuyo は「その人の・その物の〜が」。形は、持ち主ではなく、すぐ後ろの名詞に合わせる（cuyo padre、cuya madre、cuyos hijos、cuyas calles）。書き言葉に多い。
+- creo que の que は「〜と」と内容をつなぐ接続詞で、前の名詞を説明する que とは別のもの。
+19b21 Esta|Este|la manera は女性名詞なので esta。 / es / la manera / como|donde|やり方の説明は como。donde は場所。 / =el ladrón / entró|entré|~él/yo / en|de|入る先は en。 / el banco.
+19b22 =Juan / imita|imito|~él/yo / la manera / como|cuando|やり方の説明は como。cuando は時。 / canta|cantan|歌うのは Rafael（1人）なので canta。 / =Rafael.
+19t23 Conozco|Conoce|~yo/él / a|en|知っている相手（人）には a が要る。 / un escritor / cuyo|cuya|後ろの padre（男性）に合わせて cuyo。 / padre / es|está|職業は ser。 / médico.
+19t24 Conozco|Conoce|~yo/él / a|en|知っている相手（人）には a が要る。 / un escritor / cuya|cuyo|持ち主の escritor ではなく、後ろの madre（女性）に合わせて cuya。 / madre / es|está|職業は ser。 / médica.
+19t25 Creo|Cree|~yo/él / que|de|「〜と思う」の「と」は que。 / su madre|su padre|madre は母、padre は父。 / es|está|職業は ser。 / médica.
+19t26 Todo / salió|salieron|todo（すべて）は単数扱いなので salió。 / como|cuando|「〜どおりに」は como。cuando は「〜するとき」。 / esperábamos.|esperaban|~nos/ellos
+19t27 Tengo|Tiene|~yo/él / una vecina / cuyos|cuya|持ち主の vecina ではなく、後ろの hijos（男性複数）に合わせて cuyos。 / hijos / estudian|estudia|主語は hijos（複数）なので estudian。 / aquí.
+19t28 Visitamos|Visitaron|~nos/ellos / un pueblo / cuyas|cuyo|持ち主の pueblo ではなく、後ろの calles（女性複数）に合わせて cuyas。 / calles / eran|estaban|「狭い」という性質は ser。 / muy / estrechas.|anchas|estrecho は狭い、ancho は広い。
+19t29 =El tren / que|quien|物（el tren）には quien を使わない。 / sale|salen|主語は el tren（単数）なので sale。 / a las ocho|a las nueve|ocho は8、nueve は9。 / va|viene|va は「行く」、viene は「来る」。 / a Madrid.
+19t30 Dicen|Dice|「〜だそうだ」は、主語を言わない ellos の形 dicen que。 / que|de|「〜と」は que。 / el tren / sale|salen|主語は el tren（単数）なので sale。 / a las ocho.|a las nueve|ocho は8、nueve は9。
+
+@20 現在分詞と進行・継続
+#1 現在分詞・estar ＋現在分詞
+- 現在分詞は、-ar → -ando、-er / -ir → -iendo（esperar → esperando、comer → comiendo）。
+- つづりが変わるもの：leer → leyendo、dormir → durmiendo、pedir → pidiendo、decir → diciendo。
+- 動詞に添えると「〜しながら・〜して」（comemos charlando、volvimos andando）。
+- estar ＋現在分詞で「今〜しているところ」。スペイン語では、現在形でも今していることを言える。
+20b01 =Siempre / comemos|comen|~nos/ellos / charlando.|charlado|「〜しながら」は現在分詞。charlado は過去分詞。
+20b02 ¿Podemos|Pueden|~nos/ellos / llegar|llegamos|poder のあとは不定詞。 / a tiempo?|a pie|a tiempo は「時間に間に合って」、a pie は「歩いて」。
+20b03 =Sí, / pero / vamos|van|~nos/ellos / corriendo.|corrido|「走って」は現在分詞。corrido は過去分詞。
+20b04 Estoy|Soy|進行形は estar ＋現在分詞。 / esperando|esperado|進行形は estar ＋現在分詞。esperado は過去分詞。 / a|de|待っている相手（人）には a が要る。 / María.
+20b05 ¿Qué / estás|eres|進行形は estar ＋現在分詞。 / haciendo?|hecho|進行形は estar ＋現在分詞。hecho は過去分詞。 / Estoy / buscando|buscado|進行形は estar ＋現在分詞。buscado は過去分詞。 / el móvil.
+20t06 ¿Qué / están|está|主語は los niños（複数）なので están。 / haciendo|hecho|進行形は estar ＋現在分詞。hecho は過去分詞。 / =los niños?
+20t07 =Mi hermana / está|es|進行形は estar ＋現在分詞。 / leyendo|leído|進行形は estar ＋現在分詞。leer → leyendo。 / en el sofá.|en la cama|sofá はソファ、cama はベッド。
+20t08 Volvimos|Volvieron|~nos/ellos / a casa|de casa|「家へ」は a casa、「家から」は de casa。 / andando.|andado|「歩いて」は現在分詞。andado は過去分詞。
+20t09 Estamos|Están|~nos/ellos / pidiendo|pedido|進行形は estar ＋現在分詞。pedir → pidiendo。 / la cena.|la comida|cena は夕食、comida は昼食・食事。
+20t10 =El bebé / está|es|進行形は estar ＋現在分詞。 / durmiendo|dormir|進行形は estar ＋現在分詞。dormir → durmiendo。 / en el coche.|en el tren|coche は車、tren は列車。
+#2 過去の進行・seguir・代名詞の位置
+- estaba ＋現在分詞で「（そのとき）〜しているところだった」（Carlos estaba estudiando cuando lo visité.）。
+- seguir ＋現在分詞で「まだ〜している・〜し続ける」（Sigo pensando en el proyecto.）。
+- me・te・se などの代名詞は、estar の前に置くか、現在分詞の後ろにくっつける。意味は同じ（Me estoy duchando. ＝ Estoy duchándome.）。
+- くっつけるときは、元の強く読む所にアクセント記号を付ける（duchándome、lavándose）。
+20b11 =Carlos / estaba|está|「訪ねたとき」という過去の時点のことなので estaba。 / estudiando|estudiado|進行形は estar ＋現在分詞。estudiado は過去分詞。 / cuando / lo|la|訪ねた相手は Carlos（男性）なので lo。 / visité.|visitó|~yo/él
+20b12 ¿Qué / estaban|estaba|ustedes には ellos と同じ形を使う。 / haciendo / ustedes? / Estábamos / preparando|preparado|進行形は estar ＋現在分詞。preparado は過去分詞。 / la comida.
+20b13 =¿En qué / piensa|piensas|usted には él・ella と同じ形を使う。 / usted? / Sigo|Sigue|~yo/él / pensando|pensado|「〜し続ける」は seguir ＋現在分詞。pensado は過去分詞。 / en|a|「〜のことを考える」は pensar en。 / el proyecto.
+20t14 Me|Se|浴びているのは「私」なので me。 / estoy|soy|進行形は estar ＋現在分詞。 / duchando.|duchado|進行形は estar ＋現在分詞。duchado は過去分詞。
+20t15 Estoy|Está|~yo/él / duchándome.|duchándose|浴びているのは「私」なので -me が付く。
+20t16 Nos|Se|準備しているのは「私たち」なので nos。 / estamos|están|~nos/ellos / preparando|preparado|進行形は estar ＋現在分詞。preparado は過去分詞。 / para|por|「〜のために（準備する）」は para。 / el viaje.
+20t17 =Cuando / llamaste,|llamó|~tú/él / estaba|estoy|「電話してきたとき」という過去の時点のことなので estaba。 / leyendo.|leído|進行形は estar ＋現在分詞。leer → leyendo。
+20t18 ¿Sigues|Sigo|~tú/yo / buscando|buscado|「まだ〜している」は seguir ＋現在分詞。buscado は過去分詞。 / piso?|trabajo|piso は住む部屋（マンション）、trabajo は仕事。
+20t19 =Ana / está|es|進行形は estar ＋現在分詞。 / lavándose|lavándome|洗っているのは Ana なので -se が付く。 / las manos.|los pies|mano は手、pie は足。
+20t20 ¿Qué / te|me|着るのは「君」なので te。 / estás|estoy|~tú/yo / poniendo?|puesto|進行形は estar ＋現在分詞。puesto は過去分詞。
+#3 seguir・ir・venir・llevar ＋現在分詞
+- seguir ＋現在分詞は「まだ〜している」。
+- ir ＋現在分詞は「だんだん〜していく」（Va haciendo calor.）。venir ＋現在分詞は、これまでずっと続いてきた変化（ha venido mejorando）。
+- llevar ＋時間＋現在分詞は「〜し始めて…になる」（Llevo tres meses trabajando aquí.）。
+20b21 =Carlos / terminó|terminé|~él/yo / la universidad, / pero|porque|pero は「しかし」、porque は「なぜなら」。 / sigue|sigo|~él/yo / estudiando.|estudiado|「まだ〜している」は seguir ＋現在分詞。estudiado は過去分詞。
+20b22 =El enfermo / iba|iban|主語は el enfermo（1人）なので iba。 / mejorando|mejorado|「だんだん〜していく」は ir ＋現在分詞。mejorado は過去分詞。 / cada|todo|「毎日・日に日に」は cada día。todo なら todos los días になる。 / día.
+20b23 Va|Van|天候を言う hacer calor は él・ella の形だけを使う。 / haciendo|hecho|「だんだん〜していく」は ir ＋現在分詞。hecho は過去分詞。 / calor|frío|calor は暑さ、frío は寒さ。 / =a partir de mayo.
+20b24 =La situación económica / ha|han|主語は la situación（単数）なので ha。 / venido|viniendo|haber のあとは過去分詞。viniendo は現在分詞。 / mejorando.|mejorado|これまで続いてきた変化は venir ＋現在分詞。mejorado は過去分詞。
+20b25 =Los alumnos / vienen|viene|主語は los alumnos（複数）なので vienen。 / adelantando|adelantado|これまで続いてきた変化は venir ＋現在分詞。adelantado は過去分詞。 / mucho.|poco|mucho は「大いに」、poco は「少し」。
+20t26 Llevo|Lleva|~yo/él / tres meses|tres años|mes は月、año は年。 / trabajando|trabajado|「〜し始めて…になる」は llevar ＋時間＋現在分詞。trabajado は過去分詞。 / aquí.
+20t27 ¿Sigues|Sigo|~tú/yo / viviendo|vivido|「まだ〜している」は seguir ＋現在分詞。vivido は過去分詞。 / en|a|住んでいる場所は en。 / Madrid?
+20t28 =El precio del pan / ha|han|主語は el precio（単数）なので ha。 / venido|viniendo|haber のあとは過去分詞。viniendo は現在分詞。 / subiendo.|bajando|subir は上がる、bajar は下がる。
+20t29 ¿Cuánto|Cuánta|tiempo は男性名詞なので cuánto。 / tiempo / llevas|llevo|~tú/yo / estudiando|estudiado|「〜し始めてどのくらい」は llevar ＋時間＋現在分詞。estudiado は過去分詞。 / francés?
+20t30 =Poco a poco / vamos|van|~nos/ellos / perdiendo|perdido|「だんだん〜していく」は ir ＋現在分詞。perdido は過去分詞。 / el miedo.|el tiempo|miedo は恐怖、tiempo は時間。

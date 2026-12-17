@@ -42,10 +42,11 @@
   function col(p) { return C.PB[p].col; }
 
   /* 文の語は、タップで意味が出る（4級以上は点線） */
-  function words(t) {
+  function words(t, sid) {
+    var gl = sid && D.SENT[sid].gl || {};   /* この文だけの意味（つづりは同じでも別の語など） */
     return t.split(/([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)/).map(function (p, i) {
       var e = i % 2 && ES_WORDS.names.indexOf(p) < 0 && DICT[p.toLowerCase()];
-      return e ? '<span class="w' + (e.lv === 3 || e.lv === 4 ? ' dot' : '') + '" data-w="' + esc(p.toLowerCase()) + '">' + esc(p) + '</span>' : esc(p);
+      return e ? '<span class="w' + (e.lv === 3 || e.lv === 4 ? ' dot' : '') + '" data-w="' + esc(p.toLowerCase()) + '"' + (gl[p.toLowerCase()] ? ' data-s="' + sid + '"' : '') + '>' + esc(p) + '</span>' : esc(p);
     }).join('');
   }
   /* ================= 課（ホーム）：1行ずつの目次。できている課だけを出し、10課ごとに切り替える ================= */
@@ -111,9 +112,10 @@
     if (sets.length > 1) sets.push({ name: 'まとめて全部', ids: L.core });
     if (PICK[n] == null) PICK[n] = Math.max(0, L.sets.map(function (x) { return x.ids.some(function (s) { return !S.sn[s]; }); }).indexOf(true));
     $('lesson').innerHTML = bar('第' + n + '課　' + L.title, '<button class="lnk" id="lMemo">文法メモ</button>') +
-      '<div class="scroll"><div class="rows pick" role="radiogroup" aria-label="セット">' + sets.map(function (x, i) { return '<button role="radio" data-i="' + i + '"><i class="rd"></i><span>' + esc(x.name) + '</span>' + known(x.ids.filter(function (s) { return S.sn[s] && S.sn[s].lv === 2; }).length) + pips(C.did(n, i)) + '</button>'; }).join('') + '</div>' +
+      '<div class="scroll">' + (L.intro ? '<button class="intro" id="lIntro"' + (S.set.snd ? '' : ' disabled') + '>' + ICO.play + '<span><b lang="es">' + esc(L.intro.es) + '</b><small>' + esc(L.intro.ja) + '</small></span></button>' : '') + '<div class="rows pick" role="radiogroup" aria-label="セット">' + sets.map(function (x, i) { return '<button role="radio" data-i="' + i + '"><i class="rd"></i><span>' + esc(x.name) + '</span>' + known(x.ids.filter(function (s) { return S.sn[s] && S.sn[s].lv === 2; }).length) + pips(C.did(n, i)) + '</button>'; }).join('') + '</div>' +
       '<p class="cap">4つの丸は、やった練習（左から 1〜4）。<br>「覚えた」は、別の日に訳から組めた文の数。</p></div>' +
       '<div class="ways">' + WAYS.map(function (w, i) { return '<button data-w="' + w[0] + '"><b>' + (i + 1) + '</b>' + w[1] + '</button>'; }).join('') + '</div>';
+    if (L.intro) $('lIntro').onclick = function () { Voice.play(L.intro.id); };   /* 課の見本。押したときだけ鳴る・記録には入れない */
     $('lesson').querySelector('.x').onclick = home; $('lMemo').onclick = function () { memo(n); };
     function face() {
       var st = C.did(n, PICK[n]), go = false;
@@ -238,7 +240,7 @@
   function learn() {
     var ids = R.set.ids, run = R; C.met(ids);
     show('learn');
-    $('learn').innerHTML = bar('聞く', '<button class="lnk" id="lJa">訳をかくす</button>') + '<div class="scroll lines" id="lList">' + ids.map(function (id) { var e = D.SENT[id]; return '<div class="ln" lang="es"><p>' + words(e.es) + '</p><small lang="ja">' + esc(e.ja) + '</small></div>'; }).join('') + '</div>' + deckHTML() + foot('シャドウイング');
+    $('learn').innerHTML = bar('聞く', '<button class="lnk" id="lJa">訳をかくす</button>') + '<div class="scroll lines" id="lList">' + ids.map(function (id) { var e = D.SENT[id]; return '<div class="ln" lang="es"><p>' + words(e.es, id) + '</p><small lang="ja">' + esc(e.ja) + '</small></div>'; }).join('') + '</div>' + deckHTML() + foot('シャドウイング');
     each('lList', '.ln', function (e, i) { e.onclick = function (ev) { if (!ev.target.closest('.w')) Ride.to(i); }; });
     $('learn').classList.remove('noja');
     $('lJa').onclick = function () { this.textContent = $('learn').classList.toggle('noja') ? '訳を出す' : '訳をかくす'; };
@@ -258,7 +260,7 @@
     $('voice').querySelector('.x').onclick = leave; $('go2').onclick = function () { run.mark(); run.next(); };
     text();
     deck('voice', ids, function (i, on, pass) {
-      if (i !== cur) { cur = i; n = 0; $('vEs').innerHTML = words(D.SENT[ids[i]].es); $('vJa').textContent = D.SENT[ids[i]].ja; }
+      if (i !== cur) { cur = i; n = 0; $('vEs').innerHTML = words(D.SENT[ids[i]].es, ids[i]); $('vJa').textContent = D.SENT[ids[i]].ja; }
       if (pass) {
         n++; run.pops++; run.heard(i);
         var b = $('dPlay').getBoundingClientRect();
@@ -292,11 +294,14 @@
     rate();
     if (s.ear) { $('again').onclick = function () { Voice.play(s.s); }; bindStep('pRate', RATES, 'speed', '', function () { rate(); Voice.play(s.s); }); }
     /* ディクテーションは音だけで置く。訳は、文ができてから出す */
-    $('ja').innerHTML = '<span>' + esc(se.ja) + '</span>'; $('ja').className = s.ear ? 'wait' : '';
-    $('es').className = 'build' + (se.es.length > 80 ? ' long' : '');
-    $('es').innerHTML = '<p>' + ch.map(function (c, i) { return '<span class="ck' + (q.indexOf(i) < 0 ? ' in' : '') + '"><span>' + words(c[0]) + '</span></span>'; }).join(' ') + '</p>';
+    /* 問いへの答えの文は、訳だけでは場面が分からないことがあるので、訳からのときは問いを添える */
+    $('ja').innerHTML = '<span>' + (s.full && se.q ? '<small lang="es">' + esc(D.SENT[se.q].es) + '</small>' : '') + esc(se.ja) + '</span>'; $('ja').className = (s.ear ? 'wait' : '') + (se.ja.length > 48 ? ' xl' : '');
+    $('es').className = 'build' + (se.es.length > 88 ? ' long xl' : se.es.length > 80 ? ' long' : se.es.length > 62 ? ' mid' : '');
+    $('es').innerHTML = '<p>' + ch.map(function (c, i) { return '<span class="ck' + (q.indexOf(i) < 0 ? ' in' : '') + '"><span>' + words(c[0], s.s) + '</span></span>'; }).join(' ') + '</p>';
     $('deck').className = 'cards' + (set.cards.length > 9 ? ' many' : '');
     $('deck').innerHTML = set.cards.map(function (c, i) { return '<button class="op" data-i="' + i + '" lang="es">' + esc(c.t) + '</button>'; }).join('');
+    /* 長いカードが多くて段がふえたら、その文だけ少し詰める（下のボタンが画面の外へ出ないように） */
+    ['many', 'tight'].forEach(function (c) { var d = $('deck'); if (d.offsetHeight > parseFloat(getComputedStyle(d).flexBasis) + 1) d.classList.add(c); });
     each('deck', '.op', function (b) {
       /* 指がふれた瞬間に反応する。キーボード・支援技術の操作は click で受ける */
       b.onpointerdown = function (e) { if (e.isPrimary !== false) tap(b); };
@@ -317,7 +322,7 @@
         if (c.at >= 0) { Snd.half(); return hint(s.ear ? '聞こえた順に選んでみよう' : 'お手本では、先に別の語が来ます'); }
         else { b.disabled = true; b.classList.add('ng'); }
         if (c.at < 0) errs.push('<span class="you">✕ ' + esc(c.t) + '</span> → <span class="it">○ ' + esc(C.bare(ch[c.target][0])) + '</span><br>' + C.why(s.s, c.t));
-        if (C.why(s.s, c.t).indexOf('訳') >= 0) $('ja').className = '';   /* 理由が訳にふれるときは、訳も見せる */
+        if (C.why(s.s, c.t).indexOf('訳') >= 0) $('ja').classList.remove('wait');   /* 理由が訳にふれるときは、訳も見せる */
         miss++; Snd.ng(); R.combo = 0; combo();
         return hint(C.why(s.s, c.t) || '「' + esc(c.t) + '」は、この文には入りません');
       }
@@ -331,7 +336,7 @@
     }
     function hint(t) { $('actions').innerHTML = t ? '<p class="hint">' + t + '</p>' : ''; }
     function win(r) {
-      over = true; cursor(); $('ja').className = '';
+      over = true; cursor(); $('ja').classList.remove('wait');
       var shape = Math.random() < 0.12 ? pick(Sky.RARE) : pick(Sky.SOLO), res = s.again ? {} : s.extra ? C.tried(s.s, !miss) || {} : C.built(s.s, !miss, { test: s.test, shape: shape });
       if (R.sents.indexOf(s.s) < 0) R.sents.push(s.s);
       if (!s.again) fuse();
@@ -372,7 +377,7 @@
     $(from).hidden = true; $('note').hidden = false; document.body.className = 'at-note'; guard();
     $('note').style.setProperty('--c', p.col);
     $('note').innerHTML = '<header class="bar"><button class="x" aria-label="もどる">✕</button><b class="nt">' + esc(p.name) + '</b></header><div class="scroll"><div class="see">' +
-      p.see.map(function (s) { var e = D.SENT[s]; return '<div class="ex"><button class="sp" data-s="' + s + '" aria-label="聞く">🔊</button><div><p lang="es">' + words(e.es) + '</p><small>' + esc(e.ja) + '</small></div></div>'; }).join('') +
+      p.see.map(function (s) { var e = D.SENT[s]; return '<div class="ex"><button class="sp" data-s="' + s + '" aria-label="聞く">🔊</button><div><p lang="es">' + words(e.es, s) + '</p><small>' + esc(e.ja) + '</small></div></div>'; }).join('') +
       '</div><ul id="lines">' + p.note.map(function (n) { return typeof n === 'string' ? '<li>' + n + '</li>' : '<li class="tb">' + table(n) + '</li>'; }).join('') + '</ul></div><button class="cta" id="nn">もどる</button>';
     each('note', '.sp', function (b) { b.onclick = function () { Voice.play(b.dataset.s); }; });
     $('nn').onclick = $('note').querySelector('.x').onclick = function () {
@@ -511,7 +516,7 @@
   document.addEventListener('click', function (e) {
     var w = e.target.closest && e.target.closest('.w'), pop = $('pop');
     if (!w) { pop.hidden = true; return; }
-    var d = DICT[w.dataset.w]; pop.innerHTML = '<b lang="es">' + esc(d.w) + '</b>' + esc(d.ja); pop.hidden = false;
+    var d = DICT[w.dataset.w], g = w.dataset.s && D.SENT[w.dataset.s].gl[w.dataset.w]; if (g) d = { w: g[0], ja: g[1] }; pop.innerHTML = '<b lang="es">' + esc(d.w) + '</b>' + esc(d.ja); pop.hidden = false;
     var r = w.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(innerWidth - pop.offsetWidth - 8, r.left + r.width / 2 - pop.offsetWidth / 2)) + 'px'; pop.style.top = Math.max(8, r.top - pop.offsetHeight - 8) + 'px';
   });
   $('quit').onclick = function () { Snd.tap(); leave(); };

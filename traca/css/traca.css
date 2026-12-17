@@ -295,7 +295,7 @@ select { min-height:48px; padding:0 12px; border-radius:14px; border:1px solid #
 .tgl { flex:none; min-width:84px; padding:0 14px 0 6px; text-align:right; font-size:14.5px; color:var(--dim); } .tgl i { display:inline-block; width:8px; height:8px; margin:0 2px 3px 9px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); } .tgl[aria-expanded=true] i { transform:rotate(-135deg); margin-bottom:-2px; }
 
 /* ---------- カードの画面：聞き直し・つぎへは、いつも下の同じ所 ---------- */
-#ask { min-height:30px; padding-top:4px; } #ja { min-height:2.9em; }
+#ask { min-height:30px; padding-top:4px; } #ja { min-height:3.1em; }
 #deck.cards,#deck.after { flex:0 0 206px; } #actions { height:46px; margin-top:4px; }
 #deck.after { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; height:auto; }
 #pbar { flex:none; height:58px; display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:center; }
@@ -331,3 +331,11 @@ select { min-height:48px; padding:0 12px; border-radius:14px; border:1px solid #
 #got i { flex:none; width:22px; height:22px; border-radius:50%; background:var(--c) center/72% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2305283b' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
 #got .ng { background:center/72% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9c8f' stroke-width='3'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); box-shadow:inset 0 0 0 2px #ff9c8f; }
 #done.lst .cap { margin:8px 0; font-size:14px; } #done.lst .cta { margin-top:0; }
+
+/* 課の見本（第16課から）・答えの文に添える問い */
+.intro { display:flex; width:100%; align-items:center; gap:12px; margin:0 0 10px; padding:9px 14px; border-radius:16px; text-align:left; background:#042c3fe0; } .intro svg { flex:none; width:20px; height:20px; color:var(--c,#a1efc6); }
+.intro b { display:block; font:800 17px/1.3 var(--f-es); } .intro small { display:block; font-size:14px; line-height:1.35; color:var(--dim); }
+#ja small { display:block; font:700 14px/1.3 var(--f-es); color:var(--dim); }
+@media (max-height:620px) { #es.build.mid p { font-size:17.5px; line-height:1.4; } #es.build.xl p { font-size:15px; line-height:1.35; } }
+#deck.cards.tight { gap:5px; } #deck.cards.tight .op { padding:2px 6px; font-size:15px; min-width:44px; }
+@media (max-height:620px) { #ja.xl { font-size:12.5px; line-height:1.3; } }

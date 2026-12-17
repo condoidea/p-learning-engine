@@ -47,13 +47,13 @@
       if (!o.length) D.PAIRS.forEach(function (p) { if (p[0] === sid) o = petals(p[1]); else if (p[1] === sid) o = petals(p[0]); });
       return o;
     }
-    function bare(t) { return t.replace(/[.,?!¿¡]/g, ''); }
+    function bare(t) { return t.replace(/[.,?!¿¡«»:]/g, ''); }
     /* 文法の形をまちがえたときの理由（問題データから） */
     function why(sid, t) {
       var w = ''; t = bare(t).toLowerCase();
       D.QS.forEach(function (q) {
         if (q.s !== sid || q.k === 'ear') return;
-        (q.k === 'two' ? q.bl.map(function (b) { return [b[1], b[2]]; }) : q.opts.slice(1)).forEach(function (o) { if (o[0].toLowerCase() === t) w = w || o[1]; });
+        (q.bl ? q.bl.map(function (b) { return [b[1], b[2]]; }) : q.opts.slice(1)).forEach(function (o) { if (o[0].toLowerCase() === t) w = w || o[1]; });
       });
       return w;
     }
@@ -105,13 +105,15 @@
       cards: function (sid, full) {
         var ch = D.SENT[sid].build, idx = ch.map(function (_, i) { return i; }).filter(function (i) { return !full || (D.SENT[sid].pre || []).indexOf(i) < 0; }), max = full ? MANY : FEW, n = (S.sn[sid] || {}).n || 0;
         if (idx.length > max) {
-          var key = idx.filter(function (i) { return why(sid, ch[i][1]); }), rest = idx.filter(function (i) { return key.indexOf(i) < 0; });
+          var key = idx.filter(function (i) { return ch[i][1] && why(sid, ch[i][1]); }), rest = idx.filter(function (i) { return key.indexOf(i) < 0; });
           rest = rest.filter(function (i) { return heavy(ch[i]); }).concat(rest.filter(function (i) { return !heavy(ch[i]); }));
           var k = rest.length ? n * 2 % rest.length : 0;
+          /* 文法の形だけで入りきらないときは、そこも回ごとにずらす */
+          if (key.length > max) { var j = n * 2 % key.length; key = key.slice(j).concat(key.slice(0, j)); }
           idx = uniq(key.concat(rest.slice(k), rest.slice(0, k))).slice(0, max).sort(function (a, b) { return a - b; });
         }
         /* まぜる「まちがいの語」：文法の形を先に。文にある語と同じつづりは使わない */
-        var words = ch.map(function (c) { return bare(c[0]).toLowerCase(); }), bad = shuffle(idx).filter(function (i) { return words.indexOf(bare(ch[i][1]).toLowerCase()) < 0; });
+        var words = ch.map(function (c) { return bare(c[0]).toLowerCase(); }), bad = shuffle(idx).filter(function (i) { return ch[i][1] && words.indexOf(bare(ch[i][1]).toLowerCase()) < 0; });
         bad = bad.filter(function (i) { return why(sid, ch[i][1]); }).concat(bad.filter(function (i) { return !why(sid, ch[i][1]); })).slice(0, idx.length > 8 ? 1 : 2);
         return { hide: idx, alternative: full && alternatives[sid], cards: shuffle(idx.map(function (i) { return { t: bare(ch[i][0]), at: i }; }).concat(bad.map(function (i) { return { t: bare(ch[i][1]), at: -1, target: i }; }))) };
       },
@@ -146,7 +148,11 @@
         if (mode === 'today') return Object.keys(D.SENT).filter(function (s) { return S.seen[s] === t; });
         var met = CORE.filter(function (s) { return S.sn[s] || S.seen[s]; }), keep = Object.keys(S.save).filter(function (s) { return D.SENT[s]; });
         if (mode === 'weak') return uniq(keep.concat(met.filter(function (s) { return S.sn[s]; }).sort(function (a, b) { return bad(b) - bad(a) || S.sn[a].s - S.sn[b].s; }))).slice(0, 12);
-        return shuffle(met).slice(0, 40);
+        /* 対になる文・問いと答え（PAIRS）は、はなさずに順番どおり続けて流す */
+        var unit = {};
+        D.PAIRS.forEach(function (p) { var a = p.filter(function (s) { return met.indexOf(s) >= 0; }); if (a.length > 1 && !a.some(function (s) { return unit[s]; })) a.forEach(function (s) { unit[s] = a; }); });
+        var out = []; shuffle(met).forEach(function (s) { if (out.indexOf(s) < 0) out = out.concat(unit[s] || [s]); });
+        return out.slice(0, 40);
       },
       today: function () { return dn(now()); },
       /* やった練習。S.st['課:セット'] のビット（1 聞く・2 シャドウイング・4 ディクテーション・8 訳から）。

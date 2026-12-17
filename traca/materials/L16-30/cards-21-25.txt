@@ -1,0 +1,233 @@
+@21 未来と感嘆文
+#1 未来形
+- 未来形は、不定詞の後ろに語尾を付ける（volver → volveré）。-ar・-er・-ir で語尾は同じ。
++ volver の未来形 || yo | volver<b>é</b> || tú | volver<b>ás</b> || él・ella・usted | volver<b>á</b> || nosotros | volver<b>emos</b> || vosotros | volver<b>éis</b> || ellos・ustedes | volver<b>án</b>
+- 前の部分が変わる動詞：hacer → haré、venir → vendré、poner → pondré、saber → sabré、haber → habrá、tener → tendré、poder → podré。
+- これからすること・約束に使う。tú などを主語にすると「〜しなさい」という強い指示にもなる（Te quedarás en casa.）。
+21b01 Haré|Hará|~yo/él / todo / lo|el|lo posible で「できること」。形容詞に付けて「〜なこと」を表すのは lo。 / posible.
+21b02 ¿A qué hora|Qué hora|「何時に」は a qué hora。a がないと「何時」。 / volverás?|volveré|~tú/yo
+21b03 Volveré|Volverá|~yo/él / a|en|時刻の「〜に」は a。 / las cinco.|las seis|cinco は5、seis は6。
+21b04 Te|Me|家に残るのは「君」なので te。 / quedarás|quedaré|~tú/yo / en|a|いる場所は en。 / casa.
+21b05 ¿Me|Te|家に残るのは「私」なので me。 / quedo|quedas|~yo/tú / en casa? / No, / vendrás|vendré|~tú/yo / conmigo.|contigo|conmigo は「私と」、contigo は「君と」。
+21t06 ¿Cuándo / sabrás|sabrá|~tú/él / la respuesta?|la pregunta|respuesta は答え、pregunta は質問。
+21t07 =Mañana / habrá|habrán|「〜がいる・ある」の haber は、いつも単数形。 / menos|más|menos は「より少ない」、más は「より多い」。 / gente.
+21t08 ¿A qué hora|Qué hora|「何時に」は a qué hora。a がないと「何時」。 / vendrán|vendrá|主語は tus padres（複数）なので vendrán。 / =tus padres?
+21t09 Pondré|Pondrá|~yo/él / los vasos|los platos|vaso はグラス、plato は皿。 / en|de|置く場所は en。 / la mesa.
+21t10 =Mañana / limpiarás|limpiaré|~tú/yo / tu|mi|tu は「君の」、mi は「私の」。 / habitación.
+#2 ir a・推量の未来
+- 予定・つもりは ir a ＋不定詞（Voy a ir al cine mañana.）。時刻表のように決まった予定は、現在形でも言える（El avión sale mañana.）。
+- 未来形は、今のことの推量にも使う（¿Dónde estará Felipe? ＝今どこにいるんだろう）。未来の話とはかぎらない。
+- 時刻や年齢の見当にも使う（¿Qué hora será?）。
+21b11 Voy|Va|~yo/él / a|de|予定は ir a ＋不定詞。 / ir / al|del|行き先には a。a ＋ el は al。 / cine / =mañana.
+21b12 ¿Qué / vas|voy|~tú/yo / a|de|予定は ir a ＋不定詞。 / hacer / =mañana? / Voy a / ir / al concierto.|del concierto|行き先には a。a ＋ el は al。
+21b13 =Ahora, / =mi madre / no / estará|será|どこにいるかは estar。「いないだろう」という推量は未来形。 / en|a|いる場所は en。 / casa.
+21b14 ¿Dónde / estará|será|どこにいるかは estar。「いるんだろう」という推量は未来形。 / Felipe?
+21b15 Estará|Estaré|~él/yo / en|a|いる場所は en。 / la oficina.|el hospital|oficina は職場、hospital は病院。
+21t16 No / veo|ve|~yo/él / a Marta. / ¿Estará|Será|どこにいるかは estar。「いるかな」という推量は未来形。 / en clase?
+21t17 =El avión / sale|salen|主語は el avión（単数）なので sale。 / =mañana / a|en|時刻の「〜に」は a。 / las seis.|las siete|seis は6、siete は7。
+21t18 =Esta noche / vamos|van|~nos/ellos / a|de|予定は ir a ＋不定詞。 / cenar / fuera.|en casa|cenar fuera で「外食する」。en casa は「家で」。
+21t19 Te|Me|te は「君に」、me は「私に」。 / llamaré|llamará|~yo/él / después de|antes de|después de は「〜したあとに」、antes de は「〜する前に」。 / comer.
+21t20 ¿Qué hora|A qué hora|「何時」は qué hora。a が付くと「何時に」。 / será|estará|時刻は ser。「〜くらいだろう」という推量は未来形。 / =ahora?
+#3 感嘆文・未来の時の表現
+- ¡Qué ＋名詞・形容詞・副詞！で「なんて〜！」（¡Qué pena! / ¡Qué cansado estoy! / ¡Qué bien cantas!）。
+- 数や量の多さには ¡Cuánto ...!。名詞の性・数に合わせる（¡Cuántos niños hay!）。
+- dentro de ＋期間は「今から〜後に」（dentro de dos días ＝2日後）。que viene は「次の〜・来〜」（la semana que viene ＝来週）。
+21b21 ¡Qué|Cuál|「なんて〜！」は qué。 / pena!|suerte|qué pena は「なんて残念」、qué suerte は「なんて運がいい」。
+21b22 ¡Qué|Cuál|「なんて〜！」は qué。 / calor|frío|calor は暑さ、frío は寒さ。 / hace!|está|暑い・寒いという天候は hacer calor・frío。
+21b23 ¡Qué|Cuál|「なんて〜！」は qué。 / cansado|contento|cansado は疲れた、contento はうれしい。 / estoy!|soy|疲れているという状態は estar。
+21t24 =Dentro de / dos días|dos meses|día は日、mes は月。 / volveré.|volverá|~yo/él
+21t25 =La semana / que viene|pasada|que viene は「次の」、pasada は「過ぎた・前の」。 / iré|fui|来週のことなので未来形。fui は点過去。 / a|en|行き先には a。 / Madrid.
+21t26 ¡Cuántos|Cuántas|niños は男性複数なので cuántos。 / niños / hay|son|「〜がいる」と、いることを伝えるのは hay。 / =en el parque!
+21t27 Nos|Se|「（たがいに）会う」のは「私たち」なので nos。 / veremos|verán|~nos/ellos / dentro de|antes de|dentro de は「今から〜後に」、antes de は「〜の前に」。 / una semana.
+21t28 =El mes / que viene|pasado|que viene は「次の」、pasado は「過ぎた・前の」。 / empezaré|empecé|来月のことなので未来形。empecé は点過去。 / a|de|「〜し始める」は empezar a ＋不定詞。 / trabajar.
+21t29 ¡Qué|Cuál|「なんて〜！」は qué。 / bien|bueno|歌い方（動詞）を説明するのは副詞 bien。bueno は名詞を説明する。 / cantas!|canto|~tú/yo
+21t30 ¡Cuánto|Cuánta|tiempo は男性名詞なので cuánto。 / tiempo / ha|he|主語は tiempo なので ha。 / pasado!|pasando|haber のあとは過去分詞。pasando は現在分詞。
+
+@22 過去未来・縮小辞・絶対最上級
+#1 過去未来
+- 過去未来は、未来形と同じ前の部分に、-ía の語尾を付ける（llegar → llegaría、tener → tendría、poder → podría）。
++ llegar の過去未来 || yo | llegar<b>ía</b> || tú | llegar<b>ías</b> || él・ella・usted | llegar<b>ía</b> || nosotros | llegar<b>íamos</b> || vosotros | llegar<b>íais</b> || ellos・ustedes | llegar<b>ían</b>
+- 過去のある時点から見て、これから起こること（Me dijo que llegaría a las seis. ＝「着く」と言った）。
+- 過去のことの推量（Serían las once. ＝11時ごろだっただろう）。今のことの推量は未来形。
+- 「もし〜なら…するのに」と、仮の話にも使う（En tu lugar, hablaría con ella.）。
+22b01 =Antonio / me|te|me は「私に」、te は「君に」。 / dijo|dije|~él/yo / que / llegaría|llegó|これから着くので過去未来。llegó なら「着いた」。 / a las seis.|a las siete|seis は6、siete は7。
+22b02 ¿A qué hora / llegará / =Isabel? / Me / dijo|dice|あとの llegaría（過去から見た未来）と組になるので、過去の dijo。 / que / llegaría / a las ocho.
+22b03 Serían|Serán|過去の時刻の推量なので過去未来。serán なら今の時刻の推量。 / las once / de la noche|de la mañana|noche は夜、mañana は朝・午前。 / cuando / =Tomás / regresó|regresé|~él/yo / a casa.
+22b04 ¿A qué hora|Qué hora|「何時に」は a qué hora。a がないと「何時」。 / volvió|volví|~él/yo / =a casa / =Tomás?
+22b05 Serían|Serán|過去の時刻の推量なので過去未来。serán なら今の時刻の推量。 / las once|las doce|once は11、doce は12。 / de|en|時刻に付ける「夜の」は de la noche。 / la noche.
+22t06 Me / dijo|dije|~él/yo / que / no / podría|pudo|これからのことなので過去未来。pudo なら「来られなかった」。 / venir.
+22t07 =Cuando / salimos,|salieron|~nos/ellos / serían|serán|過去の時刻の推量なので過去未来。serán なら今の時刻の推量。 / las nueve.|las diez|nueve は9、diez は10。
+22t08 Nos|Les|nos は「私たちに」、les は「彼らに」。 / dijeron / que / =el tren / saldría|salió|これから出るので過去未来。salió なら「出た」。 / tarde.|temprano|tarde は「遅れて」、temprano は「早く」。
+22t09 =Mi padre / tendría|tendrá|写真を撮った過去の時点での年齢の推量なので過去未来。 / unos|los|数に付く unos は「およそ」。 / veinte años|treinta años|veinte は20、treinta は30。 / =en esa foto.
+22t10 =En tu lugar, / hablaría|hablaré|「君の立場なら」という仮の話なので過去未来。 / con|de|「〜と話す」は hablar con。de なら「〜について」。 / ella.
+#2 丁寧な依頼・縮小辞と増大辞
+- ¿Podría usted ＋不定詞？は「〜していただけますか」というていねいな頼み方。puede よりもやわらかい。
+- -ito / -ita は、小ささや親しみを表す（casa → casita、momento → momentito、hermano → hermanito）。
+- -ón や -azo は、大きさや「すごい」という気持ちを表す（casa → caserón、coche → cochazo）。性が変わることもある（la casa → el caserón）。
+22b11 ¿Podría|Podrías|usted には él・ella と同じ形を使う。 / usted / pasarme|pasarte|取ってほしいのは「私」なので -me。 / el pan?|el vino|pan はパン、vino はワイン。
+22b12 ¿Podría|Podrías|usted には él・ella と同じ形を使う。 / usted / pasarme|pasarte|取ってほしいのは「私」なので -me。 / la sal?|el azúcar|sal は塩、azúcar は砂糖。 / =Sí, / cómo no.
+22t13 Vivo|Vive|~yo/él / en|a|住んでいる場所は en。 / una casa / pequeña.|pequeño|casa は女性名詞なので pequeña。
+22t14 Vivo|Vive|~yo/él / en|a|住んでいる場所は en。 / una|un|casita は、元の casa と同じ女性名詞。 / casita.
+22t15 ¡Vaya|Vamos|驚きの「なんという〜」は、決まった言い方で vaya ＋名詞。 / caserón!|casita|caserón は大きな家、casita は小さな家。
+22t16 ¿Podría|Podrías|usted には él・ella と同じ形を使う。 / usted / hablar|habla|poder のあとは不定詞。 / más|menos|más は「もっと」、menos は「より少なく」。 / despacio?
+22t17 ¿Tienes|Tengo|~tú/yo / un|una|momentito は、元の momento と同じ男性名詞。 / momentito?
+22t18 =La niña / lleva|llevo|~él/yo / una|un|bolsita は、元の bolsa と同じ女性名詞。 / bolsita / roja.|rojo|bolsita（女性）に合わせて roja。
+22t19 Mi hermanito|Mi hermanita|hermanito は弟、hermanita は妹。 / ya|todavía|「もう」は ya。todavía は「まだ」。 / sabe|puede|習って身につけた「〜できる」は saber。 / leer.
+22t20 ¡Qué|Cuál|「なんて〜！」は qué。 / cochazo|cochecito|cochazo はすごい車、cochecito は小さな車・ベビーカー。 / tienes!|tengo|~tú/yo
+#3 絶対最上級 -ísimo
+- 形容詞に -ísimo を付けると「ものすごく〜」。母音で終わる語は、その母音を取って付ける（caro → carísimo、grande → grandísimo）。
+- 子音で終わる語は、そのまま付ける（fácil → facilísimo、difícil → dificilísimo）。元のアクセント記号は消える。
+- 音を保つために、つづりが変わる：rico → riquísimo、simpático → simpatiquísimo。
+- 形容詞なので、性・数を合わせる（riquísima、grandísimas）。副詞にも付く（temprano → tempranísimo）。
+22b21 =El examen / de inglés|de español|inglés は英語、español はスペイン語。 / era|es|「簡単だった」と過去のことなので era。 / facilísimo.|facilísima|主語 el examen に合わせて男性単数。
+22b22 ¿Cómo|Cuándo|cómo は「どう」、cuándo は「いつ」。 / fue|es|「どうだった」と過去のことなので fue。 / el examen?
+22b23 Fue|Es|「難しかった」と過去のことなので fue。 / dificilísimo.|dificilísima|試験（el examen）のことなので男性単数。
+22t24 =La comida / está|son|主語は la comida（単数）。食べてみた味は estar で言う。 / riquísima.|riquísimo|主語 la comida に合わせて女性単数。
+22t25 =Las casas / son|es|主語は las casas（複数）なので son。 / grandísimas.|grandísimos|主語 las casas に合わせて女性複数。
+22t26 =Las entradas / son|es|主語は las entradas（複数）なので son。 / carísimas.|carísimos|主語 las entradas に合わせて女性複数。
+22t27 =El agua / está|están|主語は el agua（単数）なので está。 / buenísima.|buenísimo|agua は el が付くが女性名詞なので buenísima。
+22t28 =Tus amigos / son|es|主語は tus amigos（複数）なので son。 / simpatiquísimos.|simpatiquísimas|主語 tus amigos に合わせて男性複数。
+22t29 =Esta pregunta / es|son|主語は esta pregunta（単数）なので es。 / dificilísima.|dificilísimo|主語 esta pregunta に合わせて女性単数。
+22t30 =Hoy / me|se|起きたのは「私」なので me。 / he|ha|~yo/él / levantado / tempranísimo.|tardísimo|temprano は「早く」、tarde は「遅く」。
+
+@23 未来完了・過去未来完了・電話
+#1 未来完了
+- 未来完了は、未来のある時点までに終わっていること。形は「haber の未来形＋過去分詞」。
++ haber の未来形 || yo | habré || tú | habrás || él・ella・usted | habrá || nosotros | habremos || vosotros | habréis || ellos・ustedes | habrán
+- Mañana a las once llegaré は「11時に着く」。habré llegado は「11時にはもう着いている」。
+- 「もう〜しただろう」と、今の時点で終わっていることの推量にも使う（Carmen ya habrá llegado a la estación.）。
+- 期限の「〜までに」は para（para el domingo ＝日曜までに）。
+23t01 =Mañana / =a las once / llegaré|llegará|~yo/él / a|en|着く先は a。llegar a 〜。 / Quito.
+23b02 =Mañana / =a las once / habré|habrá|~yo/él / llegado|llegando|haber のあとは過去分詞。llegando は現在分詞。 / a|en|着く先は a。llegar a 〜。 / Quito.
+23b03 ¿Tendrás|Tendré|~tú/yo / tiempo / para|por|「〜する（ための）時間」は tiempo para。 / ir / al cine / conmigo|contigo|conmigo は「私と」、contigo は「君と」。 / =esta noche?
+23b04 =Sí, / =pues / habré|habrá|~yo/él / terminado|terminando|haber のあとは過去分詞。terminando は現在分詞。 / el trabajo / =a las seis.
+23b05 =Carmen / =ya / habrá|habré|~él/yo / llegado|llegando|haber のあとは過去分詞。llegando は現在分詞。 / a|en|着く先は a。llegar a 〜。 / la estación.
+23t06 =Para el domingo / =ya / habremos|habrán|~nos/ellos / vuelto|volviendo|haber のあとは過去分詞。volver → vuelto。 / a casa.|de casa|「家へ」は a casa、「家から」は de casa。
+23t07 =La clase / empezará|empezaré|主語は la clase なので empezará。 / a las nueve.|a las diez|nueve は9、diez は10。
+23t08 =A las nueve y media / =la clase / =ya / habrá|habré|主語は la clase なので habrá。 / empezado.|empezando|haber のあとは過去分詞。empezando は現在分詞。
+23t09 ¿Habrás|Habré|~tú/yo / hecho|haciendo|haber のあとは過去分詞。hacer → hecho。 / la compra|la cena|hacer la compra は「買い物をする」、hacer la cena は「夕食を作る」。 / =para las seis?
+23t10 =Para mañana / =ya / habrán|habrá|~ellos/él / abierto|abriendo|haber のあとは過去分詞。abrir → abierto。 / la tienda.
+#2 過去未来完了と推量
+- 過去未来完了は「haber の過去未来＋過去分詞」（habría llegado）。過去の時点から見て、そのあとのある時点までに終わっていること。
++ haber の過去未来 || yo | habría || tú | habrías || él・ella・usted | habría || nosotros | habríamos || vosotros | habríais || ellos・ustedes | habrían
+- 「〜と言った」「〜と思っていた」に続けることが多い（Juan me dijo que habría terminado para las siete.）。
+- 過去のことの推量にも使う（Se habría quedado en casa. ＝家にいたのだろう）。今の時点での推量なら未来完了（¿Ya habrán empezado?）。
+23b11 =La señora López / nos|les|nos は「私たちに」、les は「彼らに」。 / dijo|dije|~él/yo / que / =los niños / habrían|habían|推量なので過去未来完了。habían なら「帰宅した」。 / llegado / a casa / antes de|después de|antes de は「〜の前に」、después de は「〜のあとに」。 / anochecer.
+23b12 =Juan / me / dijo|dije|~él/yo / que / habría|había|推量なので過去未来完了。había なら「終えた」。 / terminado|terminando|haber のあとは過去分詞。terminando は現在分詞。 / el trabajo / =para las siete / =de la tarde.
+23b13 =Entonces / =ya / habría|habrá|過去の時点での推量なので habría。habrá は今の時点での推量。 / salido|saliendo|haber のあとは過去分詞。saliendo は現在分詞。 / el último autobús.|el primer autobús|último は最後の、primero は最初の。
+23b14 =¿Ya / habrán|habrían|今の時点での推量なので未来完了の habrán。 / empezado|empezando|haber のあとは過去分詞。empezando は現在分詞。 / =las clases?
+23b15 =No, / todavía no|ya no|todavía no は「まだ〜ない」、ya no は「もう〜ない」。 / habrán|habrían|今の時点での推量なので未来完了の habrán。 / empezado.
+23t16 =Pedro / dijo|dije|~él/yo / que / =para el viernes / =ya / habría|había|推量なので過去未来完了。había なら「送った」。 / enviado|enviando|haber のあとは過去分詞。enviando は現在分詞。 / las fotos.
+23t17 Pensaba|Pensaban|~yo/ellos / que / =para junio / =ya / habrías|habrás|「思っていた」時点から見た完了なので habrías。 / vuelto.|volviendo|haber のあとは過去分詞。volver → vuelto。
+23t18 Creíamos|Creían|~nos/ellos / que / =para las diez / =ya / habría|habrá|「思っていた」時点から見た完了なので habría。 / acabado|acabando|haber のあとは過去分詞。acabando は現在分詞。 / =la fiesta.
+23t19 =La puerta / está|es|「開いている」という状態は estar。 / abierta. / =¿Quién / la / habrá|habré|quién は él・ella と同じ扱いなので habrá。 / abierto?
+23t20 =Ayer / no / vi|vio|~yo/él / a Luis / en clase. / Se|Me|主語は Luis。quedarse の代名詞は se。 / habría|había|訳は「〜のだろう」という推量なので habría。había なら事実として言う形。 / quedado / en casa.
+#3 実現しなかった希望・電話の表現
+- habría querido / habría deseado ＋不定詞は「〜したかった（のにできなかった）」。
+- 電話の決まり文句：¿De parte de quién?（どちらさまですか）、¿Quiere dejar un mensaje?（伝言を残されますか）。
+- 「〜に伝言をする」は dar un mensaje a 〜。相手を表す le を、動詞の後ろに付ける（darle un mensaje a Ana）。
+23b21 =Anoche / telefoneé|telefoneó|~yo/él / a|de|電話をかける先は a。 / su casa, / pero|porque|pero は「しかし」、porque は「なぜなら」。 / nadie|alguien|nadie は「だれも〜ない」、alguien は「だれか」。 / contestó.
+23b22 =Tal vez / todos / nos|se|主語は「私たちみんな」なので nos。 / habríamos|habrían|~nos/ellos / acostado.|acostando|haber のあとは過去分詞。acostando は現在分詞。
+23b23 Habría|Habrá|「〜したかったのに」は habría querido。habrá は今の時点での推量。 / querido|queriendo|haber のあとは過去分詞。queriendo は現在分詞。 / hablar / con|de|「〜と話す」は hablar con。de なら「〜について」。 / usted / =el viernes pasado.
+23b24 Habría|Habrá|「〜したかったのに」は habría deseado。habrá は今の時点での推量。 / deseado|deseando|haber のあとは過去分詞。deseando は現在分詞。 / ver / a su padre.|a su madre|padre は父、madre は母。
+23t25 ¿Puede|Puedes|訳のていねいな言い方から、相手は usted。 / darle|darme|伝える相手は Ana なので le。 / un mensaje / a Ana?
+23t26 ¿Quiere|Quieres|訳のていねいな言い方から、相手は usted。 / dejar|deja|querer のあとは不定詞。 / un mensaje?|un regalo|mensaje は伝言、regalo は贈り物。
+23t27 ¿De|A|決まった言い方で de parte de。 / parte / de|a|決まった言い方で de parte de。 / quién, / =por favor?
+23t28 ¿Ha|Han|alguien は1人として扱うので ha。 / llamado|llamando|haber のあとは過去分詞。llamando は現在分詞。 / alguien|algo|alguien は「だれか」、algo は「何か」。 / =esta mañana?
+23t29 Habría|Habrá|「〜したかったのに」は habría querido。habrá は今の時点での推量。 / querido|queriendo|haber のあとは過去分詞。queriendo は現在分詞。 / llamarte|llamarme|電話する相手は「君」なので -te。 / =ayer.
+23t30 ¿Habrá|Habré|~él/yo / llegado|llegando|haber のあとは過去分詞。llegando は現在分詞。 / =Luis / para|desde|「〜までに」は para。desde は「〜から」。 / las cinco?
+
+@24 接続法現在①
+#1 願望と接続法現在の形
+- 接続法現在は、yo の現在形の -o を取って語尾を付ける。-ar は e の仲間、-er / -ir は a の仲間になる。
++ estudiar の接続法現在 || yo | estudi<b>e</b> || tú | estudi<b>es</b> || él・ella・usted | estudi<b>e</b> || nosotros | estudi<b>emos</b> || vosotros | estudi<b>éis</b> || ellos・ustedes | estudi<b>en</b>
++ escribir の接続法現在 || yo | escrib<b>a</b> || tú | escrib<b>as</b> || él・ella・usted | escrib<b>a</b> || nosotros | escrib<b>amos</b> || vosotros | escrib<b>áis</b> || ellos・ustedes | escrib<b>an</b>
+- 「自分が〜したい」は不定詞（Deseo estudiar más.）。「ほかの人に〜してほしい」は que ＋接続法（Deseo que estudies más.）。
+- 音を保つために、つづりが変わる動詞がある：llegar → llegue、averiguar → averigüe。
+24t01 Deseo|Desea|~yo/él / estudiar|estudie|したいのも勉強するのも「私」なので、不定詞。 / más.|menos|más は「もっと」、menos は「より少なく」。
+24b02 Deseo|Desea|~yo/él / que / estudies|estudias|「〜してほしい」の que のあとは接続法。estudias は直説法現在。 / más.
+24t03 Deseo|Desea|~yo/él / que / =Ana / estudie|estudia|「〜してほしい」の que のあとは接続法。estudia は直説法現在。 / más.
+24b04 ¿Qué / quiere|quieres|usted には él・ella と同じ形を使う。 / usted / que / averigüe|averiguo|「〜してほしい」の que のあとは接続法。averiguo は直説法現在。 / =yo?
+24b05 Quiero|Quiere|~yo/él / que / =usted / averigüe|averigua|「〜してほしい」の que のあとは接続法。averigua は直説法現在。 / la causa / del|al|「事故の原因」の「の」は de。de ＋ el は del。 / accidente.
+24t06 Quiero|Quiere|~yo/él / que / escribas|escribes|「〜してほしい」の que のあとは接続法。escribes は直説法現在。 / a|de|手紙を書く相手には a。 / tu abuela.
+24t07 Queremos|Quieren|~nos/ellos / viajar|viajemos|したいのも旅行するのも「私たち」なので、不定詞。 / juntos.|junto|「私たち」は複数なので juntos。
+24t08 Queremos|Quieren|~nos/ellos / que / viajes|viajas|「〜してほしい」の que のあとは接続法。viajas は直説法現在。 / con / nosotros.|vosotros|nosotros は「私たち」、vosotros は「君たち」。
+24t09 Espero|Espera|~yo/él / que / =mis padres / coman|comen|「〜だといいな」の esperar que のあとは接続法。comen は直説法現在。 / bien.|bueno|食べ方（動詞）を説明するのは副詞 bien。
+24t10 ¿Quieres|Quiero|~tú/yo / que / prepare|preparo|「〜してほしい」の que のあとは接続法。preparo は直説法現在。 / la cena?|la mesa|preparar la cena は「夕食を作る」。mesa は食卓。
+#2 判断（creo / no creo que）と感情
+- creo que（〜と思う）のあとは直説法。no creo que（〜とは思わない）のあとは接続法。
+- 感情を言う siento que（残念だ）、me alegro de que（うれしい）のあとは接続法。それが事実でも接続法を使う（Me alegro de que vivas cerca.）。
+- 接続法現在は、今のことにも、これからのことにも使う（No creo que lleguen hoy.）。
+24t11 Creo / que / =ellos / terminarán|terminen|creo que のあとは直説法。terminen は接続法。 / el trabajo / para|desde|「〜までに」は para。desde は「〜から」。 / mañana.
+24b12 No / creo / que / =ellos / terminen|terminarán|no creo que のあとは接続法。terminarán は直説法の未来形。 / el trabajo / para|desde|「〜までに」は para。desde は「〜から」。 / mañana.
+24b13 ¿Crees / que / llegaremos / a tiempo? / =No, / no / creo / que / lleguemos|llegamos|no creo que のあとは接続法。llegamos は直説法。 / a tiempo.
+24b14 Siento|Siente|~yo/él / mucho / que / =siempre / llegues|llegas|感情を言う siento que のあとは接続法。llegas は直説法現在。 / tarde|temprano|tarde は「遅く」、temprano は「早く」。 / a la clase.
+24t15 Me / alegro|alegra|主語が yo の形は me alegro de que。 / de|a|「〜してうれしい」は alegrarse de。 / que / llegues|llegas|感情を言う me alegro de que のあとは接続法。llegas は直説法現在。 / a tiempo.
+24t16 Creo|Cree|~yo/él / que / =mis amigos / llegarán|lleguen|creo que のあとは直説法。lleguen は接続法。 / =hoy.
+24t17 No / creo / que / =mis amigos / lleguen|llegarán|no creo que のあとは接続法。llegarán は直説法の未来形。 / hoy.|mañana|hoy は今日、mañana は明日。
+24t18 Me / alegro / de|a|「〜してうれしい」は alegrarse de。 / que / vivas|vives|感情を言う me alegro de que のあとは接続法。vives は直説法現在。 / cerca.|lejos|cerca は「近くに」、lejos は「遠くに」。
+24t19 Siento|Siente|~yo/él / que / trabajes|trabajas|感情を言う siento que のあとは接続法。trabajas は直説法現在。 / tanto.
+24t20 No / creo / que / =los alumnos / estudien|estudian|no creo que のあとは接続法。estudian は直説法現在。 / hoy.|mañana|hoy は今日、mañana は明日。
+#3 必要・大切さと接続法
+- es necesario que（〜する必要がある）、es importante que（〜することが大切だ）のあとは接続法。
+- だれがするかを言わない一般の話なら、es necesario ＋不定詞（Es necesario trabajar.）。
+- pedir que（〜するように頼む・言う）のあとも接続法（El médico nos pide que descansemos.）。
+- dicen que（〜だそうだ）は情報を伝えるだけなので直説法（Dicen que se completará ...）。
+24b21 Es / necesario|necesaria|que 以下の内容が主語のときは、男性単数の形。 / que / =el gobierno / tome|toma|es necesario que のあとは接続法。toma は直説法現在。 / medidas / preventivas.|preventivos|medidas（女性複数）に合わせて preventivas。
+24b22 Es / importante / que / tomemos|tomamos|es importante que のあとは接続法。tomamos は直説法。 / las medidas necesarias / para / evitar|evitemos|para のあとで、する人が同じなら不定詞。 / la crisis.
+24b23 Dicen|Dice|「〜だそうだ」は、主語を言わない ellos の形 dicen que。 / que / se / completará|complete|dicen que は情報を伝えるので直説法。complete は接続法。 / el aeropuerto / =en diciembre.
+24b24 Me / alegro / de|a|「〜してうれしい」は alegrarse de。 / que / se / complete|completará|感情を言う me alegro de que のあとは接続法。completará は直説法の未来形。 / antes de|después de|antes de は「〜の前に」、después de は「〜のあとに」。 / finalizar / el año.
+24t25 Es / necesario / que / trabajemos|trabajamos|es necesario que のあとは接続法。trabajamos は直説法。 / juntos.|junto|「私たち」は複数なので juntos。
+24t26 Es / importante / que / bebáis|bebéis|es importante que のあとは接続法。bebéis は直説法現在。 / agua.|leche|agua は水、leche は牛乳。
+24t27 Es / necesario / que / =los niños / coman|comen|es necesario que のあとは接続法。comen は直説法現在。 / bien.|bueno|食べ方（動詞）を説明するのは副詞 bien。
+24t28 =El médico / nos|les|nos は「私たちに」、les は「彼らに」。 / pide|pido|~él/yo / que / descansemos.|descansamos|「〜するように言う」の pedir que のあとは接続法。descansamos は直説法。
+24t29 Me / alegro / de|a|「〜してうれしい」は alegrarse de。 / que / aprendas|aprendes|感情を言う me alegro de que のあとは接続法。aprendes は直説法現在。 / tanto.
+24t30 Quiero|Quiere|~yo/él / que / aprendáis|aprendéis|「〜してほしい」の que のあとは接続法。aprendéis は直説法現在。 / a|de|「〜することを覚える」は aprender a ＋不定詞。 / nadar.
+
+@25 接続法現在②
+#1 不規則な接続法・助言
+- 多くは、yo の現在形から作る：tengo → tenga、salgo → salga、hago → haga、conozco → conozca、puedo → pueda。
+- yo の形から作れないもの：ser → sea、estar → esté、ir → vaya、saber → sepa、haber → haya、dar → dé。
++ ser の接続法現在 || yo | sea || tú | seas || él・ella・usted | sea || nosotros | seamos || vosotros | seáis || ellos・ustedes | sean
+- es mejor que（〜したほうがいい）のあとも接続法（Es mejor que vayas a casa.）。
+- 「〜できる秘書」「〜に出る列車」のように、まだ決まっていない相手や物の条件を言うときも接続法。
+25t01 Espero|Espera|~yo/él / que / estés|estás|「〜だといいな」の esperar que のあとは接続法。estás は直説法現在。 / bien.|mal|bien は「元気で」、mal は「具合が悪く」。
+25t02 Quiero|Quiere|~yo/él / que / seas|eres|「〜してほしい」の que のあとは接続法。eres は直説法現在。 / feliz.|felices|主語は「君」（1人）なので feliz。
+25t03 Es / mejor|peor|mejor は「よりよい」、peor は「より悪い」。 / que / vayas|vas|es mejor que のあとは接続法。vas は直説法現在。 / a|en|行き先には a。 / casa.
+25b04 Busco|Busca|~yo/él / una secretaria / que / sepa|sabe|まだ決まっていない人の条件なので接続法。sabe は直説法現在。 / inglés / y español.
+25b05 Tomaré|Tomará|~yo/él / un tren / que / salga|salgo|主語は un tren なので él の形 salga。salgo は yo の形。 / mañana / por la mañana.|por la tarde|por la mañana は午前中に、por la tarde は午後に。
+25t06 Es / mejor / que / salgamos|salimos|es mejor que のあとは接続法。salimos は直説法。 / pronto.|tarde|pronto は「早く」、tarde は「遅く」。
+25t07 Quiero|Quiere|~yo/él / que / hagas|haces|「〜してほしい」の que のあとは接続法。haces は直説法現在。 / la cena.|la compra|hacer la cena は「夕食を作る」、hacer la compra は「買い物をする」。
+25t08 Espero|Espera|~yo/él / que / tengas|tienes|「〜だといいな」の esperar que のあとは接続法。tienes は直説法現在。 / tiempo / para|por|「〜する（ための）時間」は tiempo para。 / ayudarme.|ayudarte|手伝ってほしいのは「私」なので -me。
+25t09 Busco|Busca|~yo/él / a|de|人を目的語にするときは a が要る。 / alguien / que / sepa|sabe|まだ決まっていない人の条件なので接続法。sabe は直説法現在。 / cocinar.
+25t10 Espero|Espera|~yo/él / que / haya|hay|「〜だといいな」の esperar que のあとは接続法。hay は直説法現在。 / sitio|tiempo|sitio は場所、tiempo は時間。 / para todos.
+#2 関係節の接続法（探す・いない）
+- 実際に知っている人の説明は直説法（Conozco a un médico que habla español.）。
+- 「〜する人は1人もいない」と、いないことを言うときは接続法（No conozco a ningún médico que hable español.）。
+- 「〜する人を探している・必要だ・いますか」と、まだ決まっていない相手の条件を言うときも接続法。
+- 同じ「本を探す」でも、ある決まった本なら直説法（el libro que dejé aquí）、条件に合えばどれでもよい本なら接続法（un libro que sea fácil）。
+25t11 Conozco|Conoce|~yo/él / a|en|知っている相手（人）には a が要る。 / un médico / que / habla|hable|実際に知っている医師の説明なので直説法。hable は接続法。 / español.
+25b12 No / conozco|conoce|~yo/él / a / ningún médico|algún médico|ningún は「1人も〜ない」、algún は「だれか・どれか」。 / que / hable|habla|「1人も知らない」と、いないことを言うので接続法。habla は直説法現在。 / español.
+25b13 ¿Conoce|Conoces|usted には él・ella と同じ形を使う。 / usted / algún médico|alguno médico|男性単数の名詞の前では algún になる。 / que / hable|habla|いるかどうかを聞いているので接続法。habla は直説法現在。 / español?
+25b14 =No, / no / conozco|conoce|~yo/él / ningún médico|algún médico|ningún は「1人も〜ない」、algún は「だれか・どれか」。 / que / hable|habla|「1人も知らない」と、いないことを言うので接続法。habla は直説法現在。 / español.
+25t15 Necesito|Necesita|~yo/él / un médico / que / pueda|puede|まだ決まっていない医師の条件なので接続法。puede は直説法現在。 / venir / hoy.|mañana|hoy は今日、mañana は明日。
+25t16 Necesitamos|Necesitan|~nos/ellos / una casa / que / tenga|tiene|まだ決まっていない家の条件なので接続法。tiene は直説法現在。 / jardín.|piscina|jardín は庭、piscina はプール。
+25t17 Tengo|Tiene|~yo/él / un vecino / que / sabe|sepa|実際にいる人の説明なので直説法。sepa は接続法。 / arreglar|arregla|「〜できる」の saber のあとは不定詞。 / bicis.
+25t18 ¿Hay|Está|「〜はいますか」と、いるかどうかを聞くのは hay。 / alguien|algo|alguien は「だれか」、algo は「何か」。 / que / pueda|puede|いるかどうかを聞いているので接続法。puede は直説法現在。 / ayudarme?
+25t19 Busco|Busca|~yo/él / el libro / que / dejé|deje|実際に置いた、決まった本なので直説法。deje は接続法。 / =aquí / =ayer.
+25t20 Busco|Busca|~yo/él / un libro / que / sea|es|条件に合えばどの本でもよいので接続法。es は直説法現在。 / fácil|difícil|fácil はやさしい、difícil は難しい。 / de leer.
+#3 hay / no hay ... que
+- alguien（だれか）⇔ nadie（だれも〜ない）、algo（何か）⇔ nada（何も〜ない）。
+- no hay nadie que・no hay nada que のあとは接続法（No hay nada que quiera comer.）。
+- ¿Hay alguien que ...?・¿Hay algo que ...? と、あるかどうかを聞くときも接続法（¿Hay algo que quieras comer?）。
+- 実際にあるものを言うときは直説法（Hay algo que quiero enseñarte.）。
+25b21 No / hay|está|「〜がある」は hay。 / nada|nadie|nada は「何も」、nadie は「だれも」。 / que / quiera|quiero|「何もない」と言うときは接続法。quiero は直説法現在。 / comer.
+25b22 =¿Hay / alguien|algo|alguien は「だれか」、algo は「何か」。 / que / pueda|puede|いるかどうかを聞いているので接続法。puede は直説法現在。 / ir / conmigo?|contigo|conmigo は「私と」、contigo は「君と」。 / =No, / =no hay / nadie / que / pueda / ir.
+25b23 =¿Hay / algún tren / que / salga|sale|あるかどうかを聞いているので接続法。sale は直説法現在。 / antes de|después de|antes de は「〜の前に」、después de は「〜のあとに」。 / las seis de la mañana? / =No, / =no hay / ningún tren / que / salga / tan temprano.
+25b24 ¿Hay / algo|alguien|algo は「何か」、alguien は「だれか」。 / que / quieras|quieres|あるかどうかを聞いているので接続法。quieres は直説法現在。 / comer?
+25b25 =No, / no / hay / nada|nadie|nada は「何も」、nadie は「だれも」。 / que / quiera|quiero|「何もない」と言うときは接続法。quiero は直説法現在。 / comer.
+25t26 Hay / algo|alguien|algo は「何か」、alguien は「だれか」。 / que / quiero|quiera|実際にあるものの説明なので直説法。quiera は接続法。 / enseñarte.|enseñarme|見せる相手は「君」なので -te。
+25t27 ¿Hay / algo|alguien|algo は「何か」、alguien は「だれか」。 / que / quieras|quieres|あるかどうかを聞いているので接続法。quieres は直説法現在。 / preguntarme?|preguntarte|聞く相手は「私」なので -me。
+25t28 No / hay / nadie|nada|nadie は「だれも」、nada は「何も」。 / que / tenga|tiene|「だれもいない」と言うときは接続法。tiene は直説法現在。 / coche.|bici|coche は車、bici は自転車。
+25t29 ¿Hay / alguien|algo|alguien は「だれか」、algo は「何か」。 / que / conozca|conoce|いるかどうかを聞いているので接続法。conoce は直説法現在。 / este|esta|pueblo は男性名詞なので este。 / pueblo?
+25t30 No / hay / nadie|nada|nadie は「だれも」、nada は「何も」。 / que / me / dé|da|「だれもいない」と言うときは接続法。da は直説法現在。 / una respuesta.|una pregunta|respuesta は答え、pregunta は質問。
