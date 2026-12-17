@@ -1,0 +1,195 @@
+id	ECO	file	start_ms	end_ms	es	ASR
+16b01	16M1	066.mp3	14750	20290	El museo está abierto desde las nueve de la mañana hasta las siete de la tarde.	El museo está abierto desde las nueve de la mañana hasta las siete de la tarde.
+16b02	16E1a	067.mp3	3800	6060	¿Dónde está sentada Carmen?	¿Dónde está sentada Carmen?
+16b03	16E1b	067.mp3	6620	9070	Está sentada en la primera fila.	¿Estás sentada en la primera fila?
+16b04	16E3a	067.mp3	19360	21500	¿Qué han hecho ellos esta tarde?	¿Qué han hecho ellos esta tarde?
+16b05	16E3b	067.mp3	22100	23490	Han jugado al fútbol.	Han jugado al fútbol.
+16b11	16M2	066.mp3	23110	25720	He estado en España dos veces.	He estado en España dos veces.
+16b12	16E2a	067.mp3	11980	14190	¿Usted ha estado en Panamá?	¿Usted ha estado en Panamá?
+16b13	16E2b	067.mp3	14640	16590	No, no he estado nunca.	No, no he estado nunca.
+16b14	16M3	066.mp3	28550	30810	Esta semana ha llovido mucho.	Esta semana ha llovido mucho.
+16b24	16M4	066.mp3	33650	36620	El Guernica fue pintado por Picasso.	El Guernica fue pintado por Picasso.
+16b25	16E4	067.mp3	26390	29940	La ley de divorcio fue aprobada por el Congreso.	La ley de divorcio fue aprobada por el Congreso.
+17b01	17M1	069.mp3	16530	20420	Cuando llegué al estadio, ya había empezado el partido.	Cuando llegué al estadio, ya había empezado el partido.
+17b02	17M2	069.mp3	23310	28330	Hemingway no había visto una playa tan hermosa hasta entonces.	Hemingway no había visto una playa tan hermosa hasta entonces.
+17b03	17E1a	070.mp3	3910	7220	¿Ya se había despertado Jorge cuando lo llamaste?	¿Ya se había despertado Jorge cuando lo llamaste?
+17b04	17E1b	070.mp3	8010	10300	Sí, ya se había despertado.	Sí, ya se había despertado.
+17b05	17E2a+17E2b	070.mp3	13010	19400	¿Habías estudiado español antes de venir a México? Sí, ya lo había estudiado.	¿Habías estudiado español antes de venir a México? Sí, ya lo había estudiado.
+17b11	17M3	069.mp3	31200	34600	Este es el coche que compré el mes pasado.	Este es el coche que compré el mes pasado.
+17b12	17E3a	070.mp3	22140	24670	¿Conoce usted al señor que está allí?	¿Conoce usted al señor que está allí?
+17b13	17E3b	070.mp3	25190	27080	No, no lo conozco.	No, no lo conozco.
+17b14	17M5	069.mp3	45480	50540	La señora García, que es de Monterrey, trabaja en la Ciudad de México.	La señora García, que es de Monterrey, trabaja en la Ciudad de México.
+17b21	17M4	069.mp3	37460	42510	Esta tarde ponen la película de que nos hablaba el profesor Moreno.	Esta tarde ponen la película de que nos hablaba el profesor Moreno.
+17b22	17E4a	070.mp3	29890	33670	¿Dónde se vende el diccionario de que habló el profesor Moreno?	¿Dónde se vende el diccionario de que habló el profesor Moreno?
+17b23	17E4b	070.mp3	34230	37350	Se vende en la librería de la universidad.	Se vende en la librería de la universidad.
+17b24	17E5a	070.mp3	40200	43000	¿Dónde está la casa en que nació el poeta?	¿Dónde está la casa en que nació el poeta?
+17b25	17E5b	070.mp3	43510	44870	Está en Granada.	Está engranada.
+18b01	18M1	072.mp3	15760	19050	Esta es la hija de Carlos de la que te hablé ayer.	Esta es la hija de Carlos de la que te hablé ayer.
+18b02	18E1a+18E1b	073.mp3	3740	9620	¿Cómo se llama la chica con la que baila Carlos? Se llama Carmen López.	¿Cómo se llama la chica con la que baila Carlos? Se llama Carmen López.
+18b03	18M2	072.mp3	21840	24320	Los que viven aquí son ricos.	Los que viven aquí son ricos.
+18b04	18E2a+18E2b	073.mp3	12600	17040	¿Quién es el que está al lado de María? Es Miguel.	¿Quién es el que está al lado de María? Es Miguel.
+18b11	18M3	072.mp3	27190	31050	Me robaron el bolso dentro del cual guardaba dinero.	Me robaron el bolso dentro del cual guardaba dinero.
+18b12	18E3	073.mp3	19850	25400	Ellos subieron a la azotea del palacio, desde la cual pudieron ver toda la ciudad.	Ellos subieron a la sotea del palacio, desde la cual pudieron ver toda la ciudad.
+18b13	18M4	072.mp3	33880	38500	El médico a quien vamos a consultar es respetado por todos.	El médico a quien vamos a consultar es respetado por todos.
+18b14	18E4a	073.mp3	28230	33130	¿De dónde son los profesores con quienes usted estudia inglés?	¿De dónde son los profesores con quienes usted estudia inglés?
+18b15	18E4b	073.mp3	33960	35520	Son de Australia.	Son de Australia.
+18b21	18M5	072.mp3	41560	43950	Quien sabe mucho habla poco.	Quien sabe mucho habla poco.
+18b22	18E5	073.mp3	38400	41120	A quien madruga Dios le ayuda.	Aquí en Madruga Dios le ayuda.
+18b23	18M6	072.mp3	46900	51690	Mario volvió de repente de Roma, lo que nos sorprendió mucho.	Mario volvió de repente de Roma, lo que nos sorprendió mucho.
+18b25	18E6	073.mp3	44150	47950	Mi abuelo está enfermo, lo que me preocupa mucho.	Mi abuelo está enfermo, lo que me preocupa mucho.
+19b01	19M1	075.mp3	16870	20370	Este es el hotel donde Hemingway se alojaba.	Este es el hotel donde Hemingway se alojaba.
+19b02	19M2	075.mp3	23180	27260	Este bar es donde Hemingway solía tomar daiquiris.	Este bar es donde Hemingway solía tomar daikiris.
+19b03	19E1a+19E1b	076.mp3	3860	10150	¿Es antiguo el edificio donde celebran el simposio? Sí, es del siglo diecisiete.	¿Es antiguo el edificio donde celebran el simpóseo? Sí, es del siglo XVII.
+19b04	19E2a	076.mp3	12960	15400	¿Esta casa es donde nació Picasso?	¿Esta casa es donde nació Picasso?
+19b05	19E2b	076.mp3	15700	17170	Sí, lo es.	Sí, lo es.
+19b11	19M3	075.mp3	30360	34070	Me enamoré de ti el día cuando te conocí.	Me enamoré de ti el día cuando te conocí.
+19b12	19E3	076.mp3	20060	24690	¿Recuerdas el día cuando nos conocimos? Sí, por supuesto.	¿Recuerdas el día cuando nos conocimos? Sí, por supuesto.
+19b13	19M4	075.mp3	36930	46360	Los Juegos Olímpicos de Tokio se celebraron en mil novecientos sesenta y cuatro, cuando se inauguró el tren expreso Shinkansen.	Los Juegos Olímpicos de Tokio se celebraron en 1964, cuando se inauguró el tren expreso Shinkansen.
+19b14	19E4	076.mp3	27490	31200	Un día, cuando llovía mucho, me visitó Miguel.	Un día, cuando llovía mucho, me visitó Miguel.
+19b15	19E5	076.mp3	34210	37870	Ahora es cuando tenemos que luchar contra la pobreza.	Ahora es cuando tenemos que luchar contra la pobreza.
+19b21	19M5	075.mp3	49290	53170	Esta es la manera como el ladrón entró en el banco.	Esta es la manera como el ladrón entró en el banco.
+19b22	19E6	076.mp3	40830	44170	Juan imita la manera como canta Rafael.	Juan imita la manera como canta Rafael.
+20b01	20M1	079.mp3	11740	13640	Siempre comemos charlando.	Siempre comemos charlando.
+20b02	20E1a	080.mp3	3900	5580	¿Podemos llegar a tiempo?	¿Podemos llegar a tiempo?
+20b03	20E1b	080.mp3	5980	7920	Sí, pero vamos corriendo.	Sí, pero vamos corriendo.
+20b04	20M2	079.mp3	16460	18350	Estoy esperando a María.	Estoy esperando a María.
+20b05	20E2a+20E2b	080.mp3	10810	14280	¿Qué estás haciendo? Estoy buscando el móvil.	¿Qué estás haciendo? Estoy buscando el móvil.
+20b11	20M3	079.mp3	21180	24290	Carlos estaba estudiando cuando lo visité.	Carlos estaba estudiando cuando lo visité.
+20b12	20E3a+20E3b	080.mp3	17050	21770	¿Qué estaban haciendo ustedes? Estábamos preparando la comida.	¿Qué estaban haciendo ustedes? Estábamos preparando la comida.
+20b13	20E4a+20E4b	080.mp3	24650	28780	¿En qué piensa usted? Sigo pensando en el proyecto.	¿En qué piensa usted? Sigo pensando en el proyecto.
+20b21	20M4	079.mp3	27070	30590	Carlos terminó la universidad, pero sigue estudiando.	Carlos terminó la universidad, pero sigue estudiando.
+20b22	20M5	079.mp3	33540	36330	El enfermo iba mejorando cada día.	El enfermo iba mejorando cada día.
+20b23	20E5	080.mp3	31770	34470	Va haciendo calor a partir de mayo.	Va siendo calor a partir de mayo.
+20b24	20M6	079.mp3	39250	42410	La situación económica ha venido mejorando.	La situación económica ha venido mejorando.
+20b25	20E6	080.mp3	37490	40520	Los alumnos vienen adelantando mucho.	Los alumnos vienen adelantando mucho.
+21b01	21M1	082.mp3	11840	13780	Haré todo lo posible.	Haré todo lo posible.
+21b02	21E1a	083.mp3	3850	5160	¿A qué hora volverás?	¿A qué hora volverás?
+21b03	21E1b	083.mp3	5800	7360	Volveré a las cinco.	Volveré a las cinco.
+21b04	21M3	082.mp3	22130	23600	Te quedarás en casa.	Te quedarás en casa.
+21b05	21E3a+21E3b	083.mp3	16570	20000	¿Me quedo en casa? No, vendrás conmigo.	¿Me quedo en casa? No, vendrás conmigo.
+21b11	21M4	082.mp3	26510	28410	Voy a ir al cine mañana.	Voy a ir al cine mañana.
+21b12	21E4a+21E4b	083.mp3	22810	26470	¿Qué vas a hacer mañana? Voy a ir al concierto.	¿Qué vas a hacer mañana? Voy a ir al concierto.
+21b13	21M2	082.mp3	16610	19250	Ahora, mi madre no estará en casa.	Ahora, mi madre no estará en casa.
+21b14	21E2a	083.mp3	10140	11750	¿Dónde estará Felipe?	¿Dónde estará Felipe?
+21b15	21E2b	083.mp3	12220	13770	Estará en la oficina.	Estará en la oficina.
+21b21	21M5	082.mp3	31340	32470	¡Qué pena!	¡Qué pena!
+21b22	21E5	083.mp3	29460	30570	¡Qué calor hace!	¿Qué calor hace?
+21b23	21E6	083.mp3	33370	34840	¡Qué cansado estoy!	¿Qué cansado estoy?
+22b01	22M1	085.mp3	12380	15200	Antonio me dijo que llegaría a las seis.	Antonio me dijo que llegaría a las seis.
+22b02	22E1a+22E1b	086.mp3	3760	8160	¿A qué hora llegará Isabel? Me dijo que llegaría a las ocho.	¿A qué hora llegará Isabel? Me dijo que llegaría a las ocho.
+22b03	22M2	085.mp3	18100	22030	Serían las once de la noche cuando Tomás regresó a casa.	Serían las once de la noche cuando Tomás regresó a casa.
+22b04	22E2a	086.mp3	11010	13760	¿A qué hora volvió a casa Tomás?	¿A qué hora volvió a casa Tomás?
+22b05	22E2b	086.mp3	14200	16190	Serían las once de la noche.	Serían las once de la noche.
+22b11	22M3	085.mp3	24830	26650	¿Podría usted pasarme el pan?	¿Podría usted pasarme el pan?
+22b12	22E3	086.mp3	18930	22080	¿Podría usted pasarme la sal? Sí, cómo no.	¿Podría usted pasarme la sal? Sí, como no.
+22b21	22M4	085.mp3	29490	32200	El examen de inglés era facilísimo.	El examen de inglés era facilísimo.
+22b22	22E4a	086.mp3	24960	26550	¿Cómo fue el examen?	¿Cómo fue el examen?
+22b23	22E4b	086.mp3	26770	28520	Fue dificilísimo.	Fue dificilísimo.
+23b02	23M1	088.mp3	14920	18440	Mañana a las once habré llegado a Quito.	Mañana a las once habré llegado a Quito.
+23b03	23E1a	089.mp3	3840	7240	¿Tendrás tiempo para ir al cine conmigo esta noche?	¿Tendrás tiempo para ir al cine conmigo esta noche?
+23b04	23E1b	089.mp3	7730	11490	Sí, pues habré terminado el trabajo a las seis.	Sí, pues habré terminado el trabajo a las seis.
+23b05	23M2	088.mp3	21340	24490	Carmen ya habrá llegado a la estación.	Carmen ya habrá llegado a la estación.
+23b11	23M3	088.mp3	27250	33580	La señora López nos dijo que los niños habrían llegado a casa antes de anochecer.	La señora López nos dijo que los niños habrían llegado a casa antes de anochecer.
+23b12	23E3	089.mp3	22120	26670	Juan me dijo que habría terminado el trabajo para las siete de la tarde.	Juan me dijo que habría terminado el trabajo para las siete de la tarde.
+23b13	23M4	088.mp3	36360	40280	Entonces ya habría salido el último autobús.	Entonces ya habría salido el último autobús.
+23b14	23E2a	089.mp3	14370	16570	¿Ya habrán empezado las clases?	Ya habrán empezado las clases.
+23b15	23E2b	089.mp3	16700	19360	No, todavía no habrán empezado.	No, todavía no habrán empezado.
+23b21	23E4a	089.mp3	29610	33070	Anoche telefoneé a su casa, pero nadie contestó.	Anoche telefoné a su casa, pero nadie contestó.
+23b22	23E4b	089.mp3	33750	36540	Tal vez todos nos habríamos acostado.	Tal vez todos nos habríamos acostado.
+23b23	23M5	088.mp3	43170	46870	Habría querido hablar con usted el viernes pasado.	Habría querido hablar con usted el viernes pasado.
+23b24	23E5	089.mp3	39400	41600	Habría deseado ver a su padre.	Habría deseado ver a su padre.
+24b02	24M1	091.mp3	12770	14650	Deseo que estudies más.	Deseo que estudies más.
+24b04	24E1a	092.mp3	3810	6090	¿Qué quiere usted que averigüe yo?	¿Qué quiere usted que averigüe yo?
+24b05	24E1b	092.mp3	6650	10020	Quiero que usted averigüe la causa del accidente.	Quiero que usted averigüe la causa del accidente.
+24b12	24M2	091.mp3	17480	20850	No creo que ellos terminen el trabajo para mañana.	No creo que ellos terminen el trabajo para mañana.
+24b13	24E2	092.mp3	12790	17440	¿Crees que llegaremos a tiempo? No, no creo que lleguemos a tiempo.	¿Crees que llegaremos a tiempo? No, no creo que lleguemos a tiempo.
+24b14	24M3	091.mp3	23670	26880	Siento mucho que siempre llegues tarde a la clase.	Siento mucho que siempre llegue tarde a la clase.
+24b21	24M4	091.mp3	29670	33560	Es necesario que el gobierno tome medidas preventivas.	Es necesario que el gobierno tome medidas preventivas.
+24b22	24E4	092.mp3	30330	35850	Es importante que tomemos las medidas necesarias para evitar la crisis.	Es importante que tomemos las medidas necesarias para evitar la crisis.
+24b23	24E3a	092.mp3	20260	23430	Dicen que se completará el aeropuerto en diciembre.	Dicen que se completará el aeropuerto en diciembre.
+24b24	24E3b	092.mp3	23700	27450	Me alegro de que se complete antes de finalizar el año.	Me alegro de que se complete antes de finalizar el año.
+25b04	25M1	094.mp3	15280	19240	Busco una secretaria que sepa inglés y español.	Busco una secretaria que sepa inglés y español.
+25b05	25M2	094.mp3	21940	25230	Tomaré un tren que salga mañana por la mañana.	Tomaré un tren que salga mañana por la mañana.
+25b12	25M3	094.mp3	28080	31250	No conozco a ningún médico que hable español.	No conozco a ningún médico que hable español.
+25b13	25E1a	095.mp3	3890	6810	¿Conoce usted algún médico que hable español?	¿Conoce usted algún médico que hable español?
+25b14	25E1b	095.mp3	7340	11550	No, no conozco ningún médico que hable español.	No, no conozco ningún médico que hable español.
+25b21	25M4	094.mp3	34060	36080	No hay nada que quiera comer.	No hay nada que quiera comer.
+25b22	25E2a+25E2b	095.mp3	14370	19920	¿Hay alguien que pueda ir conmigo? No, no hay nadie que pueda ir.	¿Hay alguien que pueda ir conmigo? No, no hay nadie que pueda ir.
+25b23	25E3a+25E3b	095.mp3	22860	29780	¿Hay algún tren que salga antes de las seis de la mañana? No, no hay ningún tren que salga tan temprano.	¿Hay algún tren que salga antes de las seis de la mañana? No, no hay ningún tren que salga tan temprano.
+25b24	25E4a	095.mp3	32620	34370	¿Hay algo que quieras comer?	¿Hay algo que quieras comer?
+25b25	25E4b	095.mp3	34660	37280	No, no hay nada que quiera comer.	No, no hay nada que quiera comer.
+26b02	26M1	098.mp3	14750	17810	Abro la ventana para que entre el aire fresco.	Abro la ventana para que entre el aire fresco.
+26b03	26E1	099.mp3	3810	6810	Te envío una postal para que te acuerdes de mí.	Te envío un apostal para que te acuerdes de mí.
+26b04	26M2	098.mp3	20520	24490	En caso de que no pueda llegar a tiempo, te llamaré al móvil.	En caso de que no pueda llegar a tiempo, te llamaré al móvil.
+26b05	26E2a+26E2b	099.mp3	9640	15090	¿Me presta usted este libro? Sí, se lo presto con tal que me lo devuelva mañana.	¿Me presta usted este libro? Sí, se lo presto con tal que me lo devuelva mañana.
+26b12	26M3	098.mp3	27320	30720	Cuando tenga tiempo, visitaré el Museo del Prado.	Cuando tenga tiempo, visitaré el Museo del Prado.
+26b13	26E4a	099.mp3	26710	29280	¿Cuándo se casarán Silvia y Miguel?	¿Cuándo se casarán Silvia y Miguel?
+26b14	26E4b	099.mp3	29610	33060	Se casarán cuando Silvia se gradúe de la universidad.	¿Se casarán cuando Silvia se gradúe de la universidad?
+26b15	26E3a+26E3b	099.mp3	17880	23940	¿Volverás antes de las siete? Sí, volveré antes de las siete a menos que tenga mucho trabajo.	¿Volverás antes de las siete? Sí, volveré antes de las siete a menos que tenga mucho trabajo.
+26b21	26M4	098.mp3	33570	35530	Aunque llueva, iré a verte.	Aunque llueva, iré a verte.
+26b22	26E5a+26E5b	099.mp3	36010	41400	¿Vendrás a verme mañana? Sí, vendré a verte aunque tenga mucho trabajo.	¿Vendrás a verme mañana? Sí, vendré a verte aunque tenga mucho trabajo.
+26b23	26M5	098.mp3	38390	40170	Ojalá haga buen tiempo.	Ojalá haga buen tiempo.
+26b24	26E6	099.mp3	44320	46380	Ojalá me toque la lotería.	Ojalá me toque la lotería.
+27b01	27M1	101.mp3	13950	16550	Sentí mucho que no pudieras venir.	Sentí mucho que no pudieras venir.
+27b02	27M2	101.mp3	19450	22020	No había nadie que hablase español.	No había nadie que hablase español.
+27b03	27E1a	102.mp3	3890	5570	¿Qué querías que hiciera yo?	¿Qué querías que hiciera yo?
+27b04	27E1b	102.mp3	5950	7650	Quería que me ayudaras.	Quería que me ayudaras.
+27b05	27E2a+27E2b	102.mp3	10470	18170	¿Había algo que quisieras comprar? No. Juana compró un collar, pero no había nada que me gustara comprar.	¿Había algo que quisieras comprar? No. Juana compró un collar, pero no había nada que me gustara comprar.
+27b11	27M3	101.mp3	24780	28860	Mi madre me dio tres mil yenes para que comprara el diccionario.	Mi madre me dio 3.000 yenes para que comprara el diccionario.
+27b12	27E3a	102.mp3	21040	23130	¿Qué te prestó la profesora Moreno?	¿Qué te prestó la profesora Moreno?
+27b13	27E3b	102.mp3	23410	27640	Me prestó unos libros para que me preparara para el examen.	Me prestó unos libros para que me preparara para el examen.
+27b14	27M4	101.mp3	31740	34420	Sería necesario que estudiaras más.	Sería necesario que estudiaras más.
+27b15	27E4	102.mp3	30420	36140	Sería importante que el gobierno tomara inmediatamente las medidas necesarias.	Sería importante que el gobierno tomara inmediatamente las medidas necesarias.
+27b21	27M5	101.mp3	37360	39740	Silvia hizo esperar a su novio.	Silvia hizo esperar a su novio.
+27b23	27E5a+27E5b	102.mp3	38990	43630	¿Te hice esperar mucho? No. Yo también acabo de llegar.	¿Te hice esperar mucho? No. Yo también acabo de llegar.
+27b24	27M6	101.mp3	42510	45580	Juana no me dejó hablar ni una palabra.	Joana no me dejó hablar ni una palabra.
+27b25	27E6	102.mp3	46490	51180	Quería cantar varias canciones, pero mi esposa no me dejó cantar.	Quería cantar varias canciones, pero mi esposa no me dejó cantar.
+28b02	28M1	104.mp3	14570	17100	Siento mucho que no hayas podido venir.	Siento mucho que no hayas podido venir.
+28b03	28E1	105.mp3	3880	7790	Siento mucho que nuestro equipo no haya ganado el partido.	Siento mucho que nuestro equipo no haya ganado el partido.
+28b04	28M5	104.mp3	36550	39520	Ojalá que Jorge haya salido bien del examen.	Ojalá que Jorge haya salido bien del examen,
+28b05	28M6	104.mp3	42330	45240	Tal vez no hayas oído lo que te voy a contar.	tal vez no hayas oído lo que te voy a contar.
+28b11	28M3	104.mp3	25420	28080	Sentí mucho que no hubieras podido venir.	Sentí mucho que no hubieras podido venir.
+28b12	28E3	105.mp3	18300	21180	Temíamos que hubiera empezado la guerra.	Temíamos que hubiera empezado la guerra.
+28b13	28E4	105.mp3	23990	31660	Fue una lástima que nuestra compañía no hubiese tomado las medidas necesarias antes de que estallara la guerra.	Fue una lástima que nuestra compañía no hubiese tomado las medidas necesarias antes de que estallara la guerra.
+28b14	28E5	105.mp3	34640	42030	Los que no hubieran pagado el impuesto tenían que presentarse a la oficina de Administración Tributaria.	Los que no hubieran pagado el impuesto tenían que presentarse a la oficina de Administración Tributaria.
+28b22	28M2	104.mp3	20010	22610	No hay nadie que haya estudiado español.	No hay nadie que haya estudiado español.
+28b24	28M4	104.mp3	30880	33530	No había nadie que hubiera estudiado español.	No había nadie que hubiera estudiado español.
+28b25	28E2a+28E2b	105.mp3	10680	15510	¿Hay alguien que haya visto el Guernica? No, no hay nadie que lo haya visto.	¿Hay alguien que haya visto el Guérnica? No, no hay nadie que lo haya visto.
+29b01	29M1	108.mp3	10080	11160	Ten cuidado.	Ten cuidado.
+29b02	29M3	108.mp3	18340	20130	Tome asiento, por favor.	Tome asiento por favor.
+29b03	29M4	108.mp3	22950	24240	Que pase por aquí.	¿Qué pase por aquí?
+29b04	29E3	109.mp3	17500	18930	Hablemos en español.	Hablemos en español.
+29b05	29E5	109.mp3	29580	31530	Que entre el siguiente paciente.	Que entre el siguiente paciente,
+29b11	29E1a+29E1b	109.mp3	3860	8190	¿Entrego las flores a Elena? No, no se las entregues.	¿Entrego las flores a Elena? No, no se las entregues.
+29b12	29E2a+29E2b	109.mp3	11020	14750	¿Puedo quitarme la chaqueta? Sí, quítesela.	¿Puedo quitarme la chaqueta? Sí, quítese la.
+29b13	29E4a+29E4b	109.mp3	21860	26680	¿Lo decimos a la profesora Moreno? No, no se lo digan.	¿Lo decimos a la profesora Moreno? No, no se lo digan.
+29b14	29M2	108.mp3	13950	15530	No hable en japonés.	No hable en japonés.
+29b21	29M5	108.mp3	27210	29350	Vi a María cruzar la calle.	Vi a María cruzar la calle.
+29b23	29E6	109.mp3	34440	37150	Vi a un hombre extraño salir de la casa.	Vi a un hombre extraño salir de la casa.
+30b01	30M1	111.mp3	15450	17980	Si llueve mañana, estaré en casa.	Si llueve mañana, estaré en casa.
+30b02	30E1a	112.mp3	3850	7000	¿Qué hará usted si mañana hace buen tiempo?	¿Qué hará usted si mañana hace buen tiempo?
+30b03	30E1b	112.mp3	7340	8490	Iré a la playa.	iré a la playa,
+30b04	30M2	111.mp3	20860	23980	Si yo fuera usted, no compraría este coche.	Si yo fuera usted, no compraría este coche.
+30b05	30E2a+30E2b	112.mp3	11300	15450	¿Qué harías si tuvieras tiempo? Visitaría a mi amigo.	¿Qué harías si tuvieras tiempo? visitaría a mi amigo.
+30b11	30M3	111.mp3	26740	30330	Si yo hubiera tenido tiempo, habría visitado Granada.	Si yo hubiera tenido tiempo, habría visitado Granada.
+30b12	30E3a	112.mp3	18190	22290	¿Qué habrías hecho si te hubieran robado el pasaporte entonces?	¿Qué habrías hecho si te hubieran robado el pasaporte entonces?
+30b13	30E3b	112.mp3	22510	24090	Habría pedido socorro.	Habría pedido socorro.
+30b14	30M4	111.mp3	33180	35740	Me trataban como si fuese hijo suyo.	Me trataban como si fuese hijo suyo.
+30b15	30E4	112.mp3	26860	30450	José cantó como si fuera cantante profesional.	José cantó como si fuera cantante profesional.
+30b23	30M5	111.mp3	38720	41630	Carlos me preguntó si quería tomar vino.	Carlos me preguntó si quería tomar vino.
+30b24	30E5	112.mp3	33420	37210	Tomás le preguntó a Elena si quería casarse con él.	Tomás le preguntó a Elena si quería casarse con él.
+16intro	16H	066.mp3	3750	6460	He estado en España dos veces.	He estado en España dos veces.
+17intro	17H	069.mp3	2630	6540	Cuando llegué al estadio, ya había empezado el partido.	Cuando llegué al estadio ya había empezado el partido.
+18intro	18H	072.mp3	2780	6110	Esta es la hija de Carlos de la que te hablé ayer.	Esta es la hija de Carlos de la que te hablé ayer.
+19intro	19H	075.mp3	2410	6720	Este bar es donde Hemingway solía tomar daiquiris.	Este bar es donde Hemingway solía tomar daikiris.
+20intro	20H	079.mp3	2150	4030	Estoy esperando a María.	Estoy esperando a María.
+21intro	21H	082.mp3	2530	4160	Haré todo lo posible.	Haré todo lo posible.
+22intro	22H	085.mp3	2410	4670	¿Podría usted pasarme el pan?	¿Podría usted pasarme el pan?
+23intro	23H	088.mp3	2570	5820	Mañana a las once habré llegado a Quito.	Mañana a las 11 habré llegado a Quito.
+24intro	24H	091.mp3	2530	4420	Deseo que estudies más.	Deseo que estudies más.
+25intro	25H	094.mp3	2660	6390	Busco una secretaria que sepa inglés y español.	Busco una secretaria que sepa inglés y español.
+26intro	26H	098.mp3	2520	5770	Abro la ventana para que entre el aire fresco.	Abro la ventana para que entre el aire fresco.
+27intro	27H	101.mp3	2550	4930	Sentí mucho que no pudieras venir.	Sentí mucho que no pudieras venir.
+28intro	28H	104.mp3	2450	5190	Siento mucho que no hayas podido venir.	Siento mucho que no hayas podido venir.
+29intro	29H	108.mp3	2390	3330	Ten cuidado.	Ten cuidado.
+30intro	30H	111.mp3	2040	5520	Si yo fuera usted, no compraría este coche.	Si yo fuera usted, no compraría este coche.

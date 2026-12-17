@@ -1,0 +1,217 @@
+原音ID	教材ID	file	start_ms	end_ms	西語	和訳	ASR	照合
+16E1a	16b02	067.mp3	3800	6060	¿Dónde está sentada Carmen?	カルメンはどこに座っていますか？	¿Dónde está sentada Carmen?	ASR照合
+16E1b	16b03	067.mp3	6620	9070	Está sentada en la primera fila.	彼女は一番前の列に座っている。	¿Estás sentada en la primera fila?	重点試聴
+16E2a	16b12	067.mp3	11980	14190	¿Usted ha estado en Panamá?	パナマに行ったことがありますか？	¿Usted ha estado en Panamá?	ASR照合
+16E2b	16b13	067.mp3	14640	16590	No, no he estado nunca.	いいえ、一度も行ったことがありません。	No, no he estado nunca.	ASR照合
+16E3a	16b04	067.mp3	19360	21500	¿Qué han hecho ellos esta tarde?	彼らは今日の午後何をしたの？	¿Qué han hecho ellos esta tarde?	ASR照合
+16E3b	16b05	067.mp3	22100	23490	Han jugado al fútbol.	彼らはサッカーをしたよ。	Han jugado al fútbol.	ASR照合
+16E4	16b25	067.mp3	26390	29940	La ley de divorcio fue aprobada por el Congreso.	離婚法は議会で可決された。	La ley de divorcio fue aprobada por el Congreso.	ASR照合
+16H	16intro	066.mp3	3750	6460	He estado en España dos veces.	スペインに2回行ったことがある。	He estado en España dos veces.	導入・16M2と同文
+16M1	16b01	066.mp3	14750	20290	El museo está abierto desde las nueve de la mañana hasta las siete de la tarde.	博物館は朝9時から夕方7時まで開いている。	El museo está abierto desde las nueve de la mañana hasta las siete de la tarde.	ASR照合
+16M2	16b11	066.mp3	23110	25720	He estado en España dos veces.	スペインに2回行ったことがある。	He estado en España dos veces.	ASR照合
+16M3	16b14	066.mp3	28550	30810	Esta semana ha llovido mucho.	今週は雨がたくさん降った。	Esta semana ha llovido mucho.	ASR照合
+16M4	16b24	066.mp3	33650	36620	El Guernica fue pintado por Picasso.	『ゲルニカ』はピカソによって描かれた。	El Guernica fue pintado por Picasso.	ASR照合
+17E1a	17b03	070.mp3	3910	7220	¿Ya se había despertado Jorge cuando lo llamaste?	君が電話したときホルヘはもう目を覚ましていた？	¿Ya se había despertado Jorge cuando lo llamaste?	ASR照合
+17E1b	17b04	070.mp3	8010	10300	Sí, ya se había despertado.	うん、もう目を覚ましていたよ。	Sí, ya se había despertado.	ASR照合
+17E2a	17b05	070.mp3	13010	16480	¿Habías estudiado español antes de venir a México?	メキシコに来る前にスペイン語を勉強したことがあった？	¿Habías estudiado español antes de venir a México?	ASR照合
+17E2b	17b05	070.mp3	16790	19400	Sí, ya lo había estudiado.	うん、すでに勉強していたよ。	Sí, ya lo había estudiado.	ASR照合
+17E3a	17b12	070.mp3	22140	24670	¿Conoce usted al señor que está allí?	あそこにいる男性をご存じですか？	¿Conoce usted al señor que está allí?	ASR照合
+17E3b	17b13	070.mp3	25190	27080	No, no lo conozco.	いいえ、知りません。	No, no lo conozco.	ASR照合
+17E4a	17b22	070.mp3	29890	33670	¿Dónde se vende el diccionario de que habló el profesor Moreno?	モレノ先生が話題にした辞書はどこで売っていますか？	¿Dónde se vende el diccionario de que habló el profesor Moreno?	ASR照合
+17E4b	17b23	070.mp3	34230	37350	Se vende en la librería de la universidad.	大学の書店で売っています。	Se vende en la librería de la universidad.	ASR照合
+17E5a	17b24	070.mp3	40200	43000	¿Dónde está la casa en que nació el poeta?	その詩人が生まれた家はどこにありますか？	¿Dónde está la casa en que nació el poeta?	ASR照合
+17E5b	17b25	070.mp3	43510	44870	Está en Granada.	グラナダにあります。	Está engranada.	ASR照合
+17H	17intro	069.mp3	2630	6540	Cuando llegué al estadio, ya había empezado el partido.	私がスタジアムに着いたとき、試合はもう始まっていた。	Cuando llegué al estadio ya había empezado el partido.	導入・17M1と同文
+17M1	17b01	069.mp3	16530	20420	Cuando llegué al estadio, ya había empezado el partido.	私がスタジアムに着いたとき、試合はもう始まっていた。	Cuando llegué al estadio, ya había empezado el partido.	ASR照合
+17M2	17b02	069.mp3	23310	28330	Hemingway no había visto una playa tan hermosa hasta entonces.	ヘミングウェイはそれまでそんなに美しい浜辺を見たことがなかった。	Hemingway no había visto una playa tan hermosa hasta entonces.	ASR照合
+17M3	17b11	069.mp3	31200	34600	Este es el coche que compré el mes pasado.	これが先月買った車だ。	Este es el coche que compré el mes pasado.	ASR照合
+17M4	17b21	069.mp3	37460	42510	Esta tarde ponen la película de que nos hablaba el profesor Moreno.	今日の午後、モレノ先生が話していた映画が上映される。	Esta tarde ponen la película de que nos hablaba el profesor Moreno.	ASR照合
+17M5	17b14	069.mp3	45480	50540	La señora García, que es de Monterrey, trabaja en la Ciudad de México.	モンテレイ出身のガルシアさんはメキシコ市で働いている。	La señora García, que es de Monterrey, trabaja en la Ciudad de México.	ASR照合
+18E1a	18b02	073.mp3	3740	7060	¿Cómo se llama la chica con la que baila Carlos?	カルロスが一緒に踊っている女の子の名前は何？	¿Cómo se llama la chica con la que baila Carlos?	ASR照合
+18E1b	18b02	073.mp3	7480	9620	Se llama Carmen López.	カルメン・ロペスという名前です。	Se llama Carmen López.	ASR照合
+18E2a	18b04	073.mp3	12600	15480	¿Quién es el que está al lado de María?	マリアの隣にいるのは誰ですか？	¿Quién es el que está al lado de María?	ASR照合
+18E2b	18b04	073.mp3	16020	17040	Es Miguel.	ミゲルです。	Es Miguel.	ASR照合
+18E3	18b12	073.mp3	19850	25400	Ellos subieron a la azotea del palacio, desde la cual pudieron ver toda la ciudad.	彼らは宮殿の屋上に上り、そこから街全体を見渡すことができた。	Ellos subieron a la sotea del palacio, desde la cual pudieron ver toda la ciudad.	ASR照合
+18E4a	18b14	073.mp3	28230	33130	¿De dónde son los profesores con quienes usted estudia inglés?	あなたが英語を習っている先生方はどちらのご出身ですか？	¿De dónde son los profesores con quienes usted estudia inglés?	ASR照合
+18E4b	18b15	073.mp3	33960	35520	Son de Australia.	オーストラリア出身です。	Son de Australia.	ASR照合
+18E5	18b22	073.mp3	38400	41120	A quien madruga Dios le ayuda.	早起きする人には神様が力を貸してくれる。	Aquí en Madruga Dios le ayuda.	ASR照合
+18E6	18b25	073.mp3	44150	47950	Mi abuelo está enfermo, lo que me preocupa mucho.	祖父が病気で、そのことがとても心配だ。	Mi abuelo está enfermo, lo que me preocupa mucho.	ASR照合
+18H	18intro	072.mp3	2780	6110	Esta es la hija de Carlos de la que te hablé ayer.	こちらが昨日君に話したカルロスの娘さんだ。	Esta es la hija de Carlos de la que te hablé ayer.	導入・18M1と同文
+18M1	18b01	072.mp3	15760	19050	Esta es la hija de Carlos de la que te hablé ayer.	こちらが昨日君に話したカルロスの娘さんだ。	Esta es la hija de Carlos de la que te hablé ayer.	ASR照合
+18M2	18b03	072.mp3	21840	24320	Los que viven aquí son ricos.	ここに住んでいる人たちは裕福だ。	Los que viven aquí son ricos.	ASR照合
+18M3	18b11	072.mp3	27190	31050	Me robaron el bolso dentro del cual guardaba dinero.	お金をしまっていたバッグを盗まれた。	Me robaron el bolso dentro del cual guardaba dinero.	ASR照合
+18M4	18b13	072.mp3	33880	38500	El médico a quien vamos a consultar es respetado por todos.	私たちが相談する予定の医師はみんなから尊敬されている。	El médico a quien vamos a consultar es respetado por todos.	ASR照合
+18M5	18b21	072.mp3	41560	43950	Quien sabe mucho habla poco.	多くを知る人はあまり話さない。	Quien sabe mucho habla poco.	ASR照合
+18M6	18b23	072.mp3	46900	51690	Mario volvió de repente de Roma, lo que nos sorprendió mucho.	マリオが突然ローマから戻ってきて、私たちはとても驚いた。	Mario volvió de repente de Roma, lo que nos sorprendió mucho.	ASR照合
+19E1a	19b03	076.mp3	3860	7110	¿Es antiguo el edificio donde celebran el simposio?	シンポジウムが開かれる建物は古いのですか？	¿Es antiguo el edificio donde celebran el simpóseo?	重点試聴
+19E1b	19b03	076.mp3	7560	10150	Sí, es del siglo diecisiete.	はい、17世紀のものです。	Sí, es del siglo XVII.	ASR照合
+19E2a	19b04	076.mp3	12960	15400	¿Esta casa es donde nació Picasso?	ここがピカソの生まれた家ですか？	¿Esta casa es donde nació Picasso?	ASR照合
+19E2b	19b05	076.mp3	15700	17170	Sí, lo es.	はい、そうです。	Sí, lo es.	ASR照合
+19E3	19b12	076.mp3	20060	24690	¿Recuerdas el día cuando nos conocimos? Sí, por supuesto.	私たちが知り合った日を覚えている？　うん、もちろん。	¿Recuerdas el día cuando nos conocimos? Sí, por supuesto.	ASR照合
+19E4	19b14	076.mp3	27490	31200	Un día, cuando llovía mucho, me visitó Miguel.	雨のひどいある日、ミゲルが私を訪ねてきた。	Un día, cuando llovía mucho, me visitó Miguel.	ASR照合
+19E5	19b15	076.mp3	34210	37870	Ahora es cuando tenemos que luchar contra la pobreza.	今こそ私たちが貧困と闘わなければならない時だ。	Ahora es cuando tenemos que luchar contra la pobreza.	ASR照合
+19E6	19b22	076.mp3	40830	44170	Juan imita la manera como canta Rafael.	フアンはラファエルの歌い方をまねする。	Juan imita la manera como canta Rafael.	ASR照合
+19H	19intro	075.mp3	2410	6720	Este bar es donde Hemingway solía tomar daiquiris.	このバーがヘミングウェイがよくダイキリを飲んでいた場所だ。	Este bar es donde Hemingway solía tomar daikiris.	導入・19M2と同文
+19M1	19b01	075.mp3	16870	20370	Este es el hotel donde Hemingway se alojaba.	これがヘミングウェイが泊まっていたホテルだ。	Este es el hotel donde Hemingway se alojaba.	ASR照合
+19M2	19b02	075.mp3	23180	27260	Este bar es donde Hemingway solía tomar daiquiris.	このバーがヘミングウェイがよくダイキリを飲んでいた場所だ。	Este bar es donde Hemingway solía tomar daikiris.	重点試聴
+19M3	19b11	075.mp3	30360	34070	Me enamoré de ti el día cuando te conocí.	君と出会った日に君に恋をした。	Me enamoré de ti el día cuando te conocí.	ASR照合
+19M4	19b13	075.mp3	36930	46360	Los Juegos Olímpicos de Tokio se celebraron en mil novecientos sesenta y cuatro, cuando se inauguró el tren expreso Shinkansen.	東京オリンピックは1964年に開かれ、その年に高速列車の新幹線が開業した。	Los Juegos Olímpicos de Tokio se celebraron en 1964, cuando se inauguró el tren expreso Shinkansen.	ASR照合
+19M5	19b21	075.mp3	49290	53170	Esta es la manera como el ladrón entró en el banco.	これが泥棒が銀行に侵入した方法だ。	Esta es la manera como el ladrón entró en el banco.	ASR照合
+20E1a	20b02	080.mp3	3900	5580	¿Podemos llegar a tiempo?	私たちは間に合いますか？	¿Podemos llegar a tiempo?	ASR照合
+20E1b	20b03	080.mp3	5980	7920	Sí, pero vamos corriendo.	うん、でも走って行こう。	Sí, pero vamos corriendo.	ASR照合
+20E2a	20b05	080.mp3	10810	12420	¿Qué estás haciendo?	今何をしているの？	¿Qué estás haciendo?	ASR照合
+20E2b	20b05	080.mp3	12660	14280	Estoy buscando el móvil.	携帯電話を探しているんだ。	Estoy buscando el móvil.	ASR照合
+20E3a	20b12	080.mp3	17050	19290	¿Qué estaban haciendo ustedes?	皆さんは何をしているところでしたか？	¿Qué estaban haciendo ustedes?	ASR照合
+20E3b	20b12	080.mp3	19560	21770	Estábamos preparando la comida.	私たちは食事を用意しているところだった。	Estábamos preparando la comida.	ASR照合
+20E4a	20b13	080.mp3	24650	26350	¿En qué piensa usted?	何をお考えですか？	¿En qué piensa usted?	ASR照合
+20E4b	20b13	080.mp3	26600	28780	Sigo pensando en el proyecto.	その計画のことをずっと考えています。	Sigo pensando en el proyecto.	ASR照合
+20E5	20b23	080.mp3	31770	34470	Va haciendo calor a partir de mayo.	5月からだんだん暑くなる。	Va siendo calor a partir de mayo.	重点試聴
+20E6	20b25	080.mp3	37490	40520	Los alumnos vienen adelantando mucho.	生徒たちはこのところ大いに上達している。	Los alumnos vienen adelantando mucho.	ASR照合
+20H	20intro	079.mp3	2150	4030	Estoy esperando a María.	マリアを待っているところだ。	Estoy esperando a María.	導入・20M2と同文
+20M1	20b01	079.mp3	11740	13640	Siempre comemos charlando.	私たちはいつもおしゃべりしながら食べる。	Siempre comemos charlando.	ASR照合
+20M2	20b04	079.mp3	16460	18350	Estoy esperando a María.	マリアを待っているところだ。	Estoy esperando a María.	ASR照合
+20M3	20b11	079.mp3	21180	24290	Carlos estaba estudiando cuando lo visité.	私が訪ねたときカルロスは勉強していた。	Carlos estaba estudiando cuando lo visité.	ASR照合
+20M4	20b21	079.mp3	27070	30590	Carlos terminó la universidad, pero sigue estudiando.	カルロスは大学を卒業したが、まだ勉強を続けている。	Carlos terminó la universidad, pero sigue estudiando.	ASR照合
+20M5	20b22	079.mp3	33540	36330	El enfermo iba mejorando cada día.	その患者は日に日によくなっていった。	El enfermo iba mejorando cada día.	ASR照合
+20M6	20b24	079.mp3	39250	42410	La situación económica ha venido mejorando.	経済状況はこれまで次第によくなってきた。	La situación económica ha venido mejorando.	ASR照合
+21E1a	21b02	083.mp3	3850	5160	¿A qué hora volverás?	何時に戻るの？	¿A qué hora volverás?	ASR照合
+21E1b	21b03	083.mp3	5800	7360	Volveré a las cinco.	5時に戻るよ。	Volveré a las cinco.	ASR照合
+21E2a	21b14	083.mp3	10140	11750	¿Dónde estará Felipe?	フェリペはどこにいるんだろう？	¿Dónde estará Felipe?	ASR照合
+21E2b	21b15	083.mp3	12220	13770	Estará en la oficina.	職場にいるだろう。	Estará en la oficina.	ASR照合
+21E3a	21b05	083.mp3	16570	17810	¿Me quedo en casa?	私は家にいようか？	¿Me quedo en casa?	ASR照合
+21E3b	21b05	083.mp3	18070	20000	No, vendrás conmigo.	いや、君は私と一緒に来るんだよ。	No, vendrás conmigo.	ASR照合
+21E4a	21b12	083.mp3	22810	24390	¿Qué vas a hacer mañana?	明日は何をするつもり？	¿Qué vas a hacer mañana?	ASR照合
+21E4b	21b12	083.mp3	24790	26470	Voy a ir al concierto.	コンサートに行くつもりだよ。	Voy a ir al concierto.	ASR照合
+21E5	21b22	083.mp3	29460	30570	¡Qué calor hace!	なんて暑いんだ！	¿Qué calor hace?	ASR照合
+21E6	21b23	083.mp3	33370	34840	¡Qué cansado estoy!	ああ、なんて疲れたんだ！	¿Qué cansado estoy?	ASR照合
+21H	21intro	082.mp3	2530	4160	Haré todo lo posible.	できる限りのことをするよ。	Haré todo lo posible.	導入・21M1と同文
+21M1	21b01	082.mp3	11840	13780	Haré todo lo posible.	できる限りのことをするよ。	Haré todo lo posible.	ASR照合
+21M2	21b13	082.mp3	16610	19250	Ahora, mi madre no estará en casa.	今、母は家にいないだろう。	Ahora, mi madre no estará en casa.	ASR照合
+21M3	21b04	082.mp3	22130	23600	Te quedarás en casa.	君は家にいなさい。	Te quedarás en casa.	ASR照合
+21M4	21b11	082.mp3	26510	28410	Voy a ir al cine mañana.	明日映画を見に行くつもりだ。	Voy a ir al cine mañana.	ASR照合
+21M5	21b21	082.mp3	31340	32470	¡Qué pena!	なんて残念なんだ！	¡Qué pena!	ASR照合
+22E1a	22b02	086.mp3	3760	5620	¿A qué hora llegará Isabel?	イサベルは何時に着くだろう？	¿A qué hora llegará Isabel?	ASR照合
+22E1b	22b02	086.mp3	6040	8160	Me dijo que llegaría a las ocho.	彼女は8時に着くと私に言いました。	Me dijo que llegaría a las ocho.	ASR照合
+22E2a	22b04	086.mp3	11010	13760	¿A qué hora volvió a casa Tomás?	トマスは何時に帰宅しましたか？	¿A qué hora volvió a casa Tomás?	ASR照合
+22E2b	22b05	086.mp3	14200	16190	Serían las once de la noche.	夜の11時ごろだったでしょう。	Serían las once de la noche.	ASR照合
+22E3	22b12	086.mp3	18930	22080	¿Podría usted pasarme la sal? Sí, cómo no.	塩を取っていただけますか？　ええ、もちろん。	¿Podría usted pasarme la sal? Sí, como no.	ASR照合
+22E4a	22b22	086.mp3	24960	26550	¿Cómo fue el examen?	試験はどうだった？	¿Cómo fue el examen?	ASR照合
+22E4b	22b23	086.mp3	26770	28520	Fue dificilísimo.	ものすごく難しかったよ。	Fue dificilísimo.	ASR照合
+22H	22intro	085.mp3	2410	4670	¿Podría usted pasarme el pan?	パンを取っていただけますか？	¿Podría usted pasarme el pan?	導入・22M3と同文
+22M1	22b01	085.mp3	12380	15200	Antonio me dijo que llegaría a las seis.	アントニオは私に6時に着くと言った。	Antonio me dijo que llegaría a las seis.	ASR照合
+22M2	22b03	085.mp3	18100	22030	Serían las once de la noche cuando Tomás regresó a casa.	トマスが帰宅したのは夜の11時ごろだっただろう。	Serían las once de la noche cuando Tomás regresó a casa.	ASR照合
+22M3	22b11	085.mp3	24830	26650	¿Podría usted pasarme el pan?	パンを取っていただけますか？	¿Podría usted pasarme el pan?	ASR照合
+22M4	22b21	085.mp3	29490	32200	El examen de inglés era facilísimo.	英語の試験はものすごく簡単だった。	El examen de inglés era facilísimo.	ASR照合
+23E1a	23b03	089.mp3	3840	7240	¿Tendrás tiempo para ir al cine conmigo esta noche?	今夜、私と映画を見に行く時間はある？	¿Tendrás tiempo para ir al cine conmigo esta noche?	ASR照合
+23E1b	23b04	089.mp3	7730	11490	Sí, pues habré terminado el trabajo a las seis.	うん、6時には仕事が終わっているからね。	Sí, pues habré terminado el trabajo a las seis.	ASR照合
+23E2a	23b14	089.mp3	14370	16570	¿Ya habrán empezado las clases?	授業はもう始まっただろうか？	Ya habrán empezado las clases.	ASR照合
+23E2b	23b15	089.mp3	16700	19360	No, todavía no habrán empezado.	いや、まだ始まっていないだろう。	No, todavía no habrán empezado.	ASR照合
+23E3	23b12	089.mp3	22120	26670	Juan me dijo que habría terminado el trabajo para las siete de la tarde.	フアンは私に夕方7時までには仕事を終えているだろうと言った。	Juan me dijo que habría terminado el trabajo para las siete de la tarde.	ASR照合
+23E4a	23b21	089.mp3	29610	33070	Anoche telefoneé a su casa, pero nadie contestó.	昨夜お宅に電話しましたが、誰も出ませんでした。	Anoche telefoné a su casa, pero nadie contestó.	重点試聴
+23E4b	23b22	089.mp3	33750	36540	Tal vez todos nos habríamos acostado.	たぶん私たちはみんなもう寝ていたのでしょう。	Tal vez todos nos habríamos acostado.	ASR照合
+23E5	23b24	089.mp3	39400	41600	Habría deseado ver a su padre.	お父様にお会いしたかったです。	Habría deseado ver a su padre.	ASR照合
+23H	23intro	088.mp3	2570	5820	Mañana a las once habré llegado a Quito.	明日の11時にはキトに着いているだろう。	Mañana a las 11 habré llegado a Quito.	導入・23M1と同文
+23M1	23b02	088.mp3	14920	18440	Mañana a las once habré llegado a Quito.	明日の11時にはキトに着いているだろう。	Mañana a las once habré llegado a Quito.	ASR照合
+23M2	23b05	088.mp3	21340	24490	Carmen ya habrá llegado a la estación.	カルメンはもう駅に着いただろう。	Carmen ya habrá llegado a la estación.	ASR照合
+23M3	23b11	088.mp3	27250	33580	La señora López nos dijo que los niños habrían llegado a casa antes de anochecer.	ロペスさんは私たちに、子どもたちは日暮れまでには帰宅しているだろうと言った。	La señora López nos dijo que los niños habrían llegado a casa antes de anochecer.	ASR照合
+23M4	23b13	088.mp3	36360	40280	Entonces ya habría salido el último autobús.	その時までにはもう最終バスは出ていただろう。	Entonces ya habría salido el último autobús.	ASR照合
+23M5	23b23	088.mp3	43170	46870	Habría querido hablar con usted el viernes pasado.	先週の金曜日にあなたとお話ししたかったです。	Habría querido hablar con usted el viernes pasado.	ASR照合
+24E1a	24b04	092.mp3	3810	6090	¿Qué quiere usted que averigüe yo?	私に何を調べてほしいのですか？	¿Qué quiere usted que averigüe yo?	ASR照合
+24E1b	24b05	092.mp3	6650	10020	Quiero que usted averigüe la causa del accidente.	あなたに事故の原因を調べていただきたいのです。	Quiero que usted averigüe la causa del accidente.	ASR照合
+24E2	24b13	092.mp3	12790	17440	¿Crees que llegaremos a tiempo? No, no creo que lleguemos a tiempo.	私たちは時間に間に合うと思う？　いや、間に合うとは思わない。	¿Crees que llegaremos a tiempo? No, no creo que lleguemos a tiempo.	ASR照合
+24E3a	24b23	092.mp3	20260	23430	Dicen que se completará el aeropuerto en diciembre.	空港は12月に完成するそうです。	Dicen que se completará el aeropuerto en diciembre.	ASR照合
+24E3b	24b24	092.mp3	23700	27450	Me alegro de que se complete antes de finalizar el año.	年内に完成するのがうれしいです。	Me alegro de que se complete antes de finalizar el año.	ASR照合
+24E4	24b22	092.mp3	30330	35850	Es importante que tomemos las medidas necesarias para evitar la crisis.	危機を避けるために私たちが必要な対策を取ることが大切だ。	Es importante que tomemos las medidas necesarias para evitar la crisis.	ASR照合
+24H	24intro	091.mp3	2530	4420	Deseo que estudies más.	君にもっと勉強してほしい。	Deseo que estudies más.	導入・24M1と同文
+24M1	24b02	091.mp3	12770	14650	Deseo que estudies más.	君にもっと勉強してほしい。	Deseo que estudies más.	ASR照合
+24M2	24b12	091.mp3	17480	20850	No creo que ellos terminen el trabajo para mañana.	彼らが明日までに仕事を終えるとは思わない。	No creo que ellos terminen el trabajo para mañana.	ASR照合
+24M3	24b14	091.mp3	23670	26880	Siento mucho que siempre llegues tarde a la clase.	君がいつも授業に遅れるのがとても残念だ。	Siento mucho que siempre llegue tarde a la clase.	重点試聴
+24M4	24b21	091.mp3	29670	33560	Es necesario que el gobierno tome medidas preventivas.	政府は予防策を取る必要がある。	Es necesario que el gobierno tome medidas preventivas.	ASR照合
+25E1a	25b13	095.mp3	3890	6810	¿Conoce usted algún médico que hable español?	スペイン語が話せる医師をご存じですか？	¿Conoce usted algún médico que hable español?	重点試聴
+25E1b	25b14	095.mp3	7340	11550	No, no conozco ningún médico que hable español.	いいえ、スペイン語が話せる医師は一人も知りません。	No, no conozco ningún médico que hable español.	重点試聴
+25E2a	25b22	095.mp3	14370	16720	¿Hay alguien que pueda ir conmigo?	私と一緒に行ける人はいますか？	¿Hay alguien que pueda ir conmigo?	ASR照合
+25E2b	25b22	095.mp3	17160	19920	No, no hay nadie que pueda ir.	いいえ、行ける人は誰もいません。	No, no hay nadie que pueda ir.	ASR照合
+25E3a	25b23	095.mp3	22860	26240	¿Hay algún tren que salga antes de las seis de la mañana?	朝6時前に出る列車はありますか？	¿Hay algún tren que salga antes de las seis de la mañana?	ASR照合
+25E3b	25b23	095.mp3	26440	29780	No, no hay ningún tren que salga tan temprano.	いいえ、そんなに早く出る列車はありません。	No, no hay ningún tren que salga tan temprano.	ASR照合
+25E4a	25b24	095.mp3	32620	34370	¿Hay algo que quieras comer?	何か食べたいものはある？	¿Hay algo que quieras comer?	ASR照合
+25E4b	25b25	095.mp3	34660	37280	No, no hay nada que quiera comer.	いや、食べたいものは何もないよ。	No, no hay nada que quiera comer.	ASR照合
+25H	25intro	094.mp3	2660	6390	Busco una secretaria que sepa inglés y español.	英語とスペイン語ができる秘書を探している。	Busco una secretaria que sepa inglés y español.	導入・25M1と同文
+25M1	25b04	094.mp3	15280	19240	Busco una secretaria que sepa inglés y español.	英語とスペイン語ができる秘書を探している。	Busco una secretaria que sepa inglés y español.	ASR照合
+25M2	25b05	094.mp3	21940	25230	Tomaré un tren que salga mañana por la mañana.	明日の午前中に出る列車に乗ろう。	Tomaré un tren que salga mañana por la mañana.	ASR照合
+25M3	25b12	094.mp3	28080	31250	No conozco a ningún médico que hable español.	スペイン語を話せる医師は一人も知らない。	No conozco a ningún médico que hable español.	ASR照合
+25M4	25b21	094.mp3	34060	36080	No hay nada que quiera comer.	私が食べたいものは何もない。	No hay nada que quiera comer.	ASR照合
+26E1	26b03	099.mp3	3810	6810	Te envío una postal para que te acuerdes de mí.	私を思い出してもらえるように絵はがきを送るよ。	Te envío un apostal para que te acuerdes de mí.	ASR照合
+26E2a	26b05	099.mp3	9640	11620	¿Me presta usted este libro?	この本を貸していただけますか？	¿Me presta usted este libro?	ASR照合
+26E2b	26b05	099.mp3	11780	15090	Sí, se lo presto con tal que me lo devuelva mañana.	はい、明日返していただけるならお貸しします。	Sí, se lo presto con tal que me lo devuelva mañana.	ASR照合
+26E3a	26b15	099.mp3	17880	19770	¿Volverás antes de las siete?	7時前に帰ってくる？	¿Volverás antes de las siete?	ASR照合
+26E3b	26b15	099.mp3	19990	23940	Sí, volveré antes de las siete a menos que tenga mucho trabajo.	ええ、仕事が多くなければ7時前に帰ります。	Sí, volveré antes de las siete a menos que tenga mucho trabajo.	ASR照合
+26E4a	26b13	099.mp3	26710	29280	¿Cuándo se casarán Silvia y Miguel?	シルビアとミゲルはいつ結婚するの？	¿Cuándo se casarán Silvia y Miguel?	ASR照合
+26E4b	26b14	099.mp3	29610	33060	Se casarán cuando Silvia se gradúe de la universidad.	シルビアが大学を卒業したら結婚するよ。	¿Se casarán cuando Silvia se gradúe de la universidad?	重点試聴
+26E5a	26b22	099.mp3	36010	37740	¿Vendrás a verme mañana?	明日私に会いに来てくれる？	¿Vendrás a verme mañana?	ASR照合
+26E5b	26b22	099.mp3	38020	41400	Sí, vendré a verte aunque tenga mucho trabajo.	うん、たとえ仕事がたくさんあっても君に会いに来るよ。	Sí, vendré a verte aunque tenga mucho trabajo.	ASR照合
+26E6	26b24	099.mp3	44320	46380	Ojalá me toque la lotería.	宝くじが当たりますように。	Ojalá me toque la lotería.	ASR照合
+26H	26intro	098.mp3	2520	5770	Abro la ventana para que entre el aire fresco.	新鮮な空気が入るように窓を開ける。	Abro la ventana para que entre el aire fresco.	導入・26M1と同文
+26M1	26b02	098.mp3	14750	17810	Abro la ventana para que entre el aire fresco.	新鮮な空気が入るように窓を開ける。	Abro la ventana para que entre el aire fresco.	ASR照合
+26M2	26b04	098.mp3	20520	24490	En caso de que no pueda llegar a tiempo, te llamaré al móvil.	間に合わない場合は君の携帯に電話する。	En caso de que no pueda llegar a tiempo, te llamaré al móvil.	ASR照合
+26M3	26b12	098.mp3	27320	30720	Cuando tenga tiempo, visitaré el Museo del Prado.	時間ができたらプラド美術館を訪ねる。	Cuando tenga tiempo, visitaré el Museo del Prado.	ASR照合
+26M4	26b21	098.mp3	33570	35530	Aunque llueva, iré a verte.	たとえ雨が降っても君に会いに行くよ。	Aunque llueva, iré a verte.	ASR照合
+26M5	26b23	098.mp3	38390	40170	Ojalá haga buen tiempo.	いい天気になりますように。	Ojalá haga buen tiempo.	ASR照合
+27E1a	27b03	102.mp3	3890	5570	¿Qué querías que hiciera yo?	私に何をしてほしかったの？	¿Qué querías que hiciera yo?	ASR照合
+27E1b	27b04	102.mp3	5950	7650	Quería que me ayudaras.	君に手伝ってほしかった。	Quería que me ayudaras.	ASR照合
+27E2a	27b05	102.mp3	10470	12520	¿Había algo que quisieras comprar?	何か買いたいものはあった？	¿Había algo que quisieras comprar?	ASR照合
+27E2b	27b05	102.mp3	12830	18170	No. Juana compró un collar, pero no había nada que me gustara comprar.	いや。フアナはネックレスを買ったけれど、私には買いたいものは何もなかった。	No. Juana compró un collar, pero no había nada que me gustara comprar.	ASR照合
+27E3a	27b12	102.mp3	21040	23130	¿Qué te prestó la profesora Moreno?	モレノ先生は何を貸してくれたの？	¿Qué te prestó la profesora Moreno?	ASR照合
+27E3b	27b13	102.mp3	23410	27640	Me prestó unos libros para que me preparara para el examen.	試験の準備ができるように本を何冊か貸してくれた。	Me prestó unos libros para que me preparara para el examen.	ASR照合
+27E4	27b15	102.mp3	30420	36140	Sería importante que el gobierno tomara inmediatamente las medidas necesarias.	政府が速やかに必要な対策を取ることが重要だろう。	Sería importante que el gobierno tomara inmediatamente las medidas necesarias.	ASR照合
+27E5a	27b23	102.mp3	38990	40510	¿Te hice esperar mucho?	ずいぶん待たせた？	¿Te hice esperar mucho?	ASR照合
+27E5b	27b23	102.mp3	40900	43630	No. Yo también acabo de llegar.	いや、私も今着いたところだよ。	No. Yo también acabo de llegar.	ASR照合
+27E6	27b25	102.mp3	46490	51180	Quería cantar varias canciones, pero mi esposa no me dejó cantar.	何曲か歌いたかったが、妻が歌わせてくれなかった。	Quería cantar varias canciones, pero mi esposa no me dejó cantar.	ASR照合
+27H	27intro	101.mp3	2550	4930	Sentí mucho que no pudieras venir.	君が来られなくてとても残念だった。	Sentí mucho que no pudieras venir.	導入・27M1と同文
+27M1	27b01	101.mp3	13950	16550	Sentí mucho que no pudieras venir.	君が来られなくてとても残念だった。	Sentí mucho que no pudieras venir.	ASR照合
+27M2	27b02	101.mp3	19450	22020	No había nadie que hablase español.	スペイン語を話せる人は誰もいなかった。	No había nadie que hablase español.	ASR照合
+27M3	27b11	101.mp3	24780	28860	Mi madre me dio tres mil yenes para que comprara el diccionario.	母は辞書を買うように私に3000円くれた。	Mi madre me dio 3.000 yenes para que comprara el diccionario.	ASR照合
+27M4	27b14	101.mp3	31740	34420	Sería necesario que estudiaras más.	君はもっと勉強する必要があるだろう。	Sería necesario que estudiaras más.	ASR照合
+27M5	27b21	101.mp3	37360	39740	Silvia hizo esperar a su novio.	シルビアは恋人を待たせた。	Silvia hizo esperar a su novio.	ASR照合
+27M6	27b24	101.mp3	42510	45580	Juana no me dejó hablar ni una palabra.	フアナは私に一言も話させてくれなかった。	Joana no me dejó hablar ni una palabra.	重点試聴
+28E1	28b03	105.mp3	3880	7790	Siento mucho que nuestro equipo no haya ganado el partido.	私たちのチームが試合に勝てなかったのがとても残念だ。	Siento mucho que nuestro equipo no haya ganado el partido.	ASR照合
+28E2a	28b25	105.mp3	10680	13060	¿Hay alguien que haya visto el Guernica?	『ゲルニカ』を見たことがある人はいますか？	¿Hay alguien que haya visto el Guérnica?	ASR照合
+28E2b	28b25	105.mp3	13290	15510	No, no hay nadie que lo haya visto.	いいえ、見たことがある人は誰もいません。	No, no hay nadie que lo haya visto.	ASR照合
+28E3	28b12	105.mp3	18300	21180	Temíamos que hubiera empezado la guerra.	私たちは戦争がもう始まってしまったのではと恐れていた。	Temíamos que hubiera empezado la guerra.	ASR照合
+28E4	28b13	105.mp3	23990	31660	Fue una lástima que nuestra compañía no hubiese tomado las medidas necesarias antes de que estallara la guerra.	戦争が始まる前にわが社が必要な対策を取っていなかったのは残念だった。	Fue una lástima que nuestra compañía no hubiese tomado las medidas necesarias antes de que estallara la guerra.	ASR照合
+28E5	28b14	105.mp3	34640	42030	Los que no hubieran pagado el impuesto tenían que presentarse a la oficina de Administración Tributaria.	税金を納めていなかった人は税務署に出向く必要があった。	Los que no hubieran pagado el impuesto tenían que presentarse a la oficina de Administración Tributaria.	重点試聴
+28H	28intro	104.mp3	2450	5190	Siento mucho que no hayas podido venir.	君が来られなかったのがとても残念だ。	Siento mucho que no hayas podido venir.	導入・28M1と同文
+28M1	28b02	104.mp3	14570	17100	Siento mucho que no hayas podido venir.	君が来られなかったのがとても残念だ。	Siento mucho que no hayas podido venir.	ASR照合
+28M2	28b22	104.mp3	20010	22610	No hay nadie que haya estudiado español.	スペイン語を勉強したことがある人は誰もいない。	No hay nadie que haya estudiado español.	ASR照合
+28M3	28b11	104.mp3	25420	28080	Sentí mucho que no hubieras podido venir.	君が来られなかったのがとても残念だった。	Sentí mucho que no hubieras podido venir.	ASR照合
+28M4	28b24	104.mp3	30880	33530	No había nadie que hubiera estudiado español.	スペイン語を勉強したことがあった人は誰もいなかった。	No había nadie que hubiera estudiado español.	ASR照合
+28M5	28b04	104.mp3	36550	39520	Ojalá que Jorge haya salido bien del examen.	ホルヘの試験がうまくいったならいいのだが。	Ojalá que Jorge haya salido bien del examen,	ASR照合
+28M6	28b05	104.mp3	42330	45240	Tal vez no hayas oído lo que te voy a contar.	これから話すことは、君はまだ聞いたことがないかもしれない。	tal vez no hayas oído lo que te voy a contar.	ASR照合
+29E1a	29b11	109.mp3	3860	5730	¿Entrego las flores a Elena?	エレナに花を渡そうか？	¿Entrego las flores a Elena?	ASR照合
+29E1b	29b11	109.mp3	6030	8190	No, no se las entregues.	いや、彼女に渡さないで。	No, no se las entregues.	ASR照合
+29E2a	29b12	109.mp3	11020	12770	¿Puedo quitarme la chaqueta?	上着を脱いでもいいですか？	¿Puedo quitarme la chaqueta?	ASR照合
+29E2b	29b12	109.mp3	12900	14750	Sí, quítesela.	はい、どうぞお脱ぎください。	Sí, quítese la.	ASR照合
+29E3	29b04	109.mp3	17500	18930	Hablemos en español.	スペイン語で話しましょう。	Hablemos en español.	ASR照合
+29E4a	29b13	109.mp3	21860	24030	¿Lo decimos a la profesora Moreno?	モレノ先生にそのことを言いましょうか？	¿Lo decimos a la profesora Moreno?	重点試聴
+29E4b	29b13	109.mp3	24650	26680	No, no se lo digan.	いいえ、皆さん、先生には言わないでください。	No, no se lo digan.	ASR照合
+29E5	29b05	109.mp3	29580	31530	Que entre el siguiente paciente.	次の患者さん、どうぞお入りください。	Que entre el siguiente paciente,	ASR照合
+29E6	29b23	109.mp3	34440	37150	Vi a un hombre extraño salir de la casa.	見知らぬ男がその家から出るのを見た。	Vi a un hombre extraño salir de la casa.	ASR照合
+29H	29intro	108.mp3	2390	3330	Ten cuidado.	気をつけて。	Ten cuidado.	導入・29M1と同文
+29M1	29b01	108.mp3	10080	11160	Ten cuidado.	気をつけて。	Ten cuidado.	ASR照合
+29M2	29b14	108.mp3	13950	15530	No hable en japonés.	日本語で話さないでください。	No hable en japonés.	重点試聴
+29M3	29b02	108.mp3	18340	20130	Tome asiento, por favor.	どうぞお座りください。	Tome asiento por favor.	ASR照合
+29M4	29b03	108.mp3	22950	24240	Que pase por aquí.	こちらを通るように伝えてください。	¿Qué pase por aquí?	重点試聴
+29M5	29b21	108.mp3	27210	29350	Vi a María cruzar la calle.	マリアが通りを渡るのを見た。	Vi a María cruzar la calle.	ASR照合
+30E1a	30b02	112.mp3	3850	7000	¿Qué hará usted si mañana hace buen tiempo?	明日天気がよければ何をなさいますか？	¿Qué hará usted si mañana hace buen tiempo?	ASR照合
+30E1b	30b03	112.mp3	7340	8490	Iré a la playa.	海に行きます。	iré a la playa,	ASR照合
+30E2a	30b05	112.mp3	11300	13510	¿Qué harías si tuvieras tiempo?	時間があったら君は何をする？	¿Qué harías si tuvieras tiempo?	ASR照合
+30E2b	30b05	112.mp3	13780	15450	Visitaría a mi amigo.	友人を訪ねるだろうね。	visitaría a mi amigo.	ASR照合
+30E3a	30b12	112.mp3	18190	22290	¿Qué habrías hecho si te hubieran robado el pasaporte entonces?	あのときパスポートを盗まれていたら、君はどうしただろう？	¿Qué habrías hecho si te hubieran robado el pasaporte entonces?	ASR照合
+30E3b	30b13	112.mp3	22510	24090	Habría pedido socorro.	助けを求めていただろう。	Habría pedido socorro.	ASR照合
+30E4	30b15	112.mp3	26860	30450	José cantó como si fuera cantante profesional.	ホセはまるでプロの歌手のように歌った。	José cantó como si fuera cantante profesional.	ASR照合
+30E5	30b24	112.mp3	33420	37210	Tomás le preguntó a Elena si quería casarse con él.	トマスはエレナに自分と結婚したいかと尋ねた。	Tomás le preguntó a Elena si quería casarse con él.	ASR照合
+30H	30intro	111.mp3	2040	5520	Si yo fuera usted, no compraría este coche.	私があなたならこの車は買いません。	Si yo fuera usted, no compraría este coche.	導入・30M2と同文
+30M1	30b01	111.mp3	15450	17980	Si llueve mañana, estaré en casa.	明日雨が降ったら家にいるよ。	Si llueve mañana, estaré en casa.	ASR照合
+30M2	30b04	111.mp3	20860	23980	Si yo fuera usted, no compraría este coche.	私があなたならこの車は買いません。	Si yo fuera usted, no compraría este coche.	ASR照合
+30M3	30b11	111.mp3	26740	30330	Si yo hubiera tenido tiempo, habría visitado Granada.	時間があったらグラナダを訪ねていたのに。	Si yo hubiera tenido tiempo, habría visitado Granada.	ASR照合
+30M4	30b14	111.mp3	33180	35740	Me trataban como si fuese hijo suyo.	彼らは私をまるで自分の息子のように扱った。	Me trataban como si fuese hijo suyo.	ASR照合
+30M5	30b23	111.mp3	38720	41630	Carlos me preguntó si quería tomar vino.	カルロスは私にワインを飲みたいかと尋ねた。	Carlos me preguntó si quería tomar vino.	ASR照合
