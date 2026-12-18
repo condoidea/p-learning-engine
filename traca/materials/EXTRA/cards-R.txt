@@ -1,0 +1,253 @@
+#R01
+- que は、すぐ前の名詞（先行詞）を説明する関係節を始める。
+- que を元の名詞にもどすと、関係節が1つの文になる（que compré → compré el coche）。
+- 関係節を外しても、主節が文として成り立つかを確かめる（El coche ... es azul.）。
+XR01M1 Este / es / el coche / *que|quien|物を受けるのは que。quien は人だけ。 / compré / el mes pasado.
+XR01M2 El coche / *que|quien|物を受けるのは que。quien は人だけ。 / compré / el mes pasado / es / azul.|azules|主語 el coche は単数。
+XR01M3 El coche / *que / compré / *tiene|tengo|主語は el coche。 / cuatro puertas.
+XR01M4 *Compré|compro|〜を買った、なので点過去。 / un coche / *que / *tiene|tengo|que の前の un coche が主語。 / cuatro puertas.
+XR01M5 ¿Conoce|conoces|usted には él・ella と同じ形を使う。 / =usted / al|el|人が目的語のときは a を付ける。a ＋ el は al。 / señor / *que / *está|es|いる場所は estar。 / allí?
+XR01C1 El pan / que / *hiciste|hizo|~tú/él / está / muy / bueno.|buena|pan（男性）に合わせて bueno。
+XR01C2 Vivo / en|a|住んでいる場所は en。 / un piso / que / *tiene|tengo|que の前の un piso が主語。 / dos baños.
+XR01C3 La niña / que / *canta|canto|que の前の la niña が主語。 / es / mi sobrina.|mi sobrino|niña（女性）なので sobrina。
+XR01C4 ¿Has / leído / la nota / que / *dejé|dejaste|~yo/tú / en la mesa?
+XR01C5 Las llaves / que / *estaban|estaba|que の前の las llaves（複数）が主語。 / aquí / han|ha|主語 las llaves は複数。 / desaparecido.
+
+#R02
+- que は、関係節の中で「する側」（主語）にも「される側」（目的語）にもなる。
+- que を元の名詞にもどして確かめる：el perro que sigue a Ana → el perro sigue a Ana（犬がする側）。
+- el perro que Ana busca → Ana busca el perro（犬はされる側）。
+- 関係節の主語は、動詞の後ろに来ることもある（Los dibujos que hicieron los niños）。
+XR02M1 El perro / que / *sigue|sigo|que の前の el perro が主語。 / a Ana / es / mío.
+XR02M2 El perro / que / =Ana / *busca|buscan|主語は Ana。el perro は探される側。 / es / mío.
+XR02M3 El tren / que / *sale|salimos|que の前の el tren が主語。 / a las ocho / va / a Madrid.
+XR02M4 El tren / que / *tomamos|toma|主語は「私たち」。el tren は乗られる側。 / a las ocho / va / a Madrid.
+XR02M5 Las flores / que / *compramos|compran|~nos/ellos / son|es|主語 las flores は複数。 / para ti.|para tú|前置詞のあとは ti。
+XR02C1 Los niños / que / *saludan|saluda|que の前の los niños（複数）が主語。 / son / mis alumnos.
+XR02C2 Los dibujos / que / *hicieron|hizo|主語は後ろの los niños（複数）。 / =los niños / están|son|ある場所は estar。 / aquí.
+XR02C3 La empresa / que / *vende|venden|que の前の la empresa が主語。 / esos móviles / es / española.|español|empresa（女性）に合わせて española。
+XR02C4 El café / que / *prepara|preparo|主語は後ろの Luis。 / =Luis / siempre / está / bueno.
+XR02C5 ¿Quién / es / la mujer / que / *llamó|llamé|que の前の la mujer が主語。 / ayer?
+
+#R03
+- 人が目的語の文では a を付ける（Vi a Laura.）。
+- 関係節では、前置詞なしの que だけで言える（La chica que vi ayer）。
+- a を付けるなら、a la que か a quien（La chica a la que vi／a quien vi）。この3つは同じ意味。
+- a のない quien は、ここでは使えない。
+- prestar a 人（〜に貸す）のような「〜に」の a は残す（La señora a la que le presté el libro）。
+XR03M1 La chica / *que|quien|a のない quien は、ここでは使えない。que か、a la que・a quien。 / vi / ayer / es / Laura.
+XR03M2 La chica / *a la que|a las que|chica は単数なので la。 / vi / ayer / es / Laura.
+XR03M3 La chica / *a quien|a quienes|chica は1人なので quien。 / vi / ayer / es / Laura.
+XR03M4 El chico / *que / me / *escribió|escribí|que の前の el chico が主語。 / vive / aquí.
+XR03M5 ¿Es / este / el chico / *al que|el que|escribir a 人 の a が前に来る。a ＋ el は al。 / escribiste?
+XR03C1 La actriz / *a la que|al que|actriz は女性なので a la que。al que は男性。 / admiro / vive / en Chile.
+XR03C2 Los amigos / *a quienes|a quien|amigos は複数なので quienes。 / invité / vienen / en tren.
+XR03C3 El hombre / que / *conocí|conoció|~yo/él / en el curso / es / médico.
+XR03C4 La señora / *a la que|que|prestar a 人 の a（〜に）が前に来る。 / le / presté / el libro / es / mi vecina.
+XR03C5 El profesor / que / nos / *ayudó|ayudamos|que の前の el profesor が主語。 / se llama / Raúl.
+
+#R04
+- 関係節の前置詞は、関係節の動詞から来る。元の形にもどして確かめる。
+- hablar con 人（〜と話す）、hablar de 話題（〜について話す）。
+- pensar en（〜のことを考える）、contar con（〜を頼りにする）、ir a（〜へ行く）、pasar por（〜を通る）。
+- 前置詞は関係詞の前に出る（la mujer con la que hablé）。
+XR04M1 La mujer / *con la que|de la que|「〜と話す」は hablar con。 / hablé / es / profesora.
+XR04M2 La mujer / *de la que|con la que|「〜について話す」は hablar de。 / hablé / es / profesora.
+XR04M3 Esta / es / la hija / de Carlos / *de la que|con la que|「〜のことを話す」は hablar de。 / te / hablé / ayer.
+XR04M4 ¿Cómo / se llama / la chica / *con la que|de la que|「〜と踊る」は bailar con。 / baila / =Carlos? / Se llama / Carmen López.
+XR04M5 Esta / es / la calle / *por la que|de la que|「〜を通る」は pasar por。 / pasa / el autobús.
+XR04C1 Este / es / el viaje / *en el que|con el que|「〜のことを考える」は pensar en。 / pienso / todos los días.
+XR04C2 El amigo / *con el que|en el que|「〜を頼りにする」は contar con。 / cuento / está / de vacaciones.
+XR04C3 La escuela / *a la que|en la que|「〜へ行く」は ir a。 / voy / está / cerca.
+XR04C4 El puente / *por el que|con el que|「橋を通って渡る」の「通って」が por。 / cruzamos / es / de piedra.
+XR04C5 ¿Es / ese / el asunto / *del que|con el que|「〜について話す」は hablar de。de ＋ el は del。 / querías / hablar?
+
+#R05
+- 物や場所を受けるとき、en・de のような短い前置詞なら、冠詞を省いて en que・de que と言える。
+- en que と en la que、de que と de la que は同じ意味。
+- dentro de・delante de のような長い前置詞のあとでは、冠詞を省かない（dentro del cual）。
+- 人を受けるときにも、機械的に広げない（con quien・con el que を使う）。
+XR05M1 ¿Dónde / está / la casa / *en que|de que|「〜で生まれる」は nacer en。 / nació / el poeta?
+XR05M2 ¿Dónde / está / la casa / *en la que|en el que|casa（女性）なので la。 / nació / el poeta?
+XR05M3 =Esta tarde / ponen / la película / *de que|con que|「〜について話す」は hablar de。 / nos / hablaba / =el profesor Moreno.
+XR05M4 =Esta tarde / ponen / la película / *de la que|del que|película（女性）なので de la que。 / nos / hablaba / =el profesor Moreno.
+XR05M5 Me / robaron / el bolso / *dentro del cual|dentro de que|dentro de のような長い前置詞のあとでは、冠詞を省かない。 / guardaba / dinero.
+XR05C1 El año / *en que|de que|「〜の年に」は en。 / nos mudamos / fue / muy / difícil.
+XR05C2 La sala / *en la que|en el que|sala（女性）なので la。 / ensayamos / tiene / dos ventanas.
+XR05C3 Esa / es / la razón / *por la que|de la que|「その理由で」は por。 / volví.
+XR05C4 El tema / *de que|en que|「〜を扱う」は tratar de。 / trata / el libro / es / la amistad.
+XR05C5 El edificio / *delante del cual|delante de que|delante de のような長い前置詞のあとでは、冠詞を省かない。 / esperamos / era / enorme.
+
+#R06
+- 前置詞のない限定の関係節では、que が基本（El informe que leí）。el que・el cual は使わない。
+- 前置詞のあとでは、el que か el cual（del que・sobre la cual）。
+- 冠詞は、受ける名詞の性と数に合わせる（la mesa → la que・la cual）。
+- a ＋ el は al、de ＋ el は del とつなげて書く（al que・del que）。
+XR06M1 El informe / *que|el que|前置詞のない限定の関係節では que が基本。 / leí / era / breve.
+XR06M2 El informe / *del que|de la que|informe（男性）なので del que。 / te / hablé / era / breve.
+XR06M3 La mesa / *sobre la que|sobre el que|mesa（女性）なので la que。 / está / el libro / es / nueva.|nuevo|主語 la mesa に合わせて nueva。
+XR06M4 La mesa / *sobre la cual|sobre el cual|mesa（女性）なので la cual。 / está / el libro / es / nueva.|nuevo|主語 la mesa に合わせて nueva。
+XR06M5 =Ellos / subieron / a la azotea / del palacio, / *desde la cual|desde las cuales|受けるのは屋上（azotea・女性単数）なので la cual。 / pudieron / ver / toda la ciudad.
+XR06C1 Las fotos / *que|las que|前置詞のない限定の関係節では que が基本。 / enviaste / ayer / son / preciosas.|preciosos|fotos（女性）に合わせて preciosas。
+XR06C2 Los temas / *de los cuales|de las cuales|temas（男性複数）なので los cuales。 / hablamos / eran / difíciles.
+XR06C3 Esta / es / la puerta / *por la cual|por el cual|puerta（女性）なので la cual。 / entraron.
+XR06C4 El banco / *al que|a el que|a ＋ el は al とつなげて書く。 / fui / estaba / cerrado.
+XR06C5 El pueblo / *desde el que|desde la que|pueblo（男性）なので el que。 / te / llamo / está / en la costa.
+
+#R07
+- quien は人だけを受ける。複数なら quienes（数を合わせる）。
+- 前置詞のあとで使う（a quien・con quienes・de quien）。
+- コンマで補足するときは、前置詞なしでも使える（Mi tío, quien vive en Sevilla, ...）。
+XR07M1 El médico / *a quien|a quienes|médico は1人なので quien。 / vamos a / consultar / es / respetado / por todos.
+XR07M2 Los médicos / *a quienes|a quien|médicos は複数なので quienes。 / vamos a / consultar / trabajan / aquí.
+XR07M3 El médico / *con quien|con quienes|médico は1人なので quien。 / hablé / fue / muy / amable.
+XR07M4 ¿De dónde / son / los profesores / *con quienes|con quien|profesores は複数なので quienes。 / =usted / estudia / inglés?
+XR07M5 =Mi tío, / *quien|quienes|tío は1人なので quien。 / vive / en Sevilla, / es / músico.
+XR07C1 La compañera / *con quien|con quienes|compañera は1人なので quien。 / viajo / es / de Cádiz.
+XR07C2 =Mis vecinos, / *quienes|quien|vecinos は複数なので quienes。 / tienen / dos perros, / salen / temprano.
+XR07C3 ¿Dónde / están / los chicos / *a quienes|a quien|chicos は複数なので quienes。 / llamaste?
+XR07C4 El entrenador / *de quien|con quien|「〜のことを話す」は hablar de。 / te / hablé / ya / ha llegado.
+XR07C5 Las amigas / *en quienes|en quien|amigas は複数なので quienes。 / confío / viven / lejos.
+
+#R08
+- コンマなしの関係節は、名詞を絞り込む（遅れて来た生徒たちだけ）。
+- コンマありの関係節は、名詞について説明を足す（生徒たちは全員遅れて来た）。
+- 書くときはコンマで区別する。話すときは区切りが聞こえにくいので、音だけで決めない。
+- 名前のように1人に決まっている人（Marta, que...）には、コンマありの補足になる。
+XR08M1 Los alumnos / que / llegaron|llegó|que の前の los alumnos（複数）が主語。 / tarde / se quedaron / fuera.
+XR08M2 Los alumnos, / que / llegaron|llegó|que の前の los alumnos（複数）が主語。 / tarde, / se quedaron / fuera.
+XR08M3 Mis hermanos / que / viven|vive|que の前の mis hermanos（複数）が主語。 / en Madrid / vienen / hoy.
+XR08M4 Mis hermanos, / que / viven|vive|que の前の mis hermanos（複数）が主語。 / en Madrid, / vienen / hoy.
+XR08M5 La señora García, / que / *es|está|出身は ser de。 / de Monterrey, / trabaja / en la Ciudad de México.
+XR08C1 Los libros / que / están|está|que の前の los libros（複数）が主語。 / en el suelo / son / viejos.|viejas|libros（男性）に合わせて viejos。
+XR08C2 Los libros, / que / están|está|que の前の los libros（複数）が主語。 / en el suelo, / son / viejos.|viejas|libros（男性）に合わせて viejos。
+XR08C3 Mi abuela, / que / tiene / noventa años, / sigue / *nadando.|nadar|seguir ＋現在分詞で「〜し続ける」。
+XR08C4 Las tiendas / que / *abren|abre|que の前の las tiendas（複数）が主語。 / los domingos / venden / pan.
+XR08C5 Marta, / que / trabaja / conmigo,|con mí|「私と」は conmigo。 / habla / alemán.
+
+#R09
+- 名詞がなくても、関係詞で「〜する人・物」を指せる。
+- 人なら quien・quienes（Quien sabe mucho...）。
+- 性と数を示したいときは el que・la que・los que・las que（La que está al lado de Miguel）。物を指すこともある（prefiero la que tiene rayas）。
+- lo que は人を指さない（「〜すること」）。
+XR09M1 *Los que|lo que|人を指すので los que。lo que は「〜すること」。 / viven / aquí / son / ricos.
+XR09M2 *Quienes|quien|複数の人を指すので quienes。 / viven / aquí / son / ricos.
+XR09M3 ¿Quién / es / *el que|lo que|人（男性）を指すので el que。 / está / al lado de / María? / Es / Miguel.
+XR09M4 *La que|lo que|人（女性）を指すので la que。 / está / al lado de / Miguel / es / María.
+XR09M5 *Quien|que|名詞なしで「〜する人」は quien。 / sabe / mucho / habla / poco.
+XR09C1 *Los que|lo que|人を指すので los que。 / quieran / salir / pueden / hacerlo.
+XR09C2 =De estas dos camisas, / prefiero / *la que|el que|camisa（女性）を指すので la que。 / tiene / rayas.
+XR09C3 *Quien|quienes|1人を指すので quien。llegue も単数。 / llegue / primero / tendrá / premio.
+XR09C4 *Las que|los que|maletas（女性複数）を指すので las que。 / están / junto a / la puerta / son / mis maletas.
+XR09C5 *El que|lo que|人を指すので el que。 / paga / hoy / soy|es|主語の yo に合わせて soy。 / yo.
+
+#R10
+- 先行詞のない「〜こと・もの」は lo que（No entiendo lo que dices.）。
+- 前の文全体（出来事）を受けるときは、lo que か lo cual。どちらも同じ意味（..., lo que nos sorprendió）。
+- lo cual は前の文を受けるときだけ。「〜こと」の意味で文の頭には置けない。
+- 名詞を受ける el que・el cual とは区別する。文全体には lo。
+XR10M1 No / entiendo / *lo que|el que|先行詞のない「〜こと」は lo que。 / dices.
+XR10M2 *Lo que|lo cual|先行詞のない「〜こと」は lo que。lo cual は前の文全体を受けるときだけ。 / dices / me / preocupa.|preocupan|主語は lo que dices（単数扱い）。
+XR10M3 =Mario / volvió / de repente / de Roma, / *lo que|el que|前の文全体を受けるので lo。 / nos / sorprendió / mucho.
+XR10M4 =Mario / volvió / de repente / de Roma, / *lo cual|el cual|前の文全体を受けるので lo。 / nos / sorprendió / mucho.
+XR10M5 =Mi abuelo / está|es|病気という今の状態は estar。 / enfermo, / *lo que|la que|前の文全体を受けるので lo。 / me / preocupa / mucho.
+XR10C1 *Lo que|lo cual|先行詞のない「〜こと」は lo que。 / más / echo de menos / es / el mar.
+XR10C2 No / oí / *lo que|lo cual|先行詞のない「〜こと」は lo que。 / dijo / la guía.
+XR10C3 Se fue / sin / despedirse, / *lo cual|la cual|前の文全体を受けるので lo。 / me / dolió.
+XR10C4 =El vuelo / salió / a tiempo, / *lo que|el que|前の文全体を受けるので lo。 / nos / tranquilizó.
+XR10C5 ¿Es / eso / *lo que|el que|先行詞のない「〜もの・こと」は lo que。 / buscabas?
+
+#R11
+- 場所を受ける donde（= en el que）、時を受ける cuando、方法を受ける como。
+- 時は el día que のように que でも言う。
+- 疑問詞の dónde・cuándo・cómo（どこ・いつ・どう）はアクセント記号がつくが、音は同じ。
+XR11M1 Este / es / el hotel / *donde|cuando|場所を受けるのは donde。 / =Hemingway / se alojaba.
+XR11M2 Este / es / el hotel / *en el que|en la que|hotel（男性）なので el que。 / =Hemingway / se alojaba.
+XR11M3 Me / enamoré / de ti|de tú|前置詞のあとは ti。 / el día / *cuando|donde|時を受けるのは cuando。 / te / conocí.
+XR11M4 Me / enamoré / de ti|de tú|前置詞のあとは ti。 / el día / *que|quien|時は que でも受けられる。quien は人だけ。 / te / conocí.
+XR11M5 Esta / es / la manera / *como|cuando|方法を受けるのは como。 / el ladrón / entró / en el banco.
+XR11C1 Ese / es / el café / *donde|cuando|場所を受けるのは donde。 / nos vimos / por última vez.
+XR11C2 Fue / en mayo / *cuando|donde|時を受けるのは cuando。 / abrió / la tienda.
+XR11C3 Hazlo / *como|cuando|「〜のように」と方法を言うのは como。 / te / enseñó / tu padre.
+XR11C4 Me / gusta|gustan|主語 la forma は単数。 / la forma / *en que|de que|「〜の仕方で」は en。 / explicas / las cosas.
+XR11C5 No / recuerdo / *dónde|cuándo|「どこに」は dónde。cuándo は「いつ」。 / aparqué / el coche.
+
+#R12
+- cuyo は「その〜が」と、持ち主のものを説明する（un escritor cuyo padre es médico）。
+- cuyo の形は、持ち主ではなく、すぐ後ろの名詞の性と数で決める。
++ cuyo の4つの形 || 男性単数 | cuyo padre || 女性単数 | cuya madre || 男性複数 | cuyos hijos || 女性複数 | cuyas hijas
+XR12M1 Conozco / a / un escritor / *cuyo|cuya|後ろの padre（男性単数）に合わせて cuyo。 / padre / es / médico.
+XR12M2 Conozco / a / un escritor / *cuya|cuyo|後ろの madre（女性単数）に合わせて cuya。escritor に合わせない。 / madre / es / médica.
+XR12M3 Conozco / a / una escritora / *cuyos|cuya|後ろの hijos（男性複数）に合わせて cuyos。escritora に合わせない。 / hijos / son / médicos.
+XR12M4 Conozco / a / una escritora / *cuyas|cuya|後ろの hijas（女性複数）に合わせて cuyas。 / hijas / son / médicas.
+XR12M5 Visitamos / un pueblo / *cuyas|cuyo|後ろの calles（女性複数）に合わせて cuyas。pueblo に合わせない。 / calles / eran / muy / estrechas.
+XR12C1 Busco / al estudiante / *cuya|cuyo|後ろの bici（女性単数）に合わせて cuya。 / bici / está / en la entrada.
+XR12C2 Es / una ciudad / *cuyo|cuya|後ろの nombre（男性単数）に合わせて cuyo。ciudad に合わせない。 / nombre / no / recuerdo.
+XR12C3 Tengo / un tío / *cuyas|cuyo|後ろの recetas（女性複数）に合わせて cuyas。 / recetas / son / famosas.
+XR12C4 Visitamos / un museo / *cuyos|cuyo|後ろの cuadros（男性複数）に合わせて cuyos。 / cuadros / son / muy / antiguos.
+XR12C5 Hablé / con / una mujer / *cuyo|cuya|後ろの marido（男性単数）に合わせて cuyo。mujer に合わせない。 / marido / es / piloto.
+
+#R13
+- 関係節の中の法は、先行詞が実在するかで決まる。
+- 実際にいる人・ある物、決まった人・物なら直説法（Busco al guía que habla francés.）。
+- まだ誰・どれと決めずに条件を示すなら接続法（Busco un guía que hable francés.）。
+- 「いない」「ない」（no hay nadie・nada）のあとも接続法。不定冠詞や疑問文だけで決めない。
+XR13M1 Tengo / un vecino / que / *sabe|sepa|実際にいる人なので直説法。 / cocinar.
+XR13M2 Busco / a alguien / que / *sepa|sabe|まだ誰と決まっていない人なので接続法。 / cocinar.
+XR13M3 Busco / al guía / que / *habla|hable|決まった人（例のガイド）なので直説法。 / francés.
+XR13M4 Busco / un guía / que / *hable|habla|まだ誰と決まっていない人なので接続法。 / francés.
+XR13M5 No / hay / nada / que / *quiera|quiero|ない物のことなので接続法。 / comer.
+XR13C1 Quiero / comprar / el vestido / que / *vi|viera|実際に見た物なので直説法。 / ayer.
+XR13C2 Quiero / comprar / un vestido / que / no / *sea / caro.|cara|vestido（男性）に合わせて caro。
+XR13C3 No / hay / nadie / que / *entienda|entiende|いない人のことなので接続法。 / este mapa.
+XR13C4 ¿Conoces / a la chica / que / *canta|cante|決まった人（あの子）なので直説法。 / en ese grupo?
+XR13C5 Necesito / una mesa|un mesa|mesa は女性名詞なので una。 / que / *quepa / en mi cocina.
+
+#R14
+- 前置詞のあとで人を受けるときは、3通りで言える：con quien・con el que・con el cual。
+- 場所を受けるときは、2通り：donde・en la que。
+- どれも同じ意味。訳だけからは1つに決まらない。
+- 冠詞は受ける名詞の性と数に合わせる。前の文全体を受けるときは lo cual（lo que も可）。
+XR14M1 El amigo / *con quien|con quienes|amigo は1人なので quien。 / viajo / vive / en Toledo.
+XR14M2 El amigo / *con el que|con la que|amigo（男性）なので el que。 / viajo / vive / en Toledo.
+XR14M3 El amigo / *con el cual|con lo cual|amigo（男性）を受けるので el cual。lo cual は文全体を受ける。 / viajo / vive / en Toledo.
+XR14M4 Esta / es / la casa / *donde|cuando|場所を受けるのは donde。 / crecí.
+XR14M5 Esta / es / la casa / *en la que|en el que|casa（女性）なので la que。 / crecí.
+XR14C1 El tema / *del cual|de la cual|tema は男性名詞なので el cual。 / hablamos / me / interesa.
+XR14C2 Las personas / *con las que|con los que|personas（女性複数）なので las que。 / trabajo / son / amables.
+XR14C3 Los alumnos / *a quienes|a quien|alumnos は複数なので quienes。 / escribí / ya / han contestado.
+XR14C4 Esta / es / la oficina / *en que|de que|「〜で働く」は trabajar en。 / trabajaba / mi madre.
+XR14C5 No / llegó / el pedido, / *lo cual|el cual|前の文全体を受けるので lo。 / fue / un problema.
+
+#R15
+- 選ぶ順番：1）関係節の動詞の前置詞をもどす（hablar de・viajar con）。
+- 2）受けるのが人か物か（人なら quien も使える）。
+- 3）冠詞の性と数を、受ける名詞に合わせる（los libros → de los que）。
+- 1つずつ消していけば、残った形が答え。
+XR15M1 Estos / son / los libros / *de los que|con los que|「〜のことを話す」は hablar de。 / te / hablé.
+XR15M2 Estos / son / los libros / *de los cuales|de las cuales|libros（男性複数）なので los cuales。 / te / hablé.
+XR15M3 Las amigas / *con las que|con los que|amigas（女性複数）なので las que。 / viajo / son / italianas.
+XR15M4 Las amigas / *con quienes|con quien|amigas は複数なので quienes。 / viajo / son / italianas.
+XR15M5 Esta / es / la razón / *por la cual|por el cual|razón（女性）なので la cual。 / me fui.
+XR15C1 El problema / *al que|a la que|problema は男性名詞なので al que。 / me refiero / es / distinto.
+XR15C2 Las cartas / *de las que|de los que|cartas（女性複数）なので las que。 / te / hablé / están / aquí.
+XR15C3 Esa / es / la plaza / *por la que|en la que|「〜を通る」は pasar por。 / pasamos.
+XR15C4 La puerta / *detrás de la cual|detrás de que|detrás de のような長い前置詞のあとでは、冠詞を省かない。 / se escondió / era / roja.
+XR15C5 Los niños / *con los que|con las que|niños（男性複数）なので los que。 / juega / =mi hijo / viven / cerca.
+
+#R16
+- 何を受けるかで、関係詞を切りかえる。
+- 物・人の名詞 → que（el tren que perdimos）。
+- 名詞なしの「〜すること」→ lo que。前の文全体 → lo que・lo cual。
+- 「その〜が」と持ち物を言う → cuyo（後ろの名詞に合わせる）。
+- 名詞なしの「〜する人」→ quien（A quien madruga...）。
+XR16M1 El tren / *que|quien|物を受けるのは que。 / perdimos / era / el último.
+XR16M2 Perdimos / el último tren, / *lo cual|el cual|前の文全体を受けるので lo。 / fue / un problema.
+XR16M3 No / entendí / *lo que|la que|先行詞のない「〜こと」は lo que。 / explicó / la profesora.
+XR16M4 La profesora, / *cuya|cuyo|後ろの explicación（女性単数）に合わせて cuya。 / explicación / fue / clara, / respondió / a todos.
+XR16M5 A / *quien|que|名詞なしで「〜する人」は quien。 / madruga / Dios / le / ayuda.
+XR16C1 El hombre / *cuya|cuyo|後ろの hija（女性単数）に合わせて cuya。hombre に合わせない。 / hija / ganó / está / muy / contento.
+XR16C2 No / llegó / nadie, / *lo que|el que|前の文全体を受けるので lo。 / me / pareció / extraño.
+XR16C3 No / sé / *lo que|el que|先行詞のない「〜こと・もの」は lo que。 / falta / en esta lista.
+XR16C4 *Quien|que|名詞なしで「〜する人」は quien。 / tenga / dudas / puede / llamarme.
+XR16C5 Mis primos, / que / *viven|vive|que の前の mis primos（複数）が主語。 / en México, / llegan / el lunes.

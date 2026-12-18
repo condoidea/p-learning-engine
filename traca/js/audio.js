@@ -8,7 +8,8 @@
   /* 録り直した音声は、端末に残った古い音声を使わないように番号を付ける。次に差し替えるときは、ここに足す */
   var NEW = { 2: '13t10 13t11 13t12 13t13 02t08 09t04 14t13 t14 t29 04t06 10t15 03t14 04t17 t03 t06 t20 t22 t27', 3: '19t20 22t24 22t30 23t20 24t20 28t21 23t25', 4: '30t16' }, VER = {};
   Object.keys(NEW).forEach(function (v) { NEW[v].split(' ').forEach(function (id) { VER[id] = v; }); });
-  function src(id) { return 'traca/audio/' + id + '.mp3' + (VER[id] ? '?v=' + VER[id] : ''); }
+  /* EXTRA の文には、通常課の音声をそのまま使うものがある（XT01M1 → b03）。traca/js/data-extra.js の AUDIO */
+  function src(id) { var x = window.TRACA_EXTRA && TRACA_EXTRA.AUDIO[id]; if (x) id = x; return 'traca/audio/' + id + '.mp3' + (VER[id] ? '?v=' + VER[id] : ''); }
   function get(id) {
     return bytes[id] || (bytes[id] = fetch(src(id)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(function (e) { delete bytes[id]; throw e; }));
   }

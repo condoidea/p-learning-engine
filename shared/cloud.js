@@ -45,7 +45,7 @@
   /* ---------- 単語アプリの進み具合を、単語ごとに合わせる（2026-12-17） ----------
    *  以前は記録を丸ごとどちらか一方にしていたので、2台で学ぶと、片方で覚えた語が消えて、また新しい語として出ていた。
    *  a・b は保存の文字列。合わせられない（形がちがう・片方がない）ときは null */
-  function mergeable(k) { return /^(vocab|plaza)\.(?!deck\.|with\.|decks\.v1$).+\.v1$/.test(k); }
+  function mergeable(k) { return /^(vocab|plaza)\.(?!deck\.|with\.|decks\.v1$).+\.v1$/.test(k) || k === 'traca.extra.v1'; }
   function uniq(a, b) { var o = {}; return (a || []).concat(b || []).filter(function (x) { if (o[x]) return false; o[x] = 1; return true; }); }
   function dayNum(d) { var m = /^(\d+)-(\d+)-(\d+)$/.exec(String(d)); return m ? m[1] * 10000 + m[2] * 100 + +m[3] : 0; }
   function maxOf(out, x, y, ks) { ks.forEach(function (k) { var n = Math.max((x || {})[k] || 0, (y || {})[k] || 0); if (n) out[k] = n; }); }
@@ -87,7 +87,23 @@
     maxOf(R, N, O, ['cameN', 'lastSeen']);
     return JSON.stringify(R);
   }
-  function merged(k, a, b) { return mergeable(k) && a != null && b != null ? mergeProgress(a, b) : null; }
+  /* ¡TRACA! EXTRA（traca.extra.v1）：判断の答えはイベントIDで足し合わせる（重ならない）。例文の練習は、やった印を足し、文ごとの記録は新しいほうを使う（2026-12-18） */
+  function mergeExtra(a, b) {
+    var A, B;
+    try { A = JSON.parse(a); B = JSON.parse(b); } catch (e) { return null; }
+    if (!A || !B || typeof A !== 'object' || typeof B !== 'object') return null;
+    function last(x) { var t = 0; Object.keys(x.ev || {}).forEach(function (k) { t = Math.max(t, x.ev[k][1] || 0); }); Object.keys(x.sn || {}).forEach(function (k) { t = Math.max(t, x.sn[k].ok || 0); }); return t; }
+    var N = last(B) > last(A) ? B : A, O = N === A ? B : A, R = Object.assign({}, O, N);
+    R.ev = Object.assign({}, O.ev, N.ev);
+    ['seen', 'va', 'lit', 'done', 'at', 'save', 'miss'].forEach(function (k) { if (N[k] || O[k]) R[k] = Object.assign({}, O[k], N[k]); });
+    R.sn = Object.assign({}, O.sn);
+    Object.keys(N.sn || {}).forEach(function (k) { var x = N.sn[k], y = R.sn[k]; R.sn[k] = !y || (x.ok || 0) >= (y.ok || 0) ? x : y; });
+    R.st = Object.assign({}, O.st);
+    Object.keys(N.st || {}).forEach(function (k) { R.st[k] = (R.st[k] || 0) | N.st[k]; });
+    R.days = uniq(O.days, N.days).sort(function (x, y) { return x - y; });
+    return JSON.stringify(R);
+  }
+  function merged(k, a, b) { return mergeable(k) && a != null && b != null ? (/^traca\.extra\./.test(k) ? mergeExtra(a, b) : mergeProgress(a, b)) : null; }
 
   /* 中身の指紋（FNV-1a 32bit＋長さ）。null は「キーがない」 */
   function hv(s) {

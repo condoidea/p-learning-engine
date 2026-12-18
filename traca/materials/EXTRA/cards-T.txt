@@ -1,0 +1,387 @@
+#T01
+- 線過去は、その時に続いていた様子（〜していた・〜しているところだった）。
+- 点過去は、一度の出来事（〜した）。
+- 「食事の途中に電話が鳴った」なら、途中の食事が線過去（comíamos）、鳴ったのが点過去（sonó）。
+- 「電話が鳴って、それから食べた」なら、どちらも点過去（sonó・comimos）。
+XT01M1 *Sonó|sonaba|電話が鳴ったのは一度の出来事なので点過去。 / =el teléfono / cuando / *comíamos.|comimos|鳴ったときに食事の途中だったので線過去。
+XT01M2 Sonó|sonaba|電話が鳴ったのは一度の出来事なので点過去。 / =el teléfono / y|o|「そして」は y。o は「または」。 / *comimos.|comíamos|鳴ったあとに食事をしたので、これも点過去。
+XT01M3 Cuando / *entré,|entraba|入ったのは一度の出来事なので点過去。 / =Ana / *leía.|leyó|入ったときに読書の途中だったので線過去。
+XT01M4 Cuando / entré,|entraba|入ったのは一度の出来事なので点過去。 / =Ana / *cerró|cerraba|入ったのをきっかけに閉じたので点過去。 / el libro.|la puerta|libro は本、puerta はドア。
+XT01M5 Mientras / =mi madre / *cocinaba,|cocinó|料理をしている途中のことなので線過去。 / =yo / *estudiaba.|estudié|同じ時間に続いていたことなので線過去。
+XT01C1 *Llovía|llovió|出たときに降っている途中だったので線過去。 / cuando / *salí|salía|出たのは一度の出来事なので点過去。 / del|al|salir de で「〜から出る」。de ＋ el は del。 / metro.
+XT01C2 Al salir / del|al|salir de で「〜から出る」。de ＋ el は del。 / metro, / *empezó|empezaba|降り始めたのは一度の出来事なので点過去。 / a|de|empezar a ＋不定詞で「〜し始める」。 / llover.
+XT01C3 Mientras / *dormías,|dormiste|寝ている途中のことなので線過去。 / *llegó|llegaba|届いたのは一度の出来事なので点過去。 / un paquete.
+XT01C4 *Apagué|apagaba|消したのは一度の出来事なので点過去。 / la luz / y / *salí.|salía|続いて出たので、これも点過去。
+XT01C5 =Los niños / *jugaban|jugaron|夕食を作るあいだ続いていたことなので線過去。 / mientras / =yo / *hacía|hice|作っている途中のことなので線過去。 / la cena.|la comida|cena は夕食、comida は昼食。
+
+#T02
+- 子どものころ・以前のような、期間の様子や習慣は線過去（vivía・iba）。
+- 「3年間」「5日間」「4回」のように区切った期間や回数をまとめて言うときは、長くても多くても点過去（vivió・fui）。
+XT02M1 De niño,|de niña|Carlos は男性なので niño。 / =Carlos / *vivía|viví|~él/yo / en / Colombia.
+XT02M2 =Carlos / *vivió|vivía|3年間という区切った期間をまとめて言うので点過去。 / en / Colombia / tres años.|tres meses|años は年、meses は月。
+XT02M3 =Cada sábado / *iba|fui|毎週の習慣なので線過去。 / al|del|行き先には a。a ＋ el は al。 / mercado.
+XT02M4 =El mes pasado / *fui|iba|先月という区切った期間に回数を数えて言うので点過去。 / al|del|行き先には a。a ＋ el は al。 / mercado / cuatro veces.
+XT02M5 *Estuvimos|estábamos|5日間という区切った期間をまとめて言うので点過去。 / cinco días / en|a|滞在する場所は en。 / Perú.
+XT02C1 =En verano / *solíamos|solemos|昔よくしたものだ、という過去の習慣なので線過去。solemos は今の習慣。 / nadar / en el río.|en el mar|río は川、mar は海。
+XT02C2 =El verano pasado / *nadé|nadaba|去年の夏という区切った期間に回数を数えて言うので点過去。 / allí / diez veces.
+XT02C3 =Antes / =mi hermana / *trabajaba|trabajó|以前の習慣なので線過去。 / de noche.|de día|de noche は夜に、de día は昼に。
+XT02C4 =Mi hermana / *trabajó|trabajaba|5月までという区切った期間をまとめて言うので点過去。 / allí / hasta|desde|hasta は「〜まで」、desde は「〜から」。 / mayo.
+XT02C5 =De pequeño / siempre / *llevaba|llevé|子どもの頃のいつもの様子なので線過去。 / gorra.|gafas|gorra は帽子、gafas は眼鏡。
+
+#T03
+- saber・conocer・poder は、線過去と点過去で意味が変わって見える。
+- 線過去は状態の途中：sabía（知っていた）、conocía（知り合いだった）、podía（できた・できる力があった）。
+- 点過去はその状態に入った瞬間や、一度の結果：supe（知った）、conocí（知り合った）、pude（実際にできた）、no pude（できなかった）、no quise（拒んだ）。
+- 動詞ごとに訳を暗記するより、「途中か、入った瞬間か」で考える。
+XT03M1 Ya / *sabía|supe|すでに知っている状態だったので線過去。 / la verdad.|la mentira|verdad は真実、mentira はうそ。
+XT03M2 =Ayer / *supe|sabía|昨日その時に知ったので点過去。saber の点過去は「知った」。 / la verdad.|la mentira|verdad は真実、mentira はうそ。
+XT03M3 Ya / *conocía|conocí|すでに知り合いだった状態なので線過去。 / a Laura.
+XT03M4 *Conocí|conocía|リマで初めて会った時のことなので点過去。conocer の点過去は「知り合った」。 / a Laura / en / Lima.
+XT03M5 =Al fin / *pude|podía|実際に開けられたので点過去。poder の点過去は「（実際に）できた」。 / abrir / la puerta.|la ventana|puerta はドア、ventana は窓。
+XT03C1 =Por fin / *supimos|sabíamos|ついにその時に知ったので点過去。 / el resultado.
+XT03C2 ¿Conocías|conociste|結婚式の前から知っていた状態なので線過去。 / a mi padre / antes de|después de|antes de は「〜の前」、después de は「〜のあと」。 / la boda?
+XT03C3 =De joven / *podía|pude|若い頃にいつもできた力なので線過去。 / correr / diez kilómetros / sin parar.
+XT03C4 Lo / *intentó,|intentaba|試したのは一度の出来事なので点過去。 / pero / no / *pudo|podía|その時、実際に入れなかったので点過去。 / entrar.
+XT03C5 No / *quise|quería|no querer の点過去は「〜するのを拒んだ」。 / firmar / y / me fui.|me iba|立ち去ったのは一度の出来事なので点過去。
+
+#T04
+- 今週・今月・今年・今日のように、今を含む期間の出来事は現在完了（ha llovido）。
+- 先週・去年・3月のように、もう終わった期間の出来事は点過去（llovió）。
+- 「〜したことがある」という、これまでの経験も現在完了（He estado en España.）。
+- スペインでよく聞く使い分け。中南米では、今日・今週のことも点過去で言う地域が多い（それもまちがいではない）。
+XT04M1 =Esta semana / *ha|había|今週は今を含む期間なので現在完了。 / llovido / mucho.|poco|mucho は「たくさん」、poco は「少し」。
+XT04M2 =La semana pasada / *llovió|llueve|先週のことなので過去形（点過去）。 / mucho.|poco|mucho は「たくさん」、poco は「少し」。
+XT04M3 *He|había|これまでの経験なので現在完了。 / estado|estando|haber のあとは過去分詞。estando は現在分詞。 / en|a|estar のあとの場所は en。 / España / dos veces.
+XT04M4 =El año pasado / *estuve|estaba|去年という終わった期間に回数を数えて言うので点過去。 / en / España / dos veces.
+XT04M5 =¿Usted / *ha|has|usted には él・ella と同じ形を使う。 / estado|estando|haber のあとは過去分詞。estando は現在分詞。 / en|a|estar のあとの場所は en。 / Panamá?
+XT04C1 =Este mes / *hemos|habíamos|今月は今を含む期間なので現在完了。 / vendido / tres coches.
+XT04C2 =En marzo / *vendimos|vendemos|3月という過去の時のことなので点過去。 / cinco coches.
+XT04C3 ¿Has|habías|これまでの経験を聞くので現在完了。 / probado / =alguna vez / la comida / peruana?|peruano|comida（女性）に合わせて peruana。
+XT04C4 *Probé|probaba|この前の旅行での一度の出来事なので点過去。 / ese plato / en / mi último viaje.|mi primer viaje|último は「最後の・この前の」、primer は「最初の」。
+XT04C5 =Todavía / no / *he|había|今までのところ、まだなので現在完了。 / recibido / tu carta.
+
+#T05
+- 過去完了は、過去のある時点より前に済んでいたこと（haber の線過去＋過去分詞：había empezado）。
+- 「着いたとき、もう始まっていた」：始まったのは着く前なので過去完了。
+- 「着いたとき、始まった」：着いたその時に始まったので点過去。
+- ya がなくても、どちらが先かで選ぶ。
++ haber の線過去 || yo | había || tú | habías || él・ella・usted | había || nosotros | habíamos || vosotros | habíais || ellos・ustedes | habían
+XT05M1 Cuando / llegué|llegaba|着いたのは一度の出来事なので点過去。 / al estadio, / ya / *había empezado|empezó|着いた時点より前に始まっていたので過去完了。 / el partido.
+XT05M2 Cuando / llegué / al estadio, / *empezó|había empezado|着いたその時に始まったので点過去。 / el partido.
+XT05M3 Cuando / entramos, / =la película / ya / *había empezado.|empezó|入った時点より前に始まっていたので過去完了。
+XT05M4 Cuando / nos sentamos,|nos sentábamos|座ったのは一度の出来事なので点過去。 / *empezó|había empezado|座ったその時に始まったので点過去。 / la película.
+XT05M5 ¿Ya / se / *había despertado|despertó|電話した時点より前に起きていたかを聞くので過去完了。 / =Jorge / cuando / lo / *llamaste?|llamabas|電話したのは一度の出来事なので点過去。
+XT05C1 No / pude / pagar / porque / *había olvidado|olvidaba|払えなかった時点より前に忘れていたので過去完了。 / la cartera.
+XT05C2 Cuando / abrimos / la tienda, / *entraron|habían entrado|開けたあとに入ったので点過去。 / dos clientes.
+XT05C3 Al abrir / la tienda, / vimos|veíamos|見て分かったのは一度の出来事なので点過去。 / que / alguien / *había roto|rompía|見た時点より前に壊されていたので過去完了。 / la puerta.
+XT05C4 Nunca / *había viajado|he viajado|あの夏という過去の時点までの経験なので過去完了。he viajado は今までの経験。 / solo / hasta|desde|hasta は「〜まで」、desde は「〜から」。 / aquel verano.
+XT05C5 ¿Habíais|habéis|医師が来た時点より前のことなので過去完了。 / cenado / cuando / *llegó|llegaba|来たのは一度の出来事なので点過去。 / el médico?
+
+#T06
+- 明日の予定は、3通りで言える。どれもまちがいではない。
+- 現在形：時刻表や、決まっている予定（El curso empieza el lunes.）。
+- ir a ＋不定詞：今思っている意図（Voy a ir al cine.）。目の前の様子から「〜しそうだ」も言う（Va a llover.）。
+- 未来形：「〜するよ」という約束や見通し（Volveré a las cinco.）。
+- 訳から形をしぼれないときは、場面で選ぶ。
++ 未来形の語尾 || yo | -é || tú | -ás || él・ella・usted | -á || nosotros | -emos || vosotros | -éis || ellos・ustedes | -án
+XT06M1 =Mañana / *voy|vas|~yo/tú / al|del|行き先には a。a ＋ el は al。 / cine.
+XT06M2 *Voy|vas|~yo/tú / *a|de|ir a ＋不定詞で「〜するつもりだ」。 / *ir / al|del|行き先には a。a ＋ el は al。 / cine / =mañana.
+XT06M3 =Mañana / *iré|irá|~yo/él / al|del|行き先には a。a ＋ el は al。 / cine.
+XT06M4 ¿A|¿en|時刻の「〜に」は a。 / qué hora / *volverás?|volverá|~tú/él
+XT06M5 *Volveré|volverás|~yo/tú / a|en|時刻の「〜に」は a。 / las cinco.
+XT06C1 =El curso / *empieza|empezó|講座が始まるのは、これから決まっている予定。 / el lunes.|los lunes|el lunes は「（今度の）月曜に」、los lunes は「毎週月曜に」。
+XT06C2 =Este año / *vamos|van|~nos/ellos / a / cambiar / de casa.|la casa|cambiar de casa で「引っ越す」。
+XT06C3 No / te / preocupes,|preocupas|否定の命令は接続法の形。 / =yo / *pagaré|pagará|~yo/él / la cena.
+XT06C4 ¿A|¿en|時刻の「〜に」は a。 / qué hora / *sale|salen|主語 el barco は単数。 / =mañana / el barco?|el tren|barco は船、tren は列車。
+XT06C5 =El cielo / está|es|今の空の様子は estar。 / negro. / *Va a|van a|天気の動詞は él・ella の形だけを使う。 / llover.
+
+#T07
+- 未来形は、今のことの推測にも使う（Estará en la oficina. 職場にいるだろう）。
+- 事実として言うなら現在形（Está en la oficina.）。
+- 明日の予定と見分けるには、mañana などの時の語と場面を見る。
+- 疑問文の未来形は「〜だろうか」（¿Dónde estará Felipe?）。
+XT07M1 ¿Dónde|¿cuándo|dónde は「どこ」、cuándo は「いつ」。 / *estará|está|今の居場所を推測するので未来形。 / =Felipe?
+XT07M2 *Estará|está|今のことを推測するので未来形。está は事実として言う形。 / en / la oficina.
+XT07M3 =Felipe / *está|estará|事実として言うので現在形。estará は推測。 / en / la oficina.
+XT07M4 =Mañana / =Felipe / *estará|estaba|明日のことなので未来形。 / en / la oficina.
+XT07M5 =Ahora, / =mi madre / no / *estará|estaba|今のことを推測するので未来形。 / en casa.|a casa|「家に（いる）」は en casa。
+XT07C1 ¿Cuántos|¿cuántas|años は男性名詞なので cuántos。 / años / *tendrá|tenía|今の年齢を推測するので未来形。 / ese perro?
+XT07C2 No / contestan. / *Estarán|estaban|今の様子を推測するので未来形。 / ocupados.|ocupado|主語が複数なので ocupados。
+XT07C3 ¿Quién / *será|era|今のことを推測するので未来形。 / a / estas horas?
+XT07C4 =Mañana / *sabremos|sabríamos|明日のことなので未来形。sabríamos は過去未来。 / el resultado.
+XT07C5 ¡Qué / ruido! / ¿Qué / *pasará|pasaría|今のことを推測するので未来形。pasaría は過去のことの推測。 / en la calle?
+
+#T08
+- 過去未来は、過去のことの推測にも使う（Serían las once. 11時ごろだっただろう）。
+- 事実として言うなら線過去や点過去（Eran las once en punto.）。
+- 過去の発言から見た未来も過去未来（Me dijo que llegaría a las seis.）。
+- 今の推測は未来形、過去の推測は過去未来。1つずつ時をずらす。
++ 推測の形 || 今のこと | 未来形（estará） || 過去のこと | 過去未来（estaría）
+XT08M1 ¿A|¿en|時刻の「〜に」は a。 / qué hora / *volvió|volvía|帰ったのは一度の出来事なので点過去。 / a casa|en casa|帰る先は a casa。 / =Tomás?
+XT08M2 *Serían|serán|過去の時刻を推測するので過去未来。serán は今の推測。 / las once / de la noche.|de la mañana|noche は夜、mañana は朝。
+XT08M3 *Eran|serían|事実として言うので線過去。serían は推測。 / las once / en punto.
+XT08M4 *Serían|eran|過去の時刻を推測するので過去未来。eran は事実として言う形。 / las once / de la noche / cuando / =Tomás / regresó|regresaba|帰ったのは一度の出来事なので点過去。 / a casa.
+XT08M5 =Antonio / me / dijo / que / *llegaría|llegó|これから着く、という発言なので過去未来。llegó だと「着いた」。 / a las seis.
+XT08C1 Cuando / lo / conocí, / *tendría|tendrá|当時の年齢を推測するので過去未来。 / treinta años.
+XT08C2 Me / prometió / que / *volvería|volvió|これから戻る、という約束なので過去未来。volvió だと「戻った」。 / pronto.
+XT08C3 No / conté / las sillas. / *Habría|habrá|当時の数を推測するので過去未来。 / unas veinte.
+XT08C4 ¿Dónde / *estaría|estará|過去のことを推測するので過去未来。 / =Ana / mientras / la / buscábamos?|buscamos|探していた途中のことなので線過去。
+XT08C5 =El guía / explicó / que / *llegaríamos|llegamos|これから着く、という説明なので過去未来。 / antes de|después de|antes de は「〜の前」、después de は「〜のあと」。 / comer.
+
+#T09
+- 未来完了は「（その時までには）〜し終えているだろう」（haber の未来＋過去分詞：habré terminado）。
+- para las siete（7時までに）のような締め切りといっしょに使う。
+- 「もう〜しただろう」という、済んだことの今の推測にも使う（Ya habrá llegado.）。
+- 過去の発言の中では、過去未来完了になる（Dijo que habría terminado.）。
++ haber の未来 || yo | habré || tú | habrás || él・ella・usted | habrá || nosotros | habremos || vosotros | habréis || ellos・ustedes | habrán
+XT09M1 =Mañana / =a las once / *llegaré|llegaría|明日のことなので未来形。 / a|en|着く先は a。 / Quito.
+XT09M2 =Mañana / =a las once / *habré|habría|明日の11時までに済むことなので未来完了。haber の未来＋過去分詞。 / llegado / a|en|着く先は a。 / Quito.
+XT09M3 Para|por|「〜までに」は para。 / las siete / *habré|habría|7時までに済むことなので未来完了。 / terminado / el trabajo.
+XT09M4 =Juan / me / dijo / que / *habría|habríamos|主語は Juan（él）なので habría。 / terminado / el trabajo / para|por|「〜までに」は para。 / las siete / de la tarde.
+XT09M5 =Carmen / ya / *habrá|había|もう済んだことを今推測するので未来完了。había だと「着いていた」と事実を言う形。 / llegado / a|en|着く先は a。 / la estación.
+XT09C1 Para|por|「〜までに」は para。 / el martes / *habremos|habríamos|火曜までに済むことなので未来完了。 / vendido / todas|todos|entradas（女性）に合わせて todas。 / las entradas.
+XT09C2 Dijo / que / para|por|「〜までに」は para。 / mayo / ya / *habría / vuelto|volvido|volver の過去分詞は不規則で vuelto。 / a casa.
+XT09C3 No / veo / mi móvil. / ¿Dónde / lo / *habré|habrás|~yo/tú / puesto?|ponido|poner の過去分詞は不規則で puesto。
+XT09C4 =Ayer / no / había|habían|「〜がある・ない」の haber は3人称単数だけ。 / luz. / Se / *habría|habrían|主語 la gente は単数扱い。 / ido / la gente.
+XT09C5 ¿Habréis|habríais|月曜までに済むことなので未来完了。 / leído / el informe / para|por|「〜までに」は para。 / el lunes?
+
+#T10
+- 頼みごとは、¿Puede...? より ¿Podría...? のほうがていねい。
+- 希望も、quiero（〜が欲しい）より me gustaría（〜したいのですが）のほうがやわらかい。
+- 助言は「私があなたなら」と仮定して言う（Si yo fuera usted, no compraría...／Yo en tu lugar...）。
+- podría・gustaría・compraría は過去未来の形。過去の意味ではなく、ていねいさや仮定の結果を表す。仮定の条件（si yo fuera）は接続法過去。
+XT10M1 *¿Puede|puedes|usted には él・ella と同じ形を使う。 / =usted / pasarme / el pan?|el agua|pan はパン、agua は水。
+XT10M2 *¿Podría|podrías|usted には él・ella と同じ形を使う。 / =usted / pasarme / el pan?|el agua|pan はパン、agua は水。
+XT10M3 *Quiero|quiere|~yo/él / una / habitación / individual.|doble|individual はシングル、doble はダブル。
+XT10M4 Me|te|自分の希望なので me。 / *gustaría|gustarían|好まれるもの（una habitación）が単数なので gustaría。 / una / habitación / individual.|doble|individual はシングル、doble はダブル。
+XT10M5 Si / =yo / *fuera|era|今の事実と違う仮定は接続法過去。 / usted, / no / *compraría|compraré|仮定の結果は過去未来。 / este coche.
+XT10C1 *¿Podría / repetir / la última frase?|la primera frase|última は「最後の」、primera は「最初の」。
+XT10C2 Me / *encantaría|encantarían|好むこと（aprender a bailar）は単数扱い。 / aprender / a|de|aprender a ＋不定詞で「〜を習う」。 / bailar.
+XT10C3 =Yo / en tu lugar / *pediría|pedirías|~yo/tú / ayuda.
+XT10C4 ¿Te / *importaría|importarías|主語は bajar la música なので3人称単数。 / bajar|subir|bajar は「下げる」、subir は「上げる」。 / la música?
+XT10C5 *Deberías|deberíamos|~tú/nos / hablar / con|a|hablar con 人 で「〜と話す」。 / tu médico.
+
+#T11
+- 自分がしたいことは、不定詞（Deseo estudiar más.）。
+- ほかの人にしてほしいことは、que ＋接続法（Deseo que estudies más.）。
+- decir que のあとは、内容で決まる。起きることの報告なら直説法（Me dice que cierra la puerta.）、相手への指示なら接続法（Me dice que cierre la puerta.）。
+- pedir que（頼む）のあとは接続法。
+XT11M1 *Deseo|desea|~yo/él / *estudiar|que estudie|自分のことなので不定詞。 / más.
+XT11M2 Deseo / que / *estudies|estudias|相手にしてほしいことなので接続法。 / más.
+XT11M3 Deseo / que / =Ana / *estudie|estudia|アナにしてほしいことなので接続法。 / más.
+XT11M4 Me / dice / que / *cierra|cierre|彼がすることの報告なので直説法。 / la puerta.|la ventana|puerta はドア、ventana は窓。
+XT11M5 Me / dice / que / *cierre|cierra|私への指示なので接続法。 / la puerta.|la ventana|puerta はドア、ventana は窓。
+XT11C1 =Mi madre / dice / que / *llega|llegue|母が着くことの報告なので直説法。 / a las ocho.
+XT11C2 =Mi madre / me / dice / que / *llegue|llega|私への指示なので接続法。 / a las ocho.
+XT11C3 *Queremos|quieren|~nos/ellos / *salir|que salgamos|自分たちのことなので不定詞。 / antes de / comer.
+XT11C4 ¿Quieres / que / te / *acompañe|acompaño|相手の希望の内容なので接続法。 / al|del|行き先には a。a ＋ el は al。 / hospital?
+XT11C5 =El profesor / nos / pide / que / *apaguemos|apagamos|頼まれた内容なので接続法。 / los móviles.
+
+#T12
+- creo que（〜と思う）のあとは直説法。no creo que（〜とは思わない）のあとは接続法。
+- 「〜しないと思う」は、思うのは肯定で、内容を否定する（Creo que no terminarán.）。この場合は直説法。
+- sé que（知っている）は直説法、dudo que（疑わしい）は接続法。
+- no estoy seguro de que（確信がない）も接続法。
+XT12M1 Creo / que / =ellos / *terminarán|terminen|creo que の肯定は直説法。 / el trabajo / para mañana.
+XT12M2 No / creo / que / =ellos / *terminen|terminarán|no creo que のあとは接続法。 / el trabajo / para mañana.
+XT12M3 Creo / que / =ellos / no / *terminarán|terminen|creo que の肯定は直説法。否定しているのは内容のほう。 / el trabajo / para mañana.
+XT12M4 Sé / que / =Pedro / *sabe|sepa|知っている事実なので直説法。 / la respuesta.
+XT12M5 *Dudo|duda|~yo/él / que / =Pedro / *sepa|sabe|dudar que のあとは接続法。 / la respuesta.
+XT12C1 No / creo / que / =la tienda / *esté|está|no creo que のあとは接続法。 / abierta.|abierto|tienda（女性）に合わせて abierta。
+XT12C2 Creo / que / =la tienda / no / *está|esté|creo que の肯定は直説法。 / abierta.|abierto|tienda（女性）に合わせて abierta。
+XT12C3 Dudo / que / *podamos|podemos|dudar que のあとは接続法。 / volver / hoy.
+XT12C4 Estoy / seguro / de que / no / *tienen|tengan|確かな事実なので直説法。 / coche.
+XT12C5 No / estoy / seguro / de que / *sea|es|確信がないことなので接続法。 / su hermano.
+
+#T13
+- 「知っている」「事実だ」と述べるときは直説法（Sé que vives cerca.／Es verdad que...）。
+- うれしい・残念・驚く・心配のような気持ちの対象は、実際に起きていることでも接続法（Me alegro de que vivas cerca.）。
+- es necesario que・es mejor que のような評価のあとも接続法。
+XT13M1 Sé / que / *vives|vivas|知っている事実を述べるので直説法。 / cerca.|lejos|cerca は近く、lejos は遠く。
+XT13M2 Me / alegro / de que / *vivas|vives|喜びの対象なので、事実でも接続法。 / cerca.|lejos|cerca は近く、lejos は遠く。
+XT13M3 *Trabajamos|trabajan|~nos/ellos / juntos.
+XT13M4 Es / necesario / que / *trabajemos|trabajamos|es necesario que のあとは接続法。 / juntos.
+XT13M5 Siento / mucho / que / siempre / *llegues|llegas|残念に思う対象なので、事実でも接続法。 / tarde|temprano|tarde は遅く、temprano は早く。 / a la clase.
+XT13C1 Me / *sorprende|sorprenden|主語は que 以下なので3人称単数。 / que / *hables|hablas|驚きの対象なので、事実でも接続法。 / ruso.
+XT13C2 Es / verdad / que / =el alquiler / *es|sea|es verdad que は事実を述べるので直説法。 / caro.|cara|alquiler（男性）に合わせて caro。
+XT13C3 Es una pena / que / =el alquiler / *sea|es|残念に思う対象なので、事実でも接続法。 / tan / caro.
+XT13C4 Me / preocupa / que / =mi hijo / *duerma|duerme|心配の対象なので接続法。 / tan / poco.|mucho|tan poco で「こんなに少ししか〜ない」。
+XT13C5 Es / mejor / que / *salgáis|salís|es mejor que のあとは接続法。 / ahora.
+
+#T14
+- 実際にいる人・ある物を説明する関係節は直説法（Conozco a un médico que habla español.）。
+- 条件に合う人や物をまだ決めずに探す・ないと言うときは接続法（Busco un libro que sea fácil de leer.）。
+- buscar があっても、決まった物を探すなら直説法（Busco el libro que dejé aquí.）。
+- 「いない」「ない」（no hay ningún...）のあとも接続法。
+XT14M1 Conozco / a / un médico / que / *habla|hable|実際に知っている人なので直説法。 / español.
+XT14M2 No / conozco / a / ningún|ninguno|名詞の前では ningún。 / médico / que / *hable|habla|いない人のことなので接続法。 / español.
+XT14M3 Busco / el libro / que / *dejé|deje|実際に置いた本なので直説法。 / aquí / ayer.
+XT14M4 Busco / un libro / que / *sea|es|まだどれと決まっていない本なので接続法。 / fácil / de leer.
+XT14M5 Busco / una secretaria / que / *sepa / inglés / y|o|「〜と〜」は y。o は「または」。 / español.
+XT14C1 Tengo / una amiga / que / *toca|toque|実際にいる友達なので直説法。 / el violín.
+XT14C2 Necesito / a alguien / que / *toque|toca|まだ誰と決まっていない人なので接続法。 / el violín.
+XT14C3 Busco / a / la enfermera / que / me / *atendió|atienda|実際に対応してくれた人なので直説法。 / ayer.
+XT14C4 ¿Conoces / algún|alguno|名詞の前では algún。 / restaurante / que / *abra|abre|あるかどうか分からない店なので接続法。 / los lunes?
+XT14C5 No / hay / ningún / autobús / que / *vaya|va|ない物のことなので接続法。 / al puerto.
+
+#T15
+- 目的は para。自分の目的なら para ＋不定詞、ほかの人や物の目的なら para que ＋接続法。
+- en caso de que（〜の場合は）、a menos que（〜でなければ）、con tal de que（〜なら）のあとは接続法。
+- aunque は2通り。実際のこと（実際に雨だけれど）なら直説法、仮に想定すること（たとえ雨でも）なら接続法。
+XT15M1 Abro / la ventana / para / *respirar|respire|自分のための目的なので不定詞。 / mejor.
+XT15M2 Abro / la ventana / para que / *entre|entra|para que のあとは接続法。 / el aire / fresco.
+XT15M3 En caso de que / no / *pueda|puedo|en caso de que のあとは接続法。 / llegar / a tiempo, / te / llamaré / al móvil.
+XT15M4 Aunque / *llueve,|llueva|実際に降っているので直説法。 / voy / a / salir.
+XT15M5 Aunque / *llueva,|llueve|仮に降ったとしても、という想定なので接続法。 / iré / a / verte.
+XT15C1 Te / escribo / para que / *sepas|sabes|para que のあとは接続法。 / la verdad.
+XT15C2 Llevo / agua / para / no / *tener|tenga|自分のための目的なので不定詞。 / sed.
+XT15C3 Iremos / a pie / a menos que / *haga|hace|a menos que のあとは接続法。 / mucho calor.
+XT15C4 Puedes / salir / con tal de que / *vuelvas|vuelves|con tal de que のあとは接続法。 / a las diez.
+XT15C5 Aunque / me / *digan|dicen|まだ言われていない、仮の話なので接続法。 / que no, / lo / intentaré.
+
+#T16
+- cuando のあとは、いつもの習慣なら直説法（Cuando tengo tiempo, visito...）。
+- これからのことなら接続法（Cuando tenga tiempo, visitaré...）。未来形は使わない。
+- 疑問詞の cuándo（いつ）は「いつかを尋ねる」語。あとは直説法で、未来形も使える（No sé cuándo saldrá el tren.）。
+- hasta que・en cuanto も、これからのことなら接続法。
+- 話し言葉では、これからのことに直説法を使う人もいる。標準は接続法。
+XT16M1 Cuando / *tengo|tenga|いつもの習慣なので直説法。 / tiempo, / *visito|visitaré|いつもの習慣なので現在形。 / el Museo del Prado.
+XT16M2 Cuando / *tenga|tengo|これからのことなので接続法。 / tiempo, / visitaré / el Museo del Prado.
+XT16M3 Te / llamaré / cuando / *salga|sale|これからのことなので接続法。 / el tren.
+XT16M4 No / sé / *cuándo / *saldrá|salga|疑問詞 cuándo のあとは直説法。 / el tren.
+XT16M5 No / saldremos / hasta que / *deje|deja|これからのことなので接続法。 / de|a|dejar de ＋不定詞で「〜するのをやめる」。 / llover.
+XT16C1 Cuando / *termina|termine|いつもの習慣なので直説法。 / la clase, / suelo / ir / a la biblioteca.
+XT16C2 Cuando / *termine|termina|これからのことなので接続法。 / la clase, / iré / a / verte.
+XT16C3 ¿Sabes / cuándo / *abrirán|abran|疑問詞 cuándo のあとは直説法。 / el museo?
+XT16C4 Espera / hasta que / *vuelva|vuelve|これからのことなので接続法。 / tu padre.
+XT16C5 En cuanto / *lleguemos,|llegamos|これからのことなので接続法。 / te / mandaremos / una foto.
+
+#T17
+- 主節が今（espero・siento）のとき、接続法は2つ。
+- これから起きること・今のことは接続法現在（Espero que llegue mañana.）。
+- もう済んだことは接続法現在完了（Espero que ya haya llegado.）。haya ＋過去分詞。
+- cuando haya leído のように、未来のある時点までに済むことも接続法現在完了。
++ haber の接続法現在 || yo | haya || tú | hayas || él・ella・usted | haya || nosotros | hayamos || vosotros | hayáis || ellos・ustedes | hayan
+XT17M1 Espero / que / =el paquete / *llegue|haya llegado|明日届くという、これからのことなので接続法現在。 / mañana.
+XT17M2 Espero / que / =el paquete / ya / *haya llegado.|llegue|もう届いた、という済んだことなので接続法現在完了。
+XT17M3 Siento / mucho / que / no / *puedas|hayas podido|来られないのはこれからのことなので接続法現在。 / venir.
+XT17M4 Siento / mucho / que / no / *hayas podido|puedas|来られなかった、という済んだことなので接続法現在完了。 / venir.
+XT17M5 Te / llamaré / cuando / *haya|he|これから先の時点までの完了なので接続法現在完了。 / leído / tu mensaje.
+XT17C1 Espero / que / me / *contesten|hayan contestado|明日という、これからのことなので接続法現在。 / mañana.
+XT17C2 Espero / que / ya / *hayan recibido|reciban|もう届いた、という済んだことなので接続法現在完了。 / mi carta.
+XT17C3 Me / alegro / de que / *estés|estás|喜びの対象なので接続法。 / mejor.
+XT17C4 Me / alegro / de que / *hayas|has|喜びの対象なので接続法。見つかったのは済んだことなので、接続法現在完了。 / encontrado / trabajo.
+XT17C5 Cuando / *hayas|has|これから先の時点までの完了なので接続法現在完了。 / comido, / podrás / tomar / esta pastilla.
+
+#T18
+- 主節が過去（sentí・esperaba・quería）のとき、接続法も過去の形になる。
+- 主節と同じ時か、それよりあとのことは接続法過去（Esperaba que me llamaras.）。
+- 主節より前に済んでいたことは接続法過去完了（Esperaba que ya hubieras llamado.）。hubiera ＋過去分詞。
+- 主節の動詞だけでは決まらない。どちらが先かを見る。
++ haber の接続法過去 || yo | hubiera || tú | hubieras || él・ella・usted | hubiera || nosotros | hubiéramos || vosotros | hubierais || ellos・ustedes | hubieran
+XT18M1 Sentí / mucho / que / no / *pudieras|puedas|主節が過去（sentí）なので接続法過去。 / venir.
+XT18M2 Sentí / mucho / que / no / *hubieras|hayas|主節が過去（sentí）で、それより前のことなので接続法過去完了。 / podido / venir.
+XT18M3 Esperaba / que / me / *llamaras|llames|主節が過去（esperaba）なので接続法過去。 / esa noche.
+XT18M4 Esperaba / que / ya / *hubieras|hayas|主節が過去で、それより前に済んでいるはずのことなので接続法過去完了。 / llamado / al médico.
+XT18M5 Temíamos / que / *hubiera|haya|主節が過去で、それより前のことなので接続法過去完了。 / empezado / la guerra.
+XT18C1 Quería / que / *vinieras|vengas|主節が過去（quería）なので接続法過去。 / conmigo / al día siguiente.
+XT18C2 Me / extrañó / que / ya / *hubieras|hayas|主節が過去で、それより前のことなので接続法過去完了。 / vendido / el coche.
+XT18C3 No / creía / que / =el avión / *hubiera|haya|主節が過去で、それより前のことなので接続法過去完了。 / aterrizado / todavía.
+XT18C4 Era / importante / que / =todos / *entendieran|entiendan|主節が過去（era）なので接続法過去。 / la pregunta.
+XT18C5 Le / sorprendió / que / =yo / *supiera|sepa|主節が過去（sorprendió）なので接続法過去。 / su nombre.
+
+#T19
+- 接続法の4つの時制は、2つのことを別々に決める。
+- 1つめ：主節が今か過去か（No hay / No había）。
+- 2つめ：関係節の内容が、主節と同じ時・あとか、それより前か。
+- 2つの組み合わせで、下の表の4つのどれかになる。
++3 基準 | 同じ時・あと | それより前 || 今（No hay） | estudie | haya estudiado || 過去（No había） | estudiara | hubiera estudiado
+XT19M1 No / *hay|había|今のことなので現在形。 / nadie / que / *estudie|haya estudiado|今していることなので接続法現在。 / español.
+XT19M2 No / hay / nadie / que / *haya|hubiera|今を基準に、それより前のことなので接続法現在完了。 / estudiado / español.
+XT19M3 No / *había|hay|過去のことなので線過去。 / nadie / que / *estudiara|estudie|主節が過去で、同じ時のことなので接続法過去。 / español.
+XT19M4 No / había / nadie / que / *hubiera|haya|過去を基準に、それより前のことなので接続法過去完了。 / estudiado / español.
+XT19M5 Tal vez / no / *hayas|hubieras|今を基準に、それまでのことなので接続法現在完了。 / oído / lo que / te / voy a / contar.
+XT19C1 Dudo / que / =Luis / *esté|estuviera|今のことなので接続法現在。 / en la oficina.
+XT19C2 Dudo / que / =Luis / *haya|hubiera|今を基準に、もう済んだかどうかなので接続法現在完了。 / salido / de la oficina.
+XT19C3 Dudaba / que / =Luis / *estuviera|esté|主節が過去で、同じ時のことなので接続法過去。 / en la oficina.
+XT19C4 Dudaba / que / =Luis / *hubiera|haya|主節が過去で、それより前のことなので接続法過去完了。 / salido / de la oficina.
+XT19C5 Te / avisaré / cuando / *haya|hubiera|これから先の時点までの完了なので接続法現在完了。 / hablado / con ella.
+
+#T20
+- 実現しそうな条件は、si ＋直説法現在（Si llueve mañana, estaré en casa.）。未来のことでも現在形。
+- 仮に想像する条件は、si ＋接続法過去、結果は過去未来（Si lloviera mañana, estaría en casa.）。
+- si のあとに、接続法現在と未来形は使わない。
+XT20M1 Si / *llueve|lloviera|実現しそうな条件なので直説法現在。 / mañana, / *estaré / en casa.
+XT20M2 Si / *lloviera|llueva|si のあとに接続法現在は使わない。仮に想像する条件は接続法過去。 / mañana, / *estaría|estaré|想像した条件の結果なので過去未来。 / en casa.
+XT20M3 Si / *tengo|tenga|si のあとに接続法現在は使わない。実現しそうな条件は直説法現在。 / tiempo, / visitaré / a mi amigo.
+XT20M4 Si / *tuviera|tenga|si のあとに接続法現在は使わない。今の事実と違う仮定は接続法過去。 / tiempo, / *visitaría|visitaré|仮定の結果は過去未来。 / a mi amigo.
+XT20M5 ¿Qué / *harías|harás|仮定の質問なので過去未来。 / si / *tuvieras|tienes|仮定の条件なので接続法過去。 / tiempo? / Visitaría / a mi amigo.
+XT20C1 Si / *encuentras|encuentres|si のあとに接続法現在は使わない。 / mis gafas, / llámame.
+XT20C2 Si / no / *tuviera|tenga|今の事実と違う仮定なので接続法過去。 / que / trabajar, / *iría|iré|仮定の結果は過去未来。 / contigo.
+XT20C3 Si / =mañana / *hace|haga|si のあとに接続法現在は使わない。 / sol, / comeremos / fuera.
+XT20C4 ¿Qué / *comprarías|comprarás|si ganaras（接続法過去）と組むので過去未来。 / si / *ganaras|ganes|si のあとに接続法現在は使わない。想像の条件は接続法過去。 / la lotería?
+XT20C5 Si / *vienes|vengas|si のあとに接続法現在は使わない。 / en tren, / puedo / ir / a buscarte.
+
+#T21
+- 過去の事実と違う仮定は、si ＋接続法過去完了（Si hubiera salido antes, ...）。
+- その結果が過去のことなら過去未来完了（habría llegado）。
+- 結果が今のことなら過去未来（ahora estaría en casa）。条件と結果の時がずれる。
+- como si（まるで〜のように）のあとは接続法過去（como si fuera・fuese）。fuese は fuera と同じ意味の別の形。
+XT21M1 Si / *hubiera|había|si のあとは接続法過去完了。 / salido / antes, / *habría|habrá|過去の事実と違う仮定の結果なので過去未来完了。 / llegado / a tiempo.
+XT21M2 Si / hubiera|habría|si のあとは接続法過去完了。 / salido / antes, / =ahora / *estaría|habría estado|今の結果なので過去未来。 / en casa.
+XT21M3 Si / =yo / *hubiera tenido|tuviera|過去の事実と違う仮定なので接続法過去完了。 / tiempo, / habría / visitado / Granada.
+XT21M4 Si / *tuviera|hubiera tenido|今の事実と違う仮定なので接続法過去。 / tiempo, / *visitaría|habría visitado|今の仮定の結果なので過去未来。 / Granada.
+XT21M5 Me / trataban / como si / *fuese|soy|como si のあとは接続法過去。 / hijo / suyo.|mío|「彼らの」は suyo。
+XT21C1 Si / *hubieras|habrías|si のあとは接続法過去完了。 / reservado / mesa, / habríamos / cenado / allí.
+XT21C2 Si / hubiera / aceptado / el trabajo, / =ahora / *viviría|habría vivido|今の結果なので過去未来。 / en Madrid.
+XT21C3 *Habríamos|habremos|過去の事実と違う仮定の結果なので過去未来完了。 / ganado / si / *hubieras|habrías|si のあとは接続法過去完了。 / jugado / tú.
+XT21C4 Habla / como si / lo / *supiera|sabe|como si のあとは接続法過去。 / todo.
+XT21C5 Si / no / *hubiera|habría|si のあとは接続法過去完了。 / perdido / el tren, / ya / *estaría|habría estado|今の結果なので過去未来。 / allí.
+
+#T22
+- «  » の中は、言ったときのままの言葉。
+- 後日 que で伝えるときは、時制・人称・時の語を、伝える時点から見直す。
++ 伝えるときの言いかえ || 現在形 | 線過去 || 未来形 | 過去未来 || 点過去・現在完了 | 過去完了 || hoy | ese día || mañana | al día siguiente || ayer | el día anterior
+- 「〜かどうか」と尋ねたことは si、頼んだことは que ＋接続法。
+- 今も変わらない内容なら、現在形のまま伝えることもある（Me preguntó dónde vivo.）。
+XT22M1 =Luis / me / dijo: / «Te / *llamaré|llamaría|«» の中は、言ったときのままの言葉。 / mañana».
+XT22M2 =Luis / me / dijo / que / me / *llamaría|llamaré|過去の発言から見た未来なので過去未来。 / *al día siguiente.|mañana|後日伝えるので「翌日」。
+XT22M3 =Pablo / dijo: / «Hoy|ese día|«» の中は、言ったときのままの言葉。 / *trabajo|trabajaba|«» の中は、言ったときのままの言葉なので現在形。 / en casa».
+XT22M4 =Pablo / dijo / que / *ese día|hoy|後日伝えるので「その日」。 / *trabajaba|trabajo|伝える文では、過去の時点の現在は線過去。 / en casa.
+XT22M5 =Carlos / me / preguntó / *si|que|「〜かどうか」を尋ねたので si。 / *quería|quiero|伝える文では、過去の時点の現在は線過去。 / tomar / vino.
+XT22C1 =Lucía / dijo / que / *había|ha|言ったときより前のことなので過去完了。 / llegado / *el día anterior.|ayer|後日伝えるので「前日」。
+XT22C2 =Pedro / me / preguntó / dónde|cuándo|「どこに」は dónde。cuándo は「いつ」。 / *vivía / yo.
+XT22C3 =Marta / me / pidió / que / la / *esperara|espere|主節が過去（pidió）なので接続法過去。 / fuera.
+XT22C4 =El lunes / dijo / que / *volvería|volvió|これから戻る、という発言なので過去未来。volvió だと「戻った」。 / dos días / después.
+XT22C5 =Mi hermana / me / preguntó / *si|que|「〜かどうか」を尋ねたので si。 / *había|habías|見たかどうかを聞かれたのは私なので、yo の形。 / visto / sus llaves.
+
+#T23
+- 旅の一日を、時を行き来しながら語る。文ごとに「いつを基準にしているか」を探す。
+- 一度の出来事は点過去、その時の背景は線過去、それより前は過去完了。
+- 当時の推測は過去未来（habría unas cien personas）、今の推測は未来完了（¿Dónde habré dejado...?）。
+XT23M1 *Llegué|llegaba|着いたのは一度の出来事なので点過去。 / al hotel / a|en|時刻の「〜に」は a。 / las nueve.
+XT23M2 Cuando / llegué / al hotel, / =todos / *dormían.|durmieron|着いたときに眠っている途中だったので線過去。
+XT23M3 Cuando / bajé, / =el taxi / ya / se / *había ido.|fue|降りた時点より前に行ってしまっていたので過去完了。
+XT23M4 =El taxi / se / *fue|había ido|降りたその時に出発したので点過去。 / cuando / bajé.
+XT23M5 ¿Dónde / *habré / dejado|dejando|haber のあとは過去分詞。 / el pasaporte?
+XT23C1 Mientras / *buscaba|busqué|探している途中のことなので線過去。 / la entrada, / *empezó|empezaba|始まったのは一度の出来事なので点過去。 / el concierto.
+XT23C2 =Esa noche / *habría|habrá|過去のことを推測するので過去未来。 / unas|unos|personas（女性）に合わせて unas。 / cien personas / en la sala.
+XT23C3 Nunca / *había|he|演奏会という過去の時点までの経験なので過去完了。 / oído / esa canción / antes del concierto.
+XT23C4 =Este año / *he|había|今年は今を含む期間なので現在完了。 / ido / a / tres conciertos.
+XT23C5 =La cantante / anunció / que / *volvería|volvió|これから戻る、という発表なので過去未来。 / en mayo.
+
+#T24
+- 発言が何をしているかを先に考える。
+- 報告（dice que）→ 直説法。依頼（pide que）→ 接続法。
+- 希望（espero que）→ 接続法。主節が過去なら接続法過去（esperaba que pudiera）。
+- 過去の事実と違う仮定（si hubiera venido）→ 結果は過去未来完了（habría presentado）。
+XT24M1 =Ana / dice / que / *vendrá|venga|アナが来ることの報告なので直説法。 / mañana.
+XT24M2 =Ana / me / pide / que / *venga|vendré|頼まれた内容なので接続法。 / mañana.
+XT24M3 Espero / que / =Ana / *pueda|pudiera|主節が現在（espero）なので接続法現在。 / venir.
+XT24M4 Esperaba / que / =Ana / *pudiera|pueda|主節が過去（esperaba）なので接続法過去。 / venir.
+XT24M5 Si / =Ana / *hubiera|había|si のあとは接続法過去完了。 / venido, / te / la / *habría|habrá|過去の事実と違う仮定の結果なので過去未来完了。 / presentado.
+XT24C1 Avísame / cuando / *sepas|sabes|これからのことなので接続法。 / la fecha.
+XT24C2 No / sé / *si|que|「〜かどうか」は si。 / me / *darán|den|si（〜かどうか）のあとは直説法。 / permiso.
+XT24C3 ¿Podrías / cambiar / la hora|el día|hora は時間、día は日。 / de la reunión?
+XT24C4 Es / una pena / que / no / *hayáis|habéis|残念に思う対象なので接続法。 / llegado / a tiempo.
+XT24C5 Si / *estuvieras|estés|si のあとに接続法現在は使わない。今の事実と違う仮定は接続法過去。 / aquí, / *podríamos|podremos|仮定の結果は過去未来。 / hablar / en persona.
