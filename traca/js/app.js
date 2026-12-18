@@ -22,7 +22,7 @@
   }
   function loadX(ok, ng) {
     if (DX) return ok();
-    var sc = document.createElement('script'); sc.src = 'traca/js/data-extra.js?v=1';
+    var sc = document.createElement('script'); sc.src = 'traca/js/data-extra.js?v=2';
     sc.onload = function () {
       DX = window.TRACA_EXTRA; var b = store(XKEY);
       CX = TracaCore(DX, { load: b.load, save: function (s) {
