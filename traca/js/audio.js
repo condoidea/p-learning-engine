@@ -6,7 +6,7 @@
   'use strict';
   var bytes = {}, bufs = {}, cur = null, tok = 0, rate = 1;
   /* 録り直した音声は、端末に残った古い音声を使わないように番号を付ける。次に差し替えるときは、ここに足す */
-  var NEW = { 2: '13t10 13t11 13t12 13t13 02t08 09t04 14t13 t14 t29 04t06 10t15 03t14 04t17 t03 t06 t20 t22 t27', 3: '19t20 22t24 22t30 23t20 24t20 28t21 23t25 30t16' }, VER = {};
+  var NEW = { 2: '13t10 13t11 13t12 13t13 02t08 09t04 14t13 t14 t29 04t06 10t15 03t14 04t17 t03 t06 t20 t22 t27', 3: '19t20 22t24 22t30 23t20 24t20 28t21 23t25', 4: '30t16' }, VER = {};
   Object.keys(NEW).forEach(function (v) { NEW[v].split(' ').forEach(function (id) { VER[id] = v; }); });
   function src(id) { return 'traca/audio/' + id + '.mp3' + (VER[id] ? '?v=' + VER[id] : ''); }
   function get(id) {
