@@ -101,6 +101,22 @@
     R.st = Object.assign({}, O.st);
     Object.keys(N.st || {}).forEach(function (k) { R.st[k] = (R.st[k] || 0) | N.st[k]; });
     R.days = uniq(O.days, N.days).sort(function (x, y) { return x - y; });
+    /* 判断のラウンド（jr）：閉じた番号（jx）は足し合わせ、閉じたラウンドはもどさない。2台で別のラウンドなら、あとで始めたほう。
+     *  同じラウンドなら、先まで進んだほう（答えは足す）。どちらの順で合わせても同じになる（Issue #15） */
+    R.jx = Object.assign({}, O.jx);
+    Object.keys(N.jx || {}).forEach(function (k) { R.jx[k] = Math.max(R.jx[k] || 0, N.jx[k]); });
+    function rid(r) { return r.rid || 'o' + r.t0; }
+    var live = [A.jr, B.jr].filter(function (r) { return r && r.ids && !R.jx[rid(r)]; });
+    if (live.length === 2 && rid(live[0]) !== rid(live[1])) {
+      live.sort(function (x, y) { return (y.t0 - x.t0) || (rid(y) < rid(x) ? -1 : 1); });
+      R.jx[rid(live[1])] = Math.max(live[0].t0, live[1].t0); live.pop();
+    }
+    if (!live.length) delete R.jr;
+    else if (live.length === 1) R.jr = live[0];
+    else {
+      var p = live[0].at >= live[1].at ? live[0] : live[1], q = p === live[0] ? live[1] : live[0];
+      R.jr = Object.assign({}, p, { ans: Object.assign({}, q.ans, p.ans) });
+    }
     return JSON.stringify(R);
   }
   function merged(k, a, b) { return mergeable(k) && a != null && b != null ? (/^traca\.extra\./.test(k) ? mergeExtra(a, b) : mergeProgress(a, b)) : null; }

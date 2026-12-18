@@ -68,6 +68,13 @@
     }
     function weakCount(sc) { return weak(sc).length; }
 
+    /* ラウンドを閉じる。閉じたラウンドの番号は S.jx に残す（同期のとき、キーがないだけだと「閉じた」ことが伝わらない。Issue #15）。番号は新しい100個まで */
+    function rid(r) { return r.rid || 'o' + r.t0; }
+    function end() {
+      if (!S.jr) return;
+      S.jx = S.jx || {}; S.jx[rid(S.jr)] = now(); delete S.jr;
+      var k = Object.keys(S.jx); if (k.length > 100) k.sort(function (a, b) { return S.jx[a] - S.jx[b]; }).slice(0, k.length - 100).forEach(function (x) { delete S.jx[x]; });
+    }
     var C = {
       J: J, info: info, tally: tally, weakCount: weakCount, pool: pool, today: function () { return dn(now()); },
       /* 範囲の数字：問題数・未出・初見の正解（迷って正解も正解）と分母 */
@@ -95,7 +102,8 @@
           do { o = shuffle(J[id].opts); k++; } while (k < 6 && prev.length >= 2 && prev.slice(-2).every(function (p) { return o.indexOf(J[id].key) === p; }));
           prev.push(o.indexOf(J[id].key)); ord[id] = o;
         });
-        S.jr = { ids: ids, ord: ord, at: 0, ans: {}, sc: sc, retry: retry ? 1 : 0, fresh: ids.filter(function (id) { return !BY[id]; }), t0: now() };
+        end();   /* 前のラウンドは終わり（ほかの端末の記録と合わせても、もどらない） */
+        S.jr = { rid: now().toString(36) + Math.random().toString(36).slice(2, 7), ids: ids, ord: ord, at: 0, ans: {}, sc: sc, retry: retry ? 1 : 0, fresh: ids.filter(function (id) { return !BY[id]; }), t0: now() };
         save(); return S.jr;
       },
       run: function () { return S.jr && S.jr.ids && S.jr.at < S.jr.ids.length ? S.jr : null; },
@@ -114,7 +122,7 @@
         a.u = u ? 1 : 0; S.ev[a.ev][3] = a.u; tally(); save();
       },
       next: function () { if (S.jr) { S.jr.at++; save(); } },
-      quit: function () { delete S.jr; save(); }
+      quit: function () { end(); save(); }
     };
     return C;
   }

@@ -52,4 +52,30 @@ var ev = Object.assign({}, S.ev), k0 = Object.keys(ev).length, S2 = { ev: Object
 J2.start([s1.ids[2]], 'T01'); J2.answer(s1.ids[2], J.J[s1.ids[2]].key, 0);
 S.ev = Object.assign({}, S.ev, S2.ev); J.tally();
 ok(Object.keys(S.ev).length === k0 + 1 && J.info(s1.ids[2]).first === 1, 'イベントで合わせる');
+
+/* 2台の同期でラウンドがもどらない（Issue #15）。cloud.js の mergeExtra をそのまま使う */
+var src = require('fs').readFileSync(path.join(__dirname, '../shared/cloud.js'), 'utf8');
+function cut(name) { var i = src.indexOf('  function ' + name + '('), d = 0, j = src.indexOf('{', i); for (; j < src.length; j++) { if (src[j] === '{') d++; else if (src[j] === '}' && !--d) break; } return src.slice(i, j + 1); }
+var merge = new Function(cut('uniq') + '\n' + cut('mergeExtra') + '\nreturn mergeExtra;')();
+function dev(json) { var st = JSON.parse(json); return { S: st, J: Judge(D, st, function () { return t; }, function () {}) }; }
+function both(a, b) { return [JSON.parse(merge(JSON.stringify(a.S), JSON.stringify(b.S))), JSON.parse(merge(JSON.stringify(b.S), JSON.stringify(a.S)))]; }
+function resume(st) { var j = Judge(D, st, function () { return t; }, function () {}).run(); return j && j.rid + '@' + j.at; }
+var base = dev('{}'); base.J.round('all', 5); var r0 = base.S.jr; base.J.answer(r0.ids[0], r0.ord[r0.ids[0]][0], 0);
+var shared = JSON.stringify(base.S);
+/* 1. A は次へ、B は新しい5問を始めた */
+t += 60000; var A = dev(shared), B = dev(shared); A.J.next(); t += 1000; B.J.round('all', 5);
+both(A, B).forEach(function (m, i) { ok(resume(m) === B.S.jr.rid + '@0', '新しいラウンドの続きから（1／5） ' + i); ok(Object.keys(m.ev).length === 1, '答えは1件 ' + i); });
+/* 1'. B が先に始め、A があとで次へ（時刻が逆でも同じ） */
+A = dev(shared); B = dev(shared); B.J.round('all', 5); t += 1000; A.J.next();
+both(A, B).forEach(function (m, i) { ok(resume(m) === B.S.jr.rid + '@0', '時刻が逆でも新しいラウンド ' + i); });
+/* 2. B は残りを終えて結果から「もどる」で閉じた */
+A = dev(shared); B = dev(shared); A.J.next();
+r0.ids.slice(1).forEach(function (id) { B.J.next(); B.J.answer(id, B.S.jr.ord[id][0], 0); }); B.J.next(); B.J.quit();
+both(A, B).forEach(function (m, i) { ok(resume(m) === null && !m.jr, '閉じたラウンドはもどらない ' + i); ok(Object.keys(m.ev).length === 5, '答えは5件 ' + i); });
+/* 3. 同じラウンドが進んだ：先まで進んだほう。問題の位置と選択肢の並びを保つ。答えは足す */
+A = dev(shared); B = dev(shared); B.J.next(); var q2 = r0.ids[1]; B.J.answer(q2, B.S.jr.ord[q2][1], 1); B.J.next();
+both(A, B).forEach(function (m, i) { ok(resume(m) === r0.rid + '@2', '進んだほうの位置 ' + i); ok(JSON.stringify(m.jr.ord) === JSON.stringify(r0.ord), '選択肢の並びが同じ ' + i); ok(Object.keys(m.jr.ans).length === 2 && Object.keys(m.ev).length === 2, '答えを残す ' + i); });
+/* 4. 前の版の記録（rid なし）でも閉じられる */
+var old = dev(shared); delete old.S.jr.rid; var oldS = JSON.parse(JSON.stringify(old.S)); old.J.quit();
+ok(!merge(JSON.stringify(old.S), JSON.stringify(oldS)).includes('"jr"'), 'rid のない古いラウンドも閉じたまま');
 console.log('OK', n + '件');
