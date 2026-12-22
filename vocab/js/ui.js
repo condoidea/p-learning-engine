@@ -307,17 +307,19 @@
    *  輪（リング）を5つ：相棒・仲間・顔なじみ・出会った・離れかけ。同じ輪の子は弧の上に等間隔で並ぶ */
   var RING = [0.3, 0.48, 0.66, 0.84, 1.0], RSIZE = [52, 46, 40, 34, 30];
   function ringOf(c) { return c >= 0.85 ? 0 : c >= 0.6 ? 1 : c >= 0.36 ? 2 : c >= 0.16 ? 3 : 4; }
-  /* 🏘 広場のうしろの街（town.js・スペイン語だけ）。出会った語の合計で段階が決まる。
-   *  合計＝いま開いているデッキ＋この端末のほかのスペイン語デッキ（ほかの分は、開いたときに1回だけ数える）。
-   *  一度見えた景色はもどらない（vocab.townmax に、いちばん進んだ段階を覚える。同期はしない：端末ごとに語数から決まる） */
-  var TOWN_OTHER = null, TOWN_KEY = 'vocab.townmax';
-  function townOn() { return !!window.Town && (D.lang || 'es') === 'es' && !PLAZA; }
+  /* 🏘 広場のうしろの街（town.js。街は言語ごとに別：スペイン語の街／英語の街）。出会った語の合計で段階が決まる。
+   *  合計＝いま開いているデッキ＋この端末の同じ言語のほかのデッキ（ほかの分は、開いたときに1回だけ数える）。
+   *  一度見えた景色はもどらない（TOWN_KEY に、いちばん進んだ段階を覚える。同期はしない：端末ごとに語数から決まる） */
+  var TLANG = D.lang || 'es', TSUF = window.VocabDecks && VocabDecks.app && VocabDecks.app.id === 'plaza' ? '.plaza' : TLANG === 'es' ? '' : '.' + TLANG;   /* 覚える名前のうしろ：スペイン語はなし・WORD AVENUE は .en・WORD PLAZA は .plaza */
+  if (window.Town && Town.has(TLANG)) Town.use(TLANG);
+  var TOWN_OTHER = null, TOWN_KEY = 'vocab.townmax' + TSUF;
+  function townOn() { return !!window.Town && Town.has(TLANG); }
   function townWords() {
     if (TOWN_OTHER === null) {
       TOWN_OTHER = 0;
       var skip = {}, seen = {}; skip[V.D0.id] = 1;
       (window.VOCAB_WITH || []).forEach(function (x) { if (x) skip[x.id] = 1; });
-      (VocabDecks.builtin || []).filter(function (b) { return b.app === 'es'; }).concat(VocabDecks.list().filter(function (d) { return (d.lang || 'es') === 'es'; })).forEach(function (d) {
+      (VocabDecks.builtin || []).filter(function (b) { return b.app === TLANG; }).concat(VocabDecks.list().filter(function (d) { return (d.lang || 'es') === TLANG; })).forEach(function (d) {
         if (skip[d.id] || seen[d.id]) return; seen[d.id] = 1;
         try { var p = JSON.parse(localStorage.getItem(VocabDecks.progressKey(d.id))); if (p && p.cards) TOWN_OTHER += Object.keys(p.cards).filter(function (k) { return k.indexOf('cj:') !== 0; }).length; } catch (e) { /* 読めないデッキは数えない */ }
       });
@@ -325,14 +327,14 @@
     return TOWN_OTHER + V.caughtCount();
   }
   /* =========================================================
-   * 🔮 街のスノードーム（2026-12-22 依頼者と決定。スペイン語だけ）
+   * 🔮 街のスノードーム（2026-12-22 依頼者と決定。スペイン語8つ・英語8つ）
    *  ・新しい景色が建つとき、広場の絵より先に「届いた！」の場面を1回だけ見せる。タップすると、ドームが広場の左下のボタンへ飛び、
    *    そのあと広場に建つ。初めてのときは、もう過ぎた段階の分がまとめて届く（場面は、いちばん新しい1つだけ）
    *  ・棚は、広場の左下の小さなボタンから（ホームの高さは増やさない）。大きいドームは、なぞると回せる
    *  ・ドームは3Dではなく、1周60コマを1枚に並べた画像（約0.7MB）。場面と棚で、見るときだけ読み込む。手元に残すのは1つだけ（広げると約36MB）
    *  ・読み込めないとき（オフラインなど）は、場面をとばして、いつもどおり広場に建てる。次に開いたとき、もう一度ためす
    * ========================================================= */
-  var DOME_KEY = 'vocab.domeseen', DOME_V = '?v=1', DOME_W = 360, DOME_H = 412, DOME_N = 60, DOME_IMG = null, domeWait = false, domeOff = false;
+  var DOME_KEY = 'vocab.domeseen' + TSUF, DOME_V = '?v=1', DOME_W = 360, DOME_H = 412, DOME_N = 60, DOME_IMG = null, domeWait = false, domeOff = false;
   function domeList(k) { return Town.STAGES.map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s.dome && x.i < k; }); }
   function domeSeen() { try { return Math.min(+localStorage.getItem(DOME_KEY) || 0, Town.STAGES.length); } catch (e) { return Town.STAGES.length; } }
   function domeThumb(s) { return '<img src="vocab/img/dome/' + s.dome + '-s.webp' + DOME_V + '" alt="" draggable="false">'; }
@@ -361,6 +363,8 @@
     draw(); requestAnimationFrame(step);
   }
   /* ホームを描いたとき、まだ見せていないドームがあれば：読み込んでから、ほかの窓が閉じるのを待って見せる */
+  var LOADED = 0;   /* 新しいアプリのお知らせ（news.js）は、読み終えて0.9秒後に出る。それより先に場面を始めない */
+  if (document.readyState === 'complete') LOADED = Date.now(); else window.addEventListener('load', function () { LOADED = Date.now(); });
   function domeSoon(k) {
     if (domeWait) return; domeWait = true;
     var s = Town.STAGES[k - 1];
@@ -368,7 +372,7 @@
       if (!im) { domeWait = false; domeOff = true; if (!$('#home').hidden) renderPlaza(); return; }
       setTimeout(function look() {
         if ($('#home').hidden) { domeWait = false; return; }   /* 次にホームへ戻ったとき、また */
-        if ($('.le-news-bg') || $('.evt-stage') || !$('#sheet').hidden || document.body.classList.contains('bonding')) return setTimeout(look, 700);
+        if (!LOADED || Date.now() - LOADED < 1500 || $('.le-news-bg') || $('.evt-stage') || !$('#sheet').hidden || document.body.classList.contains('bonding')) return setTimeout(look, 700);
         domeShow(k, im);
       }, 700);
     });
@@ -425,7 +429,7 @@
     /* 新しいドームがあるときは、「届いた！」の場面が終わるまで、前の景色のまま */
     if (!domeOff && k > domeSeen() && Town.STAGES[k - 1].dome) { domeSoon(k); return Town.svg(was, null) + domeBtn(); }
     if (up) { try { localStorage.setItem(TOWN_KEY, k); } catch (e) { /* */ } }
-    return Town.svg(k, up ? was : null) + (up ? '<span class="p-new">🏘 広場に「' + Town.STAGES[k - 1].name + '」が できた！</span>' : '') + domeBtn();
+    return Town.svg(k, up ? was : null) + (up ? '<span class="p-new">🏘 広場に「' + Town.STAGES[k - 1].name + '」が ' + (Town.STAGES[k - 1].verb || 'できた') + '！</span>' : '') + domeBtn();
   }
   function renderPlaza() {
     var box = $('#plaza'), town = townHtml(), ids = Object.keys(S.cards).filter(function (id) { return V.word(id); });

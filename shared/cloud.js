@@ -36,7 +36,7 @@
   function writeJSON(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { /* 容量不足 */ } }
 
   /* 同期するキー：テスト用・お試し用・このファイル自身・お知らせの既読・広場の街の段階（語数から計算しなおせる）は端末ごと */
-  function tracked(k) { return !/^cloud\.|^le\.news\.|^vocab\.(townmax|domeseen)$|e2e|sandbox/.test(k); }
+  function tracked(k) { return !/^cloud\.|^le\.news\.|^vocab\.(townmax|domeseen)|e2e|sandbox/.test(k); }
   function localKeys() {
     var a = [];
     try { for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k && tracked(k)) a.push(k); } } catch (e) { /* */ }

@@ -1,6 +1,7 @@
 /* =========================================================
- * vocab/town.js — 広場の景色（スペイン語の単語アプリだけ。2026-12-22）
- *  出会った語の合計（スペイン語の全デッキ）で、広場のうしろの街が育つ。
+ * vocab/town.js — 広場の景色（2026-12-22）
+ *  出会った語の合計（同じ言語の全デッキ）で、広場のうしろの街が育つ。
+ *  ・街は言語ごと：ES＝スペインの街（5000語まで8つ）、EN＝英語の街（WORD AVENUE・WORD PLAZA。4000語まで8つ）。ui.js が Town.use(言語) でえらぶ
  *  ・景色は、語やデッキごとではなく「段階」で決まる。語が何千あっても、描く量は変わらない
  *  ・dome：届くスノードームの名前（vocab/img/dome/<名前>.webp と -s.webp。作り方は tools/dome/）。ドームのない段階は dome を書かない
  *  ・段階を足すとき：STAGES に { n: 語数, name, dome, z, svg } を1行足すだけ（1万語・12段階まで広げる予定。いまは8つ）。
@@ -99,7 +100,7 @@
     var s = '<path d="M0 58 H134 V92 H0z" fill="url(#tnSea)"/>' + S('M4 63 q3 -1.500 6 0 M40 61.500 q3 -1.500 6 0 M70 63 q3 -1.500 6 0 M100 72 q3 -1.500 6 0 M118 67 q3 -1.500 6 0 M108 79 q3 -1.500 6 0 M56 60.500 h5 M88 61 h6', '#fff', 1, 0.75);
     return s + '<g transform="translate(112 66)">' + P('M-9 3.500 q9 2.500 18 0', '#fff', 0.5) + B('M-8 0 Q0 1.200 8 -.6 Q6.500 4 4 4.200 H-4.500 Q-7 3.600 -8 0z', '#e3917c', 1) + S('M0 0 V-19', '#b48a68', 1.1) + P('M1 -18.500 Q9 -10 8.500 -2.500 Q4.500 -1.500 1 -2z', '#fffaf0') + P('M-1 -15.500 Q-7 -8.500 -6.500 -2.500 Q-3.500 -1.800 -1 -2z', '#ffe0a8') + '</g>' + S('M92 48 q2 -2.500 4 0 q2 -2.500 4 0 M103 43 q1.600 -2 3.200 0 q1.600 -2 3.200 0', '#8a9fb5', 0.9, 0.8);
   }
-  var STAGES = [
+  var ES = [
     { n: 30, name: 'オレンジの木', dome: 'orange', z: 9, svg: function () { return orange(14, 104, 1) + orange(346, 104, -1); } },
     { n: 100, name: '白い家', dome: 'house', z: 6, svg: function () {
       return house({ x: 32, w: 21, h: 23, wall: '#fffaf0', roof: '#e39a80', dark: '#b8654e', shut: '#8fb8b5', door: '#8fb0bf', wins: [[5.8, 12, 1], [15.2, 12, 1]], dx: 10.5, chim: 1 }) +
@@ -119,6 +120,91 @@
     { n: 5000, name: '大聖堂', dome: 'church', z: 4, svg: church }
     /* ここから先（1万語まで）は、まだ絵がない。足すときの目安：6000・7000・8500・10000 */
   ];
+  /* ---------- 英語の街 ----------
+   *  x の割りふり：木 0〜28｜れんがの家 30〜72｜バス 75〜108（うしろに海と灯台）｜時計塔 112〜130｜観覧車 134〜192｜つり橋と川 194〜264｜れんがの家 268〜334｜木 332〜360
+   *  お城は右の丘の上（土台 y 55）。家の屋根とのあいだに丘の緑を見せる */
+  function sash(x, y, w, h) { return B('M' + (x - w / 2) + ' ' + y + ' v' + -h + ' h' + w + ' v' + h + 'z', '#fffaf0', 1) + P('M' + (x - w / 2 + 0.4) + ' ' + (y - 0.4) + ' v' + -(h - 0.8) + ' h' + (w - 0.8) + ' v' + (h - 0.8) + 'z', '#ffe2a4') + S('M' + x + ' ' + (y - 0.4) + ' v' + -(h - 0.8) + ' M' + (x - w / 2 + 0.4) + ' ' + (y - h / 2) + ' h' + (w - 0.8), '#fffaf0', 0.7); }
+  /* れんがの家：とがった正面・えんとつ・白い窓。o = { x, w, h, wall, dark, roof, door, f（花） } */
+  function terr(o) {
+    var y = 98, x = o.x, w = o.w, t = y - o.h, m = x + w / 2, g = w * 0.62, s = '', i;
+    s += B('M' + (x + w * 0.74) + ' ' + (t - 2) + ' v' + -(g * 0.8) + ' h4 v' + g * 0.8 + 'z', o.dark, 1) + S('M' + (x + w * 0.74 + 0.8) + ' ' + (t - 3 - g * 0.8) + ' v-2 M' + (x + w * 0.74 + 3.2) + ' ' + (t - 3 - g * 0.8) + ' v-2', '#eec3a4', 1.5);
+    s += B('M' + x + ' ' + y + ' V' + t + ' L' + m + ' ' + (t - g) + ' L' + (x + w) + ' ' + t + ' V' + y + 'z', o.wall) + P('M' + (x + w * 0.72) + ' ' + y + ' V' + (t - g * 0.5) + ' L' + (x + w) + ' ' + t + ' V' + y + 'z', '#8f5a50', 0.13);
+    for (i = 0; i < 5; i++) s += S('M' + (x + 1.6 + i * 7 % (w - 5)) + ' ' + (y - 4 - i * o.h / 5.2) + ' h2.600', o.dark, 0.9, 0.55);
+    s += S('M' + (x - 1.8) + ' ' + (t + 1.2) + ' L' + m + ' ' + (t - g - 0.6) + ' L' + (x + w + 1.8) + ' ' + (t + 1.2), o.roof, 3.2) + S('M' + (x - 1.4) + ' ' + (t + 2.9) + ' L' + m + ' ' + (t - g + 1.4) + ' L' + (x + w + 1.4) + ' ' + (t + 2.9), '#fffaf0', 0.9, 0.9);
+    s += C(m, t - 0.6, 1.9, '#fffaf0') + C(m, t - 0.6, 1.2, '#ffe2a4') + sash(x + w * 0.27, y - 11.5, 4.2, 6) + sash(x + w * 0.73, y - 11.5, 4.2, 6) + sash(x + w * 0.73, y - 3, 4.2, 5.4) + door(x + w * 0.27, y, 4.8, 8.4, o.door);
+    if (o.f) s += S('M' + (x + w * 0.73 - 2.6) + ' ' + (y - 2) + ' h5.200', '#a9805f', 1.3) + C(x + w * 0.73 - 1.6, y - 3.2, 1.1, '#f7b0c0') + C(x + w * 0.73 + 0.2, y - 3.4, 1.1, '#fffaf0') + C(x + w * 0.73 + 1.9, y - 3.2, 1.1, '#f58ea0');
+    return s;
+  }
+  function oak(x, y, f) {
+    var s = '<g transform="translate(' + x + ' ' + y + ') scale(' + f + ' 1)"><ellipse cx="0" cy="0" rx="14" ry="2.300" fill="#6f8a5c" opacity=".25"/>' + P('M-4 0 Q-2 -8 -2.600 -16 H2.600 Q2 -8 4 0 Q0 1.200 -4 0z', '#b08d70') + S('M0 -12 Q5 -16 9 -20 M0 -14 Q-5 -17 -8 -21', '#b08d70', 2);
+    [[-11, -25, 9, '#86b184'], [11, -24, 9, '#7ba67b'], [0, -23, 10, '#7ba67b'], [-8, -35, 9.5, '#9cc292'], [8, -35, 9.5, '#8fb98a'], [0, -42, 9, '#accd9c'], [-11, -31, 4, '#b7d6a8'], [-3, -45, 3.6, '#c6e0b4']].forEach(function (c) { s += C(c[0], c[1], c[2], c[3]); });
+    [[-12, -23], [5, -27], [11, -33], [-3, -35], [2, -20]].forEach(function (c) { s += S('M' + c[0] + ' ' + c[1] + ' q1.600 1.600 3.200 0', '#fff', 0.9, 0.45); });
+    return s + tuft(-8, 1) + flower(9, 1, '#f7b0c0') + flower(-12, 1.5, '#fff') + '</g>';
+  }
+  function bus() {
+    var s = '<g transform="translate(76 101)"><ellipse cx="16" cy="0" rx="18" ry="2" fill="#6f8a5c" opacity=".28"/>' + B('M0 -2 V-23 Q0 -25.500 2.500 -25.500 H29 Q32 -25.500 32 -22.500 V-2z', '#ee9088', 1.4) + P('M0 -13 H32.400 V-10.800 H0z', '#fff3de') + P('M24 -2 V-25.500 H29 Q32 -25.500 32 -22.500 V-2z', '#a94f52', 0.14);
+    [3.5, 10, 16.5, 23].forEach(function (x) { s += B('M' + x + ' -16 v-4.600 h4.300 v4.600z', '#fff1c8', 0.9); });
+    [3.5, 10].forEach(function (x) { s += B('M' + x + ' -5 v-3.800 h4.300 v3.800z', '#fff1c8', 0.9); });
+    s += B('M17 -2.400 v-7.200 h4 v7.200z', '#fff6e4', 0.8) + B('M25 -5 v-4 h5.400 v4z', '#d5ebee', 0.9) + S('M2 -23.700 H29', '#f9b9b0', 1);
+    [7, 25].forEach(function (x) { s += C(x, -1.6, 3.2, '#6f6470') + C(x, -1.6, 1.4, '#f3e6d6'); });
+    return s + C(31.6, -3.6, 0.9, '#ffe2a4') + '</g>' + S('M111 100 V84', '#7f8794', 1.1) + C(111, 82.6, 2, '#ffe2a4') + S('M109 80.200 h4', '#7f8794', 1.1);
+  }
+  function clock() {
+    var x = 121, s = B('M113.500 98 L114.300 38 H127.700 L128.500 98z', '#f3dfb8') + P('M123.600 98 V38 H127.700 L128.500 98z', '#a9805f', 0.15);
+    for (var i = 0; i < 3; i++) s += S('M' + (117 + i * 4) + ' 92 V60', '#dcc193', 0.9, 0.8);
+    s += B('M112.300 57.500 h17.400 M112.800 38 h16.400', '#fff6e0', 2) + C(x, 47.6, 6.6, '#fffaf0') + C(x, 47.6, 5.3, '#fff6dc') + S('M121 47.600 V43.800 M121 47.600 l2.700 1.500', '#7d6a5c', 1);
+    for (i = 0; i < 12; i++) s += C((x + Math.sin(i * Math.PI / 6) * 4.4).toFixed(2), (47.6 - Math.cos(i * Math.PI / 6) * 4.4).toFixed(2), i % 3 ? 0.3 : 0.55, '#b8976c');
+    s += B('M114.500 37 V31 H127.500 V37z', '#f9ecd0') + P(arch(117.8, 37, 3, 5), '#c9a57c') + P(arch(124.2, 37, 3, 5), '#c9a57c') + B('M112.800 30.500 Q119 25 121 9 Q123 25 129.200 30.500 Q121 32.300 112.800 30.500z', '#8fa9bd') + P('M121 9 Q123 25 129.200 30.500 Q125 31.400 122.500 31.400z', '#5b7690', 0.32) + S('M121 8.500 V4', '#c99c5a', 1) + C(x, 3.6, 1.3, '#f3c767');
+    [113.6, 128.4].forEach(function (a) { s += B('M' + (a - 1) + ' 37 v-4 l1 -3.500 l1 3.500 v4z', '#fff6e0', 0.8); });
+    return s + door(121, 98, 5.6, 9.5, '#8a9fb5') + win(121, 86, '', false);
+  }
+  function light() {
+    var s = '<path d="M0 58 H118 V92 H0z" fill="url(#tnSea)"/>' + S('M4 63 q3 -1.500 6 0 M36 61.500 q3 -1.500 6 0 M60 64 q3 -1.500 6 0 M104 69 q3 -1.500 6 0 M74 72 q3 -1.500 6 0 M50 60.500 h5', '#fff', 1, 0.75);
+    /* 島は、手前のバスの屋根とのあいだに海が見えるように、遠く小さく */
+    s += '<g transform="translate(24.800 11) scale(.72)">';
+    s += P('M78 80 Q80 68 88 66 Q96 64 102 69 Q107 73 108 80z', '#dfe3cf') + P('M80 71 Q88 63.500 101 68.500 Q95 71.500 80 71z', '#b9d3a0');
+    s += P('M92 31 L52 22 V37z', '#fff3c4', 0.6) + B('M87.500 67 L89 36 H95 L96.500 67z', '#fffaf0') + B('M88 59 L88.400 52 H95.600 L96 59z M88.800 45 L89 39.500 H95 L95.200 45z', '#ee9f94', 0.8) + P('M93.400 67 V36 H95 L96.500 67z', '#8f5a50', 0.13);
+    return s + B('M87.300 35.500 h9.400', '#fffaf0', 2) + B('M89.700 34 v-5.500 h4.600 v5.500z', '#ffe2a4', 1) + B('M88 28 Q92 26 92 22.500 Q92 26 96 28z', '#e58a80', 1.4) + P(arch(92, 67, 3, 5), '#8a9fb5') + '</g>' + S('M66 48 q2 -2.500 4 0 q2 -2.500 4 0 M108 44 q1.600 -2 3.200 0 q1.600 -2 3.200 0', '#8a9fb5', 0.9, 0.8);
+  }
+  function bridge() {
+    var s = P('M190 98 Q196 84 214 84 H250 Q264 84 268 98z', '#a9d5dd') + S('M204 91 q3 -1.500 6 0 M226 88.500 q3 -1.500 6 0 M240 94 q3 -1.500 6 0', '#fff', 1, 0.8), i, x;
+    for (i = 0; i <= 14; i++) { x = 194 + i * 5; var y = x < 212 ? 76 - (x - 194) * 1.6 : x > 246 ? 76 - (264 - x) * 1.6 : 48 + 22 * (1 - Math.pow((x - 229) / 17, 2)); s += S('M' + x + ' ' + y.toFixed(1) + ' V77', '#fffaf0', 0.8, 0.9); }
+    [212, 246].forEach(function (c) { s += B('M' + (c - 3.4) + ' 92 V46 h6.800 V92z', '#bfd2dc') + P('M' + (c + 1) + ' 92 V46 h2.400 V92z', '#5b7690', 0.2) + P(arch(c, 73, 3.4, 12), '#93abba') + P(arch(c, 57.5, 3, 6), '#93abba') + B('M' + (c - 4.2) + ' 45.500 h8.400', '#fffaf0', 1.6) + B('M' + (c - 3) + ' 44 L' + c + ' 37 L' + (c + 3) + ' 44z', '#8fa9bd', 1.2); });
+    return s + S('M193 77 L212 46.500 Q229 93 246 46.500 L265 77', '#f0a59a', 1.5) + S('M191 78 H267', '#f6e6cb', 3.4) + S('M191 80 H267', '#c9ab86', 1);
+  }
+  function wheel() {
+    var x = 163, y = 50, r = 25, s = S('M163 50 L150 97 M163 50 L176 97', '#c3cfe0', 2.4) + S('M154.500 82 H171.500', '#c3cfe0', 1.6), i, a, q, w, c = ['#f7a8b4', '#ffd58a', '#a9d3c0', '#b9c6ec'];
+    s += '<circle cx="163" cy="50" r="25" fill="none" stroke="#fffaf0" stroke-width="2.600"/><circle cx="163" cy="50" r="25" fill="none" stroke="#b9c6ec" stroke-width="1.100"/><circle cx="163" cy="50" r="15" fill="none" stroke="#fffaf0" stroke-width="1.200"/>';
+    for (i = 0; i < 12; i++) { a = i * Math.PI / 6 + 0.26; q = (x + Math.cos(a) * r).toFixed(1); w = (y + Math.sin(a) * r).toFixed(1); s += S('M163 50 L' + q + ' ' + w, '#fffaf0', 0.9); }
+    for (i = 0; i < 12; i++) { a = i * Math.PI / 6 + 0.26; q = +(x + Math.cos(a) * r).toFixed(1); w = +(y + Math.sin(a) * r).toFixed(1); s += B('M' + (q - 2.6) + ' ' + (w + 1.6) + ' h5.200 v2.200 q0 2 -2 2 h-1.200 q-2 0 -2 -2z', c[i % 4], 1.2) + S('M' + (q - 2.4) + ' ' + (w + 1.4) + ' Q' + q + ' ' + (w - 2) + ' ' + (q + 2.4) + ' ' + (w + 1.4), c[i % 4], 1.2); }
+    return s + C(163, 50, 3.4, '#ffd58a') + C(163, 50, 1.5, '#fffaf0') + B('M156 98 v-6 h14 v6z', '#f7c6c0', 1.4) + S('M155 91.500 h16', '#fffaf0', 1.8);
+  }
+  function castle() {
+    function tw(x, y, w, h, c) { var m = x + w / 2; return B('M' + x + ' ' + y + ' v' + -h + ' h' + w + ' v' + h + 'z', '#efe6dc') + P('M' + (x + w * 0.64) + ' ' + y + ' v' + -h + ' h' + w * 0.36 + ' v' + h + 'z', '#7d6f8a', 0.14) + S('M' + (x - 0.8) + ' ' + (y - h) + ' h' + (w + 1.6), '#fffaf0', 1.6) + B('M' + (x - 1.4) + ' ' + (y - h - 1) + ' Q' + (m - 1.4) + ' ' + (y - h - 4.5) + ' ' + m + ' ' + (y - h - w * 1.35) + ' Q' + (m + 1.4) + ' ' + (y - h - 4.5) + ' ' + (x + w + 1.4) + ' ' + (y - h - 1) + 'z', c, 1.2) + P(arch(m, y - h * 0.5, 2, 4), '#ffdf9a'); }
+    function flag(x, y, c) { return S('M' + x + ' ' + y + ' v-5', '#a9805f', 0.8) + P('M' + (x + 0.3) + ' ' + (y - 5) + ' l5 1.500 l-5 1.500z', c); }
+    var s = tw(301, 54, 10, 25, '#b7a8d8') + flag(306, 14.5, '#f58ea0') + tw(289, 55, 7, 15, '#a9b9e0') + tw(316, 54, 7, 18, '#a9b9e0') + flag(319.5, 26, '#ffd58a');
+    s += B('M288 56 V44 h3 v2 h3 v-2 h3 v2 h3 v-2 h3 v2 h3 v-2 h3 v2 h3 v-2 h3 v2 h3 v-2 h3 V56z', '#f6eee4', 1.2) + tw(282.5, 57, 8, 14, '#b7a8d8') + tw(318, 57, 8, 14, '#b7a8d8');
+    return s + P(arch(304.5, 56.6, 7.4, 9), '#fffaf0') + P(arch(304.5, 56.6, 5.4, 7.6), '#a98a78') + S('M304.500 50 V56 M302.500 53 h4', '#e6cdb0', 0.6) + P(arch(296, 53.5, 1.8, 3.6), '#ffdf9a') + P(arch(313, 53.5, 1.8, 3.6), '#ffdf9a') + C(284, 57.5, 2.4, '#a3c08a') + C(325.5, 57.5, 2.6, '#a3c08a') + C(324.8, 56.7, 1.3, '#bcd3a0');
+  }
+  var EN = [
+    { n: 30, name: '大きな木', dome: 'oak', z: 9, svg: function () { return oak(14, 104, 1) + oak(346, 104, -1); } },
+    { n: 100, name: 'れんがの家', dome: 'brick', z: 6, svg: function () {
+      return terr({ x: 32, w: 18, h: 20, wall: '#eab7a4', dark: '#cf8d7c', roof: '#a5b2c4', door: '#8fb0bf', f: 1 }) + terr({ x: 52, w: 18, h: 23, wall: '#f1cdb0', dark: '#d8a487', roof: '#98a7bb', door: '#9db78c', f: 1 }) +
+        terr({ x: 268, w: 18, h: 21, wall: '#f1cdb0', dark: '#d8a487', roof: '#a5b2c4', door: '#b7a8d8', f: 1 }) + terr({ x: 288, w: 18, h: 18, wall: '#eab7a4', dark: '#cf8d7c', roof: '#98a7bb', door: '#e58a80' }) + terr({ x: 308, w: 19, h: 21, wall: '#f3dcc6', dark: '#dcb596', roof: '#a5b2c4', door: '#8fb0bf', f: 1 }) +
+        flower(51, 99.5, '#fff') + flower(287, 99.5, '#f7b0c0') + tuft(72, 99) + tuft(266, 99); } },
+    { n: 250, name: '赤いバス', dome: 'bus', z: 8, verb: 'やって来た', svg: bus },
+    { n: 500, name: '時計塔', dome: 'clock', z: 5, svg: clock },
+    { n: 1000, name: '灯台', dome: 'light', z: 1, svg: light },
+    { n: 1800, name: 'つり橋', dome: 'bridge', z: 3, svg: bridge },
+    { n: 2800, name: '観覧車', dome: 'wheel', z: 4, svg: wheel },
+    { n: 4000, name: 'お城', dome: 'castle', z: 2, svg: castle }
+  ];
+  /* 街ごとの下地の色。sea：海の見える段階（そこから、手前の丘の左側をあける）。left：あけたときの丘の始まり */
+  var SETS = {
+    es: { st: ES, sea: 7, sky: ['#cfe6ec', '#f6ecdc', '#fbe3cb'], far: '#cfdccf', hill: ['#cddcae', '#b3ca92'], gr: ['#f3dcb0', '#e9c78c'], left: '118 98 Q140 76 196 77' },
+    en: { st: EN, sea: 5, sky: ['#c9e2f1', '#e9f1ee', '#fbeedd'], far: '#cbdcd6', hill: ['#c6dcae', '#abc992'], gr: ['#dbe7bd', '#c9d8a8'], left: '104 98 Q130 78 196 77' }
+  };
+  var CUR = SETS.es, STAGES = ES;
   function stageOf(words) { var k = 0; STAGES.forEach(function (s, i) { if (words >= s.n) k = i + 1; }); return k; }
   function cloud(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="#fff" opacity=".8"><circle cx="-9" cy="0" r="5"/><circle cx="-2" cy="-4" r="7"/><circle cx="7" cy="-1" r="5.500"/><rect x="-14" y="-1" width="27" height="6" rx="3"/></g>'; }
   /* k＝いまの段階（0〜）、from＝前に見たときの段階（それより新しいものに .tn-new を付ける） */
@@ -126,17 +212,18 @@
     var L = STAGES.slice(0, k).map(function (s, i) { return { z: s.z, i: i, h: '<g class="tn-g' + (from != null && i >= from ? ' tn-new' : '') + '">' + s.svg() + '</g>' }; });
     L.sort(function (a, b) { return a.z - b.z || a.i - b.i; });
     var back = L.filter(function (x) { return x.z <= 1; }), front = L.filter(function (x) { return x.z > 1; }), h = function (x) { return x.h; };
-    var sea = k >= 7, bush = '';
+    var sea = k >= CUR.sea, bush = '';
     [[232, 68, 3], [238, 66, 2.4], [254, 60, 2.6], [345, 62, 3], [352, 64, 2.4], [336, 58, 2.2]].concat(sea ? [] : [[52, 78, 3], [60, 77, 2.4], [112, 82, 2.8]]).forEach(function (b) { bush += C(b[0], b[1], b[2], '#a3c08a') + C(b[0] - 0.8, b[1] - 0.9, b[2] * 0.55, '#bcd3a0'); });
     return '<svg class="p-town" viewBox="0 0 360 130" aria-hidden="true"><defs>' +
-      '<linearGradient id="tnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ec"/><stop offset=".6" stop-color="#f6ecdc"/><stop offset="1" stop-color="#fbe3cb"/></linearGradient>' +
+      '<linearGradient id="tnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + CUR.sky[0] + '"/><stop offset=".6" stop-color="' + CUR.sky[1] + '"/><stop offset="1" stop-color="' + CUR.sky[2] + '"/></linearGradient>' +
       '<linearGradient id="tnSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d5dd"/><stop offset="1" stop-color="#7fbccb"/></linearGradient>' +
-      '<linearGradient id="tnHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cddcae"/><stop offset="1" stop-color="#b3ca92"/></linearGradient>' +
-      '<linearGradient id="tnGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcb0"/><stop offset="1" stop-color="#e9c78c"/></linearGradient></defs>' +
+      '<linearGradient id="tnHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + CUR.hill[0] + '"/><stop offset="1" stop-color="' + CUR.hill[1] + '"/></linearGradient>' +
+      '<linearGradient id="tnGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + CUR.gr[0] + '"/><stop offset="1" stop-color="' + CUR.gr[1] + '"/></linearGradient></defs>' +
       '<rect width="360" height="100" fill="url(#tnSky)"/>' + cloud(62, 24, 1) + cloud(218, 20, 0.8) + cloud(338, 13, 0.6) +
-      P('M0 74 Q40 56 92 68 Q150 48 214 64 Q270 46 360 58 V100 H0z', '#cfdccf', 0.85) + back.map(h).join('') +
-      '<path d="M' + (sea ? '118 98 Q140 76 196 77' : '0 98 V83 Q56 70 112 84 Q150 74 196 77') + ' Q236 74 262 56 Q300 40 332 50 Q348 55 360 62 V130 H0 V98z" fill="url(#tnHill)"/>' + bush +
+      P('M0 74 Q40 56 92 68 Q150 48 214 64 Q270 46 360 58 V100 H0z', CUR.far, 0.85) + back.map(h).join('') +
+      '<path d="M' + (sea ? CUR.left : '0 98 V83 Q56 70 112 84 Q150 74 196 77') + ' Q236 74 262 56 Q300 40 332 50 Q348 55 360 62 V130 H0 V98z" fill="url(#tnHill)"/>' + bush +
       '<path d="M0 97 Q90 90 180 95 Q270 90 360 97 V130 H0z" fill="url(#tnGr)"/>' + front.map(h).join('') + '</svg>';
   }
-  window.Town = { STAGES: STAGES, stageOf: stageOf, svg: svg };
+  window.Town = { STAGES: STAGES, stageOf: stageOf, svg: svg, has: function (lang) { return !!SETS[lang]; },
+    use: function (lang) { CUR = SETS[lang] || SETS.es; STAGES = Town.STAGES = CUR.st; } };
 })();
