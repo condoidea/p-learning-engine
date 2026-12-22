@@ -26,7 +26,7 @@ button:disabled { cursor: default; }
 .back { color: var(--muted); font-size: 13px; text-decoration: none; }
 .brand b { display: block; font-family: var(--f-es); font-weight: 800; font-style: italic; font-size: clamp(24px, 9vw, 40px); overflow-wrap: anywhere; line-height: 1.1; color: var(--accent); letter-spacing: -.01em; }
 .brand small { color: var(--muted); font-size: 14px; }
-.stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
 .st { padding: 10px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-align: left; min-width: 0; }
 .st small { display: block; color: var(--muted); font-size: 11px; }
 .st b { font-family: var(--f-es); font-weight: 800; font-size: 22px; }
@@ -276,7 +276,6 @@ mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 4
 .pet-more { margin-top: 4px; padding: 2px 10px; border: 0; background: none; color: var(--accent2); font-size: 12px; font-weight: 700; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .p-bud.pet .chara, .pet-heart, .pet-bub { animation: none; } .pet-heart { display: none; } }
 .p-empty { position: absolute; left: 0; right: 0; top: 36%; margin: 0; text-align: center; color: var(--muted); font-size: 14px; padding: 0 16px; }
-.p-more { position: absolute; right: 10px; top: 8px; font-size: 11px; color: var(--muted); }
 .plaza-note { margin: 0 0 8px; font-size: 11px; color: var(--muted); text-align: center; }
 
 /* 図鑑の帯：ランク別に色分け */
@@ -965,7 +964,6 @@ body.bonding #fx { z-index: 86; }
 .p-in { position: absolute; left: 0; right: 0; bottom: 0; height: 240px; }
 .p-town { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; }
 .p-new { position: absolute; left: 50%; top: 8px; z-index: 310; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--accent); font-size: 15px; font-weight: 900; white-space: nowrap; pointer-events: none; }
-.plaza:has(.p-new) .p-more { display: none; }
 .tn-new { transform-box: fill-box; transform-origin: 50% 100%; animation: tn-pop .8s cubic-bezier(.3, 1.6, .5, 1) .7s backwards; }
 @keyframes tn-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
 
@@ -1002,7 +1000,6 @@ body.bonding #fx { z-index: 86; }
 .tw-btn { width: 100%; margin-top: 8px; border-color: var(--accent2); color: var(--accent2); font-size: 16px; }
 .tw-btn[hidden] { display: none; }
 @media (max-height: 610px) { .tw-field { height: 112px; } .tw-side { height: 212px; } .tw-ch { width: 76px; height: 76px; } }
-.plaza.town .p-more { z-index: 300; top: auto; bottom: 8px; padding: 1px 10px; border-radius: 999px; background: var(--card); }   /* 街の絵にかぶせない（下の角へ） */
 
 /* 🔮 街のスノードーム：広場の左下のボタン（44px）・「届いた！」の場面・棚。
  *  うしろを少し青みの色にして、白いガラスのふちが見えるようにする */
@@ -1026,3 +1023,49 @@ body.bonding #fx { z-index: 86; }
 .dm-c.on { border-color: var(--accent2); background: var(--sel-bg); }
 .dm-c img { height: 60px; width: auto; } .dm-c i { height: 60px; font-style: normal; font-size: 26px; line-height: 60px; color: var(--line-strong); }
 .dm-c small { font-size: min(13px, 3.3vw); font-weight: 700; line-height: 1.3; white-space: nowrap; } .dm-c.no { background: none; border-style: dashed; color: var(--muted); }
+
+/* 📖 図鑑の枠：銅・銀・金・ホロの内訳（2026-12-23） */
+.st .rel { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1px 7px; }
+.st .rel span { display: flex; align-items: center; gap: 3px; font-size: 12px; white-space: nowrap; } .st .rel b { font-size: 12.5px; }
+.st .rel i { width: 9px; height: 9px; border-radius: 50%; background: var(--rk); box-shadow: 0 0 0 1px rgba(90, 60, 20, .18); }
+.st small em { float: right; font-style: normal; font-weight: 700; color: var(--ink); }
+/* 次に届くドームの影（出会う単語がなくなったとき） */
+.nx-dome { display: block; width: 30px; height: 34px; margin: 0 auto; object-fit: contain; filter: brightness(0); opacity: .32; }
+/* 🌼 広場の花 */
+.p-fl { position: absolute; width: 32px; padding: 0; transform: translateX(-50%); }
+.flw { display: block; width: 100%; height: auto; pointer-events: none; }
+.p-fl.new .flw { transform-origin: 50% 96%; animation: fl-pop .9s cubic-bezier(.3, 1.7, .5, 1) var(--d, .6s) backwards; }
+.p-fl.pet .flw { transform-origin: 50% 96%; animation: fl-nod .6s ease-in-out; }
+@keyframes fl-pop { 0% { transform: scale(0); } 60% { transform: scale(1.3); } 100% { transform: none; } }
+@keyframes fl-nod { 25% { transform: rotate(-12deg); } 65% { transform: rotate(10deg); } }
+.p-crown { position: absolute; left: 12%; top: -5%; width: 76%; height: auto; pointer-events: none; }
+.p-petals i { position: absolute; top: -12px; width: 9px; height: 7px; border-radius: 80% 20% 70% 30%; background: #f7a8b4; z-index: 250; pointer-events: none; animation: p-fall 9s linear infinite; }
+.p-petals i:nth-child(1) { left: 8%; } .p-petals i:nth-child(2) { left: 25%; animation-delay: -3.2s; background: #fffaf0; } .p-petals i:nth-child(3) { left: 43%; animation-delay: -6.1s; animation-duration: 11s; }
+.p-petals i:nth-child(4) { left: 60%; animation-delay: -1.6s; background: #ffd36e; } .p-petals i:nth-child(5) { left: 76%; animation-delay: -7.4s; animation-duration: 10s; } .p-petals i:nth-child(6) { left: 91%; animation-delay: -4.6s; background: #c3a6e8; }
+@keyframes p-fall { to { transform: translate(-46px, 320px) rotate(560deg); } }
+/* 📖 魔法の本 */
+.bk-stage { position: relative; width: 320px; max-width: 100%; height: 330px; }
+.bk-pos { position: absolute; left: 0; right: 0; bottom: 34px; }
+.bk-stage canvas { display: block; width: 100%; height: auto; }
+.bk-fl.on { animation: bk-float 2.4s ease-in-out infinite; }
+@keyframes bk-float { 50% { transform: translateY(-9px) rotate(1.5deg); } }
+.bk-glow { position: absolute; left: 50%; bottom: 0; width: 340px; height: 340px; margin-left: -170px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(255, 236, 160, .95) 0, rgba(255, 226, 140, .5) 42%, rgba(255, 226, 140, 0) 70%); }
+.bk-c { position: absolute; left: 50%; bottom: 110px; width: 58px; margin-left: -29px; opacity: 0; pointer-events: none; }
+.dome-get .bk-tap { position: absolute; left: 0; right: 0; bottom: -74px; font-size: 19px; font-weight: 700; color: var(--accent); }
+.bk-t, .bk-b { position: relative; opacity: 0; }
+.book-get .dm-t { margin-top: 0; }
+.dome-get .bk-d { margin-top: 4px; font-size: 16px; font-weight: 700; }
+.dome-get .bk-n { font-family: var(--f-es); font-size: 40px; font-weight: 900; line-height: 1.15; color: var(--accent2); } .bk-n small { margin-left: 3px; font-size: 18px; }
+.bk-b { display: flex; flex-direction: column; gap: 6px; width: 260px; margin-top: 8px; pointer-events: none; } .book-get.done .bk-b { pointer-events: auto; }
+@media (max-height: 620px) { .bk-stage { width: 270px; height: 280px; } .dome-get .bk-n { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) { .p-fl .flw, .p-petals i, .bk-fl.on { animation: none; } .p-petals { display: none; } }
+#hMore { white-space: nowrap; }
+.bk-c .chara > ellipse[cy="92"] { display: none; }
+.bk-c .chara path, .bk-c .chara circle, .bk-c .chara ellipse { stroke: #7565a8; } .bk-c .chara :not([fill="none"]):not(text) { fill: #a596d6; } .bk-c .chara text { fill: #fff; }
+.bk-c { filter: drop-shadow(0 0 5px rgba(255, 240, 170, .95)); }
+/* ホームの上の枠：左に図鑑（2段ぶん）、右に 今日のEXP と 今日 育った を上下に（2026-12-23 依頼者） */
+.stats .dex-st { grid-row: span 2; }
+.stats .st:not(.dex-st) { display: flex; align-items: baseline; align-content: center; flex-wrap: wrap; gap: 0 3px; padding: 6px 12px; }
+.stats .st:not(.dex-st) small { flex: 1 0 auto; font-size: 12px; }
+.stats .st b { white-space: nowrap; } .stats .st:not(.dex-st) b { line-height: 1.2; } .stats .st b.long { font-size: 19px; }
+@media (max-width: 350px) { .stats .st.st { padding-left: 9px; padding-right: 9px; } .stats .st:not(.dex-st) { padding-left: 9px; padding-right: 9px; } .stats .st b.long { font-size: 17px; } .st .rel { gap: 1px 4px; } .st .rel span { gap: 2px; font-size: 11px; } .st .rel b { font-size: 11.5px; } }

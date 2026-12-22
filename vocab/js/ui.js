@@ -312,7 +312,7 @@
    *  一度見えた景色はもどらない（TOWN_KEY に、いちばん進んだ段階を覚える。同期はしない：端末ごとに語数から決まる） */
   var TLANG = D.lang || 'es', TSUF = window.VocabDecks && VocabDecks.app && VocabDecks.app.id === 'plaza' ? '.plaza' : TLANG === 'es' ? '' : '.' + TLANG;   /* 覚える名前のうしろ：スペイン語はなし・WORD AVENUE は .en・WORD PLAZA は .plaza */
   if (window.Town && Town.has(TLANG)) Town.use(TLANG);
-  var TOWN_OTHER = null, TOWN_KEY = 'vocab.townmax' + TSUF;
+  var TOWN_OTHER = null, FLOWER_OTHER = 0, TOWN_KEY = 'vocab.townmax' + TSUF;
   function townOn() { return !!window.Town && Town.has(TLANG); }
   function townWords() {
     if (TOWN_OTHER === null) {
@@ -321,11 +321,39 @@
       (window.VOCAB_WITH || []).forEach(function (x) { if (x) skip[x.id] = 1; });
       (VocabDecks.builtin || []).filter(function (b) { return b.app === TLANG; }).concat(VocabDecks.list().filter(function (d) { return (d.lang || 'es') === TLANG; })).forEach(function (d) {
         if (skip[d.id] || seen[d.id]) return; seen[d.id] = 1;
-        try { var p = JSON.parse(localStorage.getItem(VocabDecks.progressKey(d.id))); if (p && p.cards) TOWN_OTHER += Object.keys(p.cards).filter(function (k) { return k.indexOf('cj:') !== 0; }).length; } catch (e) { /* 読めないデッキは数えない */ }
+        try { var p = JSON.parse(localStorage.getItem(VocabDecks.progressKey(d.id))); if (p && p.cards) Object.keys(p.cards).forEach(function (k) { if (k.indexOf('cj:') === 0) return; TOWN_OTHER++; if (p.cards[k].fl || p.cards[k].grad) FLOWER_OTHER++; }); } catch (e) { /* 読めないデッキは数えない */ }
       });
     }
     return TOWN_OTHER + V.caughtCount();
   }
+  /* =========================================================
+   * 🌼 卒業の花（2026-12-23 依頼者と決定。重くしないことを優先）
+   *  ・卒業した子の花が、広場の手前の列に大きく咲く。並ぶのは新しい順に FL_N 本だけ＝何本目の卒業でも、同じ大きさで目立つ。描く量も増えない
+   *  ・あと少しで卒業の相棒は、つぼみ（FL_BUD 本まで）。卒業まで2か月以上かかるので、その間の楽しみ
+   *  ・積み重ねは、街の花の飾りが8段階で変わる（town.js の FNEED）。一度変わった景色はもどらない（FLMAX_KEY）
+   *  ・新しく咲いた花は、次にホームを開いたとき1回だけ、ぽんと咲く（FLSEEN_KEY＝もう見せた花の時刻）
+   * ========================================================= */
+  var FL_N = 10, FL_BUD = 2, FLMAX_KEY = 'vocab.flmax' + TSUF, FLSEEN_KEY = 'vocab.flseen' + TSUF;
+  function lsNum(k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } }
+  function lsPut(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 保存領域が使えない */ } }
+  /* { was 前に見せた段階, f いまの段階 }。先に townWords() で、ほかのデッキの分も数えておく */
+  function flowerStage() { var was = Math.min(lsNum(FLMAX_KEY), Town.FNAME.length); return { was: was, f: Math.max(was, Town.flowerOf(FLOWER_OTHER + V.flowers().length)) }; }
+  /* 手前の列：左右に分けて、自キャラとボタンをよけて並べる（left・bottom は %） */
+  var FL_POS = [[40, 0], [60, 0], [31, 1], [69, 1], [22.5, 0], [77.5, 0], [35.5, 8], [64.5, 8], [26.5, 9], [73.5, 9], [18.5, 9.5], [81.5, 9.5]];
+  function flowerRow() {
+    if (!townOn()) return '';
+    var fl = V.flowers().slice(0, FL_N), seen = lsNum(FLSEEN_KEY), k = 0, news = 0;
+    var bud = Object.keys(S.cards).filter(function (id) { var c = S.cards[id]; return V.word(id) && c.lv === 3 && !c.grad && !c.fl; })
+      .sort(function (a, b) { return (V.memory(b).s || 0) - (V.memory(a).s || 0); }).slice(0, FL_BUD);
+    function one(id, kind) {
+      var p = FL_POS[k++], c = S.cards[id], isNew = kind !== 'bud' && (c.fl || c.grad) > seen;
+      return '<button type="button" class="p-fl' + (isNew ? ' new' : '') + '" data-id="' + id + '" aria-label="' + esc(V.word(id).w) + (kind === 'bud' ? 'のつぼみ' : 'の花') + '" style="left:' + p[0] + '%;bottom:' + p[1] + '%;z-index:' + (150 - Math.round(p[1])) + (isNew ? ';--d:' + (0.6 + 0.15 * news++) + 's' : '') + '">' + Chara.flower(V.word(id), kind) + '</button>';
+    }
+    var h = fl.map(function (id) { return one(id, ''); }).join('') + bud.map(function (id) { return one(id, 'bud'); }).join('');
+    if (news) lsPut(FLSEEN_KEY, S.cards[fl[0]].fl || S.cards[fl[0]].grad);
+    return h;
+  }
+
   /* =========================================================
    * 🔮 街のスノードーム（2026-12-22 依頼者と決定。スペイン語8つ・英語8つ）
    *  ・新しい景色が建つとき、広場の絵より先に「届いた！」の場面を1回だけ見せる。タップすると、ドームが広場の左下のボタンへ飛び、
@@ -403,6 +431,102 @@
       G.to(cv, { x: q.left + q.width / 2 - r.left - r.width / 2, y: q.top + q.height / 2 - r.top - r.height / 2, scale: q.width / r.width, duration: 0.75, ease: 'power2.inOut', onComplete: end });
     });
   }
+  /* =========================================================
+   * 📖 魔法の本（2026-12-23 依頼者「デッキが増えたときの、やったるぞ感」）
+   *  ・この端末のデッキ（いまの言語）の語数を BOOK_KEY に覚えておき、増えていたらホームで1回だけ。自分で読み込んだデッキも、
+   *    アプリに入れたデッキも同じ（アプリに入れたデッキは decks.js の words の数で見る。語を足したら、そこも必ず直す）
+   *  ・いくつ増えても本は1冊。会話アプリ CHARLA で調べた語（区間 id が charla-）は数えない（1語ごとに出ると、くどい）
+   *  ・はじめての回は、いまの語数を覚えるだけ。減ったときは出さない（いちばん多かった数を覚えておく）
+   *  ・本はタップで開く：自分の手で開く感じと、読み直した直後は触れるまで音が鳴らないため
+   *  ・3Dではなく、30コマを1枚に並べた画像（vocab/img/book/。作り方は tools/dome/）。場面のときだけ読み込む。読み込めなければ、次に開いたときまた
+   * ========================================================= */
+  var BOOK_KEY = 'vocab.deckseen' + TSUF, BOOK_V = '?v=1', BK_W = 520, BK_H = 400, BK_N = 30, bookState = 0, BOOK = null;   /* bookState：0 まだ調べていない／1 見せるのを待っている／2 済み */
+  function bookNews() {
+    var prev = null, now = {}, news = [], ids = {};
+    try { prev = JSON.parse(localStorage.getItem(BOOK_KEY)); } catch (e) { /* */ }
+    Object.keys(prev || {}).forEach(function (id) { now[id] = prev[id]; });
+    function see(d, n, t) {
+      if (ids[d.id]) return; ids[d.id] = 1;
+      var p = now[d.id], m = p ? p.n : 0;
+      if (prev && n > m) news.push({ id: d.id, title: d.title, n: n - m });
+      now[d.id] = { n: Math.max(n, m), t: t };
+    }
+    (VocabDecks.builtin || []).forEach(function (b) { if (b.app === TLANG) see(b, b.words, 0); });
+    VocabDecks.list().forEach(function (d) {
+      if ((d.lang || 'es') !== TLANG || /^charla/.test(d.id)) return;
+      var p = now[d.id], x;
+      if (p && p.t === d.saved) return see(d, p.n, p.t);   /* 前に見たときから保存されていない：中身を読まない */
+      x = VocabDecks.get(d.id);
+      if (x && x.words) see(d, x.words.filter(function (w) { return String(w.s).indexOf('charla-') !== 0; }).length, d.saved);
+    });
+    news.sort(function (a, b) { return b.n - a.n; });
+    return { news: news, now: JSON.stringify(now) };
+  }
+  function bookSoon() {
+    if (bookState || !townOn()) return;
+    var q = bookNews();
+    if (!q.news.length) { bookState = 2; lsPut(BOOK_KEY, q.now); return; }
+    bookState = 1;
+    var im = new Image();
+    im.onerror = function () { bookState = 2; };
+    im.onload = function () {
+      BOOK = im;
+      setTimeout(function look() {
+        if ($('#home').hidden) { bookState = 0; return; }
+        if (!LOADED || Date.now() - LOADED < 1500 || $('.le-news-bg') || $('.evt-stage') || !$('#sheet').hidden || document.body.classList.contains('bonding')) return setTimeout(look, 700);
+        bookState = 2; bookShow(q, im);
+      }, 500);
+    };
+    im.src = 'vocab/img/book/' + (TLANG === 'es' ? 'es' : 'en') + '.webp' + BOOK_V;
+  }
+  function bookShow(q, im) {
+    var n = q.news, sum = n.reduce(function (a, x) { return a + x.n; }, 0), el = document.createElement('div'), step = 0, here = V.D0.id === n[0].id || (window.VOCAB_WITH || []).some(function (x) { return x && x.id === n[0].id; });
+    var ws = shuffle(D.words.filter(function (w) { return !V.card(w.id); }).concat(D.words.slice(0, 5))).slice(0, 5);
+    el.className = 'dome-get book-get';
+    el.innerHTML = '<div class="dm-bg"></div><p class="dm-n">新しい本が 届いた</p><div class="bk-stage"><div class="bk-glow"></div><div class="bk-pos"><div class="bk-fl"><canvas width="' + BK_W + '" height="' + BK_H + '"></canvas></div></div>' +
+      ws.map(function (w) { return '<span class="bk-c">' + Chara.svg(w, { mood: 'none' }) + '</span>'; }).join('') + '<p class="bk-tap">タップで ひらく</p></div>' +
+      '<div class="bk-t"><h2 class="dm-t">デッキに単語が<br>追加された！</h2><p class="bk-d">' + esc(n[0].title) + (n.length > 1 ? ' ほか' : '') + '</p><p class="bk-n">＋' + sum + '<small>語</small></p></div>' +
+      '<div class="bk-b"><button type="button" class="next" data-a="go">' + (here ? '🌱 さっそく会いに行く' : '📖 このデッキをひらく') + '</button><button type="button" class="ghost" data-a="no">あとで</button></div>';
+    document.body.appendChild(el); document.body.classList.add('bonding');
+    var cv = $('canvas', el), c = cv.getContext('2d'), shown = -1, tap = $('.bk-tap', el), t = $('.bk-t', el), b = $('.bk-b', el), cs5 = $$('.bk-c', el);
+    function draw(x) { var i = Math.max(0, Math.min(BK_N - 1, Math.round(x))); if (i === shown) return; shown = i; c.clearRect(0, 0, BK_W, BK_H); c.drawImage(im, i % 5 * BK_W, Math.floor(i / 5) * BK_H, BK_W, BK_H, 0, 0, BK_W, BK_H); }
+    draw(0);
+    var to = (window.innerHeight > 620 ? [[-128, -96], [-72, -138], [0, -152], [72, -138], [128, -96]] : [[-118, -66], [-66, -98], [0, -106], [66, -98], [118, -66]]), fl = $('.bk-fl', el), pos = $('.bk-pos', el);
+    if (G) { G.set(pos, { y: 78, scale: 1.12 }); G.set($('.dm-n', el), { y: 60 }); }   /* 閉じているあいだは、画面のまんなかに大きめに */
+    function pop() { if (window.Snd) Snd.levelUp(3); FX.burst(cv, 'petal', 32); }
+    function open() {
+      step = 2; lsPut(BOOK_KEY, q.now);
+      fl.classList.remove('on');
+      if (!G) { draw(BK_N - 1); cs5.forEach(function (x, i) { x.style.transform = 'translate(' + to[i][0] + 'px,' + to[i][1] + 'px)'; x.style.opacity = 1; }); [t, b].forEach(function (x) { x.style.opacity = 1; }); tap.style.opacity = 0; pop(); step = 3; return; }
+      var o = { f: 0 };
+      if (window.Snd) Snd.flip();
+      G.timeline().to([tap, $('.dm-n', el)], { opacity: 0, duration: 0.2 }, 0)
+        .to(pos, { scale: 1.04, duration: 0.18, ease: 'power2.out' }, 0).to(pos, { y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0.18)
+        .to(o, { f: BK_N - 1, duration: 1.6, ease: 'power1.inOut', onUpdate: function () { draw(o.f); } }, 0.2)
+        .fromTo($('.bk-glow', el), { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: 'power2.out' }, 0.75)
+        .add(function () { if (window.Snd) Snd.flip(); }, 0.8)
+        .fromTo(cs5, { x: 0, y: 10, scale: 0.1, opacity: 0 }, { x: function (i) { return to[i][0]; }, y: function (i) { return to[i][1]; }, scale: 1, opacity: 1, duration: 0.75, stagger: 0.09, ease: 'back.out(1.5)' }, 1.15)
+        .add(pop, 1.75)
+        .fromTo(t, { opacity: 0, y: 16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, 1.8)
+        .fromTo($('.bk-n', el), { scale: 0.4 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' }, 2.1)
+        .fromTo(b, { opacity: 0 }, { opacity: 1, duration: 0.35, onComplete: function () { step = 3; el.classList.add('done'); } }, 2.9);
+    }
+    if (G) G.timeline().fromTo($('.dm-bg', el), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0).fromTo($('.dm-n', el), { opacity: 0, y: 70 }, { opacity: 1, y: 60, duration: 0.4 }, 0.3)
+      .fromTo(cv, { y: -480, rotation: -14 }, { y: 0, rotation: 0, duration: 1, ease: 'bounce.out' }, 0.4)
+      .fromTo(tap, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.4).add(function () { step = 1; fl.classList.add('on'); }, 1.4);
+    else { step = 1; }
+    function close(then) { document.body.classList.remove('bonding'); if (G) G.to(el, { opacity: 0, duration: 0.25, onComplete: function () { el.remove(); then && then(); } }); else { el.remove(); then && then(); } }
+    el.addEventListener('click', function (e) {
+      if (step === 1) return open();
+      if (step !== 3) return;
+      var a = e.target.closest('[data-a]'); if (!a) return;
+      step = 4;
+      if (a.dataset.a === 'no') return close();
+      if (!here) { location.href = ENTRY + '?deck=' + encodeURIComponent(n[0].id); return; }
+      var m = V.meetList().length ? { type: 'meet', n: 3 } : V.faceList().length ? { type: 'face', n: 10 } : null;
+      close(function () { if (m) start([Object.assign({}, m)], '', m); });
+    });
+  }
   function openDomes() {
     var L = domeList(domeSeen()), all = domeList(Town.STAGES.length); if (!L.length) return;
     $('#sheetBody').innerHTML = '<p class="u-title">🔮 街のスノードーム</p><div class="dm-big"><canvas class="dm-cv" width="' + DOME_W + '" height="' + DOME_H + '"></canvas></div><p class="dm-name"></p><div class="dm-shelf">' +
@@ -425,19 +549,25 @@
     if (!townOn()) return '';
     var was = 0; try { was = +localStorage.getItem(TOWN_KEY) || 0; } catch (e) { /* 保存領域が使えない */ }
     was = Math.min(was, Town.STAGES.length);
-    var k = Math.max(was, Town.stageOf(townWords())), up = k > was;
+    var k = Math.max(was, Town.stageOf(townWords())), up = k > was, q = flowerStage(), fu = q.f > q.was;
     /* 新しいドームがあるときは、「届いた！」の場面が終わるまで、前の景色のまま */
-    if (!domeOff && k > domeSeen() && Town.STAGES[k - 1].dome) { domeSoon(k); return Town.svg(was, null) + domeBtn(); }
+    if (!domeOff && k > domeSeen() && Town.STAGES[k - 1].dome) { domeSoon(k); return Town.svg(was, null, q.was, null) + domeBtn(); }
     if (up) { try { localStorage.setItem(TOWN_KEY, k); } catch (e) { /* */ } }
-    return Town.svg(k, up ? was : null) + (up ? '<span class="p-new">🏘 広場に「' + Town.STAGES[k - 1].name + '」が ' + (Town.STAGES[k - 1].verb || 'できた') + '！</span>' : '') + domeBtn();
+    if (up) q.f = q.was, fu = false;   /* 街と花が同時に変わるときは、1つずつ（花は次に開いたとき） */
+    if (fu) lsPut(FLMAX_KEY, q.f);
+    return Town.svg(k, up ? was : null, q.f, fu ? q.was : null) + (q.f >= 8 ? '<span class="p-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '') +
+      (fu ? '<span class="p-new">🌼 広場に「' + Town.FNAME[q.f - 1][0] + '」が ' + Town.FNAME[q.f - 1][1] + '！</span>' : '') + (up ? '<span class="p-new">🏘 広場に「' + Town.STAGES[k - 1].name + '」が ' + (Town.STAGES[k - 1].verb || 'できた') + '！</span>' : '') + domeBtn();
   }
+  var CROWN = '<svg class="p-crown" viewBox="0 0 40 16" aria-hidden="true"><path d="M4 11 Q20 3 36 11" stroke="#86ad78" stroke-width="4" fill="none" stroke-linecap="round"/>' + [[5, 11, '#f58ea0'], [12, 7.5, '#fff'], [20, 6, '#ffd36e'], [28, 7.5, '#c3a6e8'], [35, 11, '#f58ea0']].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="' + c[2] + '" stroke="#8a6a58" stroke-width=".8"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="1.4" fill="#fff3c4"/>'; }).join('') + '</svg>';
   function renderPlaza() {
     var box = $('#plaza'), town = townHtml(), ids = Object.keys(S.cards).filter(function (id) { return V.word(id); });
     box.classList.toggle('town', !!town);
+    $('#hMore').textContent = '';
     if (!ids.length) { box.innerHTML = town + '<span class="p-me">' + Chara.me() + '</span><p class="p-empty">まだ仲間がいない。' + (V.faceList().length ? '👀 や 🌱' : '🌱 出会い') + ' で単語と出会おう</p>'; return; }
+    var fest = !!town && lsNum(FLMAX_KEY) >= 8;   /* 花まつり：卒業した子が優先で集まり、花の冠をかぶる */
     var rings = [[], [], [], [], []], CAP = [6, 8, 10, 12, 12], shown = 0, ev = evtToday(), evId = ev ? ev.id : '';
     ids.map(function (id) { return { id: id, c: nowClose(id), st: shownState(id), h: Chara.hash(id) }; })
-      .sort(function (a, b) { var fa = famOf(V.word(a.id)) || '~', fb = famOf(V.word(b.id)) || '~'; return fa < fb ? -1 : fa > fb ? 1 : a.h - b.h; })
+      .sort(function (a, b) { if (fest && V.grad(a.id) !== V.grad(b.id)) return V.grad(a.id) ? -1 : 1; var fa = famOf(V.word(a.id)) || '~', fb = famOf(V.word(b.id)) || '~'; return fa < fb ? -1 : fa > fb ? 1 : a.h - b.h; })
       .forEach(function (x) { var k = ringOf(x.c); if (rings[k].length < CAP[k] || x.id === evId) { rings[k].push(x); shown++; } });   /* 「！」の子は、輪がいっぱいでも必ず出す */
     var html = '';
     rings.forEach(function (list, k) {
@@ -448,12 +578,13 @@
         var left = 50 + Math.cos(ang) * r * 46, bottom = 6 + -Math.sin(ang) * r * 74;
         var w = V.word(x.id);
         html += '<button class="p-bud st-' + x.st + '" data-id="' + x.id + '" aria-label="' + esc(w.w) + '" style="left:' + left.toFixed(1) + '%;bottom:' + bottom.toFixed(1) + '%;width:' + RSIZE[k] + 'px;z-index:' + Math.round(100 - bottom) + '">' +
-          cs(w, { mood: moodOfShown(x.st), holo: V.card(x.id).lv === 3 }) + (x.st === 'nap' ? '' : x.st !== 'fresh' ? '<span class="p-st">' + (x.st === 'wild' ? '🍂' : '🥀') + '</span>' : V.grad(x.id) ? '<span class="p-st">🎓</span>' : '') + (x.id === evId ? '<span class="evt-bub" role="button" aria-label="ふれあい">！</span>' : '') + '</button>';
+          cs(w, { mood: moodOfShown(x.st), holo: V.card(x.id).lv === 3 }) + (x.st === 'nap' ? '' : x.st !== 'fresh' ? '<span class="p-st">' + (x.st === 'wild' ? '🍂' : '🥀') + '</span>' : V.grad(x.id) ? (fest ? CROWN : '<span class="p-st">🎓</span>') : '') + (x.id === evId ? '<span class="evt-bub" role="button" aria-label="ふれあい">！</span>' : '') + '</button>';
       });
     });
     var more = ids.length - shown;
     PET = null;
-    box.innerHTML = town + '<div class="p-in">' + html + '<span class="p-me">' + Chara.me() + '</span></div>' + (more > 0 ? '<span class="p-more">ほか ' + more + '体</span>' : '');
+    box.innerHTML = town + '<div class="p-in">' + html + flowerRow() + '<span class="p-me">' + Chara.me() + '</span></div>';
+    $('#hMore').textContent = more > 0 ? '　ほか ' + more + '体' : '';
   }
 
   /* ---- 広場の 🤚 なでなで：相棒（ホロ）・卒業の子だけ ----
@@ -504,17 +635,24 @@
     var rc = V.rankCounts();
     $('#hDexBar').innerHTML = rc.map(function (n, i) { return n ? '<i class="r-' + V.RANKS[i].id + '" style="width:' + (n / total * 100) + '%"></i>' : ''; }).join('');
     var gc = V.gradCount();
-    $('#hRel').innerHTML = '出会い <b>' + (rc[0] + rc[1]) + '</b>　定着 <b>' + (rc[2] + rc[3]) + '</b>' + (gc ? '　🎓 <b>' + gc + '</b>' : '');
+    /* 内訳（2026-12-23 依頼者）。金とホロを合わせたものが「定着」 */
+    $('#hRel').innerHTML = ['銅', '銀', '金', 'ホロ'].map(function (t, i) { return '<span><i class="r-' + V.RANKS[i].id + '"></i>' + t + '<b>' + rc[i] + '</b></span>'; }).join('');
+    $('#hGrad').textContent = gc ? '🎓 ' + gc : '';
     refreshChunk();
     renderMorning();
     renderBossBanner();
     renderPlaza();
+    bookSoon();
     $('#hExp').textContent = '+' + (S.day.date ? S.day.exp : 0);
     $('#hGrown').textContent = S.day.grown.length;
+    /* 桁が増えたら、文字を少し小さく（図鑑は4桁どうし・EXP は5桁まで） */
+    [['#hDex', 10], ['#hExp', 6], ['#hGrown', 5]].forEach(function (q) { var e = $(q[0]); e.classList.toggle('long', e.textContent.length >= q[1]); });
     $$('.mood button').forEach(function (b) { b.classList.toggle('on', b.dataset.mood === S.settings.mood); });
+    var nx = !meet && townOn() ? Town.STAGES.filter(function (s) { return s.dome && s.n > townWords(); })[0] : null;   /* 出会う単語がなくなったら、次に届くドームの影を見せる。押すとデッキの画面 */
     var tiles = [
       { id: 'face', ico: '👀', name: '顔見知りチェック', sub: face ? '5級の語 残り ' + face + '語' : '', off: !face, hide: !face },
-      { id: 'meet', ico: '🌱', name: '出会い', sub: meet ? '新しい単語を3つ' : 'ぜんぶ出会った！', off: !meet },
+      meet || !nx ? { id: 'meet', ico: '🌱', name: '出会い', sub: meet ? '新しい単語を3つ' : 'ぜんぶ出会った！', off: !meet }
+        : { id: 'more', html: '<img class="nx-dome" src="vocab/img/dome/' + nx.dome + '-s.webp' + DOME_V + '" alt="">', name: 'ぜんぶ出会った！', sub: '単語を足すと、' + nx.n + '語で 次のドームが届く' },
       { id: 'wild', ico: '⚔', name: '野生戦', sub: (S.day.chunks > 0 ? '✔ 今日は済み。' : '') + (wild ? (S.day.chunks > 0 ? 'もう' : '') + 'ひと区切り ' + Math.min(wild, chunkSize()) + '体（約' + chunkMin(Math.min(wild, chunkSize())) + '分）' : untilWild()), off: !wild },
       { id: 'care', ico: '🤝', name: 'なつかせる', sub: soon ? 'もうすぐしおれる子 ' + soon + '体（しおれる前に会う）' : 'いまは大丈夫', off: !soon },
       { id: 'exfill', ico: '📝', name: '文で使う', sub: exReady() ? '応用：例文の中で単語を使う' : 'もう少し育つと遊べる', off: !exReady(), hide: !D.words.some(hasCloze) },
@@ -523,7 +661,7 @@
       { id: 'dex', ico: '📖', name: '図鑑', sub: got + '枚' }
     ];
     $('#alacarte').innerHTML = tiles.filter(function (t) { return !t.hide; }).map(function (t) {
-      return '<button class="tile' + (t.off ? ' off' : '') + '" data-block="' + t.id + '"' + (t.off ? ' disabled' : '') + '><span class="ti">' + t.ico + '</span><b>' + t.name + '</b><small>' + esc(t.sub) + '</small></button>';
+      return '<button class="tile' + (t.off ? ' off' : '') + '" data-block="' + t.id + '"' + (t.off ? ' disabled' : '') + '><span class="ti">' + (t.html || t.ico) + '</span><b>' + t.name + '</b><small>' + esc(t.sub) + '</small></button>';
     }).join('');
     var wl = CU ? wantsList() : [];
     if (S.day.learn) wl = [];   /* 新しい型は1日1つ。今日の分が済んだら知らせない */
@@ -2505,7 +2643,7 @@
   function bondMoment(o, done) {
     var w = o.w, k = BOND[o.kind], el = document.createElement('div');
     var gd = o.kind === 'grad' && V.card(w.id) && V.card(w.id).cap ? Math.round((Date.now() - V.card(w.id).cap) / 864e5) : 0;
-    var mem = o.kind === 'grad' ? (gd > 0 ? '🎓 出会ってから ' + gd + '日' : '') + (o.more ? (gd > 0 ? '　' : '') + 'ほかにも ' + o.more + '体が卒業' : '')
+    var mem = o.kind === 'grad' ? (gd > 0 ? '🎓 出会ってから ' + gd + '日' : '') + (o.more ? (gd > 0 ? '　' : '') + 'ほかにも ' + o.more + '体が卒業' : '') + (townOn() ? (gd > 0 || o.more ? '　' : '') + '🌼 広場に花が咲くよ' : '')
       : o.next != null ? '🌱 次に会うのは ' + daysText(o.next) + '後' + (o.prev != null ? '（前は ' + daysText(o.prev) + '）' : '') : '';
     el.id = 'bond'; el.className = 'bond k-' + o.kind;
     el.innerHTML = '<div class="bond-glow"></div><div class="bond-stage"><span class="bond-me">' + Chara.me({ mood: 'happy' }) + '</span><span class="bond-bud">' + cs(w, { mood: o.kind === 'back' ? 'sleep' : 'wow', holo: o.kind === 'grad' }) + '</span></div>' +
@@ -4268,6 +4406,7 @@
       var t = e.target.closest('.tile'); if (!t || t.disabled) return;
       var id = t.dataset.block;
       if (id === 'dex') return go('dex');
+      if (id === 'more') return openDecks();
       if (id === 'conj') return go('conj');
       if (id === 'play') return openPlay();
       var b = id === 'care' ? { type: 'care', n: 8 } : id === 'exfill' ? { type: 'exfill', n: 6 } : { type: id, n: id === 'meet' ? 3 : id === 'face' ? 10 : id === 'wild' ? chunkSize() : 6 };
@@ -4300,7 +4439,7 @@
       if (e.target.closest('.pet-more')) { var pid = PET && PET.id; petClose(); if (pid) openSheet(pid); return; }
       if (e.target.closest('.pet-q')) return petReveal();
       if (e.target.closest('.pet-bub')) return;
-      var m = e.target.closest('.p-bud');
+      var m = e.target.closest('.p-bud, .p-fl');
       if (m && petOk(m.dataset.id)) return petStart(m);   /* 相棒・卒業の子：🤚 なでなで */
       petClose();
       if (m) openSheet(m.dataset.id);

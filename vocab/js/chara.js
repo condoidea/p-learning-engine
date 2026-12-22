@@ -167,11 +167,23 @@
       '<path d="M44 75 q6 5 12 0" stroke="' + d + '" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
   }
 
+  /* 🌼 広場の花：その子の色の花びらと、まんなかに顔。kind 'bud'＝つぼみ（相棒の子。卒業すると咲く） */
+  function flower(w, kind) {
+    var R = rng(hash(w.id)), P = palette(w, R), n = 6 + Math.floor(R() * 3), s = '', i, sw = 'stroke="' + P.dark + '" stroke-width="2.4"';
+    s += '<ellipse cx="50" cy="126" rx="18" ry="3.500" fill="rgba(0,0,0,.13)"/><path d="M50 ' + (kind === 'bud' ? 74 : 60) + ' Q47 96 50 125" stroke="#6f9a5f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 114 q-20 0 -23 -15 q19 -2 23 15z M50 106 q18 -1 21 -15 q-18 -1 -21 15z" fill="#9cc787" stroke="#6f9a5f" stroke-width="2" stroke-linejoin="round"/>';
+    if (kind === 'bud') s += '<path d="M50 34 Q70 50 66 66 Q62 80 50 80 Q38 80 34 66 Q30 50 50 34Z" fill="' + P.fill + '" ' + sw + '/><path d="M50 36 Q40 52 44 66 M50 36 Q60 52 56 66" stroke="' + P.light + '" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 66 Q42 68 50 62 Q58 68 68 66 Q66 84 50 84 Q34 84 32 66Z" fill="#9cc787" stroke="#6f9a5f" stroke-width="2.200" stroke-linejoin="round"/>';
+    else {
+      for (i = 0; i < n; i++) s += '<ellipse cx="50" cy="17" rx="' + r1(86 / n) + '" ry="16" fill="' + (i % 2 ? P.fill : P.light) + '" ' + sw + ' transform="rotate(' + r1(i * 360 / n) + ' 50 44)"/>';
+      s += '<circle cx="50" cy="44" r="24" fill="#fff1c4" stroke="' + P.dark + '" stroke-width="2.400"/>' + face(50, 41, 'happy', R, P.dark);
+    }
+    return '<svg class="flw" viewBox="0 0 100 130" aria-hidden="true">' + s + '</svg>';
+  }
+
   /* 距離感：0（遠い）〜1（となり）。ランク×コンディション */
   function closeness(lv, cond) { return Math.max(0.05, Math.min(1, (lv + 1) / 4 * (0.35 + 0.65 * cond))); }
   function moodOf(state) { return state === 'wild' ? 'sleep' : state === 'wilt' ? 'meh' : 'happy'; }
 
   /* その語のかざりの種類（1〜5。語の id で決まる）と名前 */
   function decoKind(id) { return 1 + hash(String(id) + '~deco') % 5; }
-  window.Chara = { svg: svg, me: me, twin: twin, closeness: closeness, moodOf: moodOf, hash: hash, decoKind: decoKind, decoName: function (k) { return DECO_NAME[k] || ''; } };
+  window.Chara = { svg: svg, me: me, flower: flower, twin: twin, closeness: closeness, moodOf: moodOf, hash: hash, decoKind: decoKind, decoName: function (k) { return DECO_NAME[k] || ''; } };
 })();

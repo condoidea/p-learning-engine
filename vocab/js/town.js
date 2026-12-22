@@ -205,10 +205,64 @@
     en: { st: EN, sea: 5, sky: ['#c9e2f1', '#e9f1ee', '#fbeedd'], far: '#cbdcd6', hill: ['#c6dcae', '#abc992'], gr: ['#dbe7bd', '#c9d8a8'], left: '104 98 Q130 78 196 77' }
   };
   var CUR = SETS.es, STAGES = ES;
+  /* ---------- 🌼 花の景色（2026-12-23） ----------
+   *  卒業した子の数（同じ言語の全デッキ）で、街の花の飾りが8段階に変わる。1本ずつは増やさない（増えるほど重く・目立たなくなるため）。
+   *  いま卒業した子の1本は、広場の手前の列（ui.js の flowerRow）に大きく咲く。
+   *  場所は地面（y 98 から下）と空なので、どの街の段階とも重ならない。点々の花は、色ごとに1本の線（丸い点）で描くので、数が多くても軽い */
+  function dots(list, c, w) { return '<path d="' + list.map(function (p) { return 'M' + p[0] + ' ' + p[1] + 'h0'; }).join('') + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
+  var FC = ['#f58ea0', '#fffaf0', '#ffd36e', '#c3a6e8', '#ffb08a'];
+  /* 花を集まりで描く：葉 → 花 → まんなか */
+  function blooms(list, w, leaf) {
+    var s = leaf ? dots(list.map(function (p) { return [p[0], +(p[1] + w * 0.55).toFixed(1)]; }), '#86ad78', w * 1.15) : '';
+    FC.forEach(function (c, i) { s += dots(list.filter(function (p, j) { return j % 5 === i; }), c, w); });
+    return s + dots(list, '#fff3c4', +(w * 0.36).toFixed(2));
+  }
+  function bed(x) { var l = [], i; for (i = 0; i < 9; i++) l.push([x - 20 + i * 5, 109 + i % 2 * 3.4]); return '<ellipse cx="' + x + '" cy="114.500" rx="26" ry="5" fill="#b98f6a" opacity=".55"/>' + '<ellipse cx="' + x + '" cy="113.500" rx="24.500" ry="4.200" fill="#8fb57d"/>' + blooms(l, 4.4, true); }
+  function farch() {
+    var l = [], i, a;   /* まんなかは単語の子たちで隠れるので、左寄りに */
+    for (i = 0; i <= 14; i++) { a = Math.PI * (1 + i / 14); l.push([+(180 + Math.cos(a) * 13).toFixed(1), +(112 + Math.sin(a) * 14).toFixed(1)]); }
+    return '<g transform="translate(-62 0)">' + S('M167 126 V112 A13 14 0 0 1 193 112 V126', '#fffaf0', 2.6) + S('M167 126 V112 A13 14 0 0 1 193 112 V126', '#86ad78', 1.4) + blooms(l.concat([[167, 117], [193, 117], [167, 122], [193, 122]]), 4.6, true) + '</g>';
+  }
+  function vines(k) {
+    var s = '', X = [[31.5, 1], [CUR === SETS.es ? 97 : 71, -1]].concat(k >= 3 ? [[CUR === SETS.es ? 252 : 267, 1], [CUR === SETS.es ? 334 : 328, -1]] : []), l = [];
+    X.forEach(function (q) { var x = q[0], d = q[1]; s += S('M' + x + ' 98 q' + 2.4 * d + ' -6 0 -11 q' + -1.6 * d + ' -4 ' + 2 * d + ' -8', '#86ad78', 1.8); l.push([x + d, 94], [x + d * 1.2, 89], [x - d * 0.2, 84.5], [x + d * 2, 79.5]); });
+    return s + blooms(l, 3, false);
+  }
+  function lane() {
+    var l = [], i, y; for (i = 0; i < 3; i++) { y = 127 - i * 3.4; l.push([+(162 - i * 0.2 - (i < 4 ? 3 - i : 0) * 3).toFixed(1), +y.toFixed(1)], [+(198 + i * 0.2 + (i < 4 ? 3 - i : 0) * 3).toFixed(1), +y.toFixed(1)]); }
+    return '<g transform="translate(-62 0)">' + P('M150 130 Q166 118 169 100 H191 Q194 118 210 130z', '#fff3dc', 0.9) + blooms(l, 3.6, true) + '</g>';
+  }
+  function meadow() {
+    var l = [], i, x, y, r = 9; function R() { r = r * 16807 % 2147483647; return r / 2147483647; }
+    for (i = 0; i < 90; i++) { x = 200 + R() * 158; y = (x < 262 ? 78 - (x - 200) * 0.3 : 60 + Math.abs(x - 305) * 0.06) + R() * 24; l.push([+x.toFixed(1), +y.toFixed(1)]); }
+    for (i = 0; i < 26; i++) l.push([+(134 + R() * 66).toFixed(1), +(82 + R() * 10).toFixed(1)]);
+    return blooms(l, 2.5, false);
+  }
+  function fly(x, y, c, r) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')">' + P('M0 0 Q-6 -6 -6.500 -1 Q-6 2 0 .5 Q-4.500 4.500 -2 5 Q0 4.500 0 .5 Q0 4.500 2 5 Q4.500 4.500 0 .5 Q6 2 6.500 -1 Q6 -6 0 0z', c) + S('M0 -1 V4', '#8a6a58', 0.9) + '</g>'; }
+  function garland() {
+    var s = '', l = [], i, j, t, x0, x1;
+    for (i = 0; i < 4; i++) { x0 = i * 90; x1 = x0 + 90; s += S('M' + x0 + ' 3 Q' + (x0 + 45) + ' 19 ' + x1 + ' 3', '#86ad78', 1.3); for (j = 1; j < 9; j++) { t = j / 9; l.push([+(x0 + 90 * t).toFixed(1), +(3 + 32 * t * (1 - t)).toFixed(1)]); } }
+    return s + blooms(l, 4, false) + fly(232, 104, '#ffd36e', 18) + fly(336, 112, '#c3a6e8', -16);
+  }
+  function balloon() {
+    var l = [], i, a; for (i = 0; i < 12; i++) { a = i * 2.4; l.push([+(88 + Math.cos(a) * 1.05 * Math.sqrt(i) * 2.5).toFixed(1), +(31 + Math.sin(a) * Math.sqrt(i) * 2.7).toFixed(1)]); }
+    return (CUR === SETS.es ? '<g>' : '<g transform="translate(158 -5) scale(.8)">') + S('M81 40 L85 50 M95 40 L91 50', '#b48a68', 0.8) + P('M88 18 C99 18 101 30 98 36 Q95 42 92 45 H84 Q81 42 78 36 C75 30 77 18 88 18z', '#ffd9d0') + P('M92 19 C99 21 101 30 98 36 Q95 42 92 45 Q96 32 92 19z', '#e58a80', 0.2) + blooms(l, 4.2, false) + B('M84.500 50 h7 l-.8 5 h-5.400z', '#c99a78', 1) + '</g>';
+  }
+  function fest() {
+    var l = [], i, r = 5; function R() { r = r * 16807 % 2147483647; return r / 2147483647; }
+    for (i = 0; i < 80; i++) { var x = 4 + R() * 352, y = 101 + R() * 27; if (x > 84 && x < 152) continue; l.push([+x.toFixed(1), +y.toFixed(1)]); }
+    return blooms(l, 3.8, true);
+  }
+  var FNAME = [['花壇', 'できた'], ['花のアーチ', '立った'], ['つる花', '咲いた'], ['花の小道', '通った'], ['丘の花畑', '広がった'], ['花かざり', 'かかった'], ['花の気球', '上がった'], ['花まつり', 'はじまった']];
+  var FNEED = { es: [10, 50, 150, 400, 1000, 2000, 3500, 5000], en: [10, 50, 150, 400, 1000, 1800, 2800, 4000] };
+  function flowerOf(n) { var f = 0; (CUR === SETS.es ? FNEED.es : FNEED.en).forEach(function (q, i) { if (n >= q) f = i + 1; }); return f; }
+
   function stageOf(words) { var k = 0; STAGES.forEach(function (s, i) { if (words >= s.n) k = i + 1; }); return k; }
   function cloud(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="#fff" opacity=".8"><circle cx="-9" cy="0" r="5"/><circle cx="-2" cy="-4" r="7"/><circle cx="7" cy="-1" r="5.500"/><rect x="-14" y="-1" width="27" height="6" rx="3"/></g>'; }
-  /* k＝いまの段階（0〜）、from＝前に見たときの段階（それより新しいものに .tn-new を付ける） */
-  function svg(k, from) {
+  /* k＝いまの段階（0〜）、from＝前に見たときの段階（それより新しいものに .tn-new を付ける）。f・ffrom＝花の段階も同じ */
+  function svg(k, from, f, ffrom) {
+    f = f || 0;
+    function F(i, h) { return f >= i ? '<g class="' + (ffrom != null && i > ffrom ? 'tn-new' : '') + '">' + h() + '</g>' : ''; }
     var L = STAGES.slice(0, k).map(function (s, i) { return { z: s.z, i: i, h: '<g class="tn-g' + (from != null && i >= from ? ' tn-new' : '') + '">' + s.svg() + '</g>' }; });
     L.sort(function (a, b) { return a.z - b.z || a.i - b.i; });
     var back = L.filter(function (x) { return x.z <= 1; }), front = L.filter(function (x) { return x.z > 1; }), h = function (x) { return x.h; };
@@ -221,9 +275,9 @@
       '<linearGradient id="tnGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + CUR.gr[0] + '"/><stop offset="1" stop-color="' + CUR.gr[1] + '"/></linearGradient></defs>' +
       '<rect width="360" height="100" fill="url(#tnSky)"/>' + cloud(62, 24, 1) + cloud(218, 20, 0.8) + cloud(338, 13, 0.6) +
       P('M0 74 Q40 56 92 68 Q150 48 214 64 Q270 46 360 58 V100 H0z', CUR.far, 0.85) + back.map(h).join('') +
-      '<path d="M' + (sea ? CUR.left : '0 98 V83 Q56 70 112 84 Q150 74 196 77') + ' Q236 74 262 56 Q300 40 332 50 Q348 55 360 62 V130 H0 V98z" fill="url(#tnHill)"/>' + bush +
-      '<path d="M0 97 Q90 90 180 95 Q270 90 360 97 V130 H0z" fill="url(#tnGr)"/>' + front.map(h).join('') + '</svg>';
+      '<path d="M' + (sea ? CUR.left : '0 98 V83 Q56 70 112 84 Q150 74 196 77') + ' Q236 74 262 56 Q300 40 332 50 Q348 55 360 62 V130 H0 V98z" fill="url(#tnHill)"/>' + F(5, meadow) + bush +
+      '<path d="M0 97 Q90 90 180 95 Q270 90 360 97 V130 H0z" fill="url(#tnGr)"/>' + F(4, lane) + front.map(h).join('') + (k >= 2 ? F(3, function () { return vines(k); }) : '') + F(8, fest) + F(1, function () { return bed(62) + bed(298); }) + F(2, farch) + F(7, balloon) + F(6, garland) + '</svg>';
   }
-  window.Town = { STAGES: STAGES, stageOf: stageOf, svg: svg, has: function (lang) { return !!SETS[lang]; },
+  window.Town = { STAGES: STAGES, stageOf: stageOf, svg: svg, flowerOf: flowerOf, FNAME: FNAME, has: function (lang) { return !!SETS[lang]; },
     use: function (lang) { CUR = SETS[lang] || SETS.es; STAGES = Town.STAGES = CUR.st; } };
 })();

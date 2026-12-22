@@ -406,7 +406,7 @@
           if (isCj(id)) c.s = Math.min(c.s, CJ_MAX);
           c.ok = now;
           if (c.grad) { c.rc = (c.rc || 0) + 1; delete c.hm; r.home = true; c.j = 1; }   /* 🎓 里帰りで思い出せた：次の里帰りは、もっと先 */
-          else if (c.s >= GRAD) { c.grad = now; r.grad = true; }
+          else if (c.s >= GRAD) { c.grad = now; c.fl = c.fl || now; r.grad = true; }   /* fl＝🌼 広場に花が咲いた時刻（卒業が取り消されても、花は消さない） */
           else balance(id, c);
         }
         var ls = rankS(c); if (ls > c.lv) { c.lv = ls; r.up = ls; }
@@ -566,6 +566,8 @@
       return fresh.concat(due.length ? due : rest);
     },
     home: function (id) { var c = card(id); return !!(c && c.grad && homeAt(c) <= Date.now()); },   /* いま里帰り中か */
+    /* 🌼 花を咲かせた子（新しい順） */
+    flowers: function () { return Object.keys(S.cards).filter(function (id) { return W[id] && (S.cards[id].fl || S.cards[id].grad); }).sort(function (a, b) { return (S.cards[b].fl || S.cards[b].grad) - (S.cards[a].fl || S.cards[a].grad); }); },
     gradCount: function () { return Object.keys(S.cards).filter(function (id) { return W[id] && S.cards[id].grad; }).length; },
     /* 記憶の強さ（日）と、次にしおれるまでの日数（表示用） */
     memory: function (id) { var c = card(id); if (!c) return null; return { s: strength(c), grad: !!c.grad, next: c.grad ? null : (wiltAt(c) - Date.now()) / DAY }; },
