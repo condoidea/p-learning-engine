@@ -79,7 +79,7 @@
     ['home', 'learn', 'voice', 'play', 'note', 'done', 'book', 'ride', 'lesson', 'rev', 'sel', 'conf', 'judge'].forEach(function (s) { $(s).hidden = s !== id; });
     $('tabs').hidden = ['home', 'rev', 'ride'].indexOf(id) < 0;
     each('tabs', 'button', function (b) { if (b.dataset.t === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    document.body.className = 'at-' + id; $('pop').hidden = true; window.scrollTo(0, 0);
+    document.body.className = 'at-' + id; Town.at(null); $('pop').hidden = true; window.scrollTo(0, 0);
   }
   function col(p) { return C.PB[p].col; }
 
@@ -95,14 +95,24 @@
   var PAGE = null;
   /* 課の画面の上：夜空・設定・通常課と EXTRA の切り替え */
   function head() {
-    return '<div id="garden">' + Object.keys(S.done).slice(-40).map(function (s, i) {
-      var ps = C.petals(s), x = 6 + (i * 37 + 11) % 88, y = 4 + (i * 53 + 7) % 56;
-      return ps.length ? '<i style="left:' + x + '%;top:' + y + '%;--a:' + col(ps[0]) + ';--b:' + col(ps[ps.length - 1]) + ';--z:' + (Sky.RARE.indexOf(S.done[s]) >= 0 ? 1.5 : 1) + '"></i>' : ''; }).join('') +
-      '<h1>¡TRACA!' + (XM ? '<small>EXTRA</small>' : '') + '</h1><button id="toConf" class="rnd" aria-label="設定">' + ICO.gear + '</button></div>' + modeSeg();
+    var n = Object.keys(S.lit).length;
+    return '<div id="garden"><h1>¡TRACA!' + (XM ? '<small>EXTRA</small>' : '') + '</h1>' + (n ? '<button id="toBook">私の夜空<b>' + n + '</b>発</button>' : '') + '<button id="toConf" class="rnd" aria-label="設定">' + ICO.gear + '</button></div>' + modeSeg();
+  }
+  /* 夜空に残る花火：課の画面・終わりの画面・私の夜空で同じ絵（Sky.still）。その文を初めて置けたときの形と、文法の色 */
+  function star(sid, r) { return Sky.still({ seed: sid, shape: S.done[sid] || 'peony', cols: C.petals(sid).map(col).concat('#fff3c4'), r: r }); }
+  function garden() {
+    Object.keys(S.done).slice(-40).forEach(function (s, i) {
+      if (!C.petals(s).length) return;
+      var e = star(s, Sky.RARE.indexOf(S.done[s]) >= 0 ? 21 : 16);
+      e.style.left = 6 + (i * 37 + 11) % 88 + '%'; e.style.top = 4 + (i * 53 + 7) % 56 + '%';
+      $('garden').prepend(e);
+    });
   }
   function modeSeg() { return '<div class="seg two mode" role="radiogroup" aria-label="課の種類"><button role="radio" data-m="0">通常課</button><button role="radio" data-m="1">EXTRA</button></div>'; }
   function bindHead(fn) {
     if ($('toConf')) $('toConf').onclick = conf;
+    if ($('toBook')) $('toBook').onclick = function () { Snd.tap(); book(); };
+    garden();
     bindMode('home', fn);
   }
   function bindMode(at, fn) {
@@ -148,9 +158,8 @@
   /* ================= 設定 ================= */
   function conf() {
     Sky.clear(); Voice.stop(); show('conf');
-    $('conf').innerHTML = bar('設定') + '<div class="rows set"><button id="snd"><span>音</span><em>' + (S.set.snd ? 'あり' : 'なし') + '</em></button><button id="motion"><span>花火</span><em>' + (S.set.calm ? '控えめ' : '通常') + '</em></button><button id="toBook"><span>私の夜空</span><em>' + Object.keys(S.lit).length + '発</em></button></div><div id="testSky"></div><button class="cta" id="tryFire">' + (S.set.snd ? '花火を試聴する' : '花火を見る（音なし）') + '</button>';
+    $('conf').innerHTML = bar('設定') + '<div class="rows set"><button id="snd"><span>音</span><em>' + (S.set.snd ? 'あり' : 'なし') + '</em></button><button id="motion"><span>花火</span><em>' + (S.set.calm ? '控えめ' : '通常') + '</em></button></div><div id="testSky"></div><button class="cta" id="tryFire">' + (S.set.snd ? '花火を試聴する' : '花火を見る（音なし）') + '</button>';
     $('conf').querySelector('.x').onclick = home;
-    $('toBook').onclick = function () { Sky.clear(); book(); };
     $('tryFire').onclick = function () {
       var box = $('testSky').getBoundingClientRect();
       Sky.clear(); Sfx.unlock();
@@ -245,7 +254,14 @@
     };
   }
   /* カードの並びを1つ流す */
-  function run(steps, then) { R.steps = steps; R.then = then; R.total = steps.length; R.n = 0; rope(); step(); }
+  function run(steps, then) { R.steps = steps; R.then = then; R.total = steps.length; R.n = 0; R.row = R.lamp = 0; Town.light(0); rope(); step(); }
+  /* 街の明かり：1文できるごとに灯る。まちがえずに続けるほど、一度に灯る数が増える（1・2・3・4）。まちがえても、灯った明かりは消えない。
+   *  全部まちがえずに終えると、街じゅうが灯る */
+  function lamps(ok) {
+    R.row = ok ? R.row + 1 : 0; R.lamp += Math.min(R.row, 4);
+    for (var i = 1, all = 0; i <= R.total; i++) all += Math.min(i, 4);
+    Town.light(R.glow = R.lamp / all);
+  }
   function rope() { $('rope').innerHTML = Array.apply(null, Array(R.total)).map(function () { return '<i></i>'; }).join(''); combo(); }
   function step() { var s = R.steps.shift(); if (s) place(s); else R.then(); }
   function combo() { var e = $('combo'); e.textContent = R.combo > 1 ? R.combo : ''; e.className = R.combo > 1 ? 'on' : ''; if (R.combo > 1) e.animate([{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'ease-out' }); }
@@ -436,7 +452,7 @@
       over = true; cursor(); $('ja').classList.remove('wait');
       var shape = Math.random() < 0.12 ? pick(Sky.RARE) : pick(Sky.SOLO), res = s.again ? {} : s.extra ? C.tried(s.s, !miss) || {} : C.built(s.s, !miss, { test: s.test, shape: shape });
       if (R.sents.indexOf(s.s) < 0) R.sents.push(s.s);
-      if (!s.again) fuse();
+      if (!s.again) { fuse(); lamps(!miss); }
       /* まちがえた文は、その回のうちにもう一度（正解するまで。3回まで） */
       if (miss && (s.full || s.extra) && (s.again || 0) < 2) R.steps.push({ s: s.s, full: s.full, ear: s.ear, extra: s.extra, again: (s.again || 0) + 1 });
       if (res.known) { R.known++; Snd.grand(); $('ask').innerHTML = '<b>覚えた！</b>日をあけても、組み立てられました'; } else Snd.ok(6);
@@ -505,7 +521,7 @@
     };
   }
   function memo(n) {
-    Snd.tap(); show('book');
+    Snd.tap(); show('book'); $('book').className = 'screen';
     $('book').innerHTML = bar(lname(n) + '　文法メモ') + '<div class="pts">' + D.POINTS.filter(function (p) { return p.n === n; }).map(function (p) { return '<button class="pt" data-p="' + p.id + '" style="--c:' + p.col + '"><i></i><span>' + esc(p.name) + '</span></button>'; }).join('') + '</div>';
     $('book').querySelector('.x').onclick = function () { lesson(n); };
     each('book', '.pt', function (b) { b.onclick = function () { Snd.tap(); note(b.dataset.p, function () { memo(n); }); }; });
@@ -514,7 +530,7 @@
   /* ---------- フィナーレ ---------- */
   /* 訳からの終わり：花火1発ごとに、組んだ文が1つずつ出る。タップすると聞ける */
   function roll(r) {
-    return '<h1>¡Qué traca!</h1><p class="big"><b>' + r.pops + '</b>発' + (r.best >= 5 ? '　最高 ' + r.best + ' 連続' : '') + '</p><div id="got">' + r.log.map(function (g) {
+    return '<div class="fin"></div><h1>¡Qué traca!</h1><p class="big"><b>' + r.pops + '</b>発' + (r.best >= 5 ? '　最高 ' + r.best + ' 連続' : '') + '</p><div id="got" class="got">' + r.log.map(function (g) {
       var e = D.SENT[g.s];
       return '<button data-s="' + g.s + '"' + (S.set.snd ? '' : ' disabled') + ' style="--c:' + col(C.petals(g.s)[0]) + '"><i class="' + (g.ok ? 'ok' : 'ng') + '" role="img" aria-label="' + (g.ok ? '正解' : 'まちがえた') + '"></i><span><b lang="es">' + esc(e.es) + '</b><small>' + esc(e.ja) + '</small></span>' + (g.known ? '<em>覚えた</em>' : '') + ICO.play + '</button>'; }).join('') + '</div>' +
       '<p class="cap">明日から、復習に出ます</p><button class="cta" id="hm">' + lname(r.n0) + 'へもどる</button>';
@@ -526,7 +542,7 @@
       show('done');
       var got = r.way === 'full';
       $('done').classList.toggle('lst', got);
-      $('done').innerHTML = got ? roll(r) : '<h1>¡Qué traca!</h1><p class="big"><b>' + r.pops + '</b>発、打ち上げました</p>' +
+      $('done').innerHTML = got ? roll(r) : '<div class="fin"></div><h1>¡Qué traca!</h1><p class="big"><b>' + r.pops + '</b>発、打ち上げました</p>' +
         (r.best >= 5 ? '<p class="bst">最高 ' + r.best + ' 連続</p>' : '') +
         '<div class="ups">' + (r.known ? '<p style="--c:#ffd35c"><i></i>覚えた例文<small>＋' + r.known + '</small></p>' : '') + '</div>' +
         '<button class="cta" id="hm">' + (r.way === 'ear' ? 'つぎ：訳から' : r.rev ? 'もっと復習' : lname(r.n0) + 'へもどる') + '</button><button class="lnk" id="mo">おわる</button>';
@@ -536,33 +552,75 @@
       if (got) each('got', 'button', function (b) {
         b.onclick = function () { each('got', '.on', function (x) { x.classList.remove('on'); }); b.classList.add('on'); Voice.play(b.dataset.s).then(function (end) { if (end) b.classList.remove('on'); }); };
       });
-      var show1 = r.sents.slice(0, 15);
+      var show1 = r.sents.slice(0, 15), solo = Math.max(0, show1.length - 4);
       var big = pick(Sky.RARE);   /* 最後の4発は、同じ形でそろえる（仕掛け花火） */
-      show1.forEach(function (s, i) {
-        var solo = Math.max(0, show1.length - 4);
+      finale($('done').querySelector('.fin'), r.glow, show1.map(function (s, i) {
         var dl = i < solo ? i * 310 : solo * 310 + (solo ? 350 : 0) + (i - solo) * 125;
         if (got) wait(dl + 480).then(function () { var b = $('got') && $('got').children[i]; if (!b || R) return; b.classList.add('up'); $('got').scrollTo({ top: b.offsetTop + b.offsetHeight - $('got').clientHeight, behavior: 'smooth' }); });
-        Sky.shoot({ x: innerWidth * (0.14 + (i * 0.31) % 0.72), y: innerHeight * (0.1 + (i * 0.17) % (got ? 0.13 : 0.2)), cols: C.petals(s).map(col).concat('#fff3c4'), size: i < show1.length - 4 ? 1 : 1.6, shape: i < solo ? S.done[s] || Sky.SOLO[i % Sky.SOLO.length] : big, delay: dl });
+        return { id: s, cols: C.petals(s).map(col).concat('#fff3c4'), size: i < solo ? 1 : 1.6, shape: i < solo ? S.done[s] || Sky.SOLO[i % Sky.SOLO.length] : big, delay: dl };
+      }));
+    });
+  }
+  /* 終わりの夜空：街の上に打ち上げて、その日の花火を淡く残す（課の画面の夜空と同じ絵）。box＝空の箱（.fin） */
+  function finale(box, glow, shots) {
+    Town.light(glow);
+    var a = Town.at(box), top = Math.max(a.top + 24, 58), low = Math.max(top + 16, a.tip - 14);
+    shots.forEach(function (o, i) {
+      var fx = shots.length < 4 ? (i + 1) / (shots.length + 1) : 0.14 + (i * 0.31) % 0.72, y = top + (low - top) * ((i * 0.37 + 0.2) % 1);
+      Sky.shoot({ x: a.left + a.width * fx, y: y, x0: a.left + a.width * fx, y0: a.bottom - 30, cols: o.cols, size: o.size, shape: o.shape, delay: o.delay });
+      wait(o.delay + 1250).then(function () {
+        if (!box.isConnected) return;
+        var e = Sky.still({ seed: o.id, shape: o.shape, cols: o.cols, r: o.size > 1.3 ? 34 : 25 });
+        e.style.left = fx * 100 + '%'; e.style.top = (y - a.top) / (a.bottom - a.top) * 100 + '%';
+        box.append(e);
       });
     });
   }
 
-  /* ================= 私の夜空 ================= */
+  /* ================= 私の夜空：置けた文の花火が、課ごとに1枚の夜空に残っている =================
+   *  花火をタップ→その場で上がり直して、下の決まった場所に文が出る。文から探すときは「一覧」 */
+  var NIGHT = {}, LIST = false;
   function book() {
-    Snd.tap(); show('book');
-    var ids = Object.keys(D.SENT).filter(function (s) { return S.lit[s]; }).reverse();
-    $('book').innerHTML = '<header class="bar"><button class="x" aria-label="もどる">✕</button><b class="nt">私の夜空</b></header><div class="space"></div>' +
-      (ids.length ? '<p class="cap">タップすると、音声といっしょに上がります。点は、その文の文法です。</p>' : '<p class="cap">打ち上げた例文が、ここに集まります。</p>') +
-      ids.map(function (s) {
-        var e = D.SENT[s], rare = Sky.RARE.indexOf(S.done[s]) >= 0;
-        return '<button class="card" data-s="' + s + '"><span class="pet">' + C.petals(s).map(function (p) { return '<i class="' + (S.lit[s][p] ? 'on' : '') + '" style="--c:' + col(p) + '"></i>'; }).join('') + '</span><span class="tx"><b lang="es">' + esc(e.es) + '</b><small>' + esc(e.ja) + '</small></span>' + (rare ? '<em>' + { heart: '💖', star: '🌟', smile: '😄' }[S.done[s]] + '</em>' : '') + '</button>';
-      }).join('');
-    $('book').querySelector('.x').onclick = conf;
-    each('book', '.card', function (b) {
+    Voice.stop(); Sky.clear(); show('book'); $('book').className = 'screen fix';
+    var all = Object.keys(D.SENT).filter(function (s) { return S.lit[s]; }), key = XM ? 'x' : 'n';
+    var ls = D.LESSONS.filter(function (L) { return all.some(function (s) { return D.SENT[s].n === L.n; }); });
+    if (!ls.length) return home();
+    var L = ls.filter(function (L) { return L.n === NIGHT[key]; })[0] || ls.slice().sort(function (a, b) { return C.last(b.n) - C.last(a.n); })[0];
+    var ids = all.filter(function (s) { return D.SENT[s].n === L.n; }), of = Object.keys(D.SENT).filter(function (s) { return D.SENT[s].n === L.n && C.isCore(s); }).length;
+    $('book').innerHTML = bar('私の夜空', '<button class="lnk" id="bAs">' + (LIST ? '夜空で見る' : '一覧で見る') + '</button>') +
+      '<label class="sel"><span>課</span><select id="bL">' + ls.map(function (x) { return '<option value="' + x.n + '">' + lname(x.n) + '　' + esc(x.title) + '</option>'; }).join('') + '</select></label>' +
+      (LIST ? '<div class="got scroll">' + ids.map(function (s) {
+        var e = D.SENT[s];
+        return '<button class="up" data-s="' + s + '"' + (S.set.snd ? '' : ' disabled') + '><u></u><span><b lang="es">' + esc(e.es) + '</b><small>' + esc(e.ja) + '</small></span>' + ICO.play + '</button>'; }).join('') + '</div>'
+        : '<div class="fin"></div><div id="bT" aria-live="polite"><p class="cap"><b>' + ids.length + '</b>発の花火が残っています<br>タップすると、文と音声が出ます</p></div>');
+    $('book').querySelector('.x').onclick = function () { Snd.tap(); home(); };
+    $('bAs').onclick = function () { Snd.tap(); LIST = !LIST; book(); };
+    $('bL').value = String(L.n); $('bL').onchange = function () { NIGHT[key] = +this.value; book(); };
+    if (LIST) return each('book', '.got button', function (b) {
+      b.firstChild.replaceWith(star(b.dataset.s, 15));
+      b.onclick = function () { each('book', '.on', function (x) { x.classList.remove('on'); }); b.classList.add('on'); Voice.play(b.dataset.s).then(function (end) { if (end) b.classList.remove('on'); }); };
+    });
+    /* 街の明かりは、その課の文をどれだけ打ち上げたか */
+    var box = $('book').querySelector('.fin'); Town.light(ids.length / Math.max(of, ids.length));
+    var a = Town.at(box), side = 14, aw = a.width - side * 2, H = a.tip + 26 - a.top, n = ids.length, best = 0, cols1 = 4;
+    for (var c = 2; c <= 8; c++) { var m = Math.min(aw / c, H / Math.ceil(n / c)); if (m > best) { best = m; cols1 = c; } }
+    var rows = Math.ceil(n / cols1), cw = aw / cols1, chh = H / rows, r = Math.max(17, Math.min(38, best * 0.46));
+    ids.forEach(function (s, i) {
+      var row = Math.floor(i / cols1), inRow = row === rows - 1 ? n - row * cols1 : cols1, h = (i * 53 + L.n * 29) % 17 / 16 - 0.5, g = (i * 31 + L.n * 13) % 19 / 18 - 0.5;
+      var x = side + (aw - inRow * cw) / 2 + cw * (i % cols1 + 0.5) + h * Math.max(0, cw - 48) * 0.7, y = chh * (row + 0.5) + g * Math.max(0, chh - 46) * 0.7;
+      var b = document.createElement('button'), e = D.SENT[s];
+      b.className = 'fw'; b.lang = 'es'; b.setAttribute('aria-label', e.es); b.style.left = x + 'px'; b.style.top = y + 'px';
+      b.append(star(s, Math.round(r * (Sky.RARE.indexOf(S.done[s]) >= 0 ? 1.12 : 1))));
       b.onclick = function () {
-        var s = b.dataset.s; Voice.play(s, 1.25);
-        Sky.shoot({ x: innerWidth / 2 + (Math.random() - 0.5) * 120, y: 130, y0: b.getBoundingClientRect().top, cols: Object.keys(S.lit[s]).map(col).concat('#fff3c4'), size: 1.2, shape: S.done[s] });
+        each('book', '.fw.on', function (x) { x.classList.remove('on'); }); b.classList.add('on');
+        $('bT').innerHTML = '<div class="tx"><b lang="es">' + words(e.es, s) + '</b><small>' + esc(e.ja) + '</small></div><p class="gr">' + C.petals(s).map(function (p) { return '<span><i style="background:' + col(p) + '"></i>' + esc(C.PB[p].name) + '</span>'; }).join('') + '</p>' + (S.set.snd ? '<button class="rp" aria-label="もう一度聞く">' + ICO.play + '</button>' : '');
+        if (S.set.snd) $('bT').querySelector('.rp').onclick = function () { Voice.play(s); };
+        Voice.play(s, 1.25);
+        var q = b.getBoundingClientRect(); Sky.clear();
+        Sky.shoot({ x: q.left + q.width / 2, y: q.top + q.height / 2, x0: q.left + q.width / 2, y0: a.bottom - 30, cols: C.petals(s).map(col).concat('#fff3c4'), size: 1, shape: S.done[s] });
+        b.firstChild.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], { duration: 1700 });
       };
+      box.append(b);
     });
   }
 
@@ -755,7 +813,7 @@
         '<p>' + (a.ok ? '' : 'あなた：<span lang="es">' + esc(a.p) + '</span>　→　') + (j.mode === 'exclude' ? '入らないのは' : '正解') + '：<span lang="es">' + esc(j.key) + '</span></p><p class="why">' + esc(j.why) + '</p>' +
         '<button class="lnk" data-set="' + j.set + '">' + j.set + ' の例文へ</button></li>';
     }
-    $('judge').innerHTML = '<div class="scroll jres"><h1>' + (all ? '¡PERFECTO!' : '¡Qué traca!') + '</h1>' +
+    $('judge').innerHTML = '<div class="fin' + (bad.length || uns.length ? '' : ' all') + '"></div><div class="scroll jres' + (bad.length || uns.length ? '' : ' all') + '"><h1>' + (all ? '¡PERFECTO!' : '¡Qué traca!') + '</h1>' +
       '<p class="big"><b>' + ok.length + '</b>／' + ids.length + ' 正解</p>' +
       (fr.length && !r.retry ? '<p class="bst">初見 ' + frOk.length + '／' + fr.length + '</p>' : r.retry ? '<p class="bst">再挑戦（初見の記録はそのまま）</p>' : '') +
       (bad.length ? '<h3>まちがえた問題</h3><ul class="jl">' + bad.map(item).join('') + '</ul>' : '') +
@@ -776,10 +834,10 @@
     /* まとめて打ち上げる：正解1問に1発。初見の正解は大きく、全問正解なら最後に仕掛け花火 */
     var big = pick(Sky.RARE);
     if (all) Snd.grand(); else if (ok.length) Snd.ok(6);
-    ok.forEach(function (x, i) {
+    finale($('judge').querySelector('.fin'), ok.length / ids.length, ok.map(function (x, i) {
       var j = JX.J[x], c = DX.POINTS.filter(function (p) { return p.id === j.set; })[0].col, first = fr.indexOf(x) >= 0 && !r.retry;
-      Sky.shoot({ x: innerWidth * (0.16 + (i * 0.29) % 0.68), y: innerHeight * (0.1 + (i * 0.13) % 0.2), cols: [c, first ? '#ffd35c' : '#fff3c4'], size: first ? 1.4 : 1, shape: all && i >= ok.length - 3 ? big : pick(Sky.SOLO), delay: 300 + i * 260 });
-    });
+      return { id: x, cols: [c, first ? '#ffd35c' : '#fff3c4'], size: first ? 1.4 : 1, shape: all && i >= ok.length - 3 ? big : pick(Sky.SOLO), delay: 300 + i * 260 };
+    }));
   }
 
   /* ---------- 語の意味 ---------- */

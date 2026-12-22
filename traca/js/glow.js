@@ -11,22 +11,26 @@ export function createGlow(canvas, gl) {
     geometry.setAttribute(name,a);
     return a;
   };
-  const pos=attribute('position',3), rgb=attribute('color',3);
+  const pos=attribute('position',3), rgb=attribute('color',3), fade=attribute('fade',1);
   const material=new T.ShaderMaterial({
     transparent:true, blending:T.AdditiveBlending, depthWrite:false, vertexColors:true,
+    /* 消えぎわは、色ではなく透明度を下げる。色だけを暗くすると、不透明な黒が夜空にのって黒い点になる */
     vertexShader:`
+      attribute float fade;
       varying vec3 tint;
+      varying float a;
       void main(){
-        tint=color;
+        tint=color; a=fade;
         gl_Position=vec4(position.xy,0.,1.);
         gl_PointSize=position.z;
       }`,
     fragmentShader:`
       varying vec3 tint;
+      varying float a;
       void main(){
         vec2 d=gl_PointCoord-.5;
         float r=dot(d,d);
-        gl_FragColor=vec4(tint, .27*exp(-r*22.)+.5*exp(-r*155.));
+        gl_FragColor=vec4(tint, a*(.27*exp(-r*22.)+.5*exp(-r*155.)));
       }`
   });
   const points=new T.Points(geometry,material);
@@ -40,7 +44,8 @@ export function createGlow(canvas, gl) {
       if(!colors.has(c)) colors.set(c,new T.Color(c));
       const tint=colors.get(c);
       pos.setXYZ(n,2*x/innerWidth-1,1-2*y/innerHeight,size*Math.min(1,1200/Math.max(innerWidth,innerHeight)));
-      rgb.setXYZ(n++,tint.r*f,tint.g*f,tint.b*f);
+      rgb.setXYZ(n,tint.r,tint.g,tint.b);
+      fade.setX(n++,f);
     },
     flush(){
       if(w!==innerWidth||h!==innerHeight){
@@ -49,7 +54,7 @@ export function createGlow(canvas, gl) {
         renderer.setSize(w,h,false);
       }
       geometry.setDrawRange(0,n);
-      pos.needsUpdate=rgb.needsUpdate=true;
+      pos.needsUpdate=rgb.needsUpdate=fade.needsUpdate=true;
       renderer.render(scene,camera);
       n=0;
     }

@@ -11,8 +11,6 @@ p, h1, h2, ul { margin: 0; }
 #night { position: fixed; inset: 0; background: linear-gradient(180deg, #0a0c26 0%, #17143f 52%, #3d1c52 80%, #7a2d4c 100%); }
 #night::after { content: ''; position: absolute; inset: 0; background: #0a0b22; opacity: 0; transition: opacity .3s; }
 .at-play #night::after, .at-note #night::after, .at-ride #night::after, .at-book #night::after { opacity: .62; }
-.fever #night { background: linear-gradient(180deg, #2a0a3c 0%, #6b1248 45%, #c2303f 78%, #ff8a3d 100%); }
-.fever #night::after { opacity: .3 !important; }
 #stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; }
 #city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 130px; }
 #sky,#glow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
@@ -25,8 +23,6 @@ p, h1, h2, ul { margin: 0; }
 
 /* ---------- ホーム ---------- */
 #garden { position: relative; height: 218px; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
-#garden i { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; transform: scale(var(--z)); opacity: .85;
-  background: repeating-conic-gradient(var(--a) 0 5deg, transparent 5deg 18deg, var(--b) 18deg 23deg, transparent 23deg 36deg); -webkit-mask: radial-gradient(circle, transparent 18%, #000 20%, transparent 70%); mask: radial-gradient(circle, transparent 18%, #000 20%, transparent 70%); }
 h1 { position: relative; font: 400 58px/1 var(--f-d); letter-spacing: .01em; color: #ffd35c; text-shadow: 0 3px 0 #c8283f, 0 6px 0 #5d1239; }
 .lead { position: relative; min-height: 3.1em; margin: 14px 0 12px; text-shadow: 0 1px 6px #0d0f2b; }
 .go { display: block; width: 100%; padding: 15px; border-radius: 18px; background: var(--red); box-shadow: 0 6px 0 #93152f, inset 0 0 0 3px rgba(255, 243, 220, .28); font: 900 23px/1.2 'Zen Maru Gothic', sans-serif; }
@@ -97,10 +93,8 @@ th, td { padding: 5px 11px; text-align: left; border-bottom: 1px solid rgba(255,
 .big { margin-top: 14px; font-size: 18px; font-weight: 700; } .big b { font: 400 44px/1 var(--f-d); color: #ffd35c; margin-right: 4px; }
 .ups { margin: 12px 0; padding: 8px 14px; border-radius: 15px; background: rgba(13, 15, 43, .78); } .ups p { display: flex; align-items: center; gap: 9px; padding: 5px 0; text-align: left; font-weight: 700; font-size: 15.5px; } .ups small { margin-left: auto; color: var(--c); font-size: 14px; white-space: nowrap; } .ups i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
 .ok { margin: 8px 0 14px; } .op.ok { margin: 0; }
-.space { height: 120px; } .cap { margin-bottom: 12px; font-size: 14.5px; color: var(--dim); }
+.cap { margin-bottom: 12px; font-size: 14.5px; color: var(--dim); }
 #book .bar { position: sticky; top: 0; }
-.card { display: flex; width: 100%; gap: 11px; align-items: center; margin-bottom: 8px; padding: 10px 13px; border-radius: 14px; background: rgba(13, 15, 43, .84); text-align: left; } .card .tx { flex: 1; } .card b { display: block; font: 800 18px/1.4 var(--f-es); } .card small { font-size: 14.5px; color: var(--dim); } .card em { font-style: normal; font-size: 22px; }
-.pet { display: grid; gap: 5px; } .pet i { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--c); opacity: .5; } .pet i.on { background: var(--c); opacity: 1; box-shadow: 0 0 9px var(--c); }
 
 /* ---------- 移動中 ---------- */
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: rgba(13, 15, 43, .8); } .seg button { min-height: 44px; border-radius: 11px; font-weight: 700; font-size: 15px; } .seg .on { background: var(--paper); color: var(--dark); }
@@ -127,8 +121,7 @@ html,body,#night { background:#063448; }
 h1 { font:italic 400 clamp(40px,11vw,56px)/1.1 Georgia,serif; letter-spacing:.045em; color:var(--ink); text-shadow:0 2px 6px #00283d; }
 #garden h1 { margin-top:21%; }
 .lead { margin:8px 2px; font-size:clamp(12px,3.4vw,15px); }
-#garden i { opacity:.34; }
-.x,.sp,.ear,.listen,.card { border:1px solid #8dbbc7; background:#053448e6; border-radius:24px; }
+.x,.sp,.ear,.listen { border:1px solid #8dbbc7; background:#053448e6; border-radius:24px; }
 .x,.sp { width:44px; height:44px; margin:0; color:var(--ink); }
 .go,.cta,.rb .pl,#app .sub,.op:not(.ok,.ng) {
   color:var(--dark); background:linear-gradient(#b9efd1,#94d9b7); border-radius:40px;
@@ -148,10 +141,6 @@ h2 { display:flex; align-items:center; justify-content:space-between; font-size:
 .pt:disabled { opacity:.8; }
 .pt i { background:repeating-conic-gradient(var(--c) 0 10deg, transparent 11deg 30deg); box-shadow:none; width:20px; height:20px; }
 #play { overflow:auto; }
-.at-play #night::after {
-  inset:auto 0 0; height:min(18dvh,150px); margin:auto; width:min(100%,480px);
-  background:url(../valencia.webp) center bottom/100% 210%; mask-image:linear-gradient(transparent,black 48%); opacity:.75;
-}
 #air { min-height:8px; max-height:155px; }
 #rope::before { display:none; }
 #rope i,#rope i.out { max-width:none; height:7px; margin:0; transform:none; opacity:1; box-shadow:none; background:#487183; }
@@ -323,13 +312,13 @@ select { min-height:48px; padding:0 12px; border-radius:14px; border:1px solid #
 
 /* ---------- 訳からの終わり：組んだ文 ---------- */
 #done.lst { padding-bottom:14px; } #done.lst h1 { font-size:36px; } #done.lst .big { margin:2px 0 8px; font-size:15.5px; } #done.lst .big b { font-size:30px; }
-#got { position:relative; flex:none; height:min(274px,50dvh); overflow-y:auto; border-radius:16px; background:#042c3fe6; text-shadow:none; }
-#got button { display:flex; width:100%; align-items:center; gap:11px; min-height:53px; padding:5px 12px; text-align:left; opacity:0; transition:opacity .25s; } #got .up { opacity:1; }
-#got button + button { border-top:1px solid #94b9c12e; } #got .on { background:#0d5563; }
-#got span { flex:1; min-width:0; } #got b { display:block; font:800 17px/1.25 var(--f-es); } #got small { display:block; font-size:13.5px; line-height:1.3; color:var(--dim); }
-#got em { flex:none; font-style:normal; font-size:13.5px; font-weight:700; color:#ffd35c; } #got svg { flex:none; width:18px; height:18px; color:var(--dim); }
-#got i { flex:none; width:22px; height:22px; border-radius:50%; background:var(--c) center/72% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2305283b' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
-#got .ng { background:center/72% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9c8f' stroke-width='3'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); box-shadow:inset 0 0 0 2px #ff9c8f; }
+.got { position:relative; flex:none; height:min(274px,38dvh); overflow-y:auto; border-radius:16px; background:#042c3fe6; text-shadow:none; }
+.got button { display:flex; width:100%; align-items:center; gap:11px; min-height:53px; padding:5px 12px; text-align:left; opacity:0; transition:opacity .25s; } .got .up { opacity:1; }
+.got button + button { border-top:1px solid #94b9c12e; } .got .on { background:#0d5563; }
+.got span { flex:1; min-width:0; } .got b { display:block; font:800 17px/1.25 var(--f-es); } .got small { display:block; font-size:13.5px; line-height:1.3; color:var(--dim); }
+.got em { flex:none; font-style:normal; font-size:13.5px; font-weight:700; color:#ffd35c; } .got svg { flex:none; width:18px; height:18px; color:var(--dim); }
+.got i { flex:none; width:22px; height:22px; border-radius:50%; background:var(--c) center/72% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2305283b' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.got .ng { background:center/72% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9c8f' stroke-width='3'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); box-shadow:inset 0 0 0 2px #ff9c8f; }
 #done.lst .cap { margin:8px 0; font-size:14px; } #done.lst .cta { margin-top:0; }
 
 /* 課の見本（第16課から）・答えの文に添える問い */
@@ -416,3 +405,33 @@ select { min-height:48px; padding:0 12px; border-radius:14px; border:1px solid #
 .jl span[lang] { font:800 16px/1.3 var(--f-es); }
 .jl .lnk { min-height:40px; font-size:14.5px; }
 .foot.jf { flex-wrap:wrap; } .foot.jf .lnk { flex:none; width:100%; }
+
+/* ---------- 街と、夜空に残る花火（課の画面・解いているとき・終わり・私の夜空で共通。town.js／Sky.still） ---------- */
+#town { display:none; position:absolute; left:0; right:0; bottom:0; margin:auto; width:min(100%,480px); overflow:hidden; }
+#town .im { position:absolute; left:0; right:0; bottom:0; height:210%; background:url(../valencia.webp) center/100% 100%; transition:filter 1s; }
+#town svg { display:block; stroke:none; width:100%; height:100%; } #town g { opacity:0; transition:opacity .7s; } #town .on { opacity:1; }
+.at-play #town { display:block; height:min(18dvh,150px); -webkit-mask-image:linear-gradient(transparent,black 48%); mask-image:linear-gradient(transparent,black 48%); }
+/* 連発のあいだは、日が落ちた直後の空（街の絵の屋根・壁と同じ色） */
+.fever #night { background:linear-gradient(#042b41,#173a5e 42%,#564c78 70%,#c07a6c 88%); }
+.at-play #night::after,.at-book #night::after { opacity:0; }
+#town.fit { display:block; opacity:1; -webkit-mask-image:linear-gradient(transparent,black 26% 78%,transparent); mask-image:linear-gradient(transparent,black 26% 78%,transparent); }
+#town.fit .im { bottom:-13%; height:208.7%; }
+.fin { position:relative; flex:1 1 0; min-height:104px; margin:0 -16px; overflow-x:clip; }
+.fin > canvas,#garden > canvas { position:absolute; transform:translate(-50%,-50%); pointer-events:none; }
+.fin > canvas { opacity:.78; animation:stay 1.4s ease-out; } @keyframes stay { from { opacity:0; } }
+#garden > canvas { opacity:.5; }
+#toBook { position:absolute; left:14px; bottom:12px; min-height:44px; padding:0 16px; border-radius:22px; background:#053448d9; font-size:15px; font-weight:700; } #toBook b { margin:0 2px 0 8px; font-size:17px; color:#ffd35c; }
+#done { height:100dvh; } #done:not(.lst) .cta { margin-top:16px; } #done > :not(.fin) { flex:none; }
+#judge > .fin { flex:0 0 25dvh; } #judge > .fin.all { flex:1 1 0; } .jres.all { flex:none; } .jres { padding-top:6px; }
+/* 私の夜空 */
+#book.fix .sel { margin-top:0; }
+.fw { position:absolute; width:48px; height:48px; margin:-24px; display:grid; place-items:center; border-radius:50%; } .fw canvas { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); pointer-events:none; }
+.fw.on::after { content:''; position:absolute; inset:-4px; border-radius:50%; box-shadow:0 0 0 2px #ffd35c; }
+#bT { flex:none; position:relative; height:194px; display:flex; flex-direction:column; justify-content:safe center; gap:8px; padding:10px 60px 10px 16px; border-radius:16px; background:#042c3fe6; overflow-y:auto; }
+#bT:has(.cap) { padding-right:16px; } #bT .cap { margin:0; text-align:center; font-size:15px; line-height:1.7; } #bT .cap b { margin-right:3px; font-size:20px; color:#ffd35c; }
+#bT .tx b { display:block; font:800 19px/1.35 var(--f-es); } #bT small { display:block; margin-top:4px; font-size:14.5px; line-height:1.4; color:var(--dim); }
+.gr { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:13.5px; line-height:1.4; color:var(--dim); } .gr i { display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:50%; }
+.rp { position:absolute; right:10px; top:50%; width:44px; height:44px; margin-top:-22px; display:grid; place-items:center; border-radius:50%; background:#1d5669; }
+#book .got { height:auto; flex:1; margin-top:10px; padding:0; } #book .got canvas { flex:none; margin:-4px; }
+@media(max-height:620px){ #bT { height:142px; } #bT { gap:4px; padding-block:6px; } #bT .tx b { font-size:16px; line-height:1.3; } #bT small { margin-top:2px; font-size:13.5px; line-height:1.35; } .fin { min-height:88px; } #judge > .fin:not(.all) { flex-basis:96px; } .jres:not(.all) h1 { font-size:32px; } .jres:not(.all) .big b { font-size:38px; } .jres:not(.all) h3 { margin-top:10px; } }
+@media(min-width:520px){ #town { mask-composite:intersect; } .at-play #town { mask-image:linear-gradient(transparent,black 48%),linear-gradient(90deg,transparent,black 14% 86%,transparent); } #town.fit { mask-image:linear-gradient(transparent,black 26% 78%,transparent),linear-gradient(90deg,transparent,black 14% 86%,transparent); } }

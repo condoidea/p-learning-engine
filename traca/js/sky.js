@@ -1,9 +1,10 @@
 /* ¡TRACA! — one clock for launch, burst, trails and sound. */
 (function(){
   'use strict';
-  const cv=document.getElementById('sky'), cx=cv.getContext('2d');
+  const cv=document.getElementById('sky'), sky2d=cv.getContext('2d');
+  let cx=sky2d, rand=Math.random;   /* 夜空に残る花火（still）を描くあいだだけ、別の画用紙と決まった乱数に替える */
   const SHAPES=['peony','kiku','ring','palm','double','willow'], RARE=['heart','star','smile'];
-  const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
+  const rnd=(a,b)=>a+rand()*(b-a), pick=a=>a[Math.floor(rand()*a.length)];
   const solo=['kiku','peony','willow','double'];
   const lite=navigator.connection?.saveData || navigator.deviceMemory<4;
   const reduced=()=>!!window.TR?.C.S.set.calm;
@@ -14,7 +15,7 @@
     const layer=document.createElement('canvas');
     const gl=layer.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});
     if(!gl) return;
-    import('./glow.js?v=3').then(m=>{
+    import('./glow.js?v=4').then(m=>{
       glow=m.createGlow(layer,gl);
       layer.id='glow'; layer.setAttribute('aria-hidden','true'); cv.after(layer);
       layer.addEventListener('webglcontextlost',()=>{glow=null;layer.remove();});
@@ -108,9 +109,40 @@
       }
       const a=f*flicker;
       halo(x,y,4.1*scale,p.c,a);
-      if(glow && !calm) glow.add(x,y,18*scale,p.c,a);
+      if(glow && !calm && !s.still) glow.add(x,y,18*scale,p.c,a);
       else if(!lite || p.phase<2) halo(x,y,8,p.c,a*.32);
     }
+  }
+  /* 川に映る光：横に短い線を重ねる（街の絵の映り込みと同じ描き方）。water は、川の見えている画面だけが入れる */
+  let water=null;
+  function ripple(s,t){
+    const fade=Math.min(1,t*9)*Math.max(0,1-t/s.end)**1.3, T=s.calm?0:t;
+    cx.lineWidth=1.8;
+    for(let i=0;i<11;i++){
+      const w=s.r*(.42-.022*i)*(.72+.28*Math.sin(T*6+i*2.1)), x=s.x+Math.sin(T*3+i*1.7)*4;
+      cx.strokeStyle=s.cols[i%s.cols.length]; cx.globalAlpha=fade*.62*(1-i/12);
+      cx.beginPath();
+      cx.moveTo(Math.max(water.x0,x-w),water.y+water.h*(i+.4)/11); cx.lineTo(Math.min(water.x1,x+w),water.y+water.h*(i+.4)/11);
+      cx.stroke();
+    }
+  }
+  /* 夜空に残る花火：打ち上げと同じ形を、開いたところで止めて1枚に描く。r＝半径(px)。同じ seed なら、いつも同じ姿 */
+  const kept=new Map();
+  function still(o){
+    const key=[o.seed,o.shape,o.r,o.cols].join('|');
+    if(kept.has(key)) return kept.get(key);
+    const el=document.createElement('canvas'), d=Math.min(devicePixelRatio||1,2), side=Math.round(o.r*2.5), v=Math.max(58,o.r), k=o.r/v;
+    let h=0; for(const c of String(o.seed)) h=(h*31+c.charCodeAt(0))>>>0;
+    el.width=el.height=side*d; el.style.width=el.style.height=side+'px';
+    cx=el.getContext('2d'); rand=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296;};
+    cx.setTransform(d*k,0,0,d*k,side*d/2,side*d/2); cx.globalCompositeOperation='lighter'; cx.lineCap='round';
+    const list=stars(o.shape,o.cols,false).filter((p,i)=>RARE.includes(o.shape)||o.r>30||i%2===0);
+    list.forEach(p=>{p.life=9;});
+    burst({still:true,x:0,y:-v*.06,r:v,k:o.shape,stars:list},.62);
+    cx=sky2d; rand=Math.random;
+    if(kept.size>240) kept.clear();
+    kept.set(key,el);
+    return el;
   }
   function frame(now){
     if(W!==innerWidth||H!==innerHeight){
@@ -133,6 +165,7 @@
           lastBang=now; bang(s);
         }
         s.open=true; burst(s,t);
+        if(water && !s.small) ripple(s,t);
       }
       return true;
     });
@@ -150,7 +183,7 @@
     const r=small?18:Math.min(w*.30,h*.155,140)*Math.sqrt(size)* (group ? .84:1);
     const shell={study:!!o.study,preview:!!o.preview,x,y,x0:o.x0??x+rnd(-24,24),y0:o.y0??h,k,r,small,quick,calm,group,size,
       start:performance.now()+(o.delay||0),duration:small||calm?0:quick ? .15:group ? .49:.39,
-      stars:stars(k,o.cols||[gold,ivory],small)};
+      cols:o.cols||[gold,ivory],stars:stars(k,o.cols||[gold,ivory],small)};
     shell.end=Math.max(...shell.stars.map(p=>p.life));
     if(shells.length>=16) shells.shift();
     shells.push(shell);
@@ -162,7 +195,7 @@
     cx.clearRect(0,0,innerWidth,innerHeight);
     if(glow) glow.flush();
   }
-  window.Sky={SHAPES,SOLO:solo,RARE,shoot,clear,crackle(x,y,c){shoot({x,y,small:true,shape:'ring',cols:[c,ivory]});}};
+  window.Sky={SHAPES,SOLO:solo,RARE,shoot,clear,still,river(w){water=w;},crackle(x,y,c){shoot({x,y,small:true,shape:'ring',cols:[c,ivory]});}};
   document.addEventListener('visibilitychange',()=>{if(document.hidden) clear();});
   function whistle(){
     R.play(t=>{
