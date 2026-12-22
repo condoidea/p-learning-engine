@@ -324,13 +324,108 @@
     }
     return TOWN_OTHER + V.caughtCount();
   }
+  /* =========================================================
+   * 🔮 街のスノードーム（2026-12-22 依頼者と決定。スペイン語だけ）
+   *  ・新しい景色が建つとき、広場の絵より先に「届いた！」の場面を1回だけ見せる。タップすると、ドームが広場の左下のボタンへ飛び、
+   *    そのあと広場に建つ。初めてのときは、もう過ぎた段階の分がまとめて届く（場面は、いちばん新しい1つだけ）
+   *  ・棚は、広場の左下の小さなボタンから（ホームの高さは増やさない）。大きいドームは、なぞると回せる
+   *  ・ドームは3Dではなく、1周60コマを1枚に並べた画像（約0.7MB）。場面と棚で、見るときだけ読み込む。手元に残すのは1つだけ（広げると約36MB）
+   *  ・読み込めないとき（オフラインなど）は、場面をとばして、いつもどおり広場に建てる。次に開いたとき、もう一度ためす
+   * ========================================================= */
+  var DOME_KEY = 'vocab.domeseen', DOME_V = '?v=1', DOME_W = 360, DOME_H = 412, DOME_N = 60, DOME_IMG = null, domeWait = false, domeOff = false;
+  function domeList(k) { return Town.STAGES.map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s.dome && x.i < k; }); }
+  function domeSeen() { try { return Math.min(+localStorage.getItem(DOME_KEY) || 0, Town.STAGES.length); } catch (e) { return Town.STAGES.length; } }
+  function domeThumb(s) { return '<img src="vocab/img/dome/' + s.dome + '-s.webp' + DOME_V + '" alt="" draggable="false">'; }
+  function domeBtn() { var l = domeList(domeSeen()); return l.length ? '<button type="button" class="p-dome" aria-label="街のスノードームの棚">' + domeThumb(l[l.length - 1].s) + '</button>' : ''; }
+  function domeLoad(key, cb) {
+    if (DOME_IMG && DOME_IMG.key === key) { if (DOME_IMG.ok) cb(DOME_IMG.im); else DOME_IMG.cbs.push(cb); return; }
+    var o = DOME_IMG = { key: key, im: new Image(), ok: false, cbs: [cb] };
+    function fin(im) { if (o.end) return; o.end = true; o.ok = !!im; if (!im && DOME_IMG === o) DOME_IMG = null; o.cbs.splice(0).forEach(function (f) { f(im); }); }
+    o.im.onload = function () { if (o.im.decode) o.im.decode().then(function () { fin(o.im); }, function () { fin(o.im); }); else fin(o.im); };
+    o.im.onerror = function () { fin(null); };
+    setTimeout(function () { fin(null); }, 20000);
+    o.im.src = 'vocab/img/dome/' + key + '.webp' + DOME_V;
+  }
+  /* 回す：画面から消えたら、ひとりでに止まる。横になぞると、その分だけ回る */
+  function domeSpin(cv, im, from) {
+    var c = cv.getContext('2d'), at = from || 0, last = 0, shown = -1, px = null, id = (cv._spin = (cv._spin || 0) + 1);
+    function draw() { var i = ((Math.floor(at) % DOME_N) + DOME_N) % DOME_N; if (i === shown) return; shown = i; c.clearRect(0, 0, DOME_W, DOME_H); c.drawImage(im, i % 10 * DOME_W, Math.floor(i / 10) * DOME_H, DOME_W, DOME_H, 0, 0, DOME_W, DOME_H); }
+    function step(now) {
+      if (cv._spin !== id || !document.body.contains(cv) || cv.closest('[hidden]')) return;
+      if (last && px === null) at += Math.min(100, now - last) * 0.012;
+      last = now; draw(); requestAnimationFrame(step);
+    }
+    cv.onpointerdown = function (e) { px = e.clientX; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* */ } };
+    cv.onpointermove = function (e) { if (px === null) return; at -= (e.clientX - px) / 4; px = e.clientX; };
+    cv.onpointerup = cv.onpointercancel = function () { px = null; };
+    draw(); requestAnimationFrame(step);
+  }
+  /* ホームを描いたとき、まだ見せていないドームがあれば：読み込んでから、ほかの窓が閉じるのを待って見せる */
+  function domeSoon(k) {
+    if (domeWait) return; domeWait = true;
+    var s = Town.STAGES[k - 1];
+    domeLoad(s.dome, function (im) {
+      if (!im) { domeWait = false; domeOff = true; if (!$('#home').hidden) renderPlaza(); return; }
+      setTimeout(function look() {
+        if ($('#home').hidden) { domeWait = false; return; }   /* 次にホームへ戻ったとき、また */
+        if ($('.le-news-bg') || $('.evt-stage') || !$('#sheet').hidden || document.body.classList.contains('bonding')) return setTimeout(look, 700);
+        domeShow(k, im);
+      }, 700);
+    });
+  }
+  function domeShow(k, im) {
+    var s = Town.STAGES[k - 1], n = domeList(k).length - domeList(domeSeen()).length, el = document.createElement('div'), canGo = false, gone = false;
+    el.className = 'dome-get';
+    el.innerHTML = '<div class="dm-bg"></div><p class="dm-n">出会った語が <b>' + s.n + '語</b> をこえた</p><canvas class="dm-cv" width="' + DOME_W + '" height="' + DOME_H + '"></canvas>' +
+      '<h2 class="dm-t">「' + esc(s.name) + '」が 届いた！</h2><p class="dm-m">' + (n > 1 ? 'いままでの街の分も入れて、' + n + '個' : '') + '</p><p class="dm-go">タップで 広場へ</p>';
+    document.body.appendChild(el); document.body.classList.add('bonding');
+    var cv = $('.dm-cv', el); domeSpin(cv, im, 40);   /* 名前が出るころに、正面を向く */
+    function ring() { if (window.Snd) Snd.levelUp(3); FX.burst(cv, 'petal', 28); }
+    if (G) G.timeline().fromTo($('.dm-bg', el), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0).fromTo($('.dm-n', el), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 0.3)
+      .fromTo(cv, { scale: 0.2, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.5)' }, 0.7).add(ring, 0.95)
+      .fromTo([$('.dm-t', el), $('.dm-m', el)], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.15, ease: 'back.out(1.6)' }, 1.4)
+      .fromTo($('.dm-go', el), { opacity: 0 }, { opacity: 1, duration: 0.4, onComplete: function () { canGo = true; } }, 2.8);
+    else { ring(); canGo = true; }
+    el.addEventListener('click', function () {
+      if (!canGo || gone) return; gone = true; domeWait = false;
+      try { localStorage.setItem(DOME_KEY, k); } catch (e) { domeOff = true; }
+      $('#plaza').scrollIntoView({ block: 'center' });
+      renderPlaza();   /* ここで、広場にも建つ */
+      var b = $('.p-dome');
+      function end() { el.remove(); document.body.classList.remove('bonding'); if (b) { b.style.opacity = ''; b.classList.add('got'); } if (window.Snd) Snd.capture(); }
+      if (!G || !b) return end();
+      var r = cv.getBoundingClientRect(), q = b.getBoundingClientRect(); b.style.opacity = 0;
+      G.to([$('.dm-bg', el), $('.dm-n', el), $('.dm-t', el), $('.dm-m', el), $('.dm-go', el)], { opacity: 0, duration: 0.35 });
+      G.to(cv, { x: q.left + q.width / 2 - r.left - r.width / 2, y: q.top + q.height / 2 - r.top - r.height / 2, scale: q.width / r.width, duration: 0.75, ease: 'power2.inOut', onComplete: end });
+    });
+  }
+  function openDomes() {
+    var L = domeList(domeSeen()), all = domeList(Town.STAGES.length); if (!L.length) return;
+    $('#sheetBody').innerHTML = '<p class="u-title">🔮 街のスノードーム</p><div class="dm-big"><canvas class="dm-cv" width="' + DOME_W + '" height="' + DOME_H + '"></canvas></div><p class="dm-name"></p><div class="dm-shelf">' +
+      all.map(function (x) { return x.i < domeSeen() ? '<button type="button" class="dm-c" data-i="' + x.i + '" aria-label="' + esc(x.s.name) + '">' + domeThumb(x.s) + '<small>' + esc(x.s.name) + '</small></button>' : '<span class="dm-c no"><i>？</i><small>' + x.s.n + '語〜</small></span>'; }).join('') + '</div>';
+    var cv = $('#sheetBody .dm-cv');
+    function show(i) {
+      var s = Town.STAGES[i], c = cv.getContext('2d'), th = new Image(); cv._spin = (cv._spin || 0) + 1; cv._at = i;
+      $$('#sheetBody .dm-c').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === i); });
+      $('#sheetBody .dm-name').innerHTML = '<b>' + esc(s.name) + '</b>' + s.n + '語';
+      /* 回る絵が届くまでは、小さい絵を伸ばして見せておく */
+      var big = false; th.onload = function () { if (!big && cv._at === i) { c.clearRect(0, 0, DOME_W, DOME_H); c.drawImage(th, 0, 0, DOME_W, DOME_H); } }; th.src = 'vocab/img/dome/' + s.dome + '-s.webp' + DOME_V;
+      domeLoad(s.dome, function (im) { if (im && cv._at === i && document.body.contains(cv)) { big = true; domeSpin(cv, im); } });
+    }
+    $('#sheetBody .dm-shelf').addEventListener('click', function (e) { var b = e.target.closest('button.dm-c'); if (b) { if (window.Snd) Snd.flip(); show(+b.dataset.i); } });
+    $('#sheet').hidden = false; $('#sheet .sh').scrollTop = 0;
+    show(L[L.length - 1].i);
+    tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+  }
   function townHtml() {
     if (!townOn()) return '';
     var was = 0; try { was = +localStorage.getItem(TOWN_KEY) || 0; } catch (e) { /* 保存領域が使えない */ }
     was = Math.min(was, Town.STAGES.length);
     var k = Math.max(was, Town.stageOf(townWords())), up = k > was;
+    /* 新しいドームがあるときは、「届いた！」の場面が終わるまで、前の景色のまま */
+    if (!domeOff && k > domeSeen() && Town.STAGES[k - 1].dome) { domeSoon(k); return Town.svg(was, null) + domeBtn(); }
     if (up) { try { localStorage.setItem(TOWN_KEY, k); } catch (e) { /* */ } }
-    return Town.svg(k, up ? was : null) + (up ? '<span class="p-new">🏘 広場に「' + Town.STAGES[k - 1].name + '」が できた！</span>' : '');
+    return Town.svg(k, up ? was : null) + (up ? '<span class="p-new">🏘 広場に「' + Town.STAGES[k - 1].name + '」が できた！</span>' : '') + domeBtn();
   }
   function renderPlaza() {
     var box = $('#plaza'), town = townHtml(), ids = Object.keys(S.cards).filter(function (id) { return V.word(id); });
@@ -4024,7 +4119,7 @@
   /* 場面。o = { k, id, p, m }。途中で ✕（あとで）を押しても、何も失わない（💛 は、終わったときだけ） */
   function startEvent(o) {
     var w = V.word(o.id), k = o.k, p = o.p ? V.word(o.p) : null;
-    if (!w || $('#evt') || (k === 'intro' && !p)) return;
+    if (!w || $('.evt-stage') || (k === 'intro' && !p)) return;
     var el = document.createElement('div'), done = false;
     el.id = 'evt'; el.className = 'evt evt-' + k;
     el.innerHTML = '<button class="evt-x" type="button" aria-label="あとで">✕</button><div class="evt-in"></div>';
@@ -4196,6 +4291,7 @@
     });
     $('#hWant').addEventListener('click', function () { var wl = wantsList(); if (wl.length) start([{ type: 'learn', verb: wl[0].w.id, tense: wl[0].t }]); });
     $('#plaza').addEventListener('click', function (e) {
+      if (e.target.closest('.p-dome')) return openDomes();
       if (e.target.closest('.evt-bub')) { var t = evtToday(); if (t) startEvent(t); return; }
       if (e.target.closest('.pet-more')) { var pid = PET && PET.id; petClose(); if (pid) openSheet(pid); return; }
       if (e.target.closest('.pet-q')) return petReveal();
@@ -4280,6 +4376,7 @@
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
     pair: function (n) { if (!isDebug()) return false; startPair(n || 10); return !!PAIR; },   /* ?debug：🔗 つないで（足りない分は図鑑にない語で） */
     twin: function (ids) { if (!isDebug()) return false; startTwin(ids); return !!TWIN; },   /* ?debug：🎭 そっくりさん。ids＝[[a, b], …] */
+    dome: function (k) { if (!isDebug() || !townOn()) return; domeLoad(Town.STAGES[k - 1].dome, function (im) { if (im) domeShow(k, im); }); },   /* ?debug：スノードームの「届いた！」（k＝段階 1〜8） */
     twinQ: function () { return TWIN && TWIN.cur != null && !TWIN.busy ? { side: TWIN.sides.indexOf(TWIN.cur), k: TWIN.k, n: TWIN.pairs.length } : null; },
     twinPairs: function () { return isDebug() ? twinPairs(20).map(function (p) { return p.a.id + '|' + p.b.id; }) : null; },
     pairAns: function () { return PAIR ? { L: PAIR.L.map(function (w) { return w && w.id; }), R: PAIR.R.map(function (w) { return w && w.id; }), done: PAIR.done } : null; },

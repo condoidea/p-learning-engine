@@ -2,7 +2,8 @@
  * vocab/town.js — 広場の景色（スペイン語の単語アプリだけ。2026-12-22）
  *  出会った語の合計（スペイン語の全デッキ）で、広場のうしろの街が育つ。
  *  ・景色は、語やデッキごとではなく「段階」で決まる。語が何千あっても、描く量は変わらない
- *  ・段階を足すとき：STAGES に { n: 語数, name, z, svg } を1行足すだけ（1万語・12段階まで広げる予定。いまは8つ）。
+ *  ・dome：届くスノードームの名前（vocab/img/dome/<名前>.webp と -s.webp。作り方は tools/dome/）。ドームのない段階は dome を書かない
+ *  ・段階を足すとき：STAGES に { n: 語数, name, dome, z, svg } を1行足すだけ（1万語・12段階まで広げる予定。いまは8つ）。
  *    並びは n の小さい順。z は重なりの順（小さいほど奥。1以下は手前の丘より奥）
  *  ・絵柄：絵本の挿絵ふう。濃い輪郭線は使わない。淡い色・丸い角（同じ色の太い線で角を丸める）・反った屋根・右側にうすい影
  *  ・絵の座標は 360×130。地面は y 95 から下。x の割りふり：
@@ -99,23 +100,23 @@
     return s + '<g transform="translate(112 66)">' + P('M-9 3.500 q9 2.500 18 0', '#fff', 0.5) + B('M-8 0 Q0 1.200 8 -.6 Q6.500 4 4 4.200 H-4.500 Q-7 3.600 -8 0z', '#e3917c', 1) + S('M0 0 V-19', '#b48a68', 1.1) + P('M1 -18.500 Q9 -10 8.500 -2.500 Q4.500 -1.500 1 -2z', '#fffaf0') + P('M-1 -15.500 Q-7 -8.500 -6.500 -2.500 Q-3.500 -1.800 -1 -2z', '#ffe0a8') + '</g>' + S('M92 48 q2 -2.500 4 0 q2 -2.500 4 0 M103 43 q1.600 -2 3.200 0 q1.600 -2 3.200 0', '#8a9fb5', 0.9, 0.8);
   }
   var STAGES = [
-    { n: 30, name: 'オレンジの木', z: 9, svg: function () { return orange(14, 104, 1) + orange(346, 104, -1); } },
-    { n: 100, name: '白い家', z: 6, svg: function () {
+    { n: 30, name: 'オレンジの木', dome: 'orange', z: 9, svg: function () { return orange(14, 104, 1) + orange(346, 104, -1); } },
+    { n: 100, name: '白い家', dome: 'house', z: 6, svg: function () {
       return house({ x: 32, w: 21, h: 23, wall: '#fffaf0', roof: '#e39a80', dark: '#b8654e', shut: '#8fb8b5', door: '#8fb0bf', wins: [[5.8, 12, 1], [15.2, 12, 1]], dx: 10.5, chim: 1 }) +
         house({ x: 57, w: 16, h: 16, rh: 9, wall: '#fdeccb', roof: '#dba08d', dark: '#a9604f', shut: '', door: '#c98a6b', wins: [[11.8, 5]], dx: 4.6 }) +
         house({ x: 77, w: 19, h: 21, wall: '#fff6ea', roof: '#e8ab84', dark: '#bb7650', shut: '#a9bfe0', door: '#9db78c', wins: [[9.5, 12, 1]], dx: 9.5 }) + flower(54.5, 99, '#f08f98') + flower(75, 99, '#fff') + tuft(98.5, 99); } },
-    { n: 300, name: '家なみ', z: 6, svg: function () {
+    { n: 300, name: '家なみ', dome: 'street', z: 6, svg: function () {
       return cypress(248, 98, 25) + house({ x: 253, w: 18, h: 19, wall: '#fbe0d6', roof: '#d9937f', dark: '#a85f4e', shut: '#fffaf0', door: '#8fb0bf', wins: [[9, 11, 1]], dx: 9 }) +
         house({ x: 275, w: 20, h: 23, rh: 10, wall: '#fdeec0', roof: '#e5a27e', dark: '#b56c4c', shut: '#9db78c', door: '#c98a6b', wins: [[5.5, 12, 1], [14.5, 12, 1]], dx: 10 }) +
         house({ x: 299, w: 15, h: 16, rh: 9, wall: '#fffaf0', roof: '#e0a48f', dark: '#ae6653', shut: '', door: '#a9bfe0', wins: [[11, 5]], dx: 4.4 }) +
         house({ x: 317, w: 16, h: 21, wall: '#e3efe4', roof: '#e39a80', dark: '#b8654e', shut: '#e3a08c', door: '#b48a68', wins: [[8, 11.5, 1]], dx: 8 }) +
         /* 家と家のあいだの、小さな旗 */
         S('M271 80 Q273 84 275 78', '#c99c78', 0.6) + S('M53 78 Q55 84 57 84', '#c99c78', 0.6) + flower(273, 99, '#f7b0a8') + flower(296.8, 99, '#f08f98') + tuft(315.5, 99); } },
-    { n: 600, name: '鐘の塔', z: 5, svg: tower },
-    { n: 1000, name: '風車', z: 2, svg: function () { return mill(277, 52, 0.72, 22) + mill(313, 48, 0.82, 52); } },
-    { n: 2000, name: '水道橋', z: 3, svg: aqueduct },
-    { n: 3500, name: '海', z: 1, svg: sea },
-    { n: 5000, name: '大聖堂', z: 4, svg: church }
+    { n: 600, name: '鐘の塔', dome: 'tower', z: 5, svg: tower },
+    { n: 1000, name: '風車', dome: 'mill', z: 2, svg: function () { return mill(277, 52, 0.72, 22) + mill(313, 48, 0.82, 52); } },
+    { n: 2000, name: '水道橋', dome: 'aqueduct', z: 3, svg: aqueduct },
+    { n: 3500, name: '海', dome: 'sea', z: 1, svg: sea },
+    { n: 5000, name: '大聖堂', dome: 'church', z: 4, svg: church }
     /* ここから先（1万語まで）は、まだ絵がない。足すときの目安：6000・7000・8500・10000 */
   ];
   function stageOf(words) { var k = 0; STAGES.forEach(function (s, i) { if (words >= s.n) k = i + 1; }); return k; }

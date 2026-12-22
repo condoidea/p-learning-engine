@@ -15,6 +15,7 @@
 | ¡TRACA!（例文の花火）を直す・課を足す | 原則.md ＋ 語学アプリの型.md ＋ apps/traca.md |
 | モル教室・ユーキ・クエストを直す | 原則.md ＋ apps/mole.md・yuki.md |
 | 単語アプリ（vocab.html）を直す | vocab/設計.md（履歴は必要な v だけ） |
+| 広場のスノードームの絵を作る・直す | ../tools/dome/README.md（Blender） |
 | WORD PLAZA（plaza.html・甥や姪に渡す版）を直す | vocab/履歴.md の v17。AI への指示文は vocab/js/plaza-help.js（デッキの形を変えたら合わせる） |
 | 単語デッキを作る・語を足す | vocab/単語データの作り方.md ＋ vocab/登録済みの単語.tsv（もう入っている語かを検索で確かめる） |
 | 次のスペイン語アプリで使う語を選ぶ | vocab/スペイン語単語メモ.md |
