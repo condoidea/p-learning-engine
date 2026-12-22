@@ -78,44 +78,110 @@
    * 演出（パーティクル・叩きつけ文字・浮かぶ文字）
    * ========================================================= */
   var FX = (function () {
-    var cv = $('#fx'), cx = cv.getContext('2d'), parts = [], raf = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; }
+    /* 小さな花・ハート・星・葉っぱ（白いふち付きのシールふう。大きめの子には顔がある）。2026-12-22
+     *  正解の瞬間は、音・読み上げ・カードの動きと重なるので、軽くしてある：
+     *  ・絵は、開いたあとに1枚の画像（ATLAS）へまとめて描いておき、飛ばすときは貼るだけ（毎コマ形を描かない・色を調べない）
+     *  ・消すのは、前のコマで描いた範囲だけ　・いちどに飛ぶのは MAXP 個まで　・コマが落ちても、動きの速さは変わらない */
+    var cv = $('#fx'), cx = cv.getContext('2d'), parts = [], raf = 0, last = 0, dirty = null, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var ATLAS = null, CELL = 72, MAXP = 90, SHAPES = ['flower', 'heart', 'star', 'leaf', 'smile'], VARI = 4;
+    var PAL = { flower: ['#f58ea0', '#ffb59b', '#b79be0', '#7fbfd0'], heart: ['#f27d92', '#ff9f8a', '#f7a8c4', '#e88bb5'], star: ['#ffc94d', '#ffb066', '#ffd978', '#f9b7c6'],
+      leaf: ['#8cc084', '#a9cf83', '#6fb3a0', '#c3d67a'] };
+    var MIX = { petal: ['flower', 'flower', 'heart', 'leaf'], tile: ['star', 'star', 'heart', 'flower'], mix: ['flower', 'heart', 'star', 'leaf'] };
+    function size() {
+      var w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+      if (cv.width === w && cv.height === h) return;
+      cv.width = w; cv.height = h; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; dirty = null;
+    }
     addEventListener('resize', size); size();
-    function cols() { var cs = getComputedStyle(document.documentElement); return ['--fx1', '--fx2', '--fx3', '--fx4'].map(function (v) { return cs.getPropertyValue(v).trim() || '#e4572e'; }); }
-    function tick() {
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
-      for (var i = parts.length - 1; i >= 0; i--) {
-        var p = parts[i];
-        p.life -= p.decay; if (p.life <= 0) { parts.splice(i, 1); continue; }
-        p.vx *= p.drag; p.vy = p.vy * p.drag + p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-        cx.globalAlpha = Math.min(1, p.life); cx.fillStyle = p.c;
-        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
-        if (p.k === 'tile') { cx.fillRect(-p.s, -p.s, p.s * 2, p.s * 2); cx.fillStyle = 'rgba(255,255,255,.7)'; cx.fillRect(-p.s * 0.35, -p.s * 0.35, p.s * 0.7, p.s * 0.7); }
-        else if (p.k === 'petal') { cx.scale(1, 0.55 + 0.45 * Math.cos(p.rot * 2)); cx.beginPath(); cx.ellipse(0, 0, p.s * 1.6, p.s * 0.8, 0, 0, 6.283); cx.fill(); }
-        else { cx.beginPath(); cx.arc(0, 0, p.s * p.life, 0, 6.283); cx.fill(); }
-        cx.restore();
+    function path(c, k) {
+      var i, a;
+      c.beginPath();
+      if (k === 'flower') { for (i = 0; i < 5; i++) { a = i * 1.2566 - 1.5708; c.moveTo(Math.cos(a) * 11 + 8.5, Math.sin(a) * 11); c.arc(Math.cos(a) * 11, Math.sin(a) * 11, 8.5, 0, 6.283); } }
+      else if (k === 'heart') { c.moveTo(0, 17); c.bezierCurveTo(-26, 0, -18, -19, -7, -16); c.quadraticCurveTo(-2, -15, 0, -9); c.quadraticCurveTo(2, -15, 7, -16); c.bezierCurveTo(18, -19, 26, 0, 0, 17); c.closePath(); }
+      else if (k === 'star') { for (i = 0; i < 10; i++) { a = i * 0.62832 - 1.5708; c.lineTo(Math.cos(a) * (i % 2 ? 9.5 : 18), Math.sin(a) * (i % 2 ? 9.5 : 18)); } c.closePath(); }
+      else { c.moveTo(0, 18); c.bezierCurveTo(-17, 8, -13, -10, 0, -18); c.bezierCurveTo(13, -10, 17, 8, 0, 18); c.closePath(); }
+    }
+    function drawOne(c, k, col, face) {
+      c.lineJoin = c.lineCap = 'round';
+      path(c, k); c.strokeStyle = '#fff'; c.lineWidth = 9; c.stroke();
+      c.strokeStyle = c.fillStyle = col; c.lineWidth = 3.5; c.stroke(); c.fill();
+      if (k === 'flower') { c.beginPath(); c.arc(0, 0, 7.5, 0, 6.283); c.fillStyle = '#fff0b8'; c.fill(); }
+      if (k === 'leaf') { c.beginPath(); c.moveTo(0, 13); c.lineTo(0, -8); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 2; c.stroke(); }
+      else if (!face && k !== 'flower') { c.beginPath(); c.arc(-6, -7, 2.8, 0, 6.283); c.fillStyle = 'rgba(255,255,255,.75)'; c.fill(); }
+      if (face) {
+        var f = k === 'flower' ? 0.62 : 1, y = k === 'heart' ? -3 : 0;
+        c.fillStyle = c.strokeStyle = '#6b4636';
+        c.beginPath(); c.arc(-5 * f, y - 1, 1.9 * f, 0, 6.283); c.arc(5 * f, y - 1, 1.9 * f, 0, 6.283); c.fill();
+        c.beginPath(); c.arc(0, y + 1, 3.2 * f, 0.35, 2.8); c.lineWidth = 1.7 * f; c.stroke();
+        if (f === 1) { c.fillStyle = 'rgba(240,110,110,.4)'; c.beginPath(); c.arc(-9, y + 3, 2.2, 0, 6.283); c.moveTo(11.2, y + 3); c.arc(9, y + 3, 2.2, 0, 6.283); c.fill(); }
       }
-      cx.globalAlpha = 1;
-      raf = parts.length ? requestAnimationFrame(tick) : 0;
+    }
+    function atlas() {
+      if (ATLAS) return ATLAS;
+      var a = document.createElement('canvas'); a.width = CELL * VARI; a.height = CELL * SHAPES.length;
+      var c = a.getContext('2d');
+      SHAPES.forEach(function (k, r) {
+        for (var v = 0; v < VARI; v++) {
+          c.save(); c.translate(CELL * (v + 0.5), CELL * (r + 0.5)); c.scale(1.35, 1.35);
+          if (k === 'smile') { var q = ['star', 'heart', 'flower', 'star'][v]; drawOne(c, q, PAL[q][v === 3 ? 1 : v === 2 ? 0 : 0], true); } else drawOne(c, k, PAL[k][v], false);
+          c.restore();
+        }
+      });
+      return (ATLAS = a);
+    }
+    setTimeout(atlas, 600);
+    function wipe() { if (dirty) { cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(dirty[0], dirty[1], dirty[2] - dirty[0], dirty[3] - dirty[1]); dirty = null; } }
+    function tick(now) {
+      var f = last ? Math.min(3, Math.max(0.2, (now - last) / 16.67)) : 1, x0 = 1e6, y0 = 1e6, x1 = -1e6, y1 = -1e6, n = 0, A = atlas();
+      last = now; wipe();
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.age += f; if (p.age >= p.end || p.y > innerHeight + 30) continue;
+        parts[n++] = p;
+        var d = Math.pow(p.drag, f);
+        p.vx *= d; p.vy = p.vy * d + p.g * f; p.x += (p.vx + Math.sin(p.age * 0.09 + p.ph) * p.sway) * f; p.y += p.vy * f;
+        if (p.age < 0) continue;
+        /* ぽんっと出て（少しふくらんで戻る）、ゆらゆらして、すっと消える */
+        var g = p.age < 9 ? p.age / 9 : 1, s = p.s * (g < 1 ? g * (2.4 - 1.4 * g) : 1), r = Math.sin(p.age * 0.07 + p.ph) * p.tilt, h = s * dpr / CELL, o = (p.end - p.age) / 16;
+        cx.globalAlpha = o < 1 ? o : 1;
+        cx.setTransform(Math.cos(r) * h, Math.sin(r) * h, -Math.sin(r) * h, Math.cos(r) * h, p.x * dpr, p.y * dpr);
+        cx.drawImage(A, p.v * CELL, p.k * CELL, CELL, CELL, -CELL / 2, -CELL / 2, CELL, CELL);
+        var e = s * 0.8 + 2;
+        if (p.x - e < x0) x0 = p.x - e; if (p.y - e < y0) y0 = p.y - e; if (p.x + e > x1) x1 = p.x + e; if (p.y + e > y1) y1 = p.y + e;
+      }
+      parts.length = n; cx.globalAlpha = 1;
+      if (x1 > x0) dirty = [x0, y0, x1, y1];
+      if (n) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; wipe(); }
     }
     function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    function add(p, kind, smile) {
+      if (parts.length >= MAXP) return;
+      var M = MIX[kind] || MIX.mix;
+      p.k = SHAPES.indexOf(smile ? 'smile' : pick(M)); p.v = Math.floor(Math.random() * VARI);
+      p.ph = Math.random() * 6.283; p.tilt = 0.25 + Math.random() * 0.35;
+      parts.push(p);
+    }
     function center(el) { if (!el) return [innerWidth / 2, innerHeight / 2]; var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
     return {
       center: center,
+      /* 物のふちから外へ、ぽんぽんっと。まんなかの文字や顔にはかぶせない */
       burst: function (el, kind, n) {
-        var c = center(el), C = cols(); kind = kind || pick(['tile', 'petal', 'dot']);
-        for (var i = 0; i < (n || 26); i++) {
-          var a = Math.random() * 6.283, sp = 3 + Math.random() * 7;
-          parts.push({ x: c[0], y: c[1], vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, g: kind === 'petal' ? 0.08 : 0.18, drag: kind === 'petal' ? 0.96 : 0.93,
-            s: kind === 'dot' ? 3 + Math.random() * 3 : 4 + Math.random() * 4, c: C[i % C.length], life: 1.3, decay: 0.014 + Math.random() * 0.012,
-            rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, k: kind });
+        var r = el ? el.getBoundingClientRect() : { left: innerWidth / 2 - 40, top: innerHeight / 2 - 40, width: 80, height: 80 };
+        var c = [r.left + r.width / 2, r.top + r.height / 2], rx = Math.min(r.width / 2, innerWidth / 2 - 24), ry = r.height / 2;
+        n = Math.max(6, Math.min(22, Math.round((n || 26) * 0.75)));
+        for (var i = 0; i < n; i++) {
+          var a = (i + Math.random() * 0.8) / n * 6.283, big = i % 6 === 0, sp = 1.6 + Math.random() * 2.6;
+          add({ x: c[0] + Math.cos(a) * rx * 0.92, y: c[1] + Math.sin(a) * ry * 0.92, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.9, g: 0.055, drag: 0.955, sway: 0.35,
+            s: big ? 30 + Math.random() * 6 : 15 + Math.random() * 9, age: -Math.random() * 5, end: 58 + Math.random() * 22 }, kind, big);
         }
         kick();
       },
       rain: function (kind) {
-        var C = cols(); kind = kind || pick(['tile', 'petal']);
-        for (var i = 0; i < 70; i++) parts.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * 200, vx: (Math.random() - 0.5) * 2, vy: 2 + Math.random() * 3, g: 0.04, drag: 0.995,
-          s: 4 + Math.random() * 4, c: C[i % C.length], life: 2.6, decay: 0.008, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2, k: kind });
+        for (var i = 0; i < 44; i++) {
+          var big = i % 7 === 0;
+          add({ x: Math.random() * innerWidth, y: -20 - Math.random() * 260, vx: 0, vy: 1.7 + Math.random() * 1.5, g: 0.012, drag: 0.998, sway: 0.9,
+            s: big ? 32 + Math.random() * 6 : 17 + Math.random() * 10, age: 0, end: 200 + Math.random() * 80 }, kind, big);
+        }
         kick();
       },
       slam: function (text, sub) {
@@ -4210,6 +4276,7 @@
     bingoHard: function () { startBingo(true, null, true); return !!BNG; },
     rage: function () { startBoss(true); return true; },
     /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
+    fx: function (el, kind, n) { if (!isDebug()) return; if (el) FX.burst(el, kind, n); else FX.rain(kind); },   /* ?debug：正解の花・星を飛ばす */
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
     pair: function (n) { if (!isDebug()) return false; startPair(n || 10); return !!PAIR; },   /* ?debug：🔗 つないで（足りない分は図鑑にない語で） */
     twin: function (ids) { if (!isDebug()) return false; startTwin(ids); return !!TWIN; },   /* ?debug：🎭 そっくりさん。ids＝[[a, b], …] */
