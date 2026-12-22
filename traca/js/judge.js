@@ -3,6 +3,7 @@
  *    ・数字（初見の正解・弱点・次に出す日）は、毎回イベントから数え直す。2台で答えても、イベントIDで重ねずに足せる（shared/cloud.js）
  *    ・初見＝その問題の、再挑戦でない最初のイベント。あとから再挑戦しても上書きしない
  *  弱点：まちがえた・迷った問題。別の日に、迷わずに2回正解すると外れる（まちがえた日のうちの正解は数えない）
+ *  説明なし：弱点を解き直すとき、説明（場面・［ ］）がなくても答えが1つに決まる問題（judgment.tsv の bare が 1）は、答えるまで説明を隠す（r.hide）
  *  次に出す目安：まちがえたら翌日、迷って正解したら3日後 */
 (function (root) {
   'use strict';
@@ -102,8 +103,11 @@
           do { o = shuffle(J[id].opts); k++; } while (k < 6 && prev.length >= 2 && prev.slice(-2).every(function (p) { return o.indexOf(J[id].key) === p; }));
           prev.push(o.indexOf(J[id].key)); ord[id] = o;
         });
+        /* 説明を隠す問題：弱点の復習か、時期の来た弱点。始めるときに決めて保存する（中断から戻っても同じ） */
+        var t = dn(now()), hide = {};
+        ids.forEach(function (id) { if (J[id].bare && BY[id] && BY[id].bad && (sc === 'weak' || BY[id].due <= t)) hide[id] = 1; });
         end();   /* 前のラウンドは終わり（ほかの端末の記録と合わせても、もどらない） */
-        S.jr = { rid: now().toString(36) + Math.random().toString(36).slice(2, 7), ids: ids, ord: ord, at: 0, ans: {}, sc: sc, retry: retry ? 1 : 0, fresh: ids.filter(function (id) { return !BY[id]; }), t0: now() };
+        S.jr = { rid: now().toString(36) + Math.random().toString(36).slice(2, 7), ids: ids, ord: ord, hide: hide, at: 0, ans: {}, sc: sc, retry: retry ? 1 : 0, fresh: ids.filter(function (id) { return !BY[id]; }), t0: now() };
         save(); return S.jr;
       },
       run: function () { return S.jr && S.jr.ids && S.jr.at < S.jr.ids.length ? S.jr : null; },

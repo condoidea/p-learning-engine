@@ -22,7 +22,7 @@
   }
   function loadX(ok, ng) {
     if (DX) return ok();
-    var sc = document.createElement('script'); sc.src = 'traca/js/data-extra.js?v=2';
+    var sc = document.createElement('script'); sc.src = 'traca/js/data-extra.js?v=3';
     sc.onload = function () {
       DX = window.TRACA_EXTRA; var b = store(XKEY);
       CX = TracaCore(DX, { load: b.load, save: function (s) {
@@ -687,13 +687,15 @@
     if (back) JB = back;
     var r = JX.run(); if (!r) return jres();
     var id = r.ids[r.at], j = JX.J[id], a = r.ans[id], ord = r.ord[id], ex = j.mode === 'exclude', fill = null, pool = ex ? ord.filter(function (o) { return o !== j.key; }) : [];
+    /* 弱点の復習：説明（場面と、文の頭の［ ］）は、答えるまで隠す。場所は先にとっておく（答えたときに文や選択肢が動かないように） */
+    var hid = !!(r.hide && r.hide[id]), br = hid && j.stem.match(/^［(.+?)］/), txt = br ? j.stem.slice(br[0].length) : j.stem, ctx = br ? br[1] : j.ctx;
     Sky.clear(); Voice.stop(); show('judge'); if (!a) JU = false;
     var u = a ? !!a.u : JU;
-    function stem() { return '<p class="stem" lang="es">' + (j.mode === 'interpret' ? esc(j.stem) : esc(j.stem).replace('#', blank(a ? fill : ''))) + '</p>'; }
+    function stem() { return '<p class="stem" lang="es">' + (j.mode === 'interpret' ? esc(txt) : esc(txt).replace('#', blank(a ? fill : ''))) + '</p>'; }
     if (a) fill = ex ? pool[0] : j.mode === 'choose' ? j.key : null;
     $('judge').innerHTML = '<header class="bar"><button class="x" aria-label="やめる">✕</button><div class="jd" aria-hidden="true">' + r.ids.map(function (x, i) { var b = r.ans[x]; return '<i class="' + (b ? b.ok ? 'ok' : 'ng' : i === r.at ? 'now' : '') + '"></i>'; }).join('') + '</div><b class="nt">' + (r.at + 1) + '／' + r.ids.length + '</b></header>' +
       '<div class="scroll jb"><p class="jk' + (ex ? ' ex' : '') + '">' + (ex ? ICO.ban : '') + (ex ? '入らないものを1つ選ぶ' : j.mode === 'choose' ? '入るものを1つ選ぶ' : '1つ選ぶ') + '</p>' +
-      (j.ctx ? '<p class="ctx">' + esc(j.ctx) + '</p>' : '') + '<div id="jStem">' + stem() + '</div>' +
+      (ctx ? '<p class="ctx' + (hid && !a ? ' hid' : '') + '"><span>' + esc(ctx) + '</span>' + (hid ? '<i>説明は、答えたあとに出ます</i>' : '') + '</p>' : '') + '<div id="jStem">' + stem() + '</div>' +
       (ex ? '<p class="jk ex sm">' + ICO.ban + '入らないものは？</p>' : '') +
       '<div class="opts">' + ord.map(function (o) { return '<button class="sub" data-o="' + esc(o) + '" lang="es">' + esc(o) + '</button>'; }).join('') + '</div>' +
       '<button class="uns" id="jU" aria-pressed="' + u + '"><i></i>迷った</button><div id="jx"></div></div>' +
@@ -720,6 +722,7 @@
     function face() {
       if (!a) return;
       $('jStem').innerHTML = stem();
+      var cx = $('judge').querySelector('.ctx'); if (cx) cx.classList.remove('hid');
       each('judge', '.opts button', function (b) {
         var o = b.dataset.o; b.disabled = true;
         b.className = 'sub ' + (o === j.key ? (ex ? 'key ex' : 'key') : o === a.p ? 'pk' : ex ? 'okf' : '');

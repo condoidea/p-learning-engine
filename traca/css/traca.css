@@ -376,6 +376,12 @@ select { min-height:48px; padding:0 12px; border-radius:14px; border:1px solid #
 .jk { font-size:15px; font-weight:700; color:var(--dim); } .jk.ex { display:flex; align-items:center; gap:6px; color:#ffb08f; } .jk.sm { margin-top:14px; font-size:14px; }
 .ban { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.4; flex:none; }
 .ctx { display:inline-block; margin-top:8px; padding:3px 12px; border-radius:10px; background:#042c3fd9; font-size:14.5px; line-height:1.45; }
+/* 弱点の復習：説明と「答えたあとに出ます」を同じ場所に重ねる（高さは長いほう） */
+.ctx:has(i) { display:inline-grid; }
+.ctx > * { grid-area:1 / 1; }
+.ctx i { align-self:center; visibility:hidden; font-style:normal; opacity:.8; }
+.ctx.hid span { visibility:hidden; }
+.ctx.hid i { visibility:visible; }
 .stem { margin:14px 0 4px; font:800 23px/1.5 var(--f-es); overflow-wrap:anywhere; }
 .bl { display:inline-block; min-width:5.2em; padding:0 6px; border-bottom:3px solid #a1efc6; text-align:center; color:#ffd35c; }
 .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }

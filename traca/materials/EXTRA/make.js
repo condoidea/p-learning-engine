@@ -95,6 +95,7 @@ order.forEach(function (id, i) {
 var seenJ = {};
 tsv('judgment.tsv').forEach(function (r) {
   var j = { id: r[0], set: r[1], fam: r[2], mode: r[3], ctx: r[4], stem: r[5], opts: JSON.parse(r[6]), key: r[7], why: r[8] };
+  if (r[9] === '1') j.bare = 1;   /* 説明（context・［ ］）がなくても答えが1つに決まる */
   if (seenJ[j.id]) err('判断の id が重なる: ' + j.id); seenJ[j.id] = 1;
   if (!SET[j.set]) err('判断のセットがない: ' + j.id);
   if (j.opts.indexOf(j.key) < 0) err('判断の答えが選択肢にない: ' + j.id);

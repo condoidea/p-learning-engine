@@ -57,6 +57,8 @@
       });
       return w;
     }
+    /* 要のカード（その文の文法が問われる所）。通常課は focus.js の印、EXTRA は hot。誤答のないカードは除く */
+    function focus(sid) { var x = D.SENT[sid]; return (x.foc || x.hot || []).filter(function (i) { return x.build[i][1]; }); }
     /* 動詞など、意味の中心になる語か（短い働きの語は後回し） */
     function heavy(c) { return bare(c[0]).length > 4; }
 
@@ -71,7 +73,7 @@
       '13t22': [1,2,0], '14b02': [2,3,0]
     };
     var C = {
-      S: S, D: D, PB: PB, save: save, petals: petals, bare: bare, why: why, bad: bad, isCore: has,
+      S: S, D: D, PB: PB, save: save, petals: petals, focus: focus, bare: bare, why: why, bad: bad, isCore: has,
       due: function (n) { return due().filter(function (s) { return inL(s, n); }); },
       known: function (n) { return Object.keys(S.sn).filter(function (s) { return has(s) && inL(s, n) && S.sn[s].lv === 2; }).length; },
       /* 一度でもカードで置いた、覚える文 */
@@ -101,20 +103,22 @@
         return { ids: shuffle(ids), due: ids.filter(function (s) { return d.indexOf(s) >= 0; }).length, extra: ids.length ? C.extra(ids, 3).filter(function (s) { return ids.indexOf(s) < 0; }) : [] };
       },
       /* カードの用意。full＝訳から：動かせる句（pre＝主語、時・場所の句）は最初から置き、残りの語を全部（長い文は10まで）、でなければポイントの5語だけ。
+       *  要のカード（focus）は、かならず空欄にして、その誤答を先に出す（誤答は2枚までなので、選ばないと要の文法が問われないことがある）。
        *  何番目を抜くかは、その文に会った回数 n でずらす（同じ文でも、回ごとに抜く所が変わる） */
       cards: function (sid, full) {
-        var ch = D.SENT[sid].build, idx = ch.map(function (_, i) { return i; }).filter(function (i) { return !full || (D.SENT[sid].pre || []).indexOf(i) < 0; }), max = full ? MANY : FEW, n = (S.sn[sid] || {}).n || 0;
+        var ch = D.SENT[sid].build, idx = ch.map(function (_, i) { return i; }).filter(function (i) { return !full || (D.SENT[sid].pre || []).indexOf(i) < 0; }), max = full ? MANY : FEW, n = (S.sn[sid] || {}).n || 0, foc = focus(sid).filter(function (i) { return idx.indexOf(i) >= 0; });
         if (idx.length > max) {
-          var key = idx.filter(function (i) { return ch[i][1] && why(sid, ch[i][1]); }), rest = idx.filter(function (i) { return key.indexOf(i) < 0; });
+          var key = idx.filter(function (i) { return foc.indexOf(i) < 0 && ch[i][1] && why(sid, ch[i][1]); }), rest = idx.filter(function (i) { return key.indexOf(i) < 0 && foc.indexOf(i) < 0; });
           rest = rest.filter(function (i) { return heavy(ch[i]); }).concat(rest.filter(function (i) { return !heavy(ch[i]); }));
           var k = rest.length ? n * 2 % rest.length : 0;
           /* 文法の形だけで入りきらないときは、そこも回ごとにずらす */
-          if (key.length > max) { var j = n * 2 % key.length; key = key.slice(j).concat(key.slice(0, j)); }
-          idx = uniq(key.concat(rest.slice(k), rest.slice(0, k))).slice(0, max).sort(function (a, b) { return a - b; });
+          if (foc.length + key.length > max && key.length) { var j = n * 2 % key.length; key = key.slice(j).concat(key.slice(0, j)); }
+          idx = uniq(foc.concat(key, rest.slice(k), rest.slice(0, k))).slice(0, max).sort(function (a, b) { return a - b; });
         }
-        /* まぜる「まちがいの語」：文法の形を先に。文にある語と同じつづりは使わない */
+        /* まぜる「まちがいの語」：要のカード、理由のある文法の形、ほか、の順。文にある語と同じつづりは使わない */
         var words = ch.map(function (c) { return bare(c[0]).toLowerCase(); }), bad = shuffle(idx).filter(function (i) { return ch[i][1] && words.indexOf(bare(ch[i][1]).toLowerCase()) < 0; });
-        bad = bad.filter(function (i) { return why(sid, ch[i][1]); }).concat(bad.filter(function (i) { return !why(sid, ch[i][1]); })).slice(0, idx.length > 8 ? 1 : 2);
+        function turn(i) { return foc.indexOf(i) >= 0 ? 0 : why(sid, ch[i][1]) ? 1 : 2; }
+        bad = [0, 1, 2].reduce(function (o, k) { return o.concat(bad.filter(function (i) { return turn(i) === k; })); }, []).slice(0, idx.length > 8 ? 1 : 2);
         return { hide: idx, alternative: full && alternatives[sid], cards: shuffle(idx.map(function (i) { return { t: bare(ch[i][0]), at: i }; }).concat(bad.map(function (i) { return { t: bare(ch[i][1]), at: -1, target: i }; }))) };
       },
       /* 文を置き終えた。test＝訳だけを見て置いた復習。戻り値 known：いま「覚えた」になった */

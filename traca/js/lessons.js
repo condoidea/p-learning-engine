@@ -9,11 +9,18 @@
   /* 目次に出す課（音声がそろった課だけ。traca.html の読み込みとそろえる） */
   var FILES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
   if (typeof module !== 'undefined') FILES.forEach(function (n) { require('./data-l' + n + '.js'); if (n === 15) require('./build-l15.js'); });
-  var T = { SENT: {}, POINTS: [], QS: [], PAIRS: [], SETS: [], LESSONS: [] }, src = root.TRACA_LESSONS || {};
+  if (typeof module !== 'undefined') require('./focus.js');
+  var FOC = root.TRACA_FOCUS || {}, T = { SENT: {}, POINTS: [], QS: [], PAIRS: [], SETS: [], LESSONS: [] }, src = root.TRACA_LESSONS || {};
   TITLES.forEach(function (title, i) {
     var n = i + 1, d = src[n], L = { n: n, title: title, ready: !!d };
     if (d) {
-      Object.keys(d.SENT).forEach(function (id) { if (T.SENT[id]) throw new Error('文の id が重なる: ' + id); d.SENT[id].n = n; T.SENT[id] = d.SENT[id]; });
+      Object.keys(d.SENT).forEach(function (id) { if (T.SENT[id]) throw new Error('文の id が重なる: ' + id); d.SENT[id].n = n; T.SENT[id] = d.SENT[id];
+        /* 要のカード（focus.js）を、カードの番号にする */
+        if (FOC[id]) d.SENT[id].foc = FOC[id].split('|').map(function (w) {
+          var i = d.SENT[id].build.map(function (c) { return c[1] ? c[0].replace(/[.,?!¿¡«»:]/g, '') : ''; }).indexOf(w);
+          if (i < 0) throw new Error('要のカードが文にない: ' + id + ' ' + w); return i;
+        });
+      });
       d.POINTS.forEach(function (p) { if (T.POINTS.some(function (q) { return q.id === p.id; })) throw new Error('文法の id が重なる: ' + p.id); p.n = n; T.POINTS.push(p); });
       T.QS = T.QS.concat(d.QS); T.PAIRS = T.PAIRS.concat(d.PAIRS);
       L.title = d.title || title; L.intro = d.intro; L.sets = d.SETS; L.core = [].concat.apply([], d.SETS.map(function (x) { return x.ids; })); L.all = Object.keys(d.SENT);

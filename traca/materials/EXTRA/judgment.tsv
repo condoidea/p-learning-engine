@@ -1,301 +1,301 @@
-id	set	family	mode	context	stem	options_json	key	why
-JT001	T01	T01	choose	場面の途中で起きた出来事を選ぶ	Mientras cenábamos, # el timbre.	["sonó","sonaba"]	sonó	割り込んだ一件を点過去で示す。線過去だと途中の様子や習慣になる。
-JT002	T01	T01	choose	場面の途中で起きた出来事を選ぶ	Mientras estudiaba, # mi hermana.	["entraba","entró"]	entró	割り込んだ一件を点過去で示す。線過去だと途中の様子や習慣になる。
-JT003	T01	T01	choose	場面の途中で起きた出来事を選ぶ	Mientras corríamos, # a llover.	["empezó","empezaba"]	empezó	割り込んだ一件を点過去で示す。線過去だと途中の様子や習慣になる。
-JT004	T01	T01	choose	場面の途中で起きた出来事を選ぶ	Mientras hablaban, se # la luz.	["apagó","apagaba"]	apagó	割り込んだ一件を点過去で示す。線過去だと途中の様子や習慣になる。
-JT005	T01	T02	choose	その瞬間すでに進行中だった背景を選ぶ	Al entrar yo, Luis # el piano.	["tocaba","tocó"]	tocaba	そのときの途中の様子には線過去を使う。点過去にすると一件の出来事として捉える。
-JT006	T01	T02	choose	その瞬間すでに進行中だった背景を選ぶ	Cuando llamaste, nosotros #.	["dormimos","dormíamos"]	dormíamos	そのときの途中の様子には線過去を使う。点過去にすると一件の出来事として捉える。
-JT007	T01	T02	choose	その瞬間すでに進行中だった背景を選ぶ	Cuando abrí la puerta, el bebé #.	["lloró","lloraba"]	lloraba	そのときの途中の様子には線過去を使う。点過去にすると一件の出来事として捉える。
-JT008	T01	T02	choose	その瞬間すでに進行中だった背景を選ぶ	Cuando llegó el taxi, yo todavía me #.	["vestía","vestí"]	vestía	そのときの途中の様子には線過去を使う。点過去にすると一件の出来事として捉える。
-JT009	T02	T03	choose	当時の日課を期間の区切りなしで話す	De niña, siempre # con mi prima.	["jugaba","jugué"]	jugaba	習慣を内側から描くので線過去。点過去は期間全体の報告になる。
-JT010	T02	T03	choose	当時の日課を期間の区切りなしで話す	En aquella época, normalmente # fuera.	["comíamos","comimos"]	comíamos	習慣を内側から描くので線過去。点過去は期間全体の報告になる。
-JT011	T02	T03	choose	当時の日課を期間の区切りなしで話す	Antes, Julia # los domingos.	["trabajó","trabajaba"]	trabajaba	習慣を内側から描くので線過去。点過去は期間全体の報告になる。
-JT012	T02	T03	choose	当時の日課を期間の区切りなしで話す	De pequeño, cada noche mi padre me # un cuento.	["leía","leyó"]	leía	習慣を内側から描くので線過去。点過去は期間全体の報告になる。
-JT013	T02	T04	choose	すでに終わった期間・回数を合計で報告する	En total, # allí seis años.	["vivía","viví"]	viví	期間や回数をひとまとまりで述べる点過去。線過去なら当時の習慣や背景になる。
-JT014	T02	T04	choose	すでに終わった期間・回数を合計で報告する	Ayer le # dos mensajes en total.	["dejé","dejaba"]	dejé	期間や回数をひとまとまりで述べる点過去。線過去なら当時の習慣や背景になる。
-JT015	T02	T04	choose	すでに終わった期間・回数を合計で報告する	El mes pasado # cuatro partidos en total.	["ganábamos","ganamos"]	ganamos	期間や回数をひとまとまりで述べる点過去。線過去なら当時の習慣や背景になる。
-JT016	T02	T04	choose	すでに終わった期間・回数を合計で報告する	Durante el viaje # tres museos en total.	["visitaba","visité"]	visité	期間や回数をひとまとまりで述べる点過去。線過去なら当時の習慣や背景になる。
-JT017	T03	T05	choose	初めて知った瞬間・出会った出来事を伝える	Fue entonces cuando # la noticia.	["sabía","supe"]	supe	この文脈では点過去で知識や関係の始まりを表す。線過去ならすでに知っていた状態。
-JT018	T03	T05	choose	初めて知った瞬間・出会った出来事を伝える	En esa boda # a mi marido.	["conocí","conocía"]	conocí	この文脈では点過去で知識や関係の始まりを表す。線過去ならすでに知っていた状態。
-JT019	T03	T05	choose	初めて知った瞬間・出会った出来事を伝える	Al abrir la carta, # la verdad.	["supimos","sabíamos"]	supimos	この文脈では点過去で知識や関係の始まりを表す。線過去ならすでに知っていた状態。
-JT020	T03	T05	choose	初めて知った瞬間・出会った出来事を伝える	Fue en ese curso donde # a Julia.	["conocíamos","conocimos"]	conocimos	この文脈では点過去で知識や関係の始まりを表す。線過去ならすでに知っていた状態。
-JT021	T03	T06	choose	すでにあった知識・能力を背景として述べる	Ya # su dirección cuando me escribió.	["supe","sabía"]	sabía	その時点での状態や普段の能力は線過去。点過去なら変化や個別の成否に注目する。
-JT022	T03	T06	choose	すでにあった知識・能力を背景として述べる	De niño # nadar muy bien.	["pude","podía"]	podía	その時点での状態や普段の能力は線過去。点過去なら変化や個別の成否に注目する。
-JT023	T03	T06	choose	すでにあった知識・能力を背景として述べる	Ya nos # cuando empezó el curso.	["conocíamos","conocimos"]	conocíamos	その時点での状態や普段の能力は線過去。点過去なら変化や個別の成否に注目する。
-JT024	T03	T06	choose	すでにあった知識・能力を背景として述べる	A los seis años ya # leer.	["supe","sabía"]	sabía	その時点での状態や普段の能力は線過去。点過去なら変化や個別の成否に注目する。
-JT025	T04	T07	choose	今までの経験を尋ねている。過去の特定の時点は話題にしていない	¿Alguna vez # en barco?	["has viajado","habías viajado"]	has viajado	今までの経験は haber の現在形＋過去分詞。過去完了には過去の基準時が要る。
-JT026	T04	T07	choose	今までの経験を尋ねている。過去の特定の時点は話題にしていない	¿# alguna vez a un actor famoso?	["Habías conocido","Has conocido"]	Has conocido	今までの経験は haber の現在形＋過去分詞。過去完了には過去の基準時が要る。
-JT027	T04	T07	choose	今までの経験を尋ねている。過去の特定の時点は話題にしていない	¿Alguna vez # comida japonesa?	["habéis probado","habíais probado"]	habéis probado	今までの経験は haber の現在形＋過去分詞。過去完了には過去の基準時が要る。
-JT028	T04	T07	choose	今までの経験を尋ねている。過去の特定の時点は話題にしていない	¿# alguna vez en esta ciudad?	["Ha vivido","Había vivido"]	Ha vivido	今までの経験は haber の現在形＋過去分詞。過去完了には過去の基準時が要る。
-JT029	T04	T08	choose	スペイン中部の日常会話で、すでに終わった日の出来事を伝える	Ayer # a mis tíos.	["visité","he visitado"]	visité	昨日などすでに閉じた時を点過去で報告する。現在完了との対比はスペイン中部の一般的な用法に限定。
-JT030	T04	T08	choose	スペイン中部の日常会話で、すでに終わった日の出来事を伝える	El lunes pasado # de viaje.	["hemos salido","salimos"]	salimos	昨日などすでに閉じた時を点過去で報告する。現在完了との対比はスペイン中部の一般的な用法に限定。
-JT031	T04	T08	choose	スペイン中部の日常会話で、すでに終わった日の出来事を伝える	En 2015 # ese puente.	["han construido","construyeron"]	construyeron	昨日などすでに閉じた時を点過去で報告する。現在完了との対比はスペイン中部の一般的な用法に限定。
-JT032	T04	T08	choose	スペイン中部の日常会話で、すでに終わった日の出来事を伝える	Anoche # un vaso.	["rompí","he roto"]	rompí	昨日などすでに閉じた時を点過去で報告する。現在完了との対比はスペイン中部の一般的な用法に限定。
-JT033	T05	T09	choose	後の出来事より先に完了していたことを明示する	Cuando llegamos, el banco ya #.	["había cerrado","cerró"]	había cerrado	過去の基準時より前に済んでいたことを過去完了で示す。
-JT034	T05	T09	choose	後の出来事より先に完了していたことを明示する	Cuando me invitó, ya # otros planes.	["había hecho","hice"]	había hecho	過去の基準時より前に済んでいたことを過去完了で示す。
-JT035	T05	T09	choose	後の出来事より先に完了していたことを明示する	Al volver, vi que alguien # mi bici.	["usó","había usado"]	había usado	過去の基準時より前に済んでいたことを過去完了で示す。
-JT036	T05	T09	choose	後の出来事より先に完了していたことを明示する	Cuando llegó el médico, el niño ya #.	["se había dormido","se durmió"]	se había dormido	過去の基準時より前に済んでいたことを過去完了で示す。
-JT037	T05	T10	choose	先に済んでいたのではなく、その場で続けて起きた	Cuando entró la profesora, todos #.	["se habían levantado","se levantaron"]	se levantaron	前後の出来事を点過去で順に並べる。過去完了だと順序が逆になる。
-JT038	T05	T10	choose	先に済んでいたのではなく、その場で続けて起きた	Al oír su nombre, Ana # la mano.	["levantó","había levantado"]	levantó	前後の出来事を点過去で順に並べる。過去完了だと順序が逆になる。
-JT039	T05	T10	choose	先に済んでいたのではなく、その場で続けて起きた	Cuando le di la noticia, Luis # a llorar.	["había empezado","empezó"]	empezó	前後の出来事を点過去で順に並べる。過去完了だと順序が逆になる。
-JT040	T05	T10	choose	先に済んでいたのではなく、その場で続けて起きた	Cuando vio el regalo, el niño #.	["había sonreído","sonrió"]	sonrió	前後の出来事を点過去で順に並べる。過去完了だと順序が逆になる。
-JT041	T06	T11	choose	予定表の読み上げに使える形を選ぶ	El último tren # a medianoche.	["salga","sale"]	sale	主節で確定した予定を現在形で伝えられる。接続法だけではこの平叙文を作れない。
-JT042	T06	T11	choose	予定表の読み上げに使える形を選ぶ	La tienda # mañana a las diez.	["abre","abra"]	abre	主節で確定した予定を現在形で伝えられる。接続法だけではこの平叙文を作れない。
-JT043	T06	T11	choose	予定表の読み上げに使える形を選ぶ	Los exámenes # el lunes.	["empiezan","empiecen"]	empiezan	主節で確定した予定を現在形で伝えられる。接続法だけではこの平叙文を作れない。
-JT044	T06	T11	choose	予定表の読み上げに使える形を選ぶ	El avión # esta noche.	["llegue","llega"]	llega	主節で確定した予定を現在形で伝えられる。接続法だけではこの平叙文を作れない。
-JT045	T06	T12	choose	これからの予定を伝える	Vamos a # en la playa.	["comeremos","comer"]	comer	ir a の後ろは不定詞。未来形を重ねない。
-JT046	T06	T12	choose	これからの予定を伝える	Voy a # a mis padres.	["llamaré","llamar"]	llamar	ir a の後ろは不定詞。未来形を重ねない。
-JT047	T06	T12	choose	これからの予定を伝える	¿Vas a # el coche?	["vender","venderás"]	vender	ir a の後ろは不定詞。未来形を重ねない。
-JT048	T06	T12	choose	これからの予定を伝える	Van a # un puente.	["construirán","construir"]	construir	ir a の後ろは不定詞。未来形を重ねない。
-JT049	T07	T13	choose	今の状況を断定せず、推測として表す	No responde. # en una reunión.	["Estará","Está"]	Estará	未来形で現在について推測する。現在形はここでは事実の報告。
-JT050	T07	T13	choose	今の状況を断定せず、推測として表す	No conozco su edad. # unos cuarenta años.	["Tiene","Tendrá"]	Tendrá	未来形で現在について推測する。現在形はここでは事実の報告。
-JT051	T07	T13	choose	今の状況を断定せず、推測として表す	No veo a los niños. # en el jardín.	["Estarán","Están"]	Estarán	未来形で現在について推測する。現在形はここでは事実の報告。
-JT052	T07	T13	choose	今の状況を断定せず、推測として表す	Llaman a la puerta. # el cartero.	["Será","Es"]	Será	未来形で現在について推測する。現在形はここでは事実の報告。
-JT053	T07	T14	choose	現在の状態でなく、もう起きたことを推測する	El plato está vacío. ¿Quién # todo?	["se habrá comido","se comerá"]	se habrá comido	未来完了は今から見た、すでに済んだことの推量。単純未来だと完了が明示されない。
-JT054	T07	T14	choose	現在の状態でなく、もう起きたことを推測する	No hay nadie. ¿Ya # todos?	["saldrán","habrán salido"]	habrán salido	未来完了は今から見た、すでに済んだことの推量。単純未来だと完了が明示されない。
-JT055	T07	T14	choose	現在の状態でなく、もう起きたことを推測する	Está mojado el suelo. ¿# esta noche?	["Lloverá","Habrá llovido"]	Habrá llovido	未来完了は今から見た、すでに済んだことの推量。単純未来だと完了が明示されない。
-JT056	T07	T14	choose	現在の状態でなく、もう起きたことを推測する	La carta ya no está aquí. ¿Se la # Pedro?	["habrá llevado","llevará"]	habrá llevado	未来完了は今から見た、すでに済んだことの推量。単純未来だと完了が明示されない。
-JT057	T08	T15	choose	当時の数や時刻をおおよそ見積もる	Cuando terminó la fiesta, # las dos.	["serían","serán"]	serían	過去の時点の見積もりは過去未来。未来形だけなら通常は今からの推量。
-JT058	T08	T15	choose	当時の数や時刻をおおよそ見積もる	En aquel momento # unas cincuenta personas.	["habría","habrá"]	habría	過去の時点の見積もりは過去未来。未来形だけなら通常は今からの推量。
-JT059	T08	T15	choose	当時の数や時刻をおおよそ見積もる	Cuando lo conocí, yo # diez años.	["tendré","tendría"]	tendría	過去の時点の見積もりは過去未来。未来形だけなら通常は今からの推量。
-JT060	T08	T15	choose	当時の数や時刻をおおよそ見積もる	Aquella maleta # veinte kilos cuando la pesé.	["pesaría","pesará"]	pesaría	過去の時点の見積もりは過去未来。未来形だけなら通常は今からの推量。
-JT061	T08	T16	choose	その時点での推量を表し、事実の断定を避ける	No vino ayer. # enfermo.	["Estaba","Estaría"]	Estaría	過去未来で過去の状況を推測する。線過去はこの場面で状況を事実として描く。
-JT062	T08	T16	choose	その時点での推量を表し、事実の断定を避ける	No miré el reloj. # las cinco.	["Serían","Eran"]	Serían	過去未来で過去の状況を推測する。線過去はこの場面で状況を事実として描く。
-JT063	T08	T16	choose	その時点での推量を表し、事実の断定を避ける	No los conté. # unos treinta.	["Había","Habría"]	Habría	過去未来で過去の状況を推測する。線過去はこの場面で状況を事実として描く。
-JT064	T08	T16	choose	その時点での推量を表し、事実の断定を避ける	No sé por qué se fue. # prisa.	["Tenía","Tendría"]	Tendría	過去未来で過去の状況を推測する。線過去はこの場面で状況を事実として描く。
-JT065	T09	T17	choose	未来の時点までには済んでいると明示する	A las ocho ya # de casa.	["saldré","habré salido"]	habré salido	未来完了は未来の基準時より前の完了を示す。単純未来はその時の動作にもなる。
-JT066	T09	T17	choose	未来の時点までには済んでいると明示する	Para junio ya # el curso.	["habremos terminado","terminaremos"]	habremos terminado	未来完了は未来の基準時より前の完了を示す。単純未来はその時の動作にもなる。
-JT067	T09	T17	choose	未来の時点までには済んでいると明示する	A esa hora mañana ya # en Valencia.	["habrán aterrizado","aterrizarán"]	habrán aterrizado	未来完了は未来の基準時より前の完了を示す。単純未来はその時の動作にもなる。
-JT068	T09	T17	choose	未来の時点までには済んでいると明示する	Dentro de un año ya # la carrera.	["acabará","habrá acabado"]	habrá acabado	未来完了は未来の基準時より前の完了を示す。単純未来はその時の動作にもなる。
-JT069	T09	T18	choose	過去の発言時から見て、期限までに完了する見込みだった	El lunes dijo que para el martes siguiente ya # el informe.	["había escrito","habría escrito"]	habría escrito	過去未来完了は過去から見た未来の完了。過去完了なら発言より前の完了になる。
-JT070	T09	T18	choose	過去の発言時から見て、期限までに完了する見込みだった	En enero pensábamos que para junio de ese año ya # la casa.	["habíamos vendido","habríamos vendido"]	habríamos vendido	過去未来完了は過去から見た未来の完了。過去完了なら発言より前の完了になる。
-JT071	T09	T18	choose	過去の発言時から見て、期限までに完了する見込みだった	Ayer me dijo que para mañana ya # el coche.	["habría reparado","había reparado"]	habría reparado	過去未来完了は過去から見た未来の完了。過去完了なら発言より前の完了になる。
-JT072	T09	T18	choose	過去の発言時から見て、期限までに完了する見込みだった	En abril creí que para mayo de ese año ya # todo.	["habían preparado","habrían preparado"]	habrían preparado	過去未来完了は過去から見た未来の完了。過去完了なら発言より前の完了になる。
-JT073	T10	T19	choose	今その場で、過去の能力を尋ねずに丁寧に依頼する	¿# usted abrir la ventana, por favor?	["Podría","Pudo"]	Podría	podría は今の依頼を控えめにする。点過去はできたかどうかを聞く。
-JT074	T10	T19	choose	今その場で、過去の能力を尋ねずに丁寧に依頼する	¿# ayudarme ahora, por favor?	["Pudiste","Podrías"]	Podrías	podría は今の依頼を控えめにする。点過去はできたかどうかを聞く。
-JT075	T10	T19	choose	今その場で、過去の能力を尋ねずに丁寧に依頼する	¿# ustedes esperar aquí un momento, por favor?	["Podrían","Pudieron"]	Podrían	podría は今の依頼を控えめにする。点過去はできたかどうかを聞く。
-JT076	T10	T19	choose	今その場で、過去の能力を尋ねずに丁寧に依頼する	¿# decirme la hora, por favor?	["Podría","Pudo"]	Podría	podría は今の依頼を控えめにする。点過去はできたかどうかを聞く。
-JT077	T10	T20	choose	仮に自分が相手の立場ならどうするか助言する	Yo que tú, # el billete hoy.	["compraría","compré"]	compraría	yo que tú や en tu lugar で仮定した行動に過去未来を使う。点過去なら実際にしたことになる。
-JT078	T10	T20	choose	仮に自分が相手の立場ならどうするか助言する	En tu lugar, # con el director.	["hablé","hablaría"]	hablaría	yo que tú や en tu lugar で仮定した行動に過去未来を使う。点過去なら実際にしたことになる。
-JT079	T10	T20	choose	仮に自分が相手の立場ならどうするか助言する	Yo que tú, no # ese contrato.	["firmé","firmaría"]	firmaría	yo que tú や en tu lugar で仮定した行動に過去未来を使う。点過去なら実際にしたことになる。
-JT080	T10	T20	choose	仮に自分が相手の立場ならどうするか助言する	En tu lugar, # una segunda opinión.	["pediría","pedí"]	pediría	yo que tú や en tu lugar で仮定した行動に過去未来を使う。点過去なら実際にしたことになる。
-JT081	T11	T21	choose	相手にその行動をするよう求めている	Mi jefe me pide que # temprano.	["llegue","llego"]	llegue	依頼や指示の内容を que＋接続法で表す。直説法は事実の報告に対応する。
-JT082	T11	T21	choose	相手にその行動をするよう求めている	Te ruego que me #.	["escuches","escuchas"]	escuches	依頼や指示の内容を que＋接続法で表す。直説法は事実の報告に対応する。
-JT083	T11	T21	choose	相手にその行動をするよう求めている	Quieren que nosotros # aquí.	["esperamos","esperemos"]	esperemos	依頼や指示の内容を que＋接続法で表す。直説法は事実の報告に対応する。
-JT084	T11	T21	choose	相手にその行動をするよう求めている	Les aconsejo que # más agua.	["beban","beben"]	beban	依頼や指示の内容を que＋接続法で表す。直説法は事実の報告に対応する。
-JT085	T11	T22	choose	命令でなく、本人がしていることの報告を伝える	Ana dice que # en un banco.	["trabaje","trabaja"]	trabaja	報告の decir que は直説法。接続法では指示として読まれ得る。
-JT086	T11	T22	choose	命令でなく、本人がしていることの報告を伝える	Pedro dice que sus hijos # en casa.	["comen","coman"]	comen	報告の decir que は直説法。接続法では指示として読まれ得る。
-JT087	T11	T22	choose	命令でなく、本人がしていることの報告を伝える	Mis amigos dicen que # cerca.	["vivan","viven"]	viven	報告の decir que は直説法。接続法では指示として読まれ得る。
-JT088	T11	T22	choose	命令でなく、本人がしていることの報告を伝える	El guía dice que el museo # los lunes.	["cierre","cierra"]	cierra	報告の decir que は直説法。接続法では指示として読まれ得る。
-JT089	T12	T23	choose	内容を否定しているが、その判断には確信がある	Sé que no # tiempo.	["tengas","tienes"]	tienes	否定は従属節内。sé que や estoy seguro de que で確かな事実として伝える。
-JT090	T12	T23	choose	内容を否定しているが、その判断には確信がある	Estoy segura de que no # aquí.	["vive","viva"]	vive	否定は従属節内。sé que や estoy seguro de que で確かな事実として伝える。
-JT091	T12	T23	choose	内容を否定しているが、その判断には確信がある	Sabemos que no # dinero.	["tienen","tengan"]	tienen	否定は従属節内。sé que や estoy seguro de que で確かな事実として伝える。
-JT092	T12	T23	choose	内容を否定しているが、その判断には確信がある	Es verdad que no # coche.	["tenga","tengo"]	tengo	否定は従属節内。sé que や estoy seguro de que で確かな事実として伝える。
-JT093	T12	T24	choose	疑いを表す通常の言い方を選ぶ	Dudo que el tren # puntual.	["es","sea"]	sea	dudar que や no creer que で判断を保留する場合は接続法が基本。
-JT094	T12	T24	choose	疑いを表す通常の言い方を選ぶ	No creo que # sitio.	["hay","haya"]	haya	dudar que や no creer que で判断を保留する場合は接続法が基本。
-JT095	T12	T24	choose	疑いを表す通常の言い方を選ぶ	Dudamos que Marta # venir.	["pueda","puede"]	pueda	dudar que や no creer que で判断を保留する場合は接続法が基本。
-JT096	T12	T24	choose	疑いを表す通常の言い方を選ぶ	No estoy seguro de que ellos lo #.	["saben","sepan"]	sepan	dudar que や no creer que で判断を保留する場合は接続法が基本。
-JT097	T13	T25	choose	相手の状況を知ったうえで、気持ちを伝える	Me alegro de que # aquí.	["estés","estás"]	estés	感情の対象を que＋接続法で示す。事実でも直説法とは限らない。
-JT098	T13	T25	choose	相手の状況を知ったうえで、気持ちを伝える	Siento que no # venir.	["puedes","puedas"]	puedas	感情の対象を que＋接続法で示す。事実でも直説法とは限らない。
-JT099	T13	T25	choose	相手の状況を知ったうえで、気持ちを伝える	Me sorprende que # tanto.	["trabajen","trabajan"]	trabajen	感情の対象を que＋接続法で示す。事実でも直説法とは限らない。
-JT100	T13	T25	choose	相手の状況を知ったうえで、気持ちを伝える	Me preocupa que no # nada.	["coma","come"]	coma	感情の対象を que＋接続法で示す。事実でも直説法とは限らない。
-JT101	T13	T26	choose	行動が必要だ、望ましいと評価する	Es necesario que todos #.	["participen","participan"]	participen	es necesario、es importante、es mejor などの評価を受ける節では接続法。
-JT102	T13	T26	choose	行動が必要だ、望ましいと評価する	Es importante que vosotros # bien.	["dormís","durmáis"]	durmáis	es necesario、es importante、es mejor などの評価を受ける節では接続法。
-JT103	T13	T26	choose	行動が必要だ、望ましいと評価する	Es mejor que # juntos.	["vamos","vayamos"]	vayamos	es necesario、es importante、es mejor などの評価を受ける節では接続法。
-JT104	T13	T26	choose	行動が必要だ、望ましいと評価する	Es una pena que no # más tiempo.	["tengamos","tenemos"]	tengamos	es necesario、es importante、es mejor などの評価を受ける節では接続法。
-JT105	T14	T27	choose	特定の候補はまだいない。条件を満たす人や物を求める	Busco una tienda que # abierta de noche.	["esté","está"]	esté	該当する対象の存在を前提にせず条件を示すため接続法を使う。
-JT106	T14	T27	choose	特定の候補はまだいない。条件を満たす人や物を求める	Necesito a alguien que # alemán.	["hable","habla"]	hable	該当する対象の存在を前提にせず条件を示すため接続法を使う。
-JT107	T14	T27	choose	特定の候補はまだいない。条件を満たす人や物を求める	Queremos un piso que # dos baños.	["tiene","tenga"]	tenga	該当する対象の存在を前提にせず条件を示すため接続法を使う。
-JT108	T14	T27	choose	特定の候補はまだいない。条件を満たす人や物を求める	Buscan un hotel que # perros.	["acepte","acepta"]	acepte	該当する対象の存在を前提にせず条件を示すため接続法を使う。
-JT109	T14	T28	choose	すでに知っている特定の人や物のことを話している	Busco las gafas que # ayer en la oficina.	["dejara","dejé"]	dejé	事実として分かっている特徴を説明する関係節なので直説法。
-JT110	T14	T28	choose	すでに知っている特定の人や物のことを話している	Conozco al chico que # en esa tienda.	["trabaja","trabaje"]	trabaja	事実として分かっている特徴を説明する関係節なので直説法。
-JT111	T14	T28	choose	すでに知っている特定の人や物のことを話している	Tengo una prima que # cinco idiomas.	["hable","habla"]	habla	事実として分かっている特徴を説明する関係節なので直説法。
-JT112	T14	T28	choose	すでに知っている特定の人や物のことを話している	Aquí está el regalo que me # ayer.	["dieras","diste"]	diste	事実として分かっている特徴を説明する関係節なので直説法。
-JT113	T15	T29	choose	別の人にそうしてもらうための行動	Te doy la llave para que # entrar.	["puedes","puedas"]	puedas	目的の para que に続く動詞は接続法。動作主も確かめる。
-JT114	T15	T29	choose	別の人にそうしてもらうための行動	Le escribo para que # la fecha.	["recuerde","recuerda"]	recuerde	目的の para que に続く動詞は接続法。動作主も確かめる。
-JT115	T15	T29	choose	別の人にそうしてもらうための行動	Abrimos la puerta para que # los niños.	["pasen","pasan"]	pasen	目的の para que に続く動詞は接続法。動作主も確かめる。
-JT116	T15	T29	choose	別の人にそうしてもらうための行動	Hablo bajo para que nadie me #.	["oye","oiga"]	oiga	目的の para que に続く動詞は接続法。動作主も確かめる。
-JT117	T15	T30	choose	これからの条件や、たとえそうでもという仮定を伝える	Te llamaré en caso de que # ayuda.	["necesito","necesite"]	necesite	a menos que などの条件や、事実と断定しない aunque に接続法を使う。
-JT118	T15	T30	choose	これからの条件や、たとえそうでもという仮定を伝える	Saldré aunque mañana #.	["lloverá","llueva"]	llueva	a menos que などの条件や、事実と断定しない aunque に接続法を使う。
-JT119	T15	T30	choose	これからの条件や、たとえそうでもという仮定を伝える	Voy a ir a menos que me # enfermo.	["ponga","pongo"]	ponga	a menos que などの条件や、事実と断定しない aunque に接続法を使う。
-JT120	T15	T30	choose	これからの条件や、たとえそうでもという仮定を伝える	Te lo presto con tal de que me lo # el lunes.	["devuelves","devuelvas"]	devuelvas	a menos que などの条件や、事実と断定しない aunque に接続法を使う。
-JT121	T16	T31	choose	このあと実際にそうなった時の行動を伝える	Te escribiré cuando # a Chile.	["llegue","llegaré"]	llegue	これからの時を示す cuando、hasta que、en cuanto の節では接続法。
-JT122	T16	T31	choose	このあと実際にそうなった時の行動を伝える	No empezaré hasta que # todos.	["estarán","estén"]	estén	これからの時を示す cuando、hasta que、en cuanto の節では接続法。
-JT123	T16	T31	choose	このあと実際にそうなった時の行動を伝える	En cuanto lo #, te avisaré.	["sepa","sabré"]	sepa	これからの時を示す cuando、hasta que、en cuanto の節では接続法。
-JT124	T16	T31	choose	このあと実際にそうなった時の行動を伝える	Cuando # de trabajar, iremos al cine.	["acabes","acabarás"]	acabes	これからの時を示す cuando、hasta que、en cuanto の節では接続法。
-JT125	T16	T32	choose	繰り返す習慣、または時刻についての質問	Siempre canto cuando # solo.	["estoy","esté"]	estoy	習慣は直説法。疑問の cuándo は未来の時を導く接続詞ではない。
-JT126	T16	T32	choose	繰り返す習慣、または時刻についての質問	No sé cuándo # el próximo avión.	["salga","saldrá"]	saldrá	習慣は直説法。疑問の cuándo は未来の時を導く接続詞ではない。
-JT127	T16	T32	choose	繰り返す習慣、または時刻についての質問	Cuando # calor, solemos ir al río.	["haga","hace"]	hace	習慣は直説法。疑問の cuándo は未来の時を導く接続詞ではない。
-JT128	T16	T32	choose	繰り返す習慣、または時刻についての質問	¿Cuándo # tus padres mañana?	["llegarán","lleguen"]	llegarán	習慣は直説法。疑問の cuándo は未来の時を導く接続詞ではない。
-JT129	T17	T33	choose	すでに起きたことについて、今の気持ちや疑いを伝える	Me alegro de que ayer # el examen.	["hayas aprobado","apruebes"]	hayas aprobado	主節は今、対象はそれより前。接続法現在完了で完了を明示する。
-JT130	T17	T33	choose	すでに起きたことについて、今の気持ちや疑いを伝える	Siento que anoche no # venir.	["hayas podido","puedas"]	hayas podido	主節は今、対象はそれより前。接続法現在完了で完了を明示する。
-JT131	T17	T33	choose	すでに起きたことについて、今の気持ちや疑いを伝える	Dudo que ayer # el trabajo.	["entreguen","hayan entregado"]	hayan entregado	主節は今、対象はそれより前。接続法現在完了で完了を明示する。
-JT132	T17	T33	choose	すでに起きたことについて、今の気持ちや疑いを伝える	Me sorprende que la semana pasada # tanto.	["haya nevado","nieve"]	haya nevado	主節は今、対象はそれより前。接続法現在完了で完了を明示する。
-JT133	T17	T34	choose	今、これから始まる動作に期待している	Espero que mañana # tu nuevo curso.	["hayas empezado","empieces"]	empieces	未来の時点までの完了は求めていない。これからする動作に接続法現在を使う。
-JT134	T17	T34	choose	今、これから始まる動作に期待している	Quiero que # ahora mismo.	["vengas","hayas venido"]	vengas	未来の時点までの完了は求めていない。これからする動作に接続法現在を使う。
-JT135	T17	T34	choose	今、これから始まる動作に期待している	Te pido que me # en este momento.	["hayas escuchado","escuches"]	escuches	未来の時点までの完了は求めていない。これからする動作に接続法現在を使う。
-JT136	T17	T34	choose	今、これから始まる動作に期待している	Prefiero que # de casa dentro de una hora.	["hayamos salido","salgamos"]	salgamos	未来の時点までの完了は求めていない。これからする動作に接続法現在を使う。
-JT137	T18	T35	choose	その時点よりも前に終わっていたことを明示する	Me alegró que ya # un piso el mes anterior.	["encontraras","hubieras encontrado"]	hubieras encontrado	過去の感情・判断より先に完了した内容を接続法過去完了で示す。
-JT138	T18	T35	choose	その時点よりも前に終わっていたことを明示する	Me sorprendió que ya # sin despedirse.	["se hubieran ido","se fueran"]	se hubieran ido	過去の感情・判断より先に完了した内容を接続法過去完了で示す。
-JT139	T18	T35	choose	その時点よりも前に終わっていたことを明示する	Dudaba que la carta ya #.	["hubiera llegado","llegara"]	hubiera llegado	過去の感情・判断より先に完了した内容を接続法過去完了で示す。
-JT140	T18	T35	choose	その時点よりも前に終わっていたことを明示する	Sentí que no # venir el día anterior.	["pudieras","hubieras podido"]	hubieras podido	過去の感情・判断より先に完了した内容を接続法過去完了で示す。
-JT141	T18	T36	choose	当時、これからしてほしいと頼んだ	Ayer te pedí que me # al día siguiente.	["hubieras llamado","llamaras"]	llamaras	過去の依頼より後の行為は通常、接続法過去。過去完了では先行する完了となる。
-JT142	T18	T36	choose	当時、これからしてほしいと頼んだ	Me pidió que # con ella esa misma tarde.	["hubiera ido","fuera"]	fuera	過去の依頼より後の行為は通常、接続法過去。過去完了では先行する完了となる。
-JT143	T18	T36	choose	当時、これからしてほしいと頼んだ	Querían que yo # el lunes siguiente.	["empezara","hubiera empezado"]	empezara	過去の依頼より後の行為は通常、接続法過去。過去完了では先行する完了となる。
-JT144	T18	T36	choose	当時、これからしてほしいと頼んだ	Nos pidió que # al día siguiente.	["hubiéramos vuelto","volviéramos"]	volviéramos	過去の依頼より後の行為は通常、接続法過去。過去完了では先行する完了となる。
-JT145	T19	T37	choose	願いや疑いを抱いているのは今。相手の状態も今のこと	Dudo que Julia # en casa ahora.	["esté","estuviera"]	esté	現在を基準に同時の状態を示す接続法現在。
-JT146	T19	T37	choose	願いや疑いを抱いているのは今。相手の状態も今のこと	Me alegro de que hoy # libre.	["estuvieras","estés"]	estés	現在を基準に同時の状態を示す接続法現在。
-JT147	T19	T37	choose	願いや疑いを抱いているのは今。相手の状態も今のこと	No creo que ahora # suficiente agua.	["haya","hubiera"]	haya	現在を基準に同時の状態を示す接続法現在。
-JT148	T19	T37	choose	願いや疑いを抱いているのは今。相手の状態も今のこと	Me preocupa que ahora no # dormir.	["puedas","pudieras"]	puedas	現在を基準に同時の状態を示す接続法現在。
-JT149	T19	T38	choose	判断の時点と動作の前後関係を両方保つ	Aquel día dudé que ya # la carta.	["hubieran leído","hayan leído"]	hubieran leído	完了の助動詞を主節の基準時に合わせる。両方とも過去に閉じた場合は hubiera 系。
-JT150	T19	T38	choose	判断の時点と動作の前後関係を両方保つ	En 2018 nos sorprendió que el pueblo ya # tanto.	["haya cambiado","hubiera cambiado"]	hubiera cambiado	完了の助動詞を主節の基準時に合わせる。両方とも過去に閉じた場合は hubiera 系。
-JT151	T19	T38	choose	判断の時点と動作の前後関係を両方保つ	Entonces me alegró que ya # a salvo.	["hayan llegado","hubieran llegado"]	hubieran llegado	完了の助動詞を主節の基準時に合わせる。両方とも過去に閉じた場合は hubiera 系。
-JT152	T19	T38	choose	判断の時点と動作の前後関係を両方保つ	Ayer me extrañó que la noche anterior nadie #.	["hubiera llamado","haya llamado"]	hubiera llamado	完了の助動詞を主節の基準時に合わせる。両方とも過去に閉じた場合は hubiera 系。
-JT153	T20	T39	choose	明日の予定はまだ決まっていない。実現しうる条件として話す	Si mañana # viento, no saldremos.	["hace","hará"]	hace	未来についても現実的な条件の si 節には直説法現在。疑問の si とは異なる。
-JT154	T20	T39	choose	明日の予定はまだ決まっていない。実現しうる条件として話す	Si me # el libro, lo leeré.	["prestas","prestarás"]	prestas	未来についても現実的な条件の si 節には直説法現在。疑問の si とは異なる。
-JT155	T20	T39	choose	明日の予定はまだ決まっていない。実現しうる条件として話す	Si # tiempo mañana, pasaré por allí.	["tendré","tengo"]	tengo	未来についても現実的な条件の si 節には直説法現在。疑問の si とは異なる。
-JT156	T20	T39	choose	明日の予定はまだ決まっていない。実現しうる条件として話す	Si # tarde, llámame.	["llegas","llegarás"]	llegas	未来についても現実的な条件の si 節には直説法現在。疑問の si とは異なる。
-JT157	T20	T40	choose	今の現実とは違う状況を想像する	Si yo # tú, esperaría.	["sería","fuera"]	fuera	仮定の si 節は接続法過去。過去未来は通常、結果の側に置く。
-JT158	T20	T40	choose	今の現実とは違う状況を想像する	Si # más dinero, viajaríamos más.	["tuviéramos","tendríamos"]	tuviéramos	仮定の si 節は接続法過去。過去未来は通常、結果の側に置く。
-JT159	T20	T40	choose	今の現実とは違う状況を想像する	Si Ana # conducir, iría sola.	["sabría","supiera"]	supiera	仮定の si 節は接続法過去。過去未来は通常、結果の側に置く。
-JT160	T20	T40	choose	今の現実とは違う状況を想像する	Si # más cerca, te vería a menudo.	["vivirías","vivieras"]	vivieras	仮定の si 節は接続法過去。過去未来は通常、結果の側に置く。
-JT161	T21	T41	choose	過去に実際にはしなかったことを条件にする	Si # el mapa, no nos habríamos perdido.	["habríamos llevado","hubiéramos llevado"]	hubiéramos llevado	過去の反実条件は si＋接続法過去完了。主節の habría を条件節に移さない。
-JT162	T21	T41	choose	過去に実際にはしなかったことを条件にする	Si me # antes, habría reservado mesa.	["hubieras avisado","habrías avisado"]	hubieras avisado	過去の反実条件は si＋接続法過去完了。主節の habría を条件節に移さない。
-JT163	T21	T41	choose	過去に実際にはしなかったことを条件にする	Si # menos, habríamos salido.	["hubiera llovido","habría llovido"]	hubiera llovido	過去の反実条件は si＋接続法過去完了。主節の habría を条件節に移さない。
-JT164	T21	T41	choose	過去に実際にはしなかったことを条件にする	Si # el autobús, habría llegado a tiempo.	["habría tomado","hubiese tomado"]	hubiese tomado	過去の反実条件は si＋接続法過去完了。主節の habría を条件節に移さない。
-JT165	T21	T42	choose	結果は過去に完結せず、今現在の状態を想像している	Si hubiera aceptado, ahora # en Roma.	["habría vivido","viviría"]	viviría	条件が過去でも現在の状態なら主節は過去未来。過去未来完了は完了した結果に目を向ける。
-JT166	T21	T42	choose	結果は過去に完結せず、今現在の状態を想像している	Si hubieras estudiado más, ahora # la respuesta.	["habrías sabido","sabrías"]	sabrías	条件が過去でも現在の状態なら主節は過去未来。過去未来完了は完了した結果に目を向ける。
-JT167	T21	T42	choose	結果は過去に完結せず、今現在の状態を想像している	Si hubiera dormido, ahora no # tanto sueño.	["tendría","habría tenido"]	tendría	条件が過去でも現在の状態なら主節は過去未来。過去未来完了は完了した結果に目を向ける。
-JT168	T21	T42	choose	結果は過去に完結せず、今現在の状態を想像している	Si no hubiera perdido el vuelo, ahora # contigo.	["habría estado","estaría"]	estaría	条件が過去でも現在の状態なら主節は過去未来。過去未来完了は完了した結果に目を向ける。
-JT169	T22	T43	choose	以前聞いた発言を後日伝える。当時はまだ先の予定だった	En enero dijo que en marzo de ese año # a Japón.	["viajaría","había viajado"]	viajaría	過去の発言時点から見た未来は過去未来。過去完了なら発言前の出来事。
-JT170	T22	T43	choose	以前聞いた発言を後日伝える。当時はまだ先の予定だった	Dijo que al día siguiente # la cuenta.	["había pagado","pagaría"]	pagaría	過去の発言時点から見た未来は過去未来。過去完了なら発言前の出来事。
-JT171	T22	T43	choose	以前聞いた発言を後日伝える。当時はまだ先の予定だった	Nos anunció que la semana siguiente # el curso.	["empezaría","había empezado"]	empezaría	過去の発言時点から見た未来は過去未来。過去完了なら発言前の出来事。
-JT172	T22	T43	choose	以前聞いた発言を後日伝える。当時はまだ先の予定だった	Prometió que dos días después # el dinero.	["devolvería","había devuelto"]	devolvería	過去の発言時点から見た未来は過去未来。過去完了なら発言前の出来事。
-JT173	T22	T44	choose	過去に受けた頼みや指示を伝える	El médico me aconsejó que # menos café.	["tomara","tomaría"]	tomara	pedir、rogar、aconsejar などによる過去の働きかけには接続法過去。
-JT174	T22	T44	choose	過去に受けた頼みや指示を伝える	Me rogó que no se lo # a nadie.	["diría","dijera"]	dijera	pedir、rogar、aconsejar などによる過去の働きかけには接続法過去。
-JT175	T22	T44	choose	過去に受けた頼みや指示を伝える	Nos pidieron que # los zapatos fuera.	["dejaríamos","dejáramos"]	dejáramos	pedir、rogar、aconsejar などによる過去の働きかけには接続法過去。
-JT176	T22	T44	choose	過去に受けた頼みや指示を伝える	Mi amiga me pidió que la # en la estación.	["esperara","esperaría"]	esperara	pedir、rogar、aconsejar などによる過去の働きかけには接続法過去。
-JT177	T23	T45	choose	駅に着いた時点で、すでに起きていたことを説明する	Al llegar vi que # el último tren.	["había perdido","perdí"]	había perdido	基準より前の完了は過去完了。そこで初めて起こった出来事との区別。
-JT178	T23	T45	choose	駅に着いた時点で、すでに起きていたことを説明する	Cuando llegamos, la taquilla ya #.	["había cerrado","cerró"]	había cerrado	基準より前の完了は過去完了。そこで初めて起こった出来事との区別。
-JT179	T23	T45	choose	駅に着いた時点で、すでに起きていたことを説明する	Al entrar vi que alguien # mi asiento.	["ocupó","había ocupado"]	había ocupado	基準より前の完了は過去完了。そこで初めて起こった出来事との区別。
-JT180	T23	T45	choose	駅に着いた時点で、すでに起きていたことを説明する	Cuando llegué, el grupo ya #.	["se había marchado","se marchó"]	se había marchado	基準より前の完了は過去完了。そこで初めて起こった出来事との区別。
-JT181	T23	T46	choose	今、目の前の状況から直前の出来事を推測する	La maleta está abierta. ¿Quién la #?	["abrirá","habrá abierto"]	habrá abierto	現在から過去を推し量る未来完了。現時点での状態の推測なら単純未来もある。
-JT182	T23	T46	choose	今、目の前の状況から直前の出来事を推測する	No veo a Eva. ¿Ya # al tren?	["habrá subido","subirá"]	habrá subido	現在から過去を推し量る未来完了。現時点での状態の推測なら単純未来もある。
-JT183	T23	T46	choose	今、目の前の状況から直前の出来事を推測する	La calle está blanca. # durante la noche.	["Nevará","Habrá nevado"]	Habrá nevado	現在から過去を推し量る未来完了。現時点での状態の推測なら単純未来もある。
-JT184	T23	T46	choose	今、目の前の状況から直前の出来事を推測する	No queda café. ¿Quién lo # todo?	["tomará","habrá tomado"]	habrá tomado	現在から過去を推し量る未来完了。現時点での状態の推測なら単純未来もある。
-JT185	T23	T47	choose	旅行の予定をまだ実現していない条件に結び付ける	Cuando # el viaje, te contaré todo.	["terminará","termine"]	termine	時を表す cuando は接続法、現実的な条件の si は直説法。
-JT186	T23	T47	choose	旅行の予定をまだ実現していない条件に結び付ける	Si el vuelo # a tiempo, llegaremos a cenar.	["sale","saldrá"]	sale	時を表す cuando は接続法、現実的な条件の si は直説法。
-JT187	T23	T47	choose	旅行の予定をまだ実現していない条件に結び付ける	No bajaré hasta que el autobús #.	["pare","parará"]	pare	時を表す cuando は接続法、現実的な条件の si は直説法。
-JT188	T23	T47	choose	旅行の予定をまだ実現していない条件に結び付ける	Si me # el pasaporte, podré salir.	["traerás","traes"]	traes	時を表す cuando は接続法、現実的な条件の si は直説法。
-JT189	T24	T48	choose	会合について、相手に行動を求める	Te pido que # la fecha.	["confirmas","confirmes"]	confirmes	que 以下が依頼・希望なら接続法。過去の主節にはこの場面では接続法過去を対応させる。
-JT190	T24	T48	choose	会合について、相手に行動を求める	Ayer le pedí que # la reunión.	["cambiaría","cambiara"]	cambiara	que 以下が依頼・希望なら接続法。過去の主節にはこの場面では接続法過去を対応させる。
-JT191	T24	T48	choose	会合について、相手に行動を求める	Queremos que Ana # con nosotros.	["venga","viene"]	venga	que 以下が依頼・希望なら接続法。過去の主節にはこの場面では接続法過去を対応させる。
-JT192	T24	T48	choose	会合について、相手に行動を求める	El director pidió que todos # allí a las ocho.	["estarían","estuvieran"]	estuvieran	que 以下が依頼・希望なら接続法。過去の主節にはこの場面では接続法過去を対応させる。
-JT193	T24	T49	choose	会合について、事実を報告するか、実現を疑うかを読み取る	Sé que el jefe no # mañana.	["viene","venga"]	viene	sé que、es verdad que は事実の提示。dudo que、no creo que は判断の保留。
-JT194	T24	T49	choose	会合について、事実を報告するか、実現を疑うかを読み取る	Dudo que nos # permiso.	["dan","den"]	den	sé que、es verdad que は事実の提示。dudo que、no creo que は判断の保留。
-JT195	T24	T49	choose	会合について、事実を報告するか、実現を疑うかを読み取る	Es verdad que el hotel # lejos.	["está","esté"]	está	sé que、es verdad que は事実の提示。dudo que、no creo que は判断の保留。
-JT196	T24	T49	choose	会合について、事実を報告するか、実現を疑うかを読み取る	No creo que la sala # libre.	["esté","está"]	esté	sé que、es verdad que は事実の提示。dudo que、no creo que は判断の保留。
-JT197	T24	T50	choose	発言した時点と、伝えられた出来事の順序を判断する	Dijo que el día anterior # con Luis.	["había hablado","hablaría"]	había hablado	発言より前は過去完了、発言より先は過去未来。
-JT198	T24	T50	choose	発言した時点と、伝えられた出来事の順序を判断する	Dijo que al día siguiente # la invitación.	["había enviado","enviaría"]	enviaría	発言より前は過去完了、発言より先は過去未来。
-JT199	T24	T50	choose	発言した時点と、伝えられた出来事の順序を判断する	Explicó que ya # la sala la semana anterior.	["reservaría","había reservado"]	había reservado	発言より前は過去完了、発言より先は過去未来。
-JT200	T24	T50	choose	発言した時点と、伝えられた出来事の順序を判断する	Anunció que la semana siguiente # otra reunión.	["habría","había habido"]	habría	発言より前は過去完了、発言より先は過去未来。
-JR001	R01	R01	interpret	先行詞を選ぶ	La bici que dejó Sara es de Pedro.	["La bici","Sara","Pedro"]	La bici	関係節を外し、何について説明が加わったのか確認する。
-JR002	R01	R01	interpret	先行詞を選ぶ	Me gusta el pan que vende Juan.	["Juan","el pan","Me"]	el pan	関係節を外し、何について説明が加わったのか確認する。
-JR003	R01	R01	interpret	先行詞を選ぶ	Los hijos de Luis, que viven lejos, llegan hoy.	["Luis","hoy","Los hijos"]	Los hijos	関係節を外し、何について説明が加わったのか確認する。
-JR004	R01	R01	interpret	先行詞を選ぶ	Traje una caja que contiene fotos de mi padre.	["fotos","una caja","mi padre"]	una caja	関係節を外し、何について説明が加わったのか確認する。
-JR005	R02	R02	interpret	que が節の中で果たす役割を選ぶ	El pez que compró mi padre está aquí.	["主語","間接目的語","直接目的語"]	直接目的語	元の語順に戻し、動作をする側か、動作の対象かを考える。
-JR006	R02	R02	interpret	que が節の中で果たす役割を選ぶ	La mujer que ganó el premio vive lejos.	["主語","直接目的語","間接目的語"]	主語	元の語順に戻し、動作をする側か、動作の対象かを考える。
-JR007	R02	R02	interpret	que が節の中で果たす役割を選ぶ	No veo los vasos que lavaste.	["主語","間接目的語","直接目的語"]	直接目的語	元の語順に戻し、動作をする側か、動作の対象かを考える。
-JR008	R02	R02	interpret	que が節の中で果たす役割を選ぶ	El niño que rompió el vaso pidió perdón.	["主語","直接目的語","間接目的語"]	主語	元の語順に戻し、動作をする側か、動作の対象かを考える。
-JR009	R03	R03	exclude	入らない形を選ぶ	La cantante # vimos recibió un premio.	["al que","que","a quien","a la que"]	al que	人を指す直接目的語では que 単独も使える。a quien や a＋定冠詞＋que は先行詞の性数を確認。
-JR010	R03	R03	exclude	入らない形を選ぶ	El actor # conocí nació en Lima.	["a las que","que","a quien","al que"]	a las que	人を指す直接目的語では que 単独も使える。a quien や a＋定冠詞＋que は先行詞の性数を確認。
-JR011	R03	R03	exclude	入らない形を選ぶ	Los músicos # invitamos ya están aquí.	["que","a quienes","a los que","a quien"]	a quien	人を指す直接目的語では que 単独も使える。a quien や a＋定冠詞＋que は先行詞の性数を確認。
-JR012	R03	R03	exclude	入らない形を選ぶ	Las chicas # entrevisté son de Chile.	["que","a quienes","al que","a las que"]	al que	人を指す直接目的語では que 単独も使える。a quien や a＋定冠詞＋que は先行詞の性数を確認。
-JR013	R04	R04	choose	空欄に入る形を選ぶ	La persona # confío vive aquí.	["a quien","en quien","por quien"]	en quien	前置詞を含む元の動詞句に戻す。hablar con は会話相手、hablar de は話題、depender de は依存先、confiar en は信頼する相手。
-JR014	R04	R04	choose	空欄に入る形を選ぶ	El asunto # hablamos era urgente.	["al que","con quien","del que"]	del que	前置詞を含む元の動詞句に戻す。hablar con は会話相手、hablar de は話題、depender de は依存先、confiar en は信頼する相手。
-JR015	R04	R04	choose	空欄に入る形を選ぶ	El sueldo # dependo es bajo.	["del que","al que","por quien"]	del que	前置詞を含む元の動詞句に戻す。hablar con は会話相手、hablar de は話題、depender de は依存先、confiar en は信頼する相手。
-JR016	R04	R04	choose	空欄に入る形を選ぶ	El resultado # depende la nota se publica hoy.	["al que","con quien","del que"]	del que	前置詞を含む元の動詞句に戻す。hablar con は会話相手、hablar de は話題、depender de は依存先、confiar en は信頼する相手。
-JR017	R05	R05	exclude	入らない形を選ぶ	El piso # vivo es pequeño.	["en que","en la que","en el que","en el cual"]	en la que	物や場所を受ける en que はここで可能。冠詞を付けるときは先行詞と性数を合わせる。
-JR018	R05	R05	exclude	入らない形を選ぶ	La escuela # estudié ya no existe.	["en el cual","en que","en la que","en la cual"]	en el cual	物や場所を受ける en que はここで可能。冠詞を付けるときは先行詞と性数を合わせる。
-JR019	R05	R05	exclude	入らない形を選ぶ	Los países # trabajé están lejos.	["en el que","en que","en los que","en los cuales"]	en el que	物や場所を受ける en que はここで可能。冠詞を付けるときは先行詞と性数を合わせる。
-JR020	R05	R05	exclude	入らない形を選ぶ	Las casas # viví eran antiguas.	["en que","en las que","en las cuales","en los cuales"]	en los cuales	物や場所を受ける en que はここで可能。冠詞を付けるときは先行詞と性数を合わせる。
-JR021	R06	R06	choose	空欄に入る形を選ぶ	La novela # terminé hoy me hizo llorar.	["la cual","la que","que"]	que	前置詞もコンマもない限定節。ここで el cual や el que を裸の que の代わりには置けない。
-JR022	R06	R06	choose	空欄に入る形を選ぶ	Los zapatos # llevo son nuevos.	["los cuales","que","los que"]	que	前置詞もコンマもない限定節。ここで el cual や el que を裸の que の代わりには置けない。
-JR023	R06	R06	choose	空欄に入る形を選ぶ	El taxi # pedimos no llegó.	["el cual","el que","que"]	que	前置詞もコンマもない限定節。ここで el cual や el que を裸の que の代わりには置けない。
-JR024	R06	R06	choose	空欄に入る形を選ぶ	Las ventanas # dan al patio están rotas.	["que","las cuales","las que"]	que	前置詞もコンマもない限定節。ここで el cual や el que を裸の que の代わりには置けない。
-JR025	R07	R07	exclude	入らない形を選ぶ	La médica # fui a cenar llegó tarde.	["con quien","con la que","con quienes","con la cual"]	con quienes	quien は単数、quienes は複数。定冠詞を使う形では性にも注意する。
-JR026	R07	R07	exclude	入らない形を選ぶ	Los primos # salgo viven cerca.	["con quienes","con quien","con los que","con los cuales"]	con quien	quien は単数、quienes は複数。定冠詞を使う形では性にも注意する。
-JR027	R07	R07	exclude	入らない形を選ぶ	El señor # te hablé es mi socio.	["de quienes","de quien","del que","del cual"]	de quienes	quien は単数、quienes は複数。定冠詞を使う形では性にも注意する。
-JR028	R07	R07	exclude	入らない形を選ぶ	Las vecinas # juego al tenis son amigas.	["con quien","con quienes","con las que","con las cuales"]	con quien	quien は単数、quienes は複数。定冠詞を使う形では性にも注意する。
-JR029	R08	R08	interpret	関係節の働きを選ぶ	Los jugadores que estaban cansados salieron.	["疲れた選手に限定","選手全員について補足"]	疲れた選手に限定	コンマで挟むと、すでに決まった対象に説明を加える。コンマなしは該当する対象を限定する。
-JR030	R08	R08	interpret	関係節の働きを選ぶ	Los jugadores, que estaban cansados, salieron.	["疲れた選手に限定","選手全員について補足"]	選手全員について補足	コンマで挟むと、すでに決まった対象に説明を加える。コンマなしは該当する対象を限定する。
-JR031	R08	R08	interpret	関係節の働きを選ぶ	Las cartas, que eran antiguas, se vendieron.	["古い手紙に限定","手紙すべてについて補足"]	手紙すべてについて補足	コンマで挟むと、すでに決まった対象に説明を加える。コンマなしは該当する対象を限定する。
-JR032	R08	R08	interpret	関係節の働きを選ぶ	Las cartas que eran antiguas se vendieron.	["古い手紙に限定","手紙すべてについて補足"]	古い手紙に限定	コンマで挟むと、すでに決まった対象に説明を加える。コンマなしは該当する対象を限定する。
-JR033	R09	R09	choose	文脈に合う形を選ぶ	De las dos tazas, quiero # tiene flores.	["la que","el que","quien"]	la que	名詞を省略するときも元の名詞の性数を保つ。人以外の物を quien では受けない。
-JR034	R09	R09	choose	文脈に合う形を選ぶ	Entre estos coches, prefiero # cuesta menos.	["la que","quien","el que"]	el que	名詞を省略するときも元の名詞の性数を保つ。人以外の物を quien では受けない。
-JR035	R09	R09	choose	文脈に合う形を選ぶ	De estas botas, me quedo con # son negras.	["las que","los que","quienes"]	las que	名詞を省略するときも元の名詞の性数を保つ。人以外の物を quien では受けない。
-JR036	R09	R09	choose	文脈に合う形を選ぶ	De todos los libros, elegí # tenían fotos.	["las que","los que","quienes"]	los que	名詞を省略するときも元の名詞の性数を保つ。人以外の物を quien では受けない。
-JR037	R10	R10	choose	物の名前を特定せず「〜すること」を表す形を選ぶ	No puedo creer # acaba de pasar.	["lo que","lo cual","el cual"]	lo que	先行詞なしで内容を指すなら lo que。lo cual はここで単独の名詞節を作れない。
-JR038	R10	R10	choose	物の名前を特定せず「〜すること」を表す形を選ぶ	Esto es # quería decir.	["lo cual","lo que","la cual"]	lo que	先行詞なしで内容を指すなら lo que。lo cual はここで単独の名詞節を作れない。
-JR039	R10	R10	choose	物の名前を特定せず「〜すること」を表す形を選ぶ	# me preocupa es el precio.	["Lo cual","La cual","Lo que"]	Lo que	先行詞なしで内容を指すなら lo que。lo cual はここで単独の名詞節を作れない。
-JR040	R10	R10	choose	物の名前を特定せず「〜すること」を表す形を選ぶ	Explícame # ocurrió en clase.	["lo cual","lo que","los cuales"]	lo que	先行詞なしで内容を指すなら lo que。lo cual はここで単独の名詞節を作れない。
-JR041	R11	R11	exclude	場所を表す空欄に入らない形を選ぶ	Este es el cine # nos conocimos.	["donde","en el que","en que","cuando"]	cuando	donde と en＋関係代名詞は場所を指せる。cuando は時、como は方法を表す。
-JR042	R11	R11	exclude	場所を表す空欄に入らない形を選ぶ	La playa # descansamos estaba vacía.	["donde","en la que","como","en la cual"]	como	donde と en＋関係代名詞は場所を指せる。cuando は時、como は方法を表す。
-JR043	R11	R11	exclude	場所を表す空欄に入らない形を選ぶ	El parque # entreno tiene árboles.	["donde","en el que","cuando","en el cual"]	cuando	donde と en＋関係代名詞は場所を指せる。cuando は時、como は方法を表す。
-JR044	R11	R11	exclude	場所を表す空欄に入らない形を選ぶ	Las islas # vivimos son pequeñas.	["donde","como","en las que","en las cuales"]	como	donde と en＋関係代名詞は場所を指せる。cuando は時、como は方法を表す。
-JR045	R12	R12	choose	空欄に入る形を選ぶ	Vi a una niña # hermano juega aquí.	["cuya","cuyos","cuyas","cuyo"]	cuyo	cuyo の直後に来る名詞の性数を確かめる。所有者の性数には合わせない。
-JR046	R12	R12	choose	空欄に入る形を選ぶ	Este es el autor # obras traducimos.	["cuyo","cuyos","cuya","cuyas"]	cuyas	cuyo の直後に来る名詞の性数を確かめる。所有者の性数には合わせない。
-JR047	R12	R12	choose	空欄に入る形を選ぶ	Conozco a dos hombres # madre es pianista.	["cuyo","cuyas","cuya","cuyos"]	cuya	cuyo の直後に来る名詞の性数を確かめる。所有者の性数には合わせない。
-JR048	R12	R12	choose	空欄に入る形を選ぶ	Es una escuela # alumnos viajan mucho.	["cuyas","cuyos","cuyo","cuya"]	cuyos	cuyo の直後に来る名詞の性数を確かめる。所有者の性数には合わせない。
-JR049	R13	R13	choose	話し手の意図に合う形を選ぶ	［候補は未定］Necesito un guía que # chino.	["sepa","sabe"]	sepa	特定の人について知っている事実なら直説法。候補未定で条件に合う人を求めるなら接続法。
-JR050	R13	R13	choose	話し手の意図に合う形を選ぶ	［実際の知人］Tengo un amigo que # en Quito.	["viva","vive"]	vive	特定の人について知っている事実なら直説法。候補未定で条件に合う人を求めるなら接続法。
-JR051	R13	R13	choose	話し手の意図に合う形を選ぶ	［該当者なし］No hay nadie aquí que # conducir.	["sepa","sabe"]	sepa	特定の人について知っている事実なら直説法。候補未定で条件に合う人を求めるなら接続法。
-JR052	R13	R13	choose	話し手の意図に合う形を選ぶ	［特定の店］Busco la tienda que # ayer.	["visité","visitara"]	visité	特定の人について知っている事実なら直説法。候補未定で条件に合う人を求めるなら接続法。
-JR053	R14	R14	exclude	入らない形を選ぶ	La persona # viajé es italiana.	["quien","con quien","con la que","con la cual"]	quien	人を受けて con、de、a を保つ。前置詞を除いた裸の quien はこの限定節に入らない。
-JR054	R14	R14	exclude	入らない形を選ぶ	El hombre # depende la empresa es mi tío.	["de quien","del que","del cual","quien"]	quien	人を受けて con、de、a を保つ。前置詞を除いた裸の quien はこの限定節に入らない。
-JR055	R14	R14	exclude	入らない形を選ぶ	El vecino # le di la llave es Luis.	["a quien","al que","al cual","quien"]	quien	人を受けて con、de、a を保つ。前置詞を除いた裸の quien はこの限定節に入らない。
-JR056	R14	R14	exclude	入らない形を選ぶ	Las personas # hablé ayer vendrán.	["con quienes","con las que","quienes","con las cuales"]	quienes	人を受けて con、de、a を保つ。前置詞を除いた裸の quien はこの限定節に入らない。
-JR057	R15	R15	exclude	入らない形を選ぶ	El museo # entramos estaba lleno.	["en quien","en que","en el que","en el cual"]	en quien	場所や物を受ける前置詞句。quien は人を受けるので、ここでは使えない。
-JR058	R15	R15	exclude	入らない形を選ぶ	La calle # pasamos era estrecha.	["por quien","por la que","por la cual","por donde"]	por quien	場所や物を受ける前置詞句。quien は人を受けるので、ここでは使えない。
-JR059	R15	R15	exclude	入らない形を選ぶ	La silla # me senté estaba rota.	["en que","en la que","en la cual","en quien"]	en quien	場所や物を受ける前置詞句。quien は人を受けるので、ここでは使えない。
-JR060	R15	R15	exclude	入らない形を選ぶ	Los pueblos # vivimos eran pequeños.	["en los que","en los cuales","en quienes","donde"]	en quienes	場所や物を受ける前置詞句。quien は人を受けるので、ここでは使えない。
-JR061	R16	R16	exclude	直前の出来事全体を受けるとき、入らない形を選ぶ	Todos vinieron, # me alegró.	["lo que","lo cual","los cuales"]	los cuales	文全体を受ける lo que と lo cual は交換できる。性数を持つ冠詞の形では名詞を受けてしまう。
-JR062	R16	R16	exclude	直前の出来事全体を受けるとき、入らない形を選ぶ	Cerraron la escuela, # nos sorprendió.	["la cual","lo que","lo cual"]	la cual	文全体を受ける lo que と lo cual は交換できる。性数を持つ冠詞の形では名詞を受けてしまう。
-JR063	R16	R16	exclude	直前の出来事全体を受けるとき、入らない形を選ぶ	Perdí el vuelo, # cambió mis planes.	["lo que","el cual","lo cual"]	el cual	文全体を受ける lo que と lo cual は交換できる。性数を持つ冠詞の形では名詞を受けてしまう。
-JR064	R16	R16	exclude	直前の出来事全体を受けるとき、入らない形を選ぶ	Bajaron los precios, # nos ayudó.	["los que","lo que","lo cual"]	los que	文全体を受ける lo que と lo cual は交換できる。性数を持つ冠詞の形では名詞を受けてしまう。
-JR065	R04	R17	choose	「〜と一緒に」の意味に合う形を選ぶ	El compañero # estudié hoy es de Perú.	["de quien","con quien","a quien"]	con quien	動作を一緒にした相手は con で導く。話題や行き先を表す別の前置詞とは区別する。
-JR066	R04	R17	choose	「〜と一緒に」の意味に合う形を選ぶ	La amiga # corrí ayer está aquí.	["de la que","a la que","con la que"]	con la que	動作を一緒にした相手は con で導く。話題や行き先を表す別の前置詞とは区別する。
-JR067	R04	R17	choose	「〜と一緒に」の意味に合う形を選ぶ	Los chicos # cenamos son mis vecinos.	["de quienes","con quienes","a quienes"]	con quienes	動作を一緒にした相手は con で導く。話題や行き先を表す別の前置詞とは区別する。
-JR068	R04	R17	choose	「〜と一緒に」の意味に合う形を選ぶ	La profesora # viajamos vive en Burgos.	["de la cual","a la cual","con la cual"]	con la cual	動作を一緒にした相手は con で導く。話題や行き先を表す別の前置詞とは区別する。
-JR069	R05	R18	exclude	入らない形を選ぶ	El asunto # trata el artículo es serio.	["de que","de la que","del que","del cual"]	de la que	名詞を受ける de que はここで可能。de＋el は del に縮約し、冠詞は先行詞に合わせる。
-JR070	R05	R18	exclude	入らない形を選ぶ	La novela # hablamos es corta.	["de que","del cual","de la que","de la cual"]	del cual	名詞を受ける de que はここで可能。de＋el は del に縮約し、冠詞は先行詞に合わせる。
-JR071	R05	R18	exclude	入らない形を選ぶ	Los temas # trata la clase son nuevos.	["de las que","de que","de los que","de los cuales"]	de las que	名詞を受ける de que はここで可能。de＋el は del に縮約し、冠詞は先行詞に合わせる。
-JR072	R05	R18	exclude	入らない形を選ぶ	Las noticias # hablamos son falsas.	["de que","de las que","de las cuales","de los cuales"]	de los cuales	名詞を受ける de que はここで可能。de＋el は del に縮約し、冠詞は先行詞に合わせる。
-JR073	R06	R19	exclude	入らない形を選ぶ	La cama # duerme el gato es grande.	["sobre el cual","sobre la cual","sobre la que"]	sobre el cual	前置詞句の中の定冠詞は先行詞に一致させる。ここでの sobre、desde、tras は場所を示す。
-JR074	R06	R19	exclude	入らない形を選ぶ	El balcón # vemos el mar es pequeño.	["desde el cual","desde la que","desde el que"]	desde la que	前置詞句の中の定冠詞は先行詞に一致させる。ここでの sobre、desde、tras は場所を示す。
-JR075	R06	R19	exclude	入らない形を選ぶ	Las cajas # se escondió el gato eran grandes.	["tras las que","tras las cuales","tras los cuales"]	tras los cuales	前置詞句の中の定冠詞は先行詞に一致させる。ここでの sobre、desde、tras は場所を示す。
-JR076	R06	R19	exclude	入らない形を選ぶ	Los bancos # pusimos las bolsas están mojados.	["sobre los que","sobre las que","sobre los cuales"]	sobre las que	前置詞句の中の定冠詞は先行詞に一致させる。ここでの sobre、desde、tras は場所を示す。
-JR077	R07	R20	choose	空欄に入る形を選ぶ	Juan, # vive en París, es músico.	["quienes","lo cual","quien"]	quien	コンマに挟まれた人の補足説明には、先行詞に数を合わせた quien または quienes が使える。
-JR078	R07	R20	choose	空欄に入る形を選ぶ	Mis tíos, # viven en Vigo, vienen hoy.	["quienes","quien","lo cual"]	quienes	コンマに挟まれた人の補足説明には、先行詞に数を合わせた quien または quienes が使える。
-JR079	R07	R20	choose	空欄に入る形を選ぶ	La directora, # llegó ayer, pidió café.	["quienes","lo cual","quien"]	quien	コンマに挟まれた人の補足説明には、先行詞に数を合わせた quien または quienes が使える。
-JR080	R07	R20	choose	空欄に入る形を選ぶ	Eva y Luis, # trabajan juntos, son amigos.	["quienes","quien","lo cual"]	quienes	コンマに挟まれた人の補足説明には、先行詞に数を合わせた quien または quienes が使える。
-JR081	R10	R21	choose	空欄に入る形を選ぶ	［出来事全体］Se acabó la gasolina, # nos obligó a parar.	["quien","lo cual","cuyos"]	lo cual	出来事全体を受けるときは lo cual、先行詞がなく「〜すること」を表すときは lo que。lo que は出来事全体にも使える。
-JR082	R10	R21	choose	空欄に入る形を選ぶ	［言った内容］No recuerdo # dije anoche.	["lo que","lo cual","quien"]	lo que	出来事全体を受けるときは lo cual、先行詞がなく「〜すること」を表すときは lo que。lo que は出来事全体にも使える。
-JR083	R10	R21	choose	空欄に入る形を選ぶ	［出来事全体］Se fue sin avisar, # me molestó.	["quienes","lo cual","cuyas"]	lo cual	出来事全体を受けるときは lo cual、先行詞がなく「〜すること」を表すときは lo que。lo que は出来事全体にも使える。
-JR084	R10	R21	choose	空欄に入る形を選ぶ	［起きたこと］# ocurrió después fue increíble.	["Lo cual","Quienes","Lo que"]	Lo que	出来事全体を受けるときは lo cual、先行詞がなく「〜すること」を表すときは lo que。lo que は出来事全体にも使える。
-JR085	R11	R22	choose	空欄に入る形を選ぶ	Fue en otoño # nos mudamos.	["donde","cuando","cuyo"]	cuando	先行する時・方法・場所を見分ける。疑問ではないのでアクセント記号は付かない。
-JR086	R11	R22	choose	空欄に入る形を選ぶ	Es así # se prepara el arroz.	["donde","cuya","como"]	como	先行する時・方法・場所を見分ける。疑問ではないのでアクセント記号は付かない。
-JR087	R11	R22	choose	空欄に入る形を選ぶ	Ese es el pueblo # nacieron mis abuelos.	["donde","cuando","cuyos"]	donde	先行する時・方法・場所を見分ける。疑問ではないのでアクセント記号は付かない。
-JR088	R11	R22	choose	空欄に入る形を選ぶ	Fue a las diez # se apagó la luz.	["como","cuyo","cuando"]	cuando	先行する時・方法・場所を見分ける。疑問ではないのでアクセント記号は付かない。
-JR089	R12	R23	choose	空欄に入る形を選ぶ	Son los niños # padre trabaja aquí.	["cuyo el","cuyos","cuya","cuyo"]	cuyo	所有者が複数でも後ろの名詞で形を決める。cuyo と名詞の間に定冠詞を挟まない。
-JR090	R12	R23	choose	空欄に入る形を選ぶ	Esa es la mujer # tiendas conozco.	["cuyas las","cuya","cuyas","cuyos"]	cuyas	所有者が複数でも後ろの名詞で形を決める。cuyo と名詞の間に定冠詞を挟まない。
-JR091	R12	R23	choose	空欄に入る形を選ぶ	Busco al autor # novelas lees.	["cuyos","cuyo","cuyas","cuyas las"]	cuyas	所有者が複数でも後ろの名詞で形を決める。cuyo と名詞の間に定冠詞を挟まない。
-JR092	R12	R23	choose	空欄に入る形を選ぶ	Es un pueblo # plaza es famosa.	["cuyo","cuya","cuya la","cuyas"]	cuya	所有者が複数でも後ろの名詞で形を決める。cuyo と名詞の間に定冠詞を挟まない。
-JR093	R15	R24	exclude	入らない形を選ぶ	Las amigas # cuento viven aquí.	["con quienes","con las que","con las cuales","con los que"]	con los que	人を指す前置詞付きの形。quien の数だけでなく、冠詞が名詞に一致するかも見る。
-JR094	R15	R24	exclude	入らない形を選ぶ	El entrenador # confío es joven.	["en quien","en el que","en el cual","en la que"]	en la que	人を指す前置詞付きの形。quien の数だけでなく、冠詞が名詞に一致するかも見る。
-JR095	R15	R24	exclude	入らない形を選ぶ	Los alumnos # depende el proyecto llegaron.	["de quienes","de los que","de las cuales","de los cuales"]	de las cuales	人を指す前置詞付きの形。quien の数だけでなく、冠詞が名詞に一致するかも見る。
-JR096	R15	R24	exclude	入らない形を選ぶ	La médica # acudí fue muy amable.	["a quien","al que","a la que","a la cual"]	al que	人を指す前置詞付きの形。quien の数だけでなく、冠詞が名詞に一致するかも見る。
-JR097	R16	R25	choose	指定された意味に合う形を選ぶ	［人なら誰でも］# quiera participar debe llamar.	["Lo cual","Cuyo","Quien"]	Quien	指す内容が人、物事、所有関係、文全体のどれかで絞り込む。
-JR098	R16	R25	choose	指定された意味に合う形を選ぶ	［出来事全体］El avión no salió, # nos preocupó.	["lo cual","el que","quien"]	lo cual	指す内容が人、物事、所有関係、文全体のどれかで絞り込む。
-JR099	R16	R25	choose	指定された意味に合う形を選ぶ	［所有］Conocí a una atleta # entrenador es chileno.	["quien","cuyo","lo cual"]	cuyo	指す内容が人、物事、所有関係、文全体のどれかで絞り込む。
-JR100	R16	R25	choose	指定された意味に合う形を選ぶ	［内容］No entiendo # quieres decir.	["lo que","lo cual","cuyo"]	lo que	指す内容が人、物事、所有関係、文全体のどれかで絞り込む。
+id	set	family	mode	context	stem	options_json	key	why	bare
+JT001	T01	T01	choose	場面の途中で起きた出来事を選ぶ	Mientras cenábamos, # el timbre.	["sonó","sonaba"]	sonó	割り込んだ一件を点過去で示す。線過去だと途中の様子や習慣になる。	
+JT002	T01	T01	choose	場面の途中で起きた出来事を選ぶ	Mientras estudiaba, # mi hermana.	["entraba","entró"]	entró	割り込んだ一件を点過去で示す。線過去だと途中の様子や習慣になる。	
+JT003	T01	T01	choose	場面の途中で起きた出来事を選ぶ	Mientras corríamos, # a llover.	["empezó","empezaba"]	empezó	割り込んだ一件を点過去で示す。線過去だと途中の様子や習慣になる。	
+JT004	T01	T01	choose	場面の途中で起きた出来事を選ぶ	Mientras hablaban, se # la luz.	["apagó","apagaba"]	apagó	割り込んだ一件を点過去で示す。線過去だと途中の様子や習慣になる。	
+JT005	T01	T02	choose	その瞬間すでに進行中だった背景を選ぶ	Al entrar yo, Luis # el piano.	["tocaba","tocó"]	tocaba	そのときの途中の様子には線過去を使う。点過去にすると一件の出来事として捉える。	
+JT006	T01	T02	choose	その瞬間すでに進行中だった背景を選ぶ	Cuando llamaste, nosotros #.	["dormimos","dormíamos"]	dormíamos	そのときの途中の様子には線過去を使う。点過去にすると一件の出来事として捉える。	
+JT007	T01	T02	choose	その瞬間すでに進行中だった背景を選ぶ	Cuando abrí la puerta, el bebé #.	["lloró","lloraba"]	lloraba	そのときの途中の様子には線過去を使う。点過去にすると一件の出来事として捉える。	
+JT008	T01	T02	choose	その瞬間すでに進行中だった背景を選ぶ	Cuando llegó el taxi, yo todavía me #.	["vestía","vestí"]	vestía	そのときの途中の様子には線過去を使う。点過去にすると一件の出来事として捉える。	1
+JT009	T02	T03	choose	当時の日課を期間の区切りなしで話す	De niña, siempre # con mi prima.	["jugaba","jugué"]	jugaba	習慣を内側から描くので線過去。点過去は期間全体の報告になる。	
+JT010	T02	T03	choose	当時の日課を期間の区切りなしで話す	En aquella época, normalmente # fuera.	["comíamos","comimos"]	comíamos	習慣を内側から描くので線過去。点過去は期間全体の報告になる。	
+JT011	T02	T03	choose	当時の日課を期間の区切りなしで話す	Antes, Julia # los domingos.	["trabajó","trabajaba"]	trabajaba	習慣を内側から描くので線過去。点過去は期間全体の報告になる。	
+JT012	T02	T03	choose	当時の日課を期間の区切りなしで話す	De pequeño, cada noche mi padre me # un cuento.	["leía","leyó"]	leía	習慣を内側から描くので線過去。点過去は期間全体の報告になる。	
+JT013	T02	T04	choose	すでに終わった期間・回数を合計で報告する	En total, # allí seis años.	["vivía","viví"]	viví	期間や回数をひとまとまりで述べる点過去。線過去なら当時の習慣や背景になる。	1
+JT014	T02	T04	choose	すでに終わった期間・回数を合計で報告する	Ayer le # dos mensajes en total.	["dejé","dejaba"]	dejé	期間や回数をひとまとまりで述べる点過去。線過去なら当時の習慣や背景になる。	1
+JT015	T02	T04	choose	すでに終わった期間・回数を合計で報告する	El mes pasado # cuatro partidos en total.	["ganábamos","ganamos"]	ganamos	期間や回数をひとまとまりで述べる点過去。線過去なら当時の習慣や背景になる。	1
+JT016	T02	T04	choose	すでに終わった期間・回数を合計で報告する	Durante el viaje # tres museos en total.	["visitaba","visité"]	visité	期間や回数をひとまとまりで述べる点過去。線過去なら当時の習慣や背景になる。	1
+JT017	T03	T05	choose	初めて知った瞬間・出会った出来事を伝える	Fue entonces cuando # la noticia.	["sabía","supe"]	supe	この文脈では点過去で知識や関係の始まりを表す。線過去ならすでに知っていた状態。	1
+JT018	T03	T05	choose	初めて知った瞬間・出会った出来事を伝える	En esa boda # a mi marido.	["conocí","conocía"]	conocí	この文脈では点過去で知識や関係の始まりを表す。線過去ならすでに知っていた状態。	
+JT019	T03	T05	choose	初めて知った瞬間・出会った出来事を伝える	Al abrir la carta, # la verdad.	["supimos","sabíamos"]	supimos	この文脈では点過去で知識や関係の始まりを表す。線過去ならすでに知っていた状態。	1
+JT020	T03	T05	choose	初めて知った瞬間・出会った出来事を伝える	Fue en ese curso donde # a Julia.	["conocíamos","conocimos"]	conocimos	この文脈では点過去で知識や関係の始まりを表す。線過去ならすでに知っていた状態。	1
+JT021	T03	T06	choose	すでにあった知識・能力を背景として述べる	Ya # su dirección cuando me escribió.	["supe","sabía"]	sabía	その時点での状態や普段の能力は線過去。点過去なら変化や個別の成否に注目する。	
+JT022	T03	T06	choose	すでにあった知識・能力を背景として述べる	De niño # nadar muy bien.	["pude","podía"]	podía	その時点での状態や普段の能力は線過去。点過去なら変化や個別の成否に注目する。	
+JT023	T03	T06	choose	すでにあった知識・能力を背景として述べる	Ya nos # cuando empezó el curso.	["conocíamos","conocimos"]	conocíamos	その時点での状態や普段の能力は線過去。点過去なら変化や個別の成否に注目する。	1
+JT024	T03	T06	choose	すでにあった知識・能力を背景として述べる	A los seis años ya # leer.	["supe","sabía"]	sabía	その時点での状態や普段の能力は線過去。点過去なら変化や個別の成否に注目する。	
+JT025	T04	T07	choose	今までの経験を尋ねている。過去の特定の時点は話題にしていない	¿Alguna vez # en barco?	["has viajado","habías viajado"]	has viajado	今までの経験は haber の現在形＋過去分詞。過去完了には過去の基準時が要る。	
+JT026	T04	T07	choose	今までの経験を尋ねている。過去の特定の時点は話題にしていない	¿# alguna vez a un actor famoso?	["Habías conocido","Has conocido"]	Has conocido	今までの経験は haber の現在形＋過去分詞。過去完了には過去の基準時が要る。	
+JT027	T04	T07	choose	今までの経験を尋ねている。過去の特定の時点は話題にしていない	¿Alguna vez # comida japonesa?	["habéis probado","habíais probado"]	habéis probado	今までの経験は haber の現在形＋過去分詞。過去完了には過去の基準時が要る。	
+JT028	T04	T07	choose	今までの経験を尋ねている。過去の特定の時点は話題にしていない	¿# alguna vez en esta ciudad?	["Ha vivido","Había vivido"]	Ha vivido	今までの経験は haber の現在形＋過去分詞。過去完了には過去の基準時が要る。	
+JT029	T04	T08	choose	スペイン中部の日常会話で、すでに終わった日の出来事を伝える	Ayer # a mis tíos.	["visité","he visitado"]	visité	昨日などすでに閉じた時を点過去で報告する。現在完了との対比はスペイン中部の一般的な用法に限定。	
+JT030	T04	T08	choose	スペイン中部の日常会話で、すでに終わった日の出来事を伝える	El lunes pasado # de viaje.	["hemos salido","salimos"]	salimos	昨日などすでに閉じた時を点過去で報告する。現在完了との対比はスペイン中部の一般的な用法に限定。	
+JT031	T04	T08	choose	スペイン中部の日常会話で、すでに終わった日の出来事を伝える	En 2015 # ese puente.	["han construido","construyeron"]	construyeron	昨日などすでに閉じた時を点過去で報告する。現在完了との対比はスペイン中部の一般的な用法に限定。	
+JT032	T04	T08	choose	スペイン中部の日常会話で、すでに終わった日の出来事を伝える	Anoche # un vaso.	["rompí","he roto"]	rompí	昨日などすでに閉じた時を点過去で報告する。現在完了との対比はスペイン中部の一般的な用法に限定。	
+JT033	T05	T09	choose	後の出来事より先に完了していたことを明示する	Cuando llegamos, el banco ya #.	["había cerrado","cerró"]	había cerrado	過去の基準時より前に済んでいたことを過去完了で示す。	
+JT034	T05	T09	choose	後の出来事より先に完了していたことを明示する	Cuando me invitó, ya # otros planes.	["había hecho","hice"]	había hecho	過去の基準時より前に済んでいたことを過去完了で示す。	
+JT035	T05	T09	choose	後の出来事より先に完了していたことを明示する	Al volver, vi que alguien # mi bici.	["usó","había usado"]	había usado	過去の基準時より前に済んでいたことを過去完了で示す。	
+JT036	T05	T09	choose	後の出来事より先に完了していたことを明示する	Cuando llegó el médico, el niño ya #.	["se había dormido","se durmió"]	se había dormido	過去の基準時より前に済んでいたことを過去完了で示す。	
+JT037	T05	T10	choose	先に済んでいたのではなく、その場で続けて起きた	Cuando entró la profesora, todos #.	["se habían levantado","se levantaron"]	se levantaron	前後の出来事を点過去で順に並べる。過去完了だと順序が逆になる。	
+JT038	T05	T10	choose	先に済んでいたのではなく、その場で続けて起きた	Al oír su nombre, Ana # la mano.	["levantó","había levantado"]	levantó	前後の出来事を点過去で順に並べる。過去完了だと順序が逆になる。	
+JT039	T05	T10	choose	先に済んでいたのではなく、その場で続けて起きた	Cuando le di la noticia, Luis # a llorar.	["había empezado","empezó"]	empezó	前後の出来事を点過去で順に並べる。過去完了だと順序が逆になる。	
+JT040	T05	T10	choose	先に済んでいたのではなく、その場で続けて起きた	Cuando vio el regalo, el niño #.	["había sonreído","sonrió"]	sonrió	前後の出来事を点過去で順に並べる。過去完了だと順序が逆になる。	
+JT041	T06	T11	choose	予定表の読み上げに使える形を選ぶ	El último tren # a medianoche.	["salga","sale"]	sale	主節で確定した予定を現在形で伝えられる。接続法だけではこの平叙文を作れない。	1
+JT042	T06	T11	choose	予定表の読み上げに使える形を選ぶ	La tienda # mañana a las diez.	["abre","abra"]	abre	主節で確定した予定を現在形で伝えられる。接続法だけではこの平叙文を作れない。	1
+JT043	T06	T11	choose	予定表の読み上げに使える形を選ぶ	Los exámenes # el lunes.	["empiezan","empiecen"]	empiezan	主節で確定した予定を現在形で伝えられる。接続法だけではこの平叙文を作れない。	1
+JT044	T06	T11	choose	予定表の読み上げに使える形を選ぶ	El avión # esta noche.	["llegue","llega"]	llega	主節で確定した予定を現在形で伝えられる。接続法だけではこの平叙文を作れない。	1
+JT045	T06	T12	choose	これからの予定を伝える	Vamos a # en la playa.	["comeremos","comer"]	comer	ir a の後ろは不定詞。未来形を重ねない。	1
+JT046	T06	T12	choose	これからの予定を伝える	Voy a # a mis padres.	["llamaré","llamar"]	llamar	ir a の後ろは不定詞。未来形を重ねない。	1
+JT047	T06	T12	choose	これからの予定を伝える	¿Vas a # el coche?	["vender","venderás"]	vender	ir a の後ろは不定詞。未来形を重ねない。	1
+JT048	T06	T12	choose	これからの予定を伝える	Van a # un puente.	["construirán","construir"]	construir	ir a の後ろは不定詞。未来形を重ねない。	1
+JT049	T07	T13	choose	今の状況を断定せず、推測として表す	No responde. # en una reunión.	["Estará","Está"]	Estará	未来形で現在について推測する。現在形はここでは事実の報告。	
+JT050	T07	T13	choose	今の状況を断定せず、推測として表す	No conozco su edad. # unos cuarenta años.	["Tiene","Tendrá"]	Tendrá	未来形で現在について推測する。現在形はここでは事実の報告。	
+JT051	T07	T13	choose	今の状況を断定せず、推測として表す	No veo a los niños. # en el jardín.	["Estarán","Están"]	Estarán	未来形で現在について推測する。現在形はここでは事実の報告。	
+JT052	T07	T13	choose	今の状況を断定せず、推測として表す	Llaman a la puerta. # el cartero.	["Será","Es"]	Será	未来形で現在について推測する。現在形はここでは事実の報告。	
+JT053	T07	T14	choose	現在の状態でなく、もう起きたことを推測する	El plato está vacío. ¿Quién # todo?	["se habrá comido","se comerá"]	se habrá comido	未来完了は今から見た、すでに済んだことの推量。単純未来だと完了が明示されない。	1
+JT054	T07	T14	choose	現在の状態でなく、もう起きたことを推測する	No hay nadie. ¿Ya # todos?	["saldrán","habrán salido"]	habrán salido	未来完了は今から見た、すでに済んだことの推量。単純未来だと完了が明示されない。	
+JT055	T07	T14	choose	現在の状態でなく、もう起きたことを推測する	Está mojado el suelo. ¿# esta noche?	["Lloverá","Habrá llovido"]	Habrá llovido	未来完了は今から見た、すでに済んだことの推量。単純未来だと完了が明示されない。	
+JT056	T07	T14	choose	現在の状態でなく、もう起きたことを推測する	La carta ya no está aquí. ¿Se la # Pedro?	["habrá llevado","llevará"]	habrá llevado	未来完了は今から見た、すでに済んだことの推量。単純未来だと完了が明示されない。	1
+JT057	T08	T15	choose	当時の数や時刻をおおよそ見積もる	Cuando terminó la fiesta, # las dos.	["serían","serán"]	serían	過去の時点の見積もりは過去未来。未来形だけなら通常は今からの推量。	1
+JT058	T08	T15	choose	当時の数や時刻をおおよそ見積もる	En aquel momento # unas cincuenta personas.	["habría","habrá"]	habría	過去の時点の見積もりは過去未来。未来形だけなら通常は今からの推量。	1
+JT059	T08	T15	choose	当時の数や時刻をおおよそ見積もる	Cuando lo conocí, yo # diez años.	["tendré","tendría"]	tendría	過去の時点の見積もりは過去未来。未来形だけなら通常は今からの推量。	1
+JT060	T08	T15	choose	当時の数や時刻をおおよそ見積もる	Aquella maleta # veinte kilos cuando la pesé.	["pesaría","pesará"]	pesaría	過去の時点の見積もりは過去未来。未来形だけなら通常は今からの推量。	1
+JT061	T08	T16	choose	その時点での推量を表し、事実の断定を避ける	No vino ayer. # enfermo.	["Estaba","Estaría"]	Estaría	過去未来で過去の状況を推測する。線過去はこの場面で状況を事実として描く。	
+JT062	T08	T16	choose	その時点での推量を表し、事実の断定を避ける	No miré el reloj. # las cinco.	["Serían","Eran"]	Serían	過去未来で過去の状況を推測する。線過去はこの場面で状況を事実として描く。	
+JT063	T08	T16	choose	その時点での推量を表し、事実の断定を避ける	No los conté. # unos treinta.	["Había","Habría"]	Habría	過去未来で過去の状況を推測する。線過去はこの場面で状況を事実として描く。	
+JT064	T08	T16	choose	その時点での推量を表し、事実の断定を避ける	No sé por qué se fue. # prisa.	["Tenía","Tendría"]	Tendría	過去未来で過去の状況を推測する。線過去はこの場面で状況を事実として描く。	
+JT065	T09	T17	choose	未来の時点までには済んでいると明示する	A las ocho ya # de casa.	["saldré","habré salido"]	habré salido	未来完了は未来の基準時より前の完了を示す。単純未来はその時の動作にもなる。	
+JT066	T09	T17	choose	未来の時点までには済んでいると明示する	Para junio ya # el curso.	["habremos terminado","terminaremos"]	habremos terminado	未来完了は未来の基準時より前の完了を示す。単純未来はその時の動作にもなる。	
+JT067	T09	T17	choose	未来の時点までには済んでいると明示する	A esa hora mañana ya # en Valencia.	["habrán aterrizado","aterrizarán"]	habrán aterrizado	未来完了は未来の基準時より前の完了を示す。単純未来はその時の動作にもなる。	
+JT068	T09	T17	choose	未来の時点までには済んでいると明示する	Dentro de un año ya # la carrera.	["acabará","habrá acabado"]	habrá acabado	未来完了は未来の基準時より前の完了を示す。単純未来はその時の動作にもなる。	
+JT069	T09	T18	choose	過去の発言時から見て、期限までに完了する見込みだった	El lunes dijo que para el martes siguiente ya # el informe.	["había escrito","habría escrito"]	habría escrito	過去未来完了は過去から見た未来の完了。過去完了なら発言より前の完了になる。	1
+JT070	T09	T18	choose	過去の発言時から見て、期限までに完了する見込みだった	En enero pensábamos que para junio de ese año ya # la casa.	["habíamos vendido","habríamos vendido"]	habríamos vendido	過去未来完了は過去から見た未来の完了。過去完了なら発言より前の完了になる。	1
+JT071	T09	T18	choose	過去の発言時から見て、期限までに完了する見込みだった	Ayer me dijo que para mañana ya # el coche.	["habría reparado","había reparado"]	habría reparado	過去未来完了は過去から見た未来の完了。過去完了なら発言より前の完了になる。	1
+JT072	T09	T18	choose	過去の発言時から見て、期限までに完了する見込みだった	En abril creí que para mayo de ese año ya # todo.	["habían preparado","habrían preparado"]	habrían preparado	過去未来完了は過去から見た未来の完了。過去完了なら発言より前の完了になる。	1
+JT073	T10	T19	choose	今その場で、過去の能力を尋ねずに丁寧に依頼する	¿# usted abrir la ventana, por favor?	["Podría","Pudo"]	Podría	podría は今の依頼を控えめにする。点過去はできたかどうかを聞く。	1
+JT074	T10	T19	choose	今その場で、過去の能力を尋ねずに丁寧に依頼する	¿# ayudarme ahora, por favor?	["Pudiste","Podrías"]	Podrías	podría は今の依頼を控えめにする。点過去はできたかどうかを聞く。	1
+JT075	T10	T19	choose	今その場で、過去の能力を尋ねずに丁寧に依頼する	¿# ustedes esperar aquí un momento, por favor?	["Podrían","Pudieron"]	Podrían	podría は今の依頼を控えめにする。点過去はできたかどうかを聞く。	1
+JT076	T10	T19	choose	今その場で、過去の能力を尋ねずに丁寧に依頼する	¿# decirme la hora, por favor?	["Podría","Pudo"]	Podría	podría は今の依頼を控えめにする。点過去はできたかどうかを聞く。	1
+JT077	T10	T20	choose	仮に自分が相手の立場ならどうするか助言する	Yo que tú, # el billete hoy.	["compraría","compré"]	compraría	yo que tú や en tu lugar で仮定した行動に過去未来を使う。点過去なら実際にしたことになる。	1
+JT078	T10	T20	choose	仮に自分が相手の立場ならどうするか助言する	En tu lugar, # con el director.	["hablé","hablaría"]	hablaría	yo que tú や en tu lugar で仮定した行動に過去未来を使う。点過去なら実際にしたことになる。	
+JT079	T10	T20	choose	仮に自分が相手の立場ならどうするか助言する	Yo que tú, no # ese contrato.	["firmé","firmaría"]	firmaría	yo que tú や en tu lugar で仮定した行動に過去未来を使う。点過去なら実際にしたことになる。	1
+JT080	T10	T20	choose	仮に自分が相手の立場ならどうするか助言する	En tu lugar, # una segunda opinión.	["pediría","pedí"]	pediría	yo que tú や en tu lugar で仮定した行動に過去未来を使う。点過去なら実際にしたことになる。	
+JT081	T11	T21	choose	相手にその行動をするよう求めている	Mi jefe me pide que # temprano.	["llegue","llego"]	llegue	依頼や指示の内容を que＋接続法で表す。直説法は事実の報告に対応する。	1
+JT082	T11	T21	choose	相手にその行動をするよう求めている	Te ruego que me #.	["escuches","escuchas"]	escuches	依頼や指示の内容を que＋接続法で表す。直説法は事実の報告に対応する。	1
+JT083	T11	T21	choose	相手にその行動をするよう求めている	Quieren que nosotros # aquí.	["esperamos","esperemos"]	esperemos	依頼や指示の内容を que＋接続法で表す。直説法は事実の報告に対応する。	1
+JT084	T11	T21	choose	相手にその行動をするよう求めている	Les aconsejo que # más agua.	["beban","beben"]	beban	依頼や指示の内容を que＋接続法で表す。直説法は事実の報告に対応する。	1
+JT085	T11	T22	choose	命令でなく、本人がしていることの報告を伝える	Ana dice que # en un banco.	["trabaje","trabaja"]	trabaja	報告の decir que は直説法。接続法では指示として読まれ得る。	
+JT086	T11	T22	choose	命令でなく、本人がしていることの報告を伝える	Pedro dice que sus hijos # en casa.	["comen","coman"]	comen	報告の decir que は直説法。接続法では指示として読まれ得る。	
+JT087	T11	T22	choose	命令でなく、本人がしていることの報告を伝える	Mis amigos dicen que # cerca.	["vivan","viven"]	viven	報告の decir que は直説法。接続法では指示として読まれ得る。	
+JT088	T11	T22	choose	命令でなく、本人がしていることの報告を伝える	El guía dice que el museo # los lunes.	["cierre","cierra"]	cierra	報告の decir que は直説法。接続法では指示として読まれ得る。	
+JT089	T12	T23	choose	内容を否定しているが、その判断には確信がある	Sé que no # tiempo.	["tengas","tienes"]	tienes	否定は従属節内。sé que や estoy seguro de que で確かな事実として伝える。	1
+JT090	T12	T23	choose	内容を否定しているが、その判断には確信がある	Estoy segura de que no # aquí.	["vive","viva"]	vive	否定は従属節内。sé que や estoy seguro de que で確かな事実として伝える。	1
+JT091	T12	T23	choose	内容を否定しているが、その判断には確信がある	Sabemos que no # dinero.	["tienen","tengan"]	tienen	否定は従属節内。sé que や estoy seguro de que で確かな事実として伝える。	1
+JT092	T12	T23	choose	内容を否定しているが、その判断には確信がある	Es verdad que no # coche.	["tenga","tengo"]	tengo	否定は従属節内。sé que や estoy seguro de que で確かな事実として伝える。	1
+JT093	T12	T24	choose	疑いを表す通常の言い方を選ぶ	Dudo que el tren # puntual.	["es","sea"]	sea	dudar que や no creer que で判断を保留する場合は接続法が基本。	1
+JT094	T12	T24	choose	疑いを表す通常の言い方を選ぶ	No creo que # sitio.	["hay","haya"]	haya	dudar que や no creer que で判断を保留する場合は接続法が基本。	1
+JT095	T12	T24	choose	疑いを表す通常の言い方を選ぶ	Dudamos que Marta # venir.	["pueda","puede"]	pueda	dudar que や no creer que で判断を保留する場合は接続法が基本。	1
+JT096	T12	T24	choose	疑いを表す通常の言い方を選ぶ	No estoy seguro de que ellos lo #.	["saben","sepan"]	sepan	dudar que や no creer que で判断を保留する場合は接続法が基本。	1
+JT097	T13	T25	choose	相手の状況を知ったうえで、気持ちを伝える	Me alegro de que # aquí.	["estés","estás"]	estés	感情の対象を que＋接続法で示す。事実でも直説法とは限らない。	1
+JT098	T13	T25	choose	相手の状況を知ったうえで、気持ちを伝える	Siento que no # venir.	["puedes","puedas"]	puedas	感情の対象を que＋接続法で示す。事実でも直説法とは限らない。	1
+JT099	T13	T25	choose	相手の状況を知ったうえで、気持ちを伝える	Me sorprende que # tanto.	["trabajen","trabajan"]	trabajen	感情の対象を que＋接続法で示す。事実でも直説法とは限らない。	1
+JT100	T13	T25	choose	相手の状況を知ったうえで、気持ちを伝える	Me preocupa que no # nada.	["coma","come"]	coma	感情の対象を que＋接続法で示す。事実でも直説法とは限らない。	1
+JT101	T13	T26	choose	行動が必要だ、望ましいと評価する	Es necesario que todos #.	["participen","participan"]	participen	es necesario、es importante、es mejor などの評価を受ける節では接続法。	1
+JT102	T13	T26	choose	行動が必要だ、望ましいと評価する	Es importante que vosotros # bien.	["dormís","durmáis"]	durmáis	es necesario、es importante、es mejor などの評価を受ける節では接続法。	1
+JT103	T13	T26	choose	行動が必要だ、望ましいと評価する	Es mejor que # juntos.	["vamos","vayamos"]	vayamos	es necesario、es importante、es mejor などの評価を受ける節では接続法。	1
+JT104	T13	T26	choose	行動が必要だ、望ましいと評価する	Es una pena que no # más tiempo.	["tengamos","tenemos"]	tengamos	es necesario、es importante、es mejor などの評価を受ける節では接続法。	1
+JT105	T14	T27	choose	特定の候補はまだいない。条件を満たす人や物を求める	Busco una tienda que # abierta de noche.	["esté","está"]	esté	該当する対象の存在を前提にせず条件を示すため接続法を使う。	
+JT106	T14	T27	choose	特定の候補はまだいない。条件を満たす人や物を求める	Necesito a alguien que # alemán.	["hable","habla"]	hable	該当する対象の存在を前提にせず条件を示すため接続法を使う。	
+JT107	T14	T27	choose	特定の候補はまだいない。条件を満たす人や物を求める	Queremos un piso que # dos baños.	["tiene","tenga"]	tenga	該当する対象の存在を前提にせず条件を示すため接続法を使う。	
+JT108	T14	T27	choose	特定の候補はまだいない。条件を満たす人や物を求める	Buscan un hotel que # perros.	["acepte","acepta"]	acepte	該当する対象の存在を前提にせず条件を示すため接続法を使う。	
+JT109	T14	T28	choose	すでに知っている特定の人や物のことを話している	Busco las gafas que # ayer en la oficina.	["dejara","dejé"]	dejé	事実として分かっている特徴を説明する関係節なので直説法。	
+JT110	T14	T28	choose	すでに知っている特定の人や物のことを話している	Conozco al chico que # en esa tienda.	["trabaja","trabaje"]	trabaja	事実として分かっている特徴を説明する関係節なので直説法。	1
+JT111	T14	T28	choose	すでに知っている特定の人や物のことを話している	Tengo una prima que # cinco idiomas.	["hable","habla"]	habla	事実として分かっている特徴を説明する関係節なので直説法。	1
+JT112	T14	T28	choose	すでに知っている特定の人や物のことを話している	Aquí está el regalo que me # ayer.	["dieras","diste"]	diste	事実として分かっている特徴を説明する関係節なので直説法。	
+JT113	T15	T29	choose	別の人にそうしてもらうための行動	Te doy la llave para que # entrar.	["puedes","puedas"]	puedas	目的の para que に続く動詞は接続法。動作主も確かめる。	1
+JT114	T15	T29	choose	別の人にそうしてもらうための行動	Le escribo para que # la fecha.	["recuerde","recuerda"]	recuerde	目的の para que に続く動詞は接続法。動作主も確かめる。	1
+JT115	T15	T29	choose	別の人にそうしてもらうための行動	Abrimos la puerta para que # los niños.	["pasen","pasan"]	pasen	目的の para que に続く動詞は接続法。動作主も確かめる。	1
+JT116	T15	T29	choose	別の人にそうしてもらうための行動	Hablo bajo para que nadie me #.	["oye","oiga"]	oiga	目的の para que に続く動詞は接続法。動作主も確かめる。	1
+JT117	T15	T30	choose	これからの条件や、たとえそうでもという仮定を伝える	Te llamaré en caso de que # ayuda.	["necesito","necesite"]	necesite	a menos que などの条件や、事実と断定しない aunque に接続法を使う。	1
+JT118	T15	T30	choose	これからの条件や、たとえそうでもという仮定を伝える	Saldré aunque mañana #.	["lloverá","llueva"]	llueva	a menos que などの条件や、事実と断定しない aunque に接続法を使う。	
+JT119	T15	T30	choose	これからの条件や、たとえそうでもという仮定を伝える	Voy a ir a menos que me # enfermo.	["ponga","pongo"]	ponga	a menos que などの条件や、事実と断定しない aunque に接続法を使う。	1
+JT120	T15	T30	choose	これからの条件や、たとえそうでもという仮定を伝える	Te lo presto con tal de que me lo # el lunes.	["devuelves","devuelvas"]	devuelvas	a menos que などの条件や、事実と断定しない aunque に接続法を使う。	1
+JT121	T16	T31	choose	このあと実際にそうなった時の行動を伝える	Te escribiré cuando # a Chile.	["llegue","llegaré"]	llegue	これからの時を示す cuando、hasta que、en cuanto の節では接続法。	1
+JT122	T16	T31	choose	このあと実際にそうなった時の行動を伝える	No empezaré hasta que # todos.	["estarán","estén"]	estén	これからの時を示す cuando、hasta que、en cuanto の節では接続法。	1
+JT123	T16	T31	choose	このあと実際にそうなった時の行動を伝える	En cuanto lo #, te avisaré.	["sepa","sabré"]	sepa	これからの時を示す cuando、hasta que、en cuanto の節では接続法。	1
+JT124	T16	T31	choose	このあと実際にそうなった時の行動を伝える	Cuando # de trabajar, iremos al cine.	["acabes","acabarás"]	acabes	これからの時を示す cuando、hasta que、en cuanto の節では接続法。	1
+JT125	T16	T32	choose	繰り返す習慣、または時刻についての質問	Siempre canto cuando # solo.	["estoy","esté"]	estoy	習慣は直説法。疑問の cuándo は未来の時を導く接続詞ではない。	1
+JT126	T16	T32	choose	繰り返す習慣、または時刻についての質問	No sé cuándo # el próximo avión.	["salga","saldrá"]	saldrá	習慣は直説法。疑問の cuándo は未来の時を導く接続詞ではない。	
+JT127	T16	T32	choose	繰り返す習慣、または時刻についての質問	Cuando # calor, solemos ir al río.	["haga","hace"]	hace	習慣は直説法。疑問の cuándo は未来の時を導く接続詞ではない。	1
+JT128	T16	T32	choose	繰り返す習慣、または時刻についての質問	¿Cuándo # tus padres mañana?	["llegarán","lleguen"]	llegarán	習慣は直説法。疑問の cuándo は未来の時を導く接続詞ではない。	1
+JT129	T17	T33	choose	すでに起きたことについて、今の気持ちや疑いを伝える	Me alegro de que ayer # el examen.	["hayas aprobado","apruebes"]	hayas aprobado	主節は今、対象はそれより前。接続法現在完了で完了を明示する。	1
+JT130	T17	T33	choose	すでに起きたことについて、今の気持ちや疑いを伝える	Siento que anoche no # venir.	["hayas podido","puedas"]	hayas podido	主節は今、対象はそれより前。接続法現在完了で完了を明示する。	1
+JT131	T17	T33	choose	すでに起きたことについて、今の気持ちや疑いを伝える	Dudo que ayer # el trabajo.	["entreguen","hayan entregado"]	hayan entregado	主節は今、対象はそれより前。接続法現在完了で完了を明示する。	1
+JT132	T17	T33	choose	すでに起きたことについて、今の気持ちや疑いを伝える	Me sorprende que la semana pasada # tanto.	["haya nevado","nieve"]	haya nevado	主節は今、対象はそれより前。接続法現在完了で完了を明示する。	1
+JT133	T17	T34	choose	今、これから始まる動作に期待している	Espero que mañana # tu nuevo curso.	["hayas empezado","empieces"]	empieces	未来の時点までの完了は求めていない。これからする動作に接続法現在を使う。	
+JT134	T17	T34	choose	今、これから始まる動作に期待している	Quiero que # ahora mismo.	["vengas","hayas venido"]	vengas	未来の時点までの完了は求めていない。これからする動作に接続法現在を使う。	1
+JT135	T17	T34	choose	今、これから始まる動作に期待している	Te pido que me # en este momento.	["hayas escuchado","escuches"]	escuches	未来の時点までの完了は求めていない。これからする動作に接続法現在を使う。	1
+JT136	T17	T34	choose	今、これから始まる動作に期待している	Prefiero que # de casa dentro de una hora.	["hayamos salido","salgamos"]	salgamos	未来の時点までの完了は求めていない。これからする動作に接続法現在を使う。	
+JT137	T18	T35	choose	その時点よりも前に終わっていたことを明示する	Me alegró que ya # un piso el mes anterior.	["encontraras","hubieras encontrado"]	hubieras encontrado	過去の感情・判断より先に完了した内容を接続法過去完了で示す。	
+JT138	T18	T35	choose	その時点よりも前に終わっていたことを明示する	Me sorprendió que ya # sin despedirse.	["se hubieran ido","se fueran"]	se hubieran ido	過去の感情・判断より先に完了した内容を接続法過去完了で示す。	
+JT139	T18	T35	choose	その時点よりも前に終わっていたことを明示する	Dudaba que la carta ya #.	["hubiera llegado","llegara"]	hubiera llegado	過去の感情・判断より先に完了した内容を接続法過去完了で示す。	
+JT140	T18	T35	choose	その時点よりも前に終わっていたことを明示する	Sentí que no # venir el día anterior.	["pudieras","hubieras podido"]	hubieras podido	過去の感情・判断より先に完了した内容を接続法過去完了で示す。	
+JT141	T18	T36	choose	当時、これからしてほしいと頼んだ	Ayer te pedí que me # al día siguiente.	["hubieras llamado","llamaras"]	llamaras	過去の依頼より後の行為は通常、接続法過去。過去完了では先行する完了となる。	1
+JT142	T18	T36	choose	当時、これからしてほしいと頼んだ	Me pidió que # con ella esa misma tarde.	["hubiera ido","fuera"]	fuera	過去の依頼より後の行為は通常、接続法過去。過去完了では先行する完了となる。	1
+JT143	T18	T36	choose	当時、これからしてほしいと頼んだ	Querían que yo # el lunes siguiente.	["empezara","hubiera empezado"]	empezara	過去の依頼より後の行為は通常、接続法過去。過去完了では先行する完了となる。	1
+JT144	T18	T36	choose	当時、これからしてほしいと頼んだ	Nos pidió que # al día siguiente.	["hubiéramos vuelto","volviéramos"]	volviéramos	過去の依頼より後の行為は通常、接続法過去。過去完了では先行する完了となる。	1
+JT145	T19	T37	choose	願いや疑いを抱いているのは今。相手の状態も今のこと	Dudo que Julia # en casa ahora.	["esté","estuviera"]	esté	現在を基準に同時の状態を示す接続法現在。	1
+JT146	T19	T37	choose	願いや疑いを抱いているのは今。相手の状態も今のこと	Me alegro de que hoy # libre.	["estuvieras","estés"]	estés	現在を基準に同時の状態を示す接続法現在。	
+JT147	T19	T37	choose	願いや疑いを抱いているのは今。相手の状態も今のこと	No creo que ahora # suficiente agua.	["haya","hubiera"]	haya	現在を基準に同時の状態を示す接続法現在。	1
+JT148	T19	T37	choose	願いや疑いを抱いているのは今。相手の状態も今のこと	Me preocupa que ahora no # dormir.	["puedas","pudieras"]	puedas	現在を基準に同時の状態を示す接続法現在。	1
+JT149	T19	T38	choose	判断の時点と動作の前後関係を両方保つ	Aquel día dudé que ya # la carta.	["hubieran leído","hayan leído"]	hubieran leído	完了の助動詞を主節の基準時に合わせる。両方とも過去に閉じた場合は hubiera 系。	
+JT150	T19	T38	choose	判断の時点と動作の前後関係を両方保つ	En 2018 nos sorprendió que el pueblo ya # tanto.	["haya cambiado","hubiera cambiado"]	hubiera cambiado	完了の助動詞を主節の基準時に合わせる。両方とも過去に閉じた場合は hubiera 系。	
+JT151	T19	T38	choose	判断の時点と動作の前後関係を両方保つ	Entonces me alegró que ya # a salvo.	["hayan llegado","hubieran llegado"]	hubieran llegado	完了の助動詞を主節の基準時に合わせる。両方とも過去に閉じた場合は hubiera 系。	
+JT152	T19	T38	choose	判断の時点と動作の前後関係を両方保つ	Ayer me extrañó que la noche anterior nadie #.	["hubiera llamado","haya llamado"]	hubiera llamado	完了の助動詞を主節の基準時に合わせる。両方とも過去に閉じた場合は hubiera 系。	
+JT153	T20	T39	choose	明日の予定はまだ決まっていない。実現しうる条件として話す	Si mañana # viento, no saldremos.	["hace","hará"]	hace	未来についても現実的な条件の si 節には直説法現在。疑問の si とは異なる。	1
+JT154	T20	T39	choose	明日の予定はまだ決まっていない。実現しうる条件として話す	Si me # el libro, lo leeré.	["prestas","prestarás"]	prestas	未来についても現実的な条件の si 節には直説法現在。疑問の si とは異なる。	1
+JT155	T20	T39	choose	明日の予定はまだ決まっていない。実現しうる条件として話す	Si # tiempo mañana, pasaré por allí.	["tendré","tengo"]	tengo	未来についても現実的な条件の si 節には直説法現在。疑問の si とは異なる。	1
+JT156	T20	T39	choose	明日の予定はまだ決まっていない。実現しうる条件として話す	Si # tarde, llámame.	["llegas","llegarás"]	llegas	未来についても現実的な条件の si 節には直説法現在。疑問の si とは異なる。	1
+JT157	T20	T40	choose	今の現実とは違う状況を想像する	Si yo # tú, esperaría.	["sería","fuera"]	fuera	仮定の si 節は接続法過去。過去未来は通常、結果の側に置く。	1
+JT158	T20	T40	choose	今の現実とは違う状況を想像する	Si # más dinero, viajaríamos más.	["tuviéramos","tendríamos"]	tuviéramos	仮定の si 節は接続法過去。過去未来は通常、結果の側に置く。	1
+JT159	T20	T40	choose	今の現実とは違う状況を想像する	Si Ana # conducir, iría sola.	["sabría","supiera"]	supiera	仮定の si 節は接続法過去。過去未来は通常、結果の側に置く。	1
+JT160	T20	T40	choose	今の現実とは違う状況を想像する	Si # más cerca, te vería a menudo.	["vivirías","vivieras"]	vivieras	仮定の si 節は接続法過去。過去未来は通常、結果の側に置く。	1
+JT161	T21	T41	choose	過去に実際にはしなかったことを条件にする	Si # el mapa, no nos habríamos perdido.	["habríamos llevado","hubiéramos llevado"]	hubiéramos llevado	過去の反実条件は si＋接続法過去完了。主節の habría を条件節に移さない。	1
+JT162	T21	T41	choose	過去に実際にはしなかったことを条件にする	Si me # antes, habría reservado mesa.	["hubieras avisado","habrías avisado"]	hubieras avisado	過去の反実条件は si＋接続法過去完了。主節の habría を条件節に移さない。	1
+JT163	T21	T41	choose	過去に実際にはしなかったことを条件にする	Si # menos, habríamos salido.	["hubiera llovido","habría llovido"]	hubiera llovido	過去の反実条件は si＋接続法過去完了。主節の habría を条件節に移さない。	1
+JT164	T21	T41	choose	過去に実際にはしなかったことを条件にする	Si # el autobús, habría llegado a tiempo.	["habría tomado","hubiese tomado"]	hubiese tomado	過去の反実条件は si＋接続法過去完了。主節の habría を条件節に移さない。	1
+JT165	T21	T42	choose	結果は過去に完結せず、今現在の状態を想像している	Si hubiera aceptado, ahora # en Roma.	["habría vivido","viviría"]	viviría	条件が過去でも現在の状態なら主節は過去未来。過去未来完了は完了した結果に目を向ける。	
+JT166	T21	T42	choose	結果は過去に完結せず、今現在の状態を想像している	Si hubieras estudiado más, ahora # la respuesta.	["habrías sabido","sabrías"]	sabrías	条件が過去でも現在の状態なら主節は過去未来。過去未来完了は完了した結果に目を向ける。	
+JT167	T21	T42	choose	結果は過去に完結せず、今現在の状態を想像している	Si hubiera dormido, ahora no # tanto sueño.	["tendría","habría tenido"]	tendría	条件が過去でも現在の状態なら主節は過去未来。過去未来完了は完了した結果に目を向ける。	
+JT168	T21	T42	choose	結果は過去に完結せず、今現在の状態を想像している	Si no hubiera perdido el vuelo, ahora # contigo.	["habría estado","estaría"]	estaría	条件が過去でも現在の状態なら主節は過去未来。過去未来完了は完了した結果に目を向ける。	
+JT169	T22	T43	choose	以前聞いた発言を後日伝える。当時はまだ先の予定だった	En enero dijo que en marzo de ese año # a Japón.	["viajaría","había viajado"]	viajaría	過去の発言時点から見た未来は過去未来。過去完了なら発言前の出来事。	1
+JT170	T22	T43	choose	以前聞いた発言を後日伝える。当時はまだ先の予定だった	Dijo que al día siguiente # la cuenta.	["había pagado","pagaría"]	pagaría	過去の発言時点から見た未来は過去未来。過去完了なら発言前の出来事。	
+JT171	T22	T43	choose	以前聞いた発言を後日伝える。当時はまだ先の予定だった	Nos anunció que la semana siguiente # el curso.	["empezaría","había empezado"]	empezaría	過去の発言時点から見た未来は過去未来。過去完了なら発言前の出来事。	
+JT172	T22	T43	choose	以前聞いた発言を後日伝える。当時はまだ先の予定だった	Prometió que dos días después # el dinero.	["devolvería","había devuelto"]	devolvería	過去の発言時点から見た未来は過去未来。過去完了なら発言前の出来事。	1
+JT173	T22	T44	choose	過去に受けた頼みや指示を伝える	El médico me aconsejó que # menos café.	["tomara","tomaría"]	tomara	pedir、rogar、aconsejar などによる過去の働きかけには接続法過去。	1
+JT174	T22	T44	choose	過去に受けた頼みや指示を伝える	Me rogó que no se lo # a nadie.	["diría","dijera"]	dijera	pedir、rogar、aconsejar などによる過去の働きかけには接続法過去。	1
+JT175	T22	T44	choose	過去に受けた頼みや指示を伝える	Nos pidieron que # los zapatos fuera.	["dejaríamos","dejáramos"]	dejáramos	pedir、rogar、aconsejar などによる過去の働きかけには接続法過去。	1
+JT176	T22	T44	choose	過去に受けた頼みや指示を伝える	Mi amiga me pidió que la # en la estación.	["esperara","esperaría"]	esperara	pedir、rogar、aconsejar などによる過去の働きかけには接続法過去。	1
+JT177	T23	T45	choose	駅に着いた時点で、すでに起きていたことを説明する	Al llegar vi que # el último tren.	["había perdido","perdí"]	había perdido	基準より前の完了は過去完了。そこで初めて起こった出来事との区別。	
+JT178	T23	T45	choose	駅に着いた時点で、すでに起きていたことを説明する	Cuando llegamos, la taquilla ya #.	["había cerrado","cerró"]	había cerrado	基準より前の完了は過去完了。そこで初めて起こった出来事との区別。	
+JT179	T23	T45	choose	駅に着いた時点で、すでに起きていたことを説明する	Al entrar vi que alguien # mi asiento.	["ocupó","había ocupado"]	había ocupado	基準より前の完了は過去完了。そこで初めて起こった出来事との区別。	
+JT180	T23	T45	choose	駅に着いた時点で、すでに起きていたことを説明する	Cuando llegué, el grupo ya #.	["se había marchado","se marchó"]	se había marchado	基準より前の完了は過去完了。そこで初めて起こった出来事との区別。	
+JT181	T23	T46	choose	今、目の前の状況から直前の出来事を推測する	La maleta está abierta. ¿Quién la #?	["abrirá","habrá abierto"]	habrá abierto	現在から過去を推し量る未来完了。現時点での状態の推測なら単純未来もある。	1
+JT182	T23	T46	choose	今、目の前の状況から直前の出来事を推測する	No veo a Eva. ¿Ya # al tren?	["habrá subido","subirá"]	habrá subido	現在から過去を推し量る未来完了。現時点での状態の推測なら単純未来もある。	
+JT183	T23	T46	choose	今、目の前の状況から直前の出来事を推測する	La calle está blanca. # durante la noche.	["Nevará","Habrá nevado"]	Habrá nevado	現在から過去を推し量る未来完了。現時点での状態の推測なら単純未来もある。	
+JT184	T23	T46	choose	今、目の前の状況から直前の出来事を推測する	No queda café. ¿Quién lo # todo?	["tomará","habrá tomado"]	habrá tomado	現在から過去を推し量る未来完了。現時点での状態の推測なら単純未来もある。	1
+JT185	T23	T47	choose	旅行の予定をまだ実現していない条件に結び付ける	Cuando # el viaje, te contaré todo.	["terminará","termine"]	termine	時を表す cuando は接続法、現実的な条件の si は直説法。	1
+JT186	T23	T47	choose	旅行の予定をまだ実現していない条件に結び付ける	Si el vuelo # a tiempo, llegaremos a cenar.	["sale","saldrá"]	sale	時を表す cuando は接続法、現実的な条件の si は直説法。	1
+JT187	T23	T47	choose	旅行の予定をまだ実現していない条件に結び付ける	No bajaré hasta que el autobús #.	["pare","parará"]	pare	時を表す cuando は接続法、現実的な条件の si は直説法。	1
+JT188	T23	T47	choose	旅行の予定をまだ実現していない条件に結び付ける	Si me # el pasaporte, podré salir.	["traerás","traes"]	traes	時を表す cuando は接続法、現実的な条件の si は直説法。	1
+JT189	T24	T48	choose	会合について、相手に行動を求める	Te pido que # la fecha.	["confirmas","confirmes"]	confirmes	que 以下が依頼・希望なら接続法。過去の主節にはこの場面では接続法過去を対応させる。	1
+JT190	T24	T48	choose	会合について、相手に行動を求める	Ayer le pedí que # la reunión.	["cambiaría","cambiara"]	cambiara	que 以下が依頼・希望なら接続法。過去の主節にはこの場面では接続法過去を対応させる。	1
+JT191	T24	T48	choose	会合について、相手に行動を求める	Queremos que Ana # con nosotros.	["venga","viene"]	venga	que 以下が依頼・希望なら接続法。過去の主節にはこの場面では接続法過去を対応させる。	1
+JT192	T24	T48	choose	会合について、相手に行動を求める	El director pidió que todos # allí a las ocho.	["estarían","estuvieran"]	estuvieran	que 以下が依頼・希望なら接続法。過去の主節にはこの場面では接続法過去を対応させる。	1
+JT193	T24	T49	choose	会合について、事実を報告するか、実現を疑うかを読み取る	Sé que el jefe no # mañana.	["viene","venga"]	viene	sé que、es verdad que は事実の提示。dudo que、no creo que は判断の保留。	1
+JT194	T24	T49	choose	会合について、事実を報告するか、実現を疑うかを読み取る	Dudo que nos # permiso.	["dan","den"]	den	sé que、es verdad que は事実の提示。dudo que、no creo que は判断の保留。	1
+JT195	T24	T49	choose	会合について、事実を報告するか、実現を疑うかを読み取る	Es verdad que el hotel # lejos.	["está","esté"]	está	sé que、es verdad que は事実の提示。dudo que、no creo que は判断の保留。	1
+JT196	T24	T49	choose	会合について、事実を報告するか、実現を疑うかを読み取る	No creo que la sala # libre.	["esté","está"]	esté	sé que、es verdad que は事実の提示。dudo que、no creo que は判断の保留。	1
+JT197	T24	T50	choose	発言した時点と、伝えられた出来事の順序を判断する	Dijo que el día anterior # con Luis.	["había hablado","hablaría"]	había hablado	発言より前は過去完了、発言より先は過去未来。	1
+JT198	T24	T50	choose	発言した時点と、伝えられた出来事の順序を判断する	Dijo que al día siguiente # la invitación.	["había enviado","enviaría"]	enviaría	発言より前は過去完了、発言より先は過去未来。	
+JT199	T24	T50	choose	発言した時点と、伝えられた出来事の順序を判断する	Explicó que ya # la sala la semana anterior.	["reservaría","había reservado"]	había reservado	発言より前は過去完了、発言より先は過去未来。	1
+JT200	T24	T50	choose	発言した時点と、伝えられた出来事の順序を判断する	Anunció que la semana siguiente # otra reunión.	["habría","había habido"]	habría	発言より前は過去完了、発言より先は過去未来。	
+JR001	R01	R01	interpret	先行詞を選ぶ	La bici que dejó Sara es de Pedro.	["La bici","Sara","Pedro"]	La bici	関係節を外し、何について説明が加わったのか確認する。	
+JR002	R01	R01	interpret	先行詞を選ぶ	Me gusta el pan que vende Juan.	["Juan","el pan","Me"]	el pan	関係節を外し、何について説明が加わったのか確認する。	
+JR003	R01	R01	interpret	先行詞を選ぶ	Los hijos de Luis, que viven lejos, llegan hoy.	["Luis","hoy","Los hijos"]	Los hijos	関係節を外し、何について説明が加わったのか確認する。	
+JR004	R01	R01	interpret	先行詞を選ぶ	Traje una caja que contiene fotos de mi padre.	["fotos","una caja","mi padre"]	una caja	関係節を外し、何について説明が加わったのか確認する。	
+JR005	R02	R02	interpret	que が節の中で果たす役割を選ぶ	El pez que compró mi padre está aquí.	["主語","間接目的語","直接目的語"]	直接目的語	元の語順に戻し、動作をする側か、動作の対象かを考える。	
+JR006	R02	R02	interpret	que が節の中で果たす役割を選ぶ	La mujer que ganó el premio vive lejos.	["主語","直接目的語","間接目的語"]	主語	元の語順に戻し、動作をする側か、動作の対象かを考える。	
+JR007	R02	R02	interpret	que が節の中で果たす役割を選ぶ	No veo los vasos que lavaste.	["主語","間接目的語","直接目的語"]	直接目的語	元の語順に戻し、動作をする側か、動作の対象かを考える。	
+JR008	R02	R02	interpret	que が節の中で果たす役割を選ぶ	El niño que rompió el vaso pidió perdón.	["主語","直接目的語","間接目的語"]	主語	元の語順に戻し、動作をする側か、動作の対象かを考える。	
+JR009	R03	R03	exclude	入らない形を選ぶ	La cantante # vimos recibió un premio.	["al que","que","a quien","a la que"]	al que	人を指す直接目的語では que 単独も使える。a quien や a＋定冠詞＋que は先行詞の性数を確認。	
+JR010	R03	R03	exclude	入らない形を選ぶ	El actor # conocí nació en Lima.	["a las que","que","a quien","al que"]	a las que	人を指す直接目的語では que 単独も使える。a quien や a＋定冠詞＋que は先行詞の性数を確認。	
+JR011	R03	R03	exclude	入らない形を選ぶ	Los músicos # invitamos ya están aquí.	["que","a quienes","a los que","a quien"]	a quien	人を指す直接目的語では que 単独も使える。a quien や a＋定冠詞＋que は先行詞の性数を確認。	
+JR012	R03	R03	exclude	入らない形を選ぶ	Las chicas # entrevisté son de Chile.	["que","a quienes","al que","a las que"]	al que	人を指す直接目的語では que 単独も使える。a quien や a＋定冠詞＋que は先行詞の性数を確認。	
+JR013	R04	R04	choose	空欄に入る形を選ぶ	La persona # confío vive aquí.	["a quien","en quien","por quien"]	en quien	前置詞を含む元の動詞句に戻す。hablar con は会話相手、hablar de は話題、depender de は依存先、confiar en は信頼する相手。	
+JR014	R04	R04	choose	空欄に入る形を選ぶ	El asunto # hablamos era urgente.	["al que","con quien","del que"]	del que	前置詞を含む元の動詞句に戻す。hablar con は会話相手、hablar de は話題、depender de は依存先、confiar en は信頼する相手。	
+JR015	R04	R04	choose	空欄に入る形を選ぶ	El sueldo # dependo es bajo.	["del que","al que","por quien"]	del que	前置詞を含む元の動詞句に戻す。hablar con は会話相手、hablar de は話題、depender de は依存先、confiar en は信頼する相手。	
+JR016	R04	R04	choose	空欄に入る形を選ぶ	El resultado # depende la nota se publica hoy.	["al que","con quien","del que"]	del que	前置詞を含む元の動詞句に戻す。hablar con は会話相手、hablar de は話題、depender de は依存先、confiar en は信頼する相手。	
+JR017	R05	R05	exclude	入らない形を選ぶ	El piso # vivo es pequeño.	["en que","en la que","en el que","en el cual"]	en la que	物や場所を受ける en que はここで可能。冠詞を付けるときは先行詞と性数を合わせる。	
+JR018	R05	R05	exclude	入らない形を選ぶ	La escuela # estudié ya no existe.	["en el cual","en que","en la que","en la cual"]	en el cual	物や場所を受ける en que はここで可能。冠詞を付けるときは先行詞と性数を合わせる。	
+JR019	R05	R05	exclude	入らない形を選ぶ	Los países # trabajé están lejos.	["en el que","en que","en los que","en los cuales"]	en el que	物や場所を受ける en que はここで可能。冠詞を付けるときは先行詞と性数を合わせる。	
+JR020	R05	R05	exclude	入らない形を選ぶ	Las casas # viví eran antiguas.	["en que","en las que","en las cuales","en los cuales"]	en los cuales	物や場所を受ける en que はここで可能。冠詞を付けるときは先行詞と性数を合わせる。	
+JR021	R06	R06	choose	空欄に入る形を選ぶ	La novela # terminé hoy me hizo llorar.	["la cual","la que","que"]	que	前置詞もコンマもない限定節。ここで el cual や el que を裸の que の代わりには置けない。	
+JR022	R06	R06	choose	空欄に入る形を選ぶ	Los zapatos # llevo son nuevos.	["los cuales","que","los que"]	que	前置詞もコンマもない限定節。ここで el cual や el que を裸の que の代わりには置けない。	
+JR023	R06	R06	choose	空欄に入る形を選ぶ	El taxi # pedimos no llegó.	["el cual","el que","que"]	que	前置詞もコンマもない限定節。ここで el cual や el que を裸の que の代わりには置けない。	
+JR024	R06	R06	choose	空欄に入る形を選ぶ	Las ventanas # dan al patio están rotas.	["que","las cuales","las que"]	que	前置詞もコンマもない限定節。ここで el cual や el que を裸の que の代わりには置けない。	
+JR025	R07	R07	exclude	入らない形を選ぶ	La médica # fui a cenar llegó tarde.	["con quien","con la que","con quienes","con la cual"]	con quienes	quien は単数、quienes は複数。定冠詞を使う形では性にも注意する。	
+JR026	R07	R07	exclude	入らない形を選ぶ	Los primos # salgo viven cerca.	["con quienes","con quien","con los que","con los cuales"]	con quien	quien は単数、quienes は複数。定冠詞を使う形では性にも注意する。	
+JR027	R07	R07	exclude	入らない形を選ぶ	El señor # te hablé es mi socio.	["de quienes","de quien","del que","del cual"]	de quienes	quien は単数、quienes は複数。定冠詞を使う形では性にも注意する。	
+JR028	R07	R07	exclude	入らない形を選ぶ	Las vecinas # juego al tenis son amigas.	["con quien","con quienes","con las que","con las cuales"]	con quien	quien は単数、quienes は複数。定冠詞を使う形では性にも注意する。	
+JR029	R08	R08	interpret	関係節の働きを選ぶ	Los jugadores que estaban cansados salieron.	["疲れた選手に限定","選手全員について補足"]	疲れた選手に限定	コンマで挟むと、すでに決まった対象に説明を加える。コンマなしは該当する対象を限定する。	
+JR030	R08	R08	interpret	関係節の働きを選ぶ	Los jugadores, que estaban cansados, salieron.	["疲れた選手に限定","選手全員について補足"]	選手全員について補足	コンマで挟むと、すでに決まった対象に説明を加える。コンマなしは該当する対象を限定する。	
+JR031	R08	R08	interpret	関係節の働きを選ぶ	Las cartas, que eran antiguas, se vendieron.	["古い手紙に限定","手紙すべてについて補足"]	手紙すべてについて補足	コンマで挟むと、すでに決まった対象に説明を加える。コンマなしは該当する対象を限定する。	
+JR032	R08	R08	interpret	関係節の働きを選ぶ	Las cartas que eran antiguas se vendieron.	["古い手紙に限定","手紙すべてについて補足"]	古い手紙に限定	コンマで挟むと、すでに決まった対象に説明を加える。コンマなしは該当する対象を限定する。	
+JR033	R09	R09	choose	文脈に合う形を選ぶ	De las dos tazas, quiero # tiene flores.	["la que","el que","quien"]	la que	名詞を省略するときも元の名詞の性数を保つ。人以外の物を quien では受けない。	
+JR034	R09	R09	choose	文脈に合う形を選ぶ	Entre estos coches, prefiero # cuesta menos.	["la que","quien","el que"]	el que	名詞を省略するときも元の名詞の性数を保つ。人以外の物を quien では受けない。	
+JR035	R09	R09	choose	文脈に合う形を選ぶ	De estas botas, me quedo con # son negras.	["las que","los que","quienes"]	las que	名詞を省略するときも元の名詞の性数を保つ。人以外の物を quien では受けない。	
+JR036	R09	R09	choose	文脈に合う形を選ぶ	De todos los libros, elegí # tenían fotos.	["las que","los que","quienes"]	los que	名詞を省略するときも元の名詞の性数を保つ。人以外の物を quien では受けない。	
+JR037	R10	R10	choose	物の名前を特定せず「〜すること」を表す形を選ぶ	No puedo creer # acaba de pasar.	["lo que","lo cual","el cual"]	lo que	先行詞なしで内容を指すなら lo que。lo cual はここで単独の名詞節を作れない。	1
+JR038	R10	R10	choose	物の名前を特定せず「〜すること」を表す形を選ぶ	Esto es # quería decir.	["lo cual","lo que","la cual"]	lo que	先行詞なしで内容を指すなら lo que。lo cual はここで単独の名詞節を作れない。	1
+JR039	R10	R10	choose	物の名前を特定せず「〜すること」を表す形を選ぶ	# me preocupa es el precio.	["Lo cual","La cual","Lo que"]	Lo que	先行詞なしで内容を指すなら lo que。lo cual はここで単独の名詞節を作れない。	1
+JR040	R10	R10	choose	物の名前を特定せず「〜すること」を表す形を選ぶ	Explícame # ocurrió en clase.	["lo cual","lo que","los cuales"]	lo que	先行詞なしで内容を指すなら lo que。lo cual はここで単独の名詞節を作れない。	1
+JR041	R11	R11	exclude	場所を表す空欄に入らない形を選ぶ	Este es el cine # nos conocimos.	["donde","en el que","en que","cuando"]	cuando	donde と en＋関係代名詞は場所を指せる。cuando は時、como は方法を表す。	1
+JR042	R11	R11	exclude	場所を表す空欄に入らない形を選ぶ	La playa # descansamos estaba vacía.	["donde","en la que","como","en la cual"]	como	donde と en＋関係代名詞は場所を指せる。cuando は時、como は方法を表す。	1
+JR043	R11	R11	exclude	場所を表す空欄に入らない形を選ぶ	El parque # entreno tiene árboles.	["donde","en el que","cuando","en el cual"]	cuando	donde と en＋関係代名詞は場所を指せる。cuando は時、como は方法を表す。	1
+JR044	R11	R11	exclude	場所を表す空欄に入らない形を選ぶ	Las islas # vivimos son pequeñas.	["donde","como","en las que","en las cuales"]	como	donde と en＋関係代名詞は場所を指せる。cuando は時、como は方法を表す。	1
+JR045	R12	R12	choose	空欄に入る形を選ぶ	Vi a una niña # hermano juega aquí.	["cuya","cuyos","cuyas","cuyo"]	cuyo	cuyo の直後に来る名詞の性数を確かめる。所有者の性数には合わせない。	
+JR046	R12	R12	choose	空欄に入る形を選ぶ	Este es el autor # obras traducimos.	["cuyo","cuyos","cuya","cuyas"]	cuyas	cuyo の直後に来る名詞の性数を確かめる。所有者の性数には合わせない。	
+JR047	R12	R12	choose	空欄に入る形を選ぶ	Conozco a dos hombres # madre es pianista.	["cuyo","cuyas","cuya","cuyos"]	cuya	cuyo の直後に来る名詞の性数を確かめる。所有者の性数には合わせない。	
+JR048	R12	R12	choose	空欄に入る形を選ぶ	Es una escuela # alumnos viajan mucho.	["cuyas","cuyos","cuyo","cuya"]	cuyos	cuyo の直後に来る名詞の性数を確かめる。所有者の性数には合わせない。	
+JR049	R13	R13	choose	話し手の意図に合う形を選ぶ	［候補は未定］Necesito un guía que # chino.	["sepa","sabe"]	sepa	特定の人について知っている事実なら直説法。候補未定で条件に合う人を求めるなら接続法。	
+JR050	R13	R13	choose	話し手の意図に合う形を選ぶ	［実際の知人］Tengo un amigo que # en Quito.	["viva","vive"]	vive	特定の人について知っている事実なら直説法。候補未定で条件に合う人を求めるなら接続法。	1
+JR051	R13	R13	choose	話し手の意図に合う形を選ぶ	［該当者なし］No hay nadie aquí que # conducir.	["sepa","sabe"]	sepa	特定の人について知っている事実なら直説法。候補未定で条件に合う人を求めるなら接続法。	1
+JR052	R13	R13	choose	話し手の意図に合う形を選ぶ	［特定の店］Busco la tienda que # ayer.	["visité","visitara"]	visité	特定の人について知っている事実なら直説法。候補未定で条件に合う人を求めるなら接続法。	
+JR053	R14	R14	exclude	入らない形を選ぶ	La persona # viajé es italiana.	["quien","con quien","con la que","con la cual"]	quien	人を受けて con、de、a を保つ。前置詞を除いた裸の quien はこの限定節に入らない。	
+JR054	R14	R14	exclude	入らない形を選ぶ	El hombre # depende la empresa es mi tío.	["de quien","del que","del cual","quien"]	quien	人を受けて con、de、a を保つ。前置詞を除いた裸の quien はこの限定節に入らない。	
+JR055	R14	R14	exclude	入らない形を選ぶ	El vecino # le di la llave es Luis.	["a quien","al que","al cual","quien"]	quien	人を受けて con、de、a を保つ。前置詞を除いた裸の quien はこの限定節に入らない。	
+JR056	R14	R14	exclude	入らない形を選ぶ	Las personas # hablé ayer vendrán.	["con quienes","con las que","quienes","con las cuales"]	quienes	人を受けて con、de、a を保つ。前置詞を除いた裸の quien はこの限定節に入らない。	
+JR057	R15	R15	exclude	入らない形を選ぶ	El museo # entramos estaba lleno.	["en quien","en que","en el que","en el cual"]	en quien	場所や物を受ける前置詞句。quien は人を受けるので、ここでは使えない。	
+JR058	R15	R15	exclude	入らない形を選ぶ	La calle # pasamos era estrecha.	["por quien","por la que","por la cual","por donde"]	por quien	場所や物を受ける前置詞句。quien は人を受けるので、ここでは使えない。	
+JR059	R15	R15	exclude	入らない形を選ぶ	La silla # me senté estaba rota.	["en que","en la que","en la cual","en quien"]	en quien	場所や物を受ける前置詞句。quien は人を受けるので、ここでは使えない。	
+JR060	R15	R15	exclude	入らない形を選ぶ	Los pueblos # vivimos eran pequeños.	["en los que","en los cuales","en quienes","donde"]	en quienes	場所や物を受ける前置詞句。quien は人を受けるので、ここでは使えない。	
+JR061	R16	R16	exclude	直前の出来事全体を受けるとき、入らない形を選ぶ	Todos vinieron, # me alegró.	["lo que","lo cual","los cuales"]	los cuales	文全体を受ける lo que と lo cual は交換できる。性数を持つ冠詞の形では名詞を受けてしまう。	1
+JR062	R16	R16	exclude	直前の出来事全体を受けるとき、入らない形を選ぶ	Cerraron la escuela, # nos sorprendió.	["la cual","lo que","lo cual"]	la cual	文全体を受ける lo que と lo cual は交換できる。性数を持つ冠詞の形では名詞を受けてしまう。	
+JR063	R16	R16	exclude	直前の出来事全体を受けるとき、入らない形を選ぶ	Perdí el vuelo, # cambió mis planes.	["lo que","el cual","lo cual"]	el cual	文全体を受ける lo que と lo cual は交換できる。性数を持つ冠詞の形では名詞を受けてしまう。	
+JR064	R16	R16	exclude	直前の出来事全体を受けるとき、入らない形を選ぶ	Bajaron los precios, # nos ayudó.	["los que","lo que","lo cual"]	los que	文全体を受ける lo que と lo cual は交換できる。性数を持つ冠詞の形では名詞を受けてしまう。	1
+JR065	R04	R17	choose	「〜と一緒に」の意味に合う形を選ぶ	El compañero # estudié hoy es de Perú.	["de quien","con quien","a quien"]	con quien	動作を一緒にした相手は con で導く。話題や行き先を表す別の前置詞とは区別する。	
+JR066	R04	R17	choose	「〜と一緒に」の意味に合う形を選ぶ	La amiga # corrí ayer está aquí.	["de la que","a la que","con la que"]	con la que	動作を一緒にした相手は con で導く。話題や行き先を表す別の前置詞とは区別する。	
+JR067	R04	R17	choose	「〜と一緒に」の意味に合う形を選ぶ	Los chicos # cenamos son mis vecinos.	["de quienes","con quienes","a quienes"]	con quienes	動作を一緒にした相手は con で導く。話題や行き先を表す別の前置詞とは区別する。	1
+JR068	R04	R17	choose	「〜と一緒に」の意味に合う形を選ぶ	La profesora # viajamos vive en Burgos.	["de la cual","a la cual","con la cual"]	con la cual	動作を一緒にした相手は con で導く。話題や行き先を表す別の前置詞とは区別する。	
+JR069	R05	R18	exclude	入らない形を選ぶ	El asunto # trata el artículo es serio.	["de que","de la que","del que","del cual"]	de la que	名詞を受ける de que はここで可能。de＋el は del に縮約し、冠詞は先行詞に合わせる。	
+JR070	R05	R18	exclude	入らない形を選ぶ	La novela # hablamos es corta.	["de que","del cual","de la que","de la cual"]	del cual	名詞を受ける de que はここで可能。de＋el は del に縮約し、冠詞は先行詞に合わせる。	
+JR071	R05	R18	exclude	入らない形を選ぶ	Los temas # trata la clase son nuevos.	["de las que","de que","de los que","de los cuales"]	de las que	名詞を受ける de que はここで可能。de＋el は del に縮約し、冠詞は先行詞に合わせる。	
+JR072	R05	R18	exclude	入らない形を選ぶ	Las noticias # hablamos son falsas.	["de que","de las que","de las cuales","de los cuales"]	de los cuales	名詞を受ける de que はここで可能。de＋el は del に縮約し、冠詞は先行詞に合わせる。	
+JR073	R06	R19	exclude	入らない形を選ぶ	La cama # duerme el gato es grande.	["sobre el cual","sobre la cual","sobre la que"]	sobre el cual	前置詞句の中の定冠詞は先行詞に一致させる。ここでの sobre、desde、tras は場所を示す。	
+JR074	R06	R19	exclude	入らない形を選ぶ	El balcón # vemos el mar es pequeño.	["desde el cual","desde la que","desde el que"]	desde la que	前置詞句の中の定冠詞は先行詞に一致させる。ここでの sobre、desde、tras は場所を示す。	
+JR075	R06	R19	exclude	入らない形を選ぶ	Las cajas # se escondió el gato eran grandes.	["tras las que","tras las cuales","tras los cuales"]	tras los cuales	前置詞句の中の定冠詞は先行詞に一致させる。ここでの sobre、desde、tras は場所を示す。	
+JR076	R06	R19	exclude	入らない形を選ぶ	Los bancos # pusimos las bolsas están mojados.	["sobre los que","sobre las que","sobre los cuales"]	sobre las que	前置詞句の中の定冠詞は先行詞に一致させる。ここでの sobre、desde、tras は場所を示す。	
+JR077	R07	R20	choose	空欄に入る形を選ぶ	Juan, # vive en París, es músico.	["quienes","lo cual","quien"]	quien	コンマに挟まれた人の補足説明には、先行詞に数を合わせた quien または quienes が使える。	
+JR078	R07	R20	choose	空欄に入る形を選ぶ	Mis tíos, # viven en Vigo, vienen hoy.	["quienes","quien","lo cual"]	quienes	コンマに挟まれた人の補足説明には、先行詞に数を合わせた quien または quienes が使える。	
+JR079	R07	R20	choose	空欄に入る形を選ぶ	La directora, # llegó ayer, pidió café.	["quienes","lo cual","quien"]	quien	コンマに挟まれた人の補足説明には、先行詞に数を合わせた quien または quienes が使える。	
+JR080	R07	R20	choose	空欄に入る形を選ぶ	Eva y Luis, # trabajan juntos, son amigos.	["quienes","quien","lo cual"]	quienes	コンマに挟まれた人の補足説明には、先行詞に数を合わせた quien または quienes が使える。	
+JR081	R10	R21	choose	空欄に入る形を選ぶ	［出来事全体］Se acabó la gasolina, # nos obligó a parar.	["quien","lo cual","cuyos"]	lo cual	出来事全体を受けるときは lo cual、先行詞がなく「〜すること」を表すときは lo que。lo que は出来事全体にも使える。	1
+JR082	R10	R21	choose	空欄に入る形を選ぶ	［言った内容］No recuerdo # dije anoche.	["lo que","lo cual","quien"]	lo que	出来事全体を受けるときは lo cual、先行詞がなく「〜すること」を表すときは lo que。lo que は出来事全体にも使える。	1
+JR083	R10	R21	choose	空欄に入る形を選ぶ	［出来事全体］Se fue sin avisar, # me molestó.	["quienes","lo cual","cuyas"]	lo cual	出来事全体を受けるときは lo cual、先行詞がなく「〜すること」を表すときは lo que。lo que は出来事全体にも使える。	1
+JR084	R10	R21	choose	空欄に入る形を選ぶ	［起きたこと］# ocurrió después fue increíble.	["Lo cual","Quienes","Lo que"]	Lo que	出来事全体を受けるときは lo cual、先行詞がなく「〜すること」を表すときは lo que。lo que は出来事全体にも使える。	1
+JR085	R11	R22	choose	空欄に入る形を選ぶ	Fue en otoño # nos mudamos.	["donde","cuando","cuyo"]	cuando	先行する時・方法・場所を見分ける。疑問ではないのでアクセント記号は付かない。	
+JR086	R11	R22	choose	空欄に入る形を選ぶ	Es así # se prepara el arroz.	["donde","cuya","como"]	como	先行する時・方法・場所を見分ける。疑問ではないのでアクセント記号は付かない。	
+JR087	R11	R22	choose	空欄に入る形を選ぶ	Ese es el pueblo # nacieron mis abuelos.	["donde","cuando","cuyos"]	donde	先行する時・方法・場所を見分ける。疑問ではないのでアクセント記号は付かない。	
+JR088	R11	R22	choose	空欄に入る形を選ぶ	Fue a las diez # se apagó la luz.	["como","cuyo","cuando"]	cuando	先行する時・方法・場所を見分ける。疑問ではないのでアクセント記号は付かない。	
+JR089	R12	R23	choose	空欄に入る形を選ぶ	Son los niños # padre trabaja aquí.	["cuyo el","cuyos","cuya","cuyo"]	cuyo	所有者が複数でも後ろの名詞で形を決める。cuyo と名詞の間に定冠詞を挟まない。	
+JR090	R12	R23	choose	空欄に入る形を選ぶ	Esa es la mujer # tiendas conozco.	["cuyas las","cuya","cuyas","cuyos"]	cuyas	所有者が複数でも後ろの名詞で形を決める。cuyo と名詞の間に定冠詞を挟まない。	
+JR091	R12	R23	choose	空欄に入る形を選ぶ	Busco al autor # novelas lees.	["cuyos","cuyo","cuyas","cuyas las"]	cuyas	所有者が複数でも後ろの名詞で形を決める。cuyo と名詞の間に定冠詞を挟まない。	
+JR092	R12	R23	choose	空欄に入る形を選ぶ	Es un pueblo # plaza es famosa.	["cuyo","cuya","cuya la","cuyas"]	cuya	所有者が複数でも後ろの名詞で形を決める。cuyo と名詞の間に定冠詞を挟まない。	
+JR093	R15	R24	exclude	入らない形を選ぶ	Las amigas # cuento viven aquí.	["con quienes","con las que","con las cuales","con los que"]	con los que	人を指す前置詞付きの形。quien の数だけでなく、冠詞が名詞に一致するかも見る。	
+JR094	R15	R24	exclude	入らない形を選ぶ	El entrenador # confío es joven.	["en quien","en el que","en el cual","en la que"]	en la que	人を指す前置詞付きの形。quien の数だけでなく、冠詞が名詞に一致するかも見る。	
+JR095	R15	R24	exclude	入らない形を選ぶ	Los alumnos # depende el proyecto llegaron.	["de quienes","de los que","de las cuales","de los cuales"]	de las cuales	人を指す前置詞付きの形。quien の数だけでなく、冠詞が名詞に一致するかも見る。	
+JR096	R15	R24	exclude	入らない形を選ぶ	La médica # acudí fue muy amable.	["a quien","al que","a la que","a la cual"]	al que	人を指す前置詞付きの形。quien の数だけでなく、冠詞が名詞に一致するかも見る。	
+JR097	R16	R25	choose	指定された意味に合う形を選ぶ	［人なら誰でも］# quiera participar debe llamar.	["Lo cual","Cuyo","Quien"]	Quien	指す内容が人、物事、所有関係、文全体のどれかで絞り込む。	1
+JR098	R16	R25	choose	指定された意味に合う形を選ぶ	［出来事全体］El avión no salió, # nos preocupó.	["lo cual","el que","quien"]	lo cual	指す内容が人、物事、所有関係、文全体のどれかで絞り込む。	
+JR099	R16	R25	choose	指定された意味に合う形を選ぶ	［所有］Conocí a una atleta # entrenador es chileno.	["quien","cuyo","lo cual"]	cuyo	指す内容が人、物事、所有関係、文全体のどれかで絞り込む。	1
+JR100	R16	R25	choose	指定された意味に合う形を選ぶ	［内容］No entiendo # quieres decir.	["lo que","lo cual","cuyo"]	lo que	指す内容が人、物事、所有関係、文全体のどれかで絞り込む。	1

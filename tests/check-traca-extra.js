@@ -78,4 +78,17 @@ both(A, B).forEach(function (m, i) { ok(resume(m) === r0.rid + '@2', '進んだ�
 /* 4. 前の版の記録（rid なし）でも閉じられる */
 var old = dev(shared); delete old.S.jr.rid; var oldS = JSON.parse(JSON.stringify(old.S)); old.J.quit();
 ok(!merge(JSON.stringify(old.S), JSON.stringify(oldS)).includes('"jr"'), 'rid のない古いラウンドも閉じたまま');
+/* 弱点の復習では説明を隠す（説明がなくても答えが決まる問題だけ）。初めて出る問題・同じ日の再挑戦では隠さない */
+(function () {
+  var t = Date.UTC(2026, 11, 18, 3), S = {}, J = Judge(D, S, function () { return t; }, function () {});
+  var b = D.J.filter(function (j) { return j.bare; })[0], h = D.J.filter(function (j) { return !j.bare && j.mode === 'choose'; })[0], ids = [b.id, h.id];
+  ok(D.J.filter(function (j) { return j.bare; }).length === 136, '説明なしで出せる問題は136');
+  ok(D.J.every(function (j) { return !j.bare || j.mode !== 'interpret'; }), '意味を選ぶ問題は説明がいる');
+  ok(!J.start(ids, 'all').hide[b.id], '初めてなら説明あり');
+  ids.forEach(function (id) { J.answer(id, J.J[id].opts.filter(function (o) { return o !== J.J[id].key; })[0], 0); });
+  ok(!J.start(ids, 'all', true).hide[b.id], '同じ日の再挑戦は説明あり');
+  var w = J.round('weak', 5); ok(w.hide[b.id] && !w.hide[h.id], '弱点の復習：決まる問題だけ隠す');
+  t += 864e5; ok(J.start(ids, 'all').hide[b.id], '時期の来た弱点は、総合でも隠す');
+  ok(JSON.parse(JSON.stringify(S)).jr.hide[b.id], '続きからでも同じ');
+})();
 console.log('OK', n + '件');

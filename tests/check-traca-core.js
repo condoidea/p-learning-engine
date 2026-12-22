@@ -90,3 +90,28 @@ console.log('OK');
   C.tick(3, 3, 1); A.equal(C.did(3, 1), 3); A.equal(C.part(3), 0.5);
   C.tick(3, 3, 2); C.tick(3, 3, 3); A.equal(C.part(3), 1); A.equal(C.part(4), 0);
 })();
+
+/* 要のカード（focus.js）：誤答が3枚以上ある文にはかならず印がある。要の誤答がかならず出る（3つ以上なら2枚とも要のもの） */
+(function () {
+  var F = require('../traca/js/focus.js'), X = require('../traca/js/data-extra.js');
+  Object.keys(F).forEach(function (s) { A(D.SENT[s], '文がない ' + s); });
+  function check(D, marked) {
+    var C = make(D, { load: function () {}, save: function () {} });
+    Object.keys(D.SENT).forEach(function (s) {
+      var b = D.SENT[s].build, words = b.map(function (c) { return C.bare(c[0]).toLowerCase(); }), pre = D.SENT[s].pre || [];
+      function use(i) { return b[i][1] && words.indexOf(C.bare(b[i][1]).toLowerCase()) < 0; }
+      var all = b.map(function (_, i) { return i; }).filter(use), foc = C.focus(s);
+      if (marked && all.length > 2) A(foc.length, '要の印がない ' + s);
+      if (marked) foc.forEach(function (i) { A(use(i), '要のカードの誤答が使えない ' + s); });
+      [0, 1].forEach(function (full) {
+        var can = foc.filter(function (i) { return use(i) && !(full && pre.indexOf(i) >= 0); });
+        for (var k = 0; k < 20; k++) {
+          var v = C.cards(s, full), ng = v.cards.filter(function (c) { return c.at < 0; }), hit = ng.filter(function (c) { return can.indexOf(c.target) >= 0; }).length;
+          A.equal(hit, Math.min(can.length, ng.length), '要の誤答が出ない ' + s);
+        }
+      });
+    });
+  }
+  check(D, true); check(X, false);
+  console.log('OK 要のカード', Object.keys(F).length + '文');
+})();
