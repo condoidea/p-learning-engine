@@ -1056,7 +1056,7 @@ body.bonding #fx { z-index: 86; }
 .book-get .dm-t { margin-top: 0; }
 .dome-get .bk-d { margin-top: 4px; font-size: 16px; font-weight: 700; }
 .dome-get .bk-n { font-family: var(--f-es); font-size: 40px; font-weight: 900; line-height: 1.15; color: var(--accent2); } .bk-n small { margin-left: 3px; font-size: 18px; }
-.bk-b { display: flex; flex-direction: column; gap: 6px; width: 260px; margin-top: 8px; pointer-events: none; } .book-get.done .bk-b { pointer-events: auto; }
+.dome-get .bk-b { margin-top: 18px; font-size: 16px; color: var(--muted); }
 @media (max-height: 620px) { .bk-stage { width: 270px; height: 280px; } .dome-get .bk-n { font-size: 32px; } }
 @media (prefers-reduced-motion: reduce) { .p-fl .flw, .p-petals i, .bk-fl.on { animation: none; } .p-petals { display: none; } }
 #hMore { white-space: nowrap; }

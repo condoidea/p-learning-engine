@@ -480,13 +480,13 @@
     im.src = 'vocab/img/book/' + (TLANG === 'es' ? 'es' : 'en') + '.webp' + BOOK_V;
   }
   function bookShow(q, im) {
-    var n = q.news, sum = n.reduce(function (a, x) { return a + x.n; }, 0), el = document.createElement('div'), step = 0, here = V.D0.id === n[0].id || (window.VOCAB_WITH || []).some(function (x) { return x && x.id === n[0].id; });
+    var n = q.news, sum = n.reduce(function (a, x) { return a + x.n; }, 0), el = document.createElement('div'), step = 0;
     var ws = shuffle(D.words.filter(function (w) { return !V.card(w.id); }).concat(D.words.slice(0, 5))).slice(0, 5);
     el.className = 'dome-get book-get';
     el.innerHTML = '<div class="dm-bg"></div><p class="dm-n">新しい本が 届いた</p><div class="bk-stage"><div class="bk-glow"></div><div class="bk-pos"><div class="bk-fl"><canvas width="' + BK_W + '" height="' + BK_H + '"></canvas></div></div>' +
       ws.map(function (w) { return '<span class="bk-c">' + Chara.svg(w, { mood: 'none' }) + '</span>'; }).join('') + '<p class="bk-tap">タップで ひらく</p></div>' +
       '<div class="bk-t"><h2 class="dm-t">デッキに単語が<br>追加された！</h2><p class="bk-d">' + esc(n[0].title) + (n.length > 1 ? ' ほか' : '') + '</p><p class="bk-n">＋' + sum + '<small>語</small></p></div>' +
-      '<div class="bk-b"><button type="button" class="next" data-a="go">' + (here ? '🌱 さっそく会いに行く' : '📖 このデッキをひらく') + '</button><button type="button" class="ghost" data-a="no">あとで</button></div>';
+      '<p class="bk-b">タップで とじる</p>';
     document.body.appendChild(el); document.body.classList.add('bonding');
     var cv = $('canvas', el), c = cv.getContext('2d'), shown = -1, tap = $('.bk-tap', el), t = $('.bk-t', el), b = $('.bk-b', el), cs5 = $$('.bk-c', el);
     function draw(x) { var i = Math.max(0, Math.min(BK_N - 1, Math.round(x))); if (i === shown) return; shown = i; c.clearRect(0, 0, BK_W, BK_H); c.drawImage(im, i % 5 * BK_W, Math.floor(i / 5) * BK_H, BK_W, BK_H, 0, 0, BK_W, BK_H); }
@@ -509,22 +509,19 @@
         .add(pop, 1.75)
         .fromTo(t, { opacity: 0, y: 16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, 1.8)
         .fromTo($('.bk-n', el), { scale: 0.4 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' }, 2.1)
-        .fromTo(b, { opacity: 0 }, { opacity: 1, duration: 0.35, onComplete: function () { step = 3; el.classList.add('done'); } }, 2.9);
+        .fromTo(b, { opacity: 0 }, { opacity: 1, duration: 0.35, onComplete: function () { step = 3; } }, 2.9);
     }
     if (G) G.timeline().fromTo($('.dm-bg', el), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0).fromTo($('.dm-n', el), { opacity: 0, y: 70 }, { opacity: 1, y: 60, duration: 0.4 }, 0.3)
       .fromTo(cv, { y: -480, rotation: -14 }, { y: 0, rotation: 0, duration: 1, ease: 'bounce.out' }, 0.4)
       .fromTo(tap, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.4).add(function () { step = 1; fl.classList.add('on'); }, 1.4);
     else { step = 1; }
-    function close(then) { document.body.classList.remove('bonding'); if (G) G.to(el, { opacity: 0, duration: 0.25, onComplete: function () { el.remove(); then && then(); } }); else { el.remove(); then && then(); } }
-    el.addEventListener('click', function (e) {
+    /* 知らせるだけ。出会いやデッキへは進めない：ふだんは「おまかせ」で、出会いと復習の割合を保つため（2026-12-23 依頼者） */
+    el.addEventListener('click', function () {
       if (step === 1) return open();
       if (step !== 3) return;
-      var a = e.target.closest('[data-a]'); if (!a) return;
       step = 4;
-      if (a.dataset.a === 'no') return close();
-      if (!here) { location.href = ENTRY + '?deck=' + encodeURIComponent(n[0].id); return; }
-      var m = V.meetList().length ? { type: 'meet', n: 3 } : V.faceList().length ? { type: 'face', n: 10 } : null;
-      close(function () { if (m) start([Object.assign({}, m)], '', m); });
+      function end() { el.remove(); document.body.classList.remove('bonding'); }
+      if (G) G.to(el, { opacity: 0, duration: 0.25, onComplete: end }); else end();
     });
   }
   function openDomes() {
