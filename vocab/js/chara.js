@@ -157,11 +157,21 @@
     return '<svg class="chara me" viewBox="0 0 100 100" aria-hidden="true">' + s + '</svg>';
   }
 
+  /* 🎭 そっくりさん：2人とも同じ姿・同じ仮面（見た目では見分けられない） */
+  function twin() {
+    var d = '#3b2a55';
+    return '<svg class="chara twin" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="24" ry="4" fill="rgba(0,0,0,.14)"/>' +
+      '<path d="M22 60 C22 38 34 28 50 28 C66 28 78 38 78 60 C78 82 66 91 50 91 C34 91 22 82 22 60Z" fill="#c9b8e8" stroke="' + d + '" stroke-width="2.6"/>' +
+      '<path d="M24 50 Q37 42 50 51 Q63 42 76 50 Q76 66 62 65 Q54 64 50 59 Q46 64 38 65 Q24 66 24 50Z" fill="' + d + '"/><path d="M70 45 q10 -12 5 -22 q-9 6 -9 20z" fill="#f2a541" stroke="' + d + '" stroke-width="1.6"/>' +
+      '<ellipse cx="38" cy="56" rx="5" ry="4.400" fill="#fff"/><ellipse cx="62" cy="56" rx="5" ry="4.400" fill="#fff"/><circle cx="39" cy="56.500" r="2.300" fill="' + d + '"/><circle cx="61" cy="56.500" r="2.300" fill="' + d + '"/>' +
+      '<path d="M44 75 q6 5 12 0" stroke="' + d + '" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  }
+
   /* 距離感：0（遠い）〜1（となり）。ランク×コンディション */
   function closeness(lv, cond) { return Math.max(0.05, Math.min(1, (lv + 1) / 4 * (0.35 + 0.65 * cond))); }
   function moodOf(state) { return state === 'wild' ? 'sleep' : state === 'wilt' ? 'meh' : 'happy'; }
 
   /* その語のかざりの種類（1〜5。語の id で決まる）と名前 */
   function decoKind(id) { return 1 + hash(String(id) + '~deco') % 5; }
-  window.Chara = { svg: svg, me: me, closeness: closeness, moodOf: moodOf, hash: hash, decoKind: decoKind, decoName: function (k) { return DECO_NAME[k] || ''; } };
+  window.Chara = { svg: svg, me: me, twin: twin, closeness: closeness, moodOf: moodOf, hash: hash, decoKind: decoKind, decoName: function (k) { return DECO_NAME[k] || ''; } };
 })();

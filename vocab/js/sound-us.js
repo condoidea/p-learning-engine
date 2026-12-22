@@ -59,7 +59,14 @@
       R.buzz([30, 40, 30]);
       R.play(function (t) { R.tone(f(10), t, 0.3, 'triangle', 0.16, f(5)); pluck(t + 0.05, f(-8), 0.4, 0.25, 0.9); });
     },
-    appear: function () { R.play(function (t) { strum(t, AM9, 0.03, 0.22); strum(t + 0.4, E7S9, 0.03, 0.22); brush(t + 0.4, 0.06); }); },
+    /* 3種類から（はじめの1つが前からの音。長さ・大きさはそろえてある） */
+    appear: function () {
+      R.play(pick([
+        function (t) { strum(t, AM9, 0.03, 0.22); strum(t + 0.4, E7S9, 0.03, 0.22); brush(t + 0.4, 0.06); },
+        function (t) { strum(t, DM9, 0.03, 0.22); strum(t + 0.4, G13, 0.03, 0.22); snap(t + 0.4, 0.16); },
+        function (t) { strum(t, FMAJ7, 0.03, 0.22); strum(t + 0.4, AM9, 0.03, 0.22); brush(t + 0.2, 0.06); }
+      ]));
+    },
     capture: function () {
       R.buzz([15, 40, 15]);
       R.play(pick([
@@ -75,6 +82,16 @@
         strum(t, DM9, 0.02, 0.3); strum(t + 0.35, G13, 0.02, 0.3); strum(t + 0.75, CMAJ9, 0.03, 0.36);
         [0.35, 0.75, 1.1].forEach(function (d) { snap(t + d, 0.3); });
         if (lv >= 3) [0, 4, 7, 11, 14, 16, 19, 23].forEach(function (s, i) { pluck(t + 1.3 + i * 0.05, f(s + 24), 0.18, 1.8); });
+      });
+    },
+    /* 🎓 卒業（約2.6秒） */
+    grad: function () {
+      R.buzz([20, 40, 20, 40, 80, 60, 120]);
+      R.play(function (t) {
+        strum(t, DM9, 0.02, 0.3); strum(t + 0.35, G13, 0.02, 0.3); strum(t + 0.75, CMAJ9, 0.03, 0.36);
+        [0, 4, 7, 11, 14, 16, 19, 23].forEach(function (s, i) { pluck(t + 1.2 + i * 0.05, f(s + 12), 0.2, 1.8); pluck(t + 1.22 + i * 0.05, f(s + 24), 0.12, 1.6); });
+        strum(t + 1.75, FMAJ7, 0.02, 0.28); strum(t + 2.0, G13, 0.02, 0.3); strum(t + 2.3, CMAJ9, 0.04, 0.4);
+        [0.35, 0.75, 1.1, 1.75, 2.0, 2.3, 2.6].forEach(function (d) { snap(t + d, 0.3); }); brush(t + 2.3, 0.08);
       });
     },
     back: function () { R.play(function (t) { [12, 16, 19, 23, 26].forEach(function (s, i) { pluck(t + i * 0.08, f(s), 0.28, 1.5); }); }); },

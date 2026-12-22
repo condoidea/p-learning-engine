@@ -2,7 +2,7 @@
 <html lang="ja" data-skin="avenue">
 <head>
 <meta charset="UTF-8">
-<script src="shared/cloud.js?v=8"></script>
+<script src="shared/cloud.js?v=9"></script>
 <!-- WORD PLAZA：甥や姪に渡す英単語アプリ。エンジンは単語アプリ（vocab/）と同じ。
      ほかのアプリとはつながない（コース一覧へのリンク・お知らせ news.js を読み込まない）。
      クラウド保存 cloud.js は読み込む：ログインした端末（cloud.html）だけ同期し、ログインしていない端末では何もしない。
@@ -33,7 +33,7 @@ window.VOCAB_APP = { id: 'plaza', entry: 'plaza.html', prefix: 'plaza', def: 'pl
 </script>
 <script src="shared/smooth-fonts.js?v=1"></script>
 <script src="shared/speech-fix.js?v=2"></script>
-<link rel="stylesheet" href="vocab/css/vocab.css?v=77">
+<link rel="stylesheet" href="vocab/css/vocab.css?v=78">
 <link rel="stylesheet" href="vocab/css/skin-espana.css?v=37">
 <link rel="stylesheet" href="vocab/css/skin-avenue.css?v=37">
 </head>
@@ -109,6 +109,14 @@ window.VOCAB_APP = { id: 'plaza', entry: 'plaza.html', prefix: 'plaza', def: 'pl
     <div id="pairBoard" class="pair-board"></div>
   </section>
 
+  <!-- ============ 🎭 そっくりさん ============ -->
+  <section id="twin" class="screen" hidden>
+    <header class="bng-head"><button class="bng-quit" id="twQuit" aria-label="やめる">✕</button><b>🎭 そっくりさん</b><small id="twCount" class="pair-count"></small></header>
+    <div id="twField" class="tw-field"><div id="twDrop" class="tw-drop"></div></div>
+    <p id="twMsg" class="tw-msg"></p>
+    <div id="twSides" class="tw-sides"></div>
+  </section>
+
   <!-- ============ ボス戦 ============ -->
   <section id="bossScreen" class="screen" hidden></section>
 
@@ -132,6 +140,7 @@ window.VOCAB_APP = { id: 'plaza', entry: 'plaza.html', prefix: 'plaza', def: 'pl
       <button class="next" id="dMore">もう5分 ▶</button>
       <button class="ghost" data-go="home">ホームへ</button>
     </div>
+    <button class="ghost tw-btn anim" id="dTwin" hidden>🎭 とりちがえた2人を見分ける ▶</button>
     <button class="ghost nite-btn anim" id="dNite" hidden></button>
   </section>
 
@@ -167,13 +176,13 @@ window.VOCAB_APP = { id: 'plaza', entry: 'plaza.html', prefix: 'plaza', def: 'pl
 <script src="vocab/decks/spanish/conj-units.js?v=38"></script>
 <script src="vocab/js/conj-es.js?v=41"></script>
 <script src="vocab/js/deck-check.js?v=44"></script>
-<script src="vocab/js/core.js?v=58"></script>
-<script src="vocab/js/chara.js?v=38"></script>
+<script src="vocab/js/core.js?v=59"></script>
+<script src="vocab/js/chara.js?v=39"></script>
 <script src="engine/js/audio.js?v=39"></script>
-<script src="vocab/js/sound-es.js?v=40"></script>
-<script src="vocab/js/sound-us.js?v=38"></script>
+<script src="vocab/js/sound-es.js?v=41"></script>
+<script src="vocab/js/sound-us.js?v=39"></script>
 <script src="vocab/js/plaza-help.js?v=2"></script>
-<script src="vocab/js/ui.js?v=101"></script>
+<script src="vocab/js/ui.js?v=102"></script>
 <script src="shared/perf-meter.js?v=1"></script>
 </body>
 </html>

@@ -99,6 +99,7 @@
   var PEEK = 7, PEEK_MIN = 1, PEEK_MISS = 3;   /* 1週間会っていない子がいなければ、1日以上あいた子でもよい（2026-12-08 依頼者） */
   var DUE = Math.log(1 / FRESH) / Math.LN2;   // s のうち、しおれ始めるまでの割合（約0.415）
   var RELEARN = 6;                  // まちがえてからこの時間（h）以内の正解は「覚え直し」（強さは伸ばさない）
+  var TWIN_EXP = 10;                // 🎭 そっくりさんで見分けた語の経験値
   var HOT_MISS = 3, HOT_OK = 2;     // 🌶 手ごわい子：通算3回まちがえたらなる／そのあと2回続けて正解で卒業（単語のカードだけ）
 
   function fresh() {
@@ -226,6 +227,7 @@
   }
   var STK_OV = null;   /* テスト用：?debug のとき VUI.streak(dates) が日付の列を差しかえる（保存はしない） */
 
+  function pairKey(a, b) { return a < b ? a + '|' + b : b + '|' + a; }
   var W = {}; D.words.forEach(function (w, i) { w.i = i; W[w.id] = w; });
   /* 💬 会話アプリ CHARLA から足した語（区間 id が charla-）の訳に、スペイン語のかっこ書き（「くたくただ（estar hecho/a polvo）」）があると、
    *  問題の訳・選択肢に答えが見えてしまう。問うときの訳（w.ja）からは外し、外した分は w.jx に（答えのあとの「＝ 訳」に小さく出す）。
@@ -411,13 +413,15 @@
         delete c.lapse;
         if (r.back) c.rb = (c.rb || 0) + 1;   /* 野生から取り戻した回数（💬 きねん日で「取り戻した回数」に使う） */
         /* 🌶 手ごわい子：そのあと2回続けて正解したら卒業（印を外す。まちがえた回数は残す＝hb に基準を移す） */
-        if (!isCj(id) && c.hot) { c.hs = (c.hs || 0) + 1; if (c.hs >= HOT_OK) { c.hot = 0; c.hs = 0; c.hb = c.miss || 0; r.hotGrad = true; } }
+        /* 数えるのは1日1回・まちがえた日とは別の日だけ（hd）。まちがえた直後の正解2回で、数分のうちに外れていた（2026-12-22） */
+        if (!isCj(id) && c.hot && c.hd !== today()) { c.hd = today(); c.hs = (c.hs || 0) + 1; if (c.hs >= HOT_OK) { c.hot = 0; c.hs = 0; c.hb = c.miss || 0; r.hotGrad = true; } }
       } else {
         /* 🎓 里帰りでまちがえた：卒業を取り消して、ふつうの復習に（約1週間の強さから積み直す。ランクは下げない） */
         if (c.grad) { delete c.grad; delete c.hm; c.rc = 0; c.s = Math.min(c.s, 45); r.ungrad = true; }
         c.streak = 0; c.miss = (c.miss || 0) + 1;
         if (type) c.lt = type;                                           // 前回まちがえた問い方（手ごわい子は、次はちがう聞き方で出す）
         if (!isCj(id)) {
+          c.hd = today();
           if (c.hot) c.hs = 0;
           else if (c.miss - (c.hb || 0) >= HOT_MISS) { c.hot = 1; c.hs = 0; r.hotNew = true; }
         }
@@ -523,8 +527,28 @@
     mixed: function (id, other) {
       S.mix = S.mix || {};
       var a = (S.mix[id] || []).filter(function (x) { return x !== other; });
-      a.unshift(other); S.mix[id] = a.slice(0, 3); save();
+      a.unshift(other); S.mix[id] = a.slice(0, 3);
+      S.mixT = S.mixT || {}; S.mixT[pairKey(id, other)] = V.mixLast = Date.now();   /* 🎭 そっくりさん：いつとりちがえたか */
+      save();
     },
+    /* 🎭 そっくりさん（あそび場）：見分けられた語に経験値（1語につき1日1回）。ランクは上がるが、
+     *  2つから選ぶ問いは当てずっぽうでも半分当たるので、記憶の強さ・次に会う日は変えない（2026-12-22 依頼者と決定） */
+    twinExp: function (id) {
+      rollDay();
+      var c = S.cards[id], t = today(); S.lastSeen = Date.now(); came();
+      if (!c || c.tx === t) { save(); return { exp: 0, up: 0 }; }
+      c.tx = t; var r = gain(id, TWIN_EXP); save(); return r;
+    },
+    /* 1組をまちがえずに見分けた。☆（1）→ 別の日にもう一度で ★（2）。S.twin[a|b] = { n, d: 日, t }。下がらない */
+    twinWin: function (a, b) {
+      S.twin = S.twin || {};
+      var k = pairKey(a, b), r = S.twin[k], t = today(), n0 = r ? r.n : 0, n = !r ? 1 : r.n === 1 && r.d !== t ? 2 : r.n;
+      S.twin[k] = { n: n, d: t, t: Date.now() }; save();
+      return { n: n, up: n > n0 };
+    },
+    twinOf: function (a, b) { return (S.twin || {})[pairKey(a, b)] || null; },
+    mixTime: function (a, b) { return (S.mixT || {})[pairKey(a, b)] || 0; },
+    mixLast: 0, today: today,
     mixOf: function (id) { return ((S.mix || {})[id] || []).map(function (x) { return W[x]; }).filter(Boolean); },
     /* ボス戦で勝ったおまけ：記憶の強さを少しだけ足す（卒業の手前まで） */
     bonus: function (id, f) { var c = card(id); if (!c || c.grad) return; c.s = Math.min(c.s * f, 239); save(); },

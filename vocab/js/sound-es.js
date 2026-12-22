@@ -72,7 +72,14 @@
       R.play(function (t) { pluck(t, f(-5), 0.5, 0.25, 0.9); pluck(t + 0.09, f(-6), 0.45, 0.3, 0.9); });
     },
     /* 野生の単語が現れた */
-    appear: function () { R.play(function (t) { strum(t, CH_F, 0.03, 0.22); strum(t + 0.35, CH_E, 0.03, 0.22); }); },
+    /* 3種類から。はじめの1つが前からの音で、ほかの2つも長さ・音の数・大きさをそろえてある（2026-12-22） */
+    appear: function () {
+      R.play(pick([
+        function (t) { strum(t, CH_F, 0.03, 0.22); strum(t + 0.35, CH_E, 0.03, 0.22); },
+        function (t) { strum(t, CH_A, 0.03, 0.22); strum(t + 0.35, CH_F, 0.03, 0.22); castanet(t + 0.2, 0.04); castanet(t + 0.28, 0.04); },
+        function (t) { strum(t, CH_E.slice().reverse(), 0.03, 0.22); strum(t + 0.35, CH_A, 0.03, 0.24); palma(t + 0.35, 0.16); }
+      ]));
+    },
     /* 捕獲：3種類からランダム */
     capture: function () {
       R.buzz([15, 40, 15]);
@@ -89,6 +96,17 @@
         strum(t, CH_F, 0.012, 0.35); strum(t + 0.22, CH_F, 0.012, 0.3); strum(t + 0.5, CH_E, 0.02, 0.4);
         [0.8, 0.95, 1.1].forEach(function (d) { palma(t + d, 0.4); });
         if (lv >= 3) [0, 4, 7, 12, 16, 19, 24].forEach(function (s, i) { pluck(t + 1.3 + i * 0.05, f(s + 24), 0.2, 1.6); });
+      });
+    },
+    /* 🎓 卒業：進化の決めから、駆け上がって、最後の大きなかき鳴らしと手拍子（約2.6秒。場面を先へ進められるのは3秒から） */
+    grad: function () {
+      R.buzz([20, 40, 20, 40, 80, 60, 120]);
+      R.play(function (t) {
+        strum(t, CH_F, 0.012, 0.35); strum(t + 0.22, CH_F, 0.012, 0.3); strum(t + 0.5, CH_E, 0.02, 0.4);
+        [0.8, 0.95, 1.1].forEach(function (d) { palma(t + d, 0.4); });
+        [0, 4, 7, 12, 16, 19, 24].forEach(function (s, i) { pluck(t + 1.25 + i * 0.05, f(s + 12), 0.24, 1.6); pluck(t + 1.27 + i * 0.05, f(s + 24), 0.14, 1.4); });
+        strum(t + 1.75, CH_A, 0.015, 0.3); strum(t + 1.98, CH_F, 0.015, 0.32); strum(t + 2.25, CH_E, 0.03, 0.42);
+        [1.75, 1.98, 2.25, 2.4, 2.55].forEach(function (d) { palma(t + d, 0.36); castanet(t + d + 0.07, 0.05); });
       });
     },
     /* 野生に戻りかけたカードを取り返した */

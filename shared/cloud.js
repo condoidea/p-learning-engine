@@ -35,8 +35,8 @@
   function readJSON(k) { try { return JSON.parse(lsGet(k)) || null; } catch (e) { return null; } }
   function writeJSON(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { /* 容量不足 */ } }
 
-  /* 同期するキー：テスト用・お試し用・このファイル自身・お知らせの既読は端末ごと */
-  function tracked(k) { return !/^cloud\.|^le\.news\.|e2e|sandbox/.test(k); }
+  /* 同期するキー：テスト用・お試し用・このファイル自身・お知らせの既読・広場の街の段階（語数から計算しなおせる）は端末ごと */
+  function tracked(k) { return !/^cloud\.|^le\.news\.|^vocab\.townmax$|e2e|sandbox/.test(k); }
   function localKeys() {
     var a = [];
     try { for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k && tracked(k)) a.push(k); } } catch (e) { /* */ }
@@ -70,7 +70,11 @@
     R.cards = {};
     Object.keys(N.cards).concat(Object.keys(O.cards)).forEach(function (id) { if (!R.cards[id]) R.cards[id] = mergeCard(N.cards[id], O.cards[id]); });
     if (N.meet || O.meet) R.meet = uniq(N.meet, O.meet).filter(function (id) { return !R.cards[id]; });
-    ['notes', 'mix'].forEach(function (k) { if (N[k] || O[k]) R[k] = Object.assign({}, O[k], N[k]); });
+    ['notes', 'mix', 'mixT'].forEach(function (k) { if (N[k] || O[k]) R[k] = Object.assign({}, O[k], N[k]); });
+    if (N.twin || O.twin) {   /* 🎭 見分けた組：星の多いほう */
+      R.twin = Object.assign({}, O.twin, N.twin);
+      Object.keys(O.twin || {}).forEach(function (k) { if ((O.twin[k].n || 0) > (R.twin[k].n || 0)) R.twin[k] = O.twin[k]; });
+    }
     if (N.total && O.total) { R.total = Object.assign({}, N.total); maxOf(R.total, N.total, O.total, ['exp', 'answered', 'correct']); }
     if (N.day && O.day) {
       var dn = dayNum(N.day.date), od = dayNum(O.day.date);

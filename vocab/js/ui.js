@@ -145,11 +145,11 @@
   var T = D.lang === 'en' ? {
     praise: ['Nice!', 'Great!', 'Awesome!', 'Perfect!', 'Brilliant!', 'Outstanding!'], cap: 'Got it!', evo: ['LEVEL UP!', 'BRAVO!', 'SWEET!'],
     hi: 'Hi!', yes: 'Yes!', newForm: 'NEW FORM!', mark: 'MILESTONE!', titleA: 'Great job!', titleB: 'Nice work!', inLang: '英語では？',
-    bingo: 'BINGO!', push: 'Pushed back!', pair: 'All matched!', fest: 'Happy day!', friend: 'Friends!', deco: 'Looking good!', pls: 'Help me!'
+    bingo: 'BINGO!', twin: 'Unmasked!', push: 'Pushed back!', pair: 'All matched!', fest: 'Happy day!', friend: 'Friends!', deco: 'Looking good!', pls: 'Help me!'
   } : {
     praise: ['¡Bien!', '¡Muy bien!', '¡Eso es!', '¡Perfecto!', '¡Olé!', '¡Genial!'], cap: '¡Capturado!', evo: ['¡EVOLUCIÓN!', '¡OLÉ!', '¡ARRIBA!'],
     hi: '¡Hola!', yes: '¡Sí!', newForm: '¡NUEVA FORMA!', mark: '¡LOGRO!', titleA: '¡Muy bien!', titleB: '¡Buen trabajo!', inLang: 'スペイン語では？',
-    bingo: '¡BINGO!', push: '¡FUERA!', pair: '¡Todo unido!', fest: '¡Felicidades!', friend: '¡Amigos!', deco: '¡Qué guapo!', pls: '¡Ayúdame!'
+    bingo: '¡BINGO!', twin: '¡Los distingo!', push: '¡FUERA!', pair: '¡Todo unido!', fest: '¡Felicidades!', friend: '¡Amigos!', deco: '¡Qué guapo!', pls: '¡Ayúdame!'
   };
   var PRAISE = T.praise;
   if (window.SndPacks && SndPacks[D.sound]) window.Snd = SndPacks[D.sound];
@@ -241,9 +241,35 @@
    *  輪（リング）を5つ：相棒・仲間・顔なじみ・出会った・離れかけ。同じ輪の子は弧の上に等間隔で並ぶ */
   var RING = [0.3, 0.48, 0.66, 0.84, 1.0], RSIZE = [52, 46, 40, 34, 30];
   function ringOf(c) { return c >= 0.85 ? 0 : c >= 0.6 ? 1 : c >= 0.36 ? 2 : c >= 0.16 ? 3 : 4; }
+  /* 🏘 広場のうしろの街（town.js・スペイン語だけ）。出会った語の合計で段階が決まる。
+   *  合計＝いま開いているデッキ＋この端末のほかのスペイン語デッキ（ほかの分は、開いたときに1回だけ数える）。
+   *  一度見えた景色はもどらない（vocab.townmax に、いちばん進んだ段階を覚える。同期はしない：端末ごとに語数から決まる） */
+  var TOWN_OTHER = null, TOWN_KEY = 'vocab.townmax';
+  function townOn() { return !!window.Town && (D.lang || 'es') === 'es' && !PLAZA; }
+  function townWords() {
+    if (TOWN_OTHER === null) {
+      TOWN_OTHER = 0;
+      var skip = {}, seen = {}; skip[V.D0.id] = 1;
+      (window.VOCAB_WITH || []).forEach(function (x) { if (x) skip[x.id] = 1; });
+      (VocabDecks.builtin || []).filter(function (b) { return b.app === 'es'; }).concat(VocabDecks.list().filter(function (d) { return (d.lang || 'es') === 'es'; })).forEach(function (d) {
+        if (skip[d.id] || seen[d.id]) return; seen[d.id] = 1;
+        try { var p = JSON.parse(localStorage.getItem(VocabDecks.progressKey(d.id))); if (p && p.cards) TOWN_OTHER += Object.keys(p.cards).filter(function (k) { return k.indexOf('cj:') !== 0; }).length; } catch (e) { /* 読めないデッキは数えない */ }
+      });
+    }
+    return TOWN_OTHER + V.caughtCount();
+  }
+  function townHtml() {
+    if (!townOn()) return '';
+    var was = 0; try { was = +localStorage.getItem(TOWN_KEY) || 0; } catch (e) { /* 保存領域が使えない */ }
+    was = Math.min(was, Town.STAGES.length);
+    var k = Math.max(was, Town.stageOf(townWords())), up = k > was;
+    if (up) { try { localStorage.setItem(TOWN_KEY, k); } catch (e) { /* */ } }
+    return Town.svg(k, up ? was : null) + (up ? '<span class="p-new">🏘 広場に「' + Town.STAGES[k - 1].name + '」が できた！</span>' : '');
+  }
   function renderPlaza() {
-    var box = $('#plaza'), ids = Object.keys(S.cards).filter(function (id) { return V.word(id); });
-    if (!ids.length) { box.innerHTML = '<span class="p-me">' + Chara.me() + '</span><p class="p-empty">まだ仲間がいない。' + (V.faceList().length ? '👀 や 🌱' : '🌱 出会い') + ' で単語と出会おう</p>'; return; }
+    var box = $('#plaza'), town = townHtml(), ids = Object.keys(S.cards).filter(function (id) { return V.word(id); });
+    box.classList.toggle('town', !!town);
+    if (!ids.length) { box.innerHTML = town + '<span class="p-me">' + Chara.me() + '</span><p class="p-empty">まだ仲間がいない。' + (V.faceList().length ? '👀 や 🌱' : '🌱 出会い') + ' で単語と出会おう</p>'; return; }
     var rings = [[], [], [], [], []], CAP = [6, 8, 10, 12, 12], shown = 0, ev = evtToday(), evId = ev ? ev.id : '';
     ids.map(function (id) { return { id: id, c: nowClose(id), st: shownState(id), h: Chara.hash(id) }; })
       .sort(function (a, b) { var fa = famOf(V.word(a.id)) || '~', fb = famOf(V.word(b.id)) || '~'; return fa < fb ? -1 : fa > fb ? 1 : a.h - b.h; })
@@ -262,7 +288,7 @@
     });
     var more = ids.length - shown;
     PET = null;
-    box.innerHTML = html + '<span class="p-me">' + Chara.me() + '</span>' + (more > 0 ? '<span class="p-more">ほか ' + more + '体</span>' : '');
+    box.innerHTML = town + '<div class="p-in">' + html + '<span class="p-me">' + Chara.me() + '</span></div>' + (more > 0 ? '<span class="p-more">ほか ' + more + '体</span>' : '');
   }
 
   /* ---- 広場の 🤚 なでなで：相棒（ホロ）・卒業の子だけ ----
@@ -285,7 +311,7 @@
     if (bot > 45) b.style.top = 'calc(' + (100 - bot) + '% + 4px)';   /* 上のほうの子は、吹き出しを下に */
     else b.style.bottom = 'calc(' + bot + '% + ' + (btn.offsetHeight + 4) + 'px)';
     b.innerHTML = '<button type="button" class="pet-q"><span class="pet-w">' + headHtml(w) + '</span><small>タップで意味</small></button>';
-    box.appendChild(b);
+    ($('.p-in', box) || box).appendChild(b);
   }
   function petReveal() {
     var b = $('#plaza .pet-bub'); if (!b || !PET) return;
@@ -328,7 +354,7 @@
       { id: 'care', ico: '🤝', name: 'なつかせる', sub: soon ? 'もうすぐしおれる子 ' + soon + '体（しおれる前に会う）' : 'いまは大丈夫', off: !soon },
       { id: 'exfill', ico: '📝', name: '文で使う', sub: exReady() ? '応用：例文の中で単語を使う' : 'もう少し育つと遊べる', off: !exReady(), hide: !D.words.some(hasCloze) },
       { id: 'conj', ico: '🔁', name: '活用', sub: conjSub(), hide: !CU || !D.words.some(function (w) { return w.pos === 'v'; }) },
-      { id: 'play', ico: '🎈', name: 'あそび場', sub: bngReady() ? '🎯 ビンゴ・🛡 おしかえせ・🔗 つないで' : pshReady() ? '🛡 おしかえせ・🔗 つないで' : pairReady() ? '🔗 つないで' : 'あと少し集めると遊べる', off: !bngReady() && !pshReady() && !pairReady() },
+      { id: 'play', ico: '🎈', name: 'あそび場', sub: bngReady() ? '🎯 ビンゴ・🛡 おしかえせ・🔗 つないで・🎭 そっくりさん' : pshReady() ? '🛡 おしかえせ・🔗 つないで' : pairReady() ? '🔗 つないで' : 'あと少し集めると遊べる', off: !bngReady() && !pshReady() && !pairReady() },
       { id: 'dex', ico: '📖', name: '図鑑', sub: got + '枚' }
     ];
     $('#alacarte').innerHTML = tiles.filter(function (t) { return !t.hide; }).map(function (t) {
@@ -2308,19 +2334,21 @@
   var BOND = {
     meet: { eye: ['身に付いた！', 'あなたの言葉になった', '覚えた！'], line: ['もう、知らない単語じゃない。', 'この単語は、もうあなたのもの。', '最初の一歩。次に会えたら、もっと仲良くなれる。'] },
     back: { eye: ['おかえり！', '取り戻した！', '思い出せた！'], line: ['忘れかけても、ちゃんと戻ってきた。', '思い出せた分だけ、前より強くなった。', '一度忘れかけた言葉ほど、深く残る。'] },
-    grad: { eye: ['卒業！', 'ずっと相棒'], line: ['もう忘れない。ときどき里帰りするだけ。', '何度も会って、本当に身に付いた。'] }
+    grad: { eye: ['卒業！'], line: ['何度も思い出せたから、ふだんの復習は卒業。\nこれからは、ときどき顔を見せに来る。'] }
   };
   function daysText(d) { return d < 1 ? '約' + Math.max(1, Math.round(d * 24)) + '時間' : '約' + (d < 10 ? Math.round(d * 10) / 10 : Math.round(d)) + '日'; }
   function bondMoment(o, done) {
     var w = o.w, k = BOND[o.kind], el = document.createElement('div');
-    var mem = o.kind === 'grad' ? '🎓 次に会うのは 約4か月後の里帰り'
+    var gd = o.kind === 'grad' && V.card(w.id) && V.card(w.id).cap ? Math.round((Date.now() - V.card(w.id).cap) / 864e5) : 0;
+    var mem = o.kind === 'grad' ? (gd > 0 ? '🎓 出会ってから ' + gd + '日' : '') + (o.more ? (gd > 0 ? '　' : '') + 'ほかにも ' + o.more + '体が卒業' : '')
       : o.next != null ? '🌱 次に会うのは ' + daysText(o.next) + '後' + (o.prev != null ? '（前は ' + daysText(o.prev) + '）' : '') : '';
     el.id = 'bond'; el.className = 'bond k-' + o.kind;
     el.innerHTML = '<div class="bond-glow"></div><div class="bond-stage"><span class="bond-me">' + Chara.me({ mood: 'happy' }) + '</span><span class="bond-bud">' + cs(w, { mood: o.kind === 'back' ? 'sleep' : 'wow', holo: o.kind === 'grad' }) + '</span></div>' +
       '<p class="bond-eye">' + esc(pick(k.eye)) + '</p><div class="bond-word">' + (o.label ? esc(o.label) : headHtml(w)) + '</div><div class="bond-ja">' + esc(o.ja || w.ja) + '</div>' +
-      '<p class="bond-line">' + esc(pick(k.line)) + '</p>' + (mem ? '<p class="bond-mem">' + esc(mem) + '</p>' : '') + '<p class="bond-go">タップでつづける</p>';
+      '<p class="bond-line">' + esc(pick(k.line)) + '</p>' + (mem ? '<p class="bond-mem">' + esc(mem) + '</p>' : '') + '<p class="bond-go">タップでつづける</p>' + (o.kind === 'grad' ? crowdHtml(w) : '');
     document.body.appendChild(el);
-    if (window.Snd) { if (o.kind === 'back') Snd.back(); else if (o.kind === 'grad') Snd.levelUp(3); else Snd.capture(); }
+    document.body.classList.add('bonding');   /* 花びら・紙ふぶき（#fx）を、この場面の手前に */
+    if (window.Snd) { if (o.kind === 'back') Snd.back(); else if (o.kind === 'grad') (Snd.grad ? Snd.grad() : Snd.levelUp(3)); else Snd.capture(); }
     setTimeout(function () { Speech.say(o.say || V.head(w)); }, 500);
     var bud = $('.bond-bud', el), canGo = false, tl = null;
     function wake() {
@@ -2342,9 +2370,12 @@
         .fromTo($('.bond-line', el), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 2.1)
         /* 「もう、知らない単語じゃない。」が出はじめたら、タップで先へ進める（2026-11-29 依頼者。
          *  それより前の、キャラが来て色が戻る・音が鳴る所はごほうびなので飛ばさない＝v14 の失敗） */
-        .add(function () { canGo = true; }, 2.1)
+        .add(function () { canGo = true; }, o.kind === 'grad' ? 3 : 2.1)
         .fromTo($('.bond-mem', el) || {}, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5 }, 2.4)
         .fromTo($('.bond-go', el), { opacity: 0 }, { opacity: 1, duration: 0.4, onComplete: function () { canGo = true; } }, 2.9);
+      /* 🎓 卒業だけ：仲間の子たちが下から集まって見送る・紙ふぶき2回（出会い・取り戻しの場面とのちがいを、はっきりさせる。2026-12-22） */
+      if (o.kind === 'grad') tl.fromTo($$('.bond-crowd span', el), { y: 90 }, { y: 0, duration: 0.5, stagger: 0.07, ease: 'back.out(1.8)' }, 1.4)
+        .add(function () { FX.rain('tile'); }, 1.3).add(function () { FX.rain('petal'); }, 2.25);
     } else { wake(); canGo = true; }
     R2 = setTimeout(function () { canGo = true; }, 3400);   /* アニメーションが止まっていても進めるように */
     el.addEventListener('click', function () {
@@ -2352,11 +2383,23 @@
       canGo = false;
       if (tl) tl.kill();   /* 途中で飛ばしたとき：残りの文字の出方を止めて、そのまま消える */
       if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }   /* 読み上げを次の画面に残さない */
-      var end = function () { el.remove(); done && done(); };
+      var end = function () { el.remove(); document.body.classList.remove('bonding'); done && done(); };
       if (G) G.to(el, { opacity: 0, duration: 0.3, onComplete: end }); else end();
     });
   }
   var R2 = 0;
+  /* 卒業を見送る子たち：仲間・相棒・卒業の子から7体（足りなければ、ほかの集めた子） */
+  function crowdHtml(w) {
+    var ids = shuffle(Object.keys(S.cards).filter(function (id) { return id !== w.id && V.word(id); }));
+    ids = ids.filter(function (id) { return S.cards[id].lv >= 2; }).concat(ids.filter(function (id) { return S.cards[id].lv < 2; })).slice(0, 7);
+    return '<div class="bond-crowd">' + ids.map(function (id) { return '<span>' + cs(V.word(id), { mood: 'happy' }) + '</span>'; }).join('') + '</div>';
+  }
+  /* あそび場で卒業した子：遊んでいる間は出さず、結果の前に1回だけ場面を見せる（何体いても1回） */
+  function gradScene(then) {
+    var g = (ses.grads || []).filter(function (id) { return V.word(id); });
+    if (!g.length) return then();
+    bondMoment({ w: V.word(g[0]), kind: 'grad', more: g.length - 1 }, then);
+  }
 
   /* ---- 🤝 なつかせる：もうすぐしおれる子に、しおれる前に会いに行く ----
    *  早めに会うと記憶の伸びは小さめ（研究どおり）。でも、まとめて覚えた日のあとの「山」を自分で崩せる */
@@ -2610,11 +2653,11 @@
         '<div class="bs-end-saved">' + okIds.map(function (id) { return '<span>' + cs(V.word(id), { mood: 'happy' }) + '<small>' + esc(V.word(id).w) + '</small></span>'; }).join('') + '</div>' +
         (won ? '<p class="bond-mem">' + (rage ? '🔥 怒りモード撃破 ' + S.bossRage + '回目' : 'ボス図鑑 ' + S.bossWins.length + '体目') + '</p>' : '<p class="bond-mem">今日のうちなら、何度でも挑める</p>') +
         nm.map(function (m) { return '<p class="bond-mem">🏅 あしあと　' + m.ico + ' ' + esc(m.text) + '</p>'; }).join('') + '<p class="bond-go">タップでホームへ</p>';
-      document.body.appendChild(el);
+      document.body.appendChild(el); document.body.classList.add('bonding');
       if (window.Snd) (won ? Snd.levelUp(3) : Snd.finish());
       if (won) { FX.rain(); if (G) G.to($('.bs-end-boss', el), { scale: 0, rotate: 200, opacity: 0, duration: 1.2, delay: 0.4, ease: 'back.in(1.5)' }); }
       var canGo = false; setTimeout(function () { canGo = true; }, 1400);
-      el.addEventListener('click', function () { if (!canGo) return; el.remove(); go('home'); });
+      el.addEventListener('click', function () { if (!canGo) return; el.remove(); document.body.classList.remove('bonding'); go('home'); });
     }
     setTimeout(nextQ, 1200);
   }
@@ -2665,6 +2708,7 @@
     var nb = $('#dNite'); nb.hidden = !niteIds.length; nb.disabled = false; nb.textContent = '🌙 おやすみ前に、' + niteIds.length + '体だけ顔を見る';
     if (G) G.fromTo('#done .anim, #dCards .mini', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.6)' });
     if (ses.caught.length + ses.ups.length >= 3 || nm.length) FX.rain();
+    twinBtn();
   }
 
   /* 同じモードを、もう一回できるか（やる語が残っているか）。残っていなければ、ふだんの「もうひと区切り／もう5分」 */
@@ -2705,6 +2749,8 @@
     steps('bng', '🎯', S.bngN || 0, [1, 10, 30, 100], function (n) { return 'ビンゴで ' + n + '回 遊んだ'; });
     steps('psh', '🛡', S.pshN || 0, [1, 10, 30, 100], function (n) { return 'おしかえせで ' + n + '回 遊んだ'; });
     steps('pair', '🔗', S.pairN || 0, [1, 10, 30, 100], function (n) { return 'つないで！で ' + n + '回 遊んだ'; });
+    steps('twn', '🎭', S.twinN || 0, [1, 10, 30, 100], function (n) { return 'そっくりさんで ' + n + '回 遊んだ'; });
+    steps('twk', '★', Object.keys(S.twin || {}).filter(function (k) { return S.twin[k].n >= 2; }).length, [1, 5, 10, 30, 100], function (n) { return 'そっくりさんを ' + n + '組 見分けた'; });
     var ev = S.evt || {}, hs = ev.hearts || {};
     steps('evt', '💬', (ev.log || []).length, [1, 10, 30, 100], function (n) { return 'ふれあい ' + n + '回'; });
     steps('deco', '🎀', Object.keys(hs).filter(function (k) { return hs[k] >= 3; }).length, [1, 5, 10, 30], function (n) { return 'かざりの子 ' + n + '体'; });
@@ -2752,7 +2798,7 @@
       '<div class="mk-list">' + show.map(function (m, i) { return mkChip(m, i, pop); }).join('') + '</div>' +
       (got.length > show.length ? '<button class="ghost mk-all" id="mkAll">すべて見る（' + got.length + '個）›</button>' : '') + '</div>';
   }
-  var MK_GROUPS = [['📖 図鑑・定着・卒業', /^(dex|set|grad)\d/], ['📅 会いに来た日', /^(day|stk)\d/], ['🔁 活用', /^cj\d/], ['🎈 あそび場・ボス', /^(boss|rage|bng|psh|pair|bngH|pshH)\d/], ['💬 ふれあい', /^(evt|deco)\d/], ['🗺 区間をぜんぶ図鑑に', /^sec:/]];
+  var MK_GROUPS = [['📖 図鑑・定着・卒業', /^(dex|set|grad)\d/], ['📅 会いに来た日', /^(day|stk)\d/], ['🔁 活用', /^cj\d/], ['🎈 あそび場・ボス', /^(boss|rage|bng|psh|pair|bngH|pshH|twn|twk)\d/], ['💬 ふれあい', /^(evt|deco)\d/], ['🗺 区間をぜんぶ図鑑に', /^sec:/]];
   function openMarks() {
     var got = marksGot().sort(function (a, b) { return S.marks[a.id] - S.marks[b.id]; });
     $('#sheetBody').innerHTML = '<p class="u-title">🏅 あしあと　' + got.length + '個</p><p class="note">届いた節目。減らない・なくならない</p>' + MK_GROUPS.map(function (g) {
@@ -2860,11 +2906,13 @@
     /* 🎓 卒業した子：1週間以上会っていない子を、盤の2割まで（9語なら2・18語なら4）先に入れる */
     V.peekList().slice(0, Math.max(1, Math.round(N * 0.2))).forEach(function (id) { add(V.word(id)); });
     var have = Object.keys(S.cards).filter(function (id) { var w = V.word(id); return w && V.inRange(w) && !V.grad(id); });
-    var pri = {};
+    /* 順番：もうしおれた子 → もうすぐしおれる子・手ごわい子 → ほか（それぞれの中はばらばら）。
+     *  前は最初の2つを区別なく混ぜていたので、しおれた子が後回しになっていた（2026-12-22。復習の不足はあそび場で補う、という依頼者の使い方に合わせた） */
+    var pri = {}, wl = {};
     V.soonList(72).forEach(function (id) { if (!V.isCj(id)) pri[id] = 1; });
-    V.wildList().forEach(function (w) { pri[w.id] = 1; });
+    V.wildList().forEach(function (w) { wl[w.id] = 1; });
     have.forEach(function (id) { if (V.hot(id)) pri[id] = 1; });
-    shuffle(have.filter(function (id) { return pri[id]; })).concat(shuffle(have.filter(function (id) { return !pri[id]; }))).forEach(function (id) { add(V.word(id)); });
+    shuffle(have.filter(function (id) { return wl[id]; })).concat(shuffle(have.filter(function (id) { return !wl[id] && pri[id]; })), shuffle(have.filter(function (id) { return !wl[id] && !pri[id]; }))).forEach(function (id) { add(V.word(id)); });
     if (lenient && out.length < N) shuffle(D.words.filter(function (w) { return !V.card(w.id); })).forEach(add);
     return out;
   }
@@ -2902,11 +2950,12 @@
     var box = $('#sheetBody'), ok = bngReady();
     box.innerHTML = '<p class="u-title">🎈 あそび場</p><p class="note bng-note">いつもの流れ（出会い・野生戦）とは別の、あそびの時間。やらなくても、何も失わない</p>' +
       '<div class="bng-game"><b>🎯 思い出しビンゴ</b><p>集めた子9人を、3×3のマスにならべて遊ぶ。呼ばれたものに合うマスをタップ。時間制限も、負けもなし。</p>' +
-      (ok ? '<div class="bng-btns"><button class="next" id="bngGo">はじめる ▶</button>' + hardBtn('bngHard', bngHardPick().length >= BNG_HARD_N, 'ハード（1マスに2回）') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml();
+      (ok ? '<div class="bng-btns"><button class="next" id="bngGo">はじめる ▶</button>' + hardBtn('bngHard', bngHardPick().length >= BNG_HARD_N, 'ハード（1マスに2回）') + '</div>' : '<p class="note">あと少し集めると遊べる</p>') + '</div>' + pshOpenHtml() + pairOpenHtml() + twinOpenHtml();
     if (ok) $('#bngGo', box).addEventListener('click', function () { closeSheet(); startBingo(true); });
     if ($('#bngHard', box)) $('#bngHard', box).addEventListener('click', function () { closeSheet(); startBingo(true, null, true); });
     if ($('#pshGo', box)) $('#pshGo', box).addEventListener('click', function () { closeSheet(); startPush(0); });
     if ($('#pshHard', box)) $('#pshHard', box).addEventListener('click', function () { closeSheet(); startPush(0, true); });
+    if ($('#twGo', box)) $('#twGo', box).addEventListener('click', function () { closeSheet(); startTwin(); });
     $$('.pair-n', box).forEach(function (b) { b.addEventListener('click', function () { closeSheet(); startPair(+b.dataset.n); }); });
     $('#sheet').hidden = false;
     tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
@@ -3134,7 +3183,7 @@
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }
     if (window.Snd && Snd.key) Snd.key(0);
     if (!ses.ok && !ses.ng) return go('home');
-    missReview(function () { bngResult(B); });
+    missReview(function () { gradScene(function () { bngResult(B); }); });
   }
   /* 結果：そろった列の数、会えた子（mini カード）、まちがえた子は「次の野生戦でもう一度」。総数や点数の比較は出さない */
   function bngResult(B) {
@@ -3166,6 +3215,7 @@
     var nb = $('#dNite'); nb.hidden = !niteIds.length; nb.disabled = false; nb.textContent = '🌙 おやすみ前に、' + niteIds.length + '体だけ顔を見る';
     if (G) G.fromTo('#done .anim, #dCards .mini', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.6)' });
     if (n || nm.length || B.best) FX.rain();
+    twinBtn();
   }
 
   /* =========================================================
@@ -3338,7 +3388,187 @@
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }
     if (window.Snd && Snd.key) Snd.key(0);
     if (!ses.ok && !ses.ng) return go('home');
-    missReview(function () { bngResult({ nLines: 0, stamped: P.stamped, pair: P }); });
+    missReview(function () { gradScene(function () { bngResult({ nLines: 0, stamped: P.stamped, pair: P }); }); });
+  }
+
+  /* =========================================================
+   * 🎈 あそび場 → 🎭 そっくりさん（とりちがえた2語を見分ける。2026-12-22 依頼者と決定）
+   *  ・自分がとりちがえた2語（S.mix）が、同じ仮面の2人として左右に立ち、意味の札を持つ。落ちてくる単語を、合うほうへ。
+   *    1組3回（どちらも1回は出る。あと1回はどちらか分からない）。5組・約30秒。時間制限・負けはなし
+   *  ・とりちがえが5組に足りない間は、つづりの似た語（集めた語どうし）で補う。合わせて3組から遊べる
+   *  ・ごほうび：まちがえずに見分けた語に +10 EXP（1語1日1回。ランクも上がる）。1組をまちがえずに終えると ☆、
+   *    別の日にもう一度で ★ と 🤝 ともだち（ふれあいイベントの friends と同じもの）
+   *  ・2択は当てずっぽうでも半分当たるので、記憶の強さ・次に会う日は変えない。まちがえても下げない
+   *  ・入口は2つ：あそび場と、とりちがえが出た回の結果の画面（twinBtn）
+   * ========================================================= */
+  var TWIN = null, TWIN_N = 5, TWIN_MIN = 3, twShown = 0;
+  function plain(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function lev(a, b) {
+    var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { var d = p[0]; p[0] = i; for (j = 1; j <= b.length; j++) { var t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = t; } }
+    return p[b.length];
+  }
+  function lookAlike(a, b) {
+    if (a.length < 4 || b.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+    return lev(a, b) <= (Math.min(a.length, b.length) >= 7 ? 2 : 1);
+  }
+  /* 組の候補（多くて max 組。同じ語は1回に1組だけ）。
+   *  順番：まだ見分けていない（または、そのあとまたとりちがえた）組を新しい順に → 別の日に ☆ がついた組 → 似たつづりの組 → 今日やった組・★ の組 */
+  function twinPairs(max) {
+    var seen = {}, all = [], used = {}, out = [], t = V.today();
+    function ok(a, b) { return a && b && a !== b && V.card(a.id) && V.card(b.id) && V.inRange(a) && V.inRange(b) && !sameSpell(a, b) && !meanClash(a, b); }
+    function add(a, b, like) {
+      var k = pairKey(a.id, b.id); if (seen[k] || !ok(a, b)) return; seen[k] = 1;
+      var r = V.twinOf(a.id, b.id), mt = V.mixTime(a.id, b.id);
+      all.push({ a: a, b: b, t: mt, p: r && r.t >= mt ? (r.n === 1 && r.d !== t ? 1 : 3) : like ? 2 : 0 });
+    }
+    function take(p0, p1) {
+      all.filter(function (x) { return x.p >= p0 && x.p <= p1; }).sort(function (x, y) { return x.p - y.p || y.t - x.t; }).forEach(function (x) {
+        if (out.length < max && !used[x.a.id] && !used[x.b.id] && out.indexOf(x) < 0) { used[x.a.id] = used[x.b.id] = 1; out.push(x); }
+      });
+    }
+    Object.keys(S.mix || {}).forEach(function (id) { var w = V.word(id); if (w) V.mixOf(id).forEach(function (o) { add(w, o); }); });
+    take(0, 1);
+    if (out.length < max) {
+      /* 似たつづり：しおれた子・もうすぐしおれる子を先に40語えらび、集めた語とくらべる（全部どうしをくらべると重い） */
+      var L = Object.keys(S.cards).map(function (id) { return V.word(id); }).filter(function (w) { return w && !/\s/.test(w.w) && V.inRange(w); }).map(function (w) { return { w: w, s: plain(w.w) }; });
+      var due = {}; V.wildList().forEach(function (w) { due[w.id] = 1; }); V.soonList(72).forEach(function (id) { due[id] = 1; });
+      L = shuffle(L);
+      L.filter(function (x) { return due[x.w.id]; }).concat(L.filter(function (x) { return !due[x.w.id]; })).slice(0, 40).forEach(function (x) {
+        L.forEach(function (y) { if (y !== x && lookAlike(x.s, y.s)) add(x.w, y.w, true); });
+      });
+      take(2, 2); take(3, 3);
+    }
+    return out;
+  }
+  function twinOpenHtml() {
+    if (!$('#twin')) return '';
+    return '<div class="bng-game"><b>🎭 そっくりさん</b><p>前にとりちがえた2人が、同じ仮面で立っている。落ちてくる単語を、合うほうへ。見分けた子には EXP。別の日にもう一度見分けると ★</p>' +
+      (twinPairs(TWIN_N).length >= TWIN_MIN ? '<button class="next" id="twGo">はじめる ▶</button>' : '<p class="note">とりちがえた組か、つづりの似た組が3つそろうと遊べる</p>') + '</div>';
+  }
+  /* 結果の画面のボタン：この回に新しくとりちがえた語があるときだけ */
+  function twinBtn() {
+    var b = $('#dTwin'); if (!b) return;
+    var fresh = V.mixLast > twShown; twShown = V.mixLast;
+    b.hidden = !(fresh && twinPairs(TWIN_N).length >= TWIN_MIN);
+  }
+  function startTwin(ids) {
+    var ps = isDebug() && Array.isArray(ids) ? ids.map(function (x) { return { a: V.word(x[0]), b: V.word(x[1]) }; }) : twinPairs(TWIN_N);
+    if (ps.length < TWIN_MIN) { toast('とりちがえた組がそろうと、遊べるよ', ''); return; }
+    if (window.Sfx) Sfx.unlock();
+    S.twinN = (S.twinN || 0) + 1; V.save();
+    sndKey();
+    ses = { grads: [], plan: [], bi: 0, label: 'そっくりさん', caught: [], ups: [], exp: 0, ok: 0, ng: 0, combo: 0, backs: 0, backIds: [], met: [], fixed: 0, shiny: 0, hotNew: 0, hotGrad: 0, miss: {}, hotSeen: {}, saved: {}, rescueId: '', twin: true };
+    TWIN = { pairs: ps, k: -1, sides: [], seq: [], cur: null, busy: true, miss: {}, got: {}, res: [], jobs: [] };
+    go('twin');
+    twinNextPair();
+  }
+  function twLater(fn, ms) { var P = TWIN; setTimeout(function () { if (TWIN === P) fn(); }, ms); }
+  function twMsg(html, cls) { var m = $('#twMsg'); m.className = 'tw-msg' + (cls ? ' ' + cls : ''); m.innerHTML = html; }
+  function twSide(i) { return $$('#twSides .tw-side')[i]; }
+  function twinNextPair() {
+    var P = TWIN; P.k++;
+    var p = P.pairs[P.k]; if (!p) return twinAllDone();
+    P.sides = shuffle([p.a, p.b]); P.miss = {}; P.got = {};
+    P.seq = shuffle([p.a, p.b, pick([p.a, p.b])]);
+    $('#twCount').textContent = (P.k + 1) + ' / ' + P.pairs.length;
+    $('#twSides').innerHTML = P.sides.map(function (w, i) {
+      return '<button class="tw-side" data-i="' + i + '"><span class="tw-ch">' + Chara.twin() + '</span><span class="tw-name"></span><span class="tw-ja"><span class="tw-x">' + jaHtml(w.ja) + '</span></span></button>';
+    }).join('');
+    $$('#twSides .tw-x').forEach(function (t) { fitEl(t, [17, 15, 14, 13], [3, 4]); });
+    twMsg(P.k ? '' : '合うほうを タップ');
+    twinDrop();
+  }
+  function twinDrop() {
+    var P = TWIN, w = P.seq.shift();
+    if (!w) return twinPairEnd();
+    P.cur = w; P.busy = false;
+    $('#twDrop').innerHTML = '<div class="tw-card in">' + headHtml(w) + '</div>';
+    fitEl($('#twDrop .tw-card'), [30, 26, 22, 19], [1, 2]);
+  }
+  function twinTap(i) {
+    var P = TWIN; if (!P || P.busy || !P.cur || !P.sides[i]) return;
+    P.busy = true;
+    var w = P.cur, card = $('#twDrop .tw-card'), el = twSide(i), ch = $('.tw-ch', el);
+    card.classList.remove('in');
+    if (P.sides[i] === w) {
+      ses.ok++; ses.combo++;
+      if (window.Snd) (Snd.stamp || Snd.ok)(ses.combo);
+      card.classList.add('to-' + i);
+      ch.classList.remove('hop'); void ch.offsetWidth; ch.classList.add('hop');
+      twMsg('');
+      if (!P.miss[w.id] && !P.got[w.id]) { P.got[w.id] = 1; P.jobs.push(w.id); setTimeout(twinRun, 60); }   /* 記録は、画面が変わってから */
+      return twLater(twinDrop, 380);
+    }
+    /* まちがい：正しい意味を見せて、同じ語をこの組の最後にもう一度 */
+    ses.ng++; ses.combo = 0;
+    if (window.Snd) Snd.ng();
+    if (!P.miss[w.id]) P.seq.push(w);
+    P.miss[w.id] = 1;
+    V.mixed(w.id, P.sides[i].id);
+    card.classList.add('shake'); el.classList.add('ng'); twSide(1 - i).classList.add('ok');
+    twMsg('<span><b>' + headHtml(w) + '</b> ＝ ' + jaHtml(w.ja) + '</span>', 'ng');
+    twLater(function () { el.classList.remove('ng'); twSide(1 - i).classList.remove('ok'); twMsg(''); twinDrop(); }, 1500);
+  }
+  function twinRun() {
+    var P = TWIN; if (!P) return;
+    P.jobs.splice(0).forEach(function (id) {
+      var r = V.twinExp(id); ses.exp += r.exp;
+      if (r.up && ses.ups.indexOf(id) < 0) ses.ups.push(id);
+    });
+  }
+  /* 1組おわり：仮面が外れて、本来の姿と名前が出る */
+  function twinPairEnd() {
+    var P = TWIN, p = P.pairs[P.k], win = !Object.keys(P.miss).length, r = win ? V.twinWin(p.a.id, p.b.id) : null;
+    P.busy = true; P.cur = null;
+    P.res.push({ a: p.a, b: p.b, win: win, n: r ? r.n : (V.twinOf(p.a.id, p.b.id) || {}).n || 0 });
+    if (r && r.n === 2 && r.up && !isFriend(p.a.id, p.b.id)) { EV().friends.push([p.a.id, p.b.id]); V.save(); }
+    $('#twDrop').innerHTML = '';
+    if (win) FX.burst($('#twDrop'), 'petal', 16);   /* 花びらは上の空いた所から。仮面の外れた顔にかぶせない */
+    P.sides.forEach(function (w, i) {
+      var el = twSide(i), ch = $('.tw-ch', el);
+      ch.innerHTML = cs(w, { mood: 'happy' }); ch.classList.remove('hop'); ch.classList.add('off');
+      var nm = $('.tw-name', el); nm.innerHTML = headHtml(w); fitEl(nm, [16, 14, 12], [1, 1]);
+    });
+    if (win && window.Snd) (r.n === 2 && r.up ? Snd.back() : Snd.capture());
+    twMsg(!win ? '仮面が はずれた。また今度、見分けよう' : r.n === 2 && r.up ? '★ 見分けた！　2人は ともだちに' : (r.n === 2 ? '★' : '☆') + ' 見分けた！', win ? 'ok' : '');
+    twLater(twinNextPair, r && r.n === 2 && r.up ? 1700 : 1250);
+  }
+  function twinAllDone() {
+    var n = TWIN.res.filter(function (x) { return x.win; }).length;
+    if (!n) return twinEnd();
+    if (window.Snd) (Snd.clear ? Snd.clear() : Snd.levelUp(2));
+    FX.slam(T.twin, n + '組 見分けた');
+    twLater(twinEnd, 1500);
+  }
+  function twinEnd() {
+    var P = TWIN; if (!P) return go('home');
+    twinRun(); if (V.flush) V.flush();
+    TWIN = null; twShown = V.mixLast;
+    if (window.Snd && Snd.key) Snd.key(0);
+    if (!ses.ok && !ses.ng) return go('home');
+    twinResult(P);
+  }
+  function twinResult(P) {
+    if (window.Snd) Snd.finish();
+    go('done');
+    var n = P.res.filter(function (x) { return x.win; }).length, stars = P.res.filter(function (x) { return x.win && x.n === 2; }).length, lines = [];
+    $('#dTitle').textContent = n ? T.twin : T.titleB;
+    lines.push('🎭 見分けた組 <b>' + n + '</b>' + (stars ? '（うち ★ <b>' + stars + '</b>）' : ''));
+    if (ses.ups.length) lines.push('✨ <b>' + ses.ups.length + '枚</b> が進化');
+    lines.push('⭐ <b>+' + ses.exp + ' EXP</b>（今日 +' + S.day.exp + '）');
+    var skl = streakLine(); if (skl) lines.push(skl);
+    var nm = newMarks();
+    $('#dLines').innerHTML = nm.map(function (m) { return '<li class="mark-new">🏅 あしあと　<b>' + m.ico + ' ' + esc(m.text) + '</b></li>'; }).join('') + lines.map(function (l) { return '<li>' + l + '</li>'; }).join('');
+    if (nm.length) setTimeout(function () { if (window.Snd) Snd.levelUp(2); FX.slam(T.mark, nm[nm.length - 1].text); }, 500);
+    var row = function (w) { return '<p><b>' + headHtml(w) + '</b> ＝ ' + jaHtml(w.ja) + ' ' + sayBtn(V.head(w), 'inl') + '</p>'; };
+    $('#dCards').innerHTML = P.res.map(function (x) { return '<div class="tw-rec"><span class="tw-star">' + (x.n === 2 ? '★' : x.n === 1 ? '☆' : '🎭') + '</span><div class="tw-rows">' + row(x.a) + row(x.b) + '</div></div>'; }).join('') +
+      ses.ups.map(function (id) { return miniCard(V.word(id)); }).join('');
+    $('#dNext').innerHTML = P.res.some(function (x) { return x.win && x.n === 1; }) ? '☆ の組は、<b>別の日にもう一度</b>見分けると ★ になって、ともだちになる' : '🎭 また、とりちがえたころに会おう';
+    $('#dMore').textContent = 'もう一回 ▶';
+    $('#dNite').hidden = true; $('#dTwin').hidden = true;
+    if (G) G.fromTo('#done .anim, #dCards .mini, #dCards .tw-rec', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.6)' });
+    if (n || nm.length) FX.rain();
   }
 
   /* =========================================================
@@ -3621,7 +3851,7 @@
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }
     if (window.Snd && Snd.key) Snd.key(0);
     if (!ses.ok && !ses.ng) return go('home');
-    missReview(function () { pshResult(P); });
+    missReview(function () { gradScene(function () { pshResult(P); }); });
   }
   function pshResult(P) {
     if (window.Snd) Snd.finish();
@@ -3650,6 +3880,7 @@
     var nb = $('#dNite'); nb.hidden = !niteIds.length; nb.disabled = false; nb.textContent = '🌙 おやすみ前に、' + niteIds.length + '体だけ顔を見る';
     if (G) G.fromTo('#done .anim, #dCards .mini', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.6)' });
     if (n === PSH_ST.length || nm.length) FX.rain();
+    twinBtn();
   }
 
   /* =========================================================
@@ -3879,7 +4110,7 @@
     });
     $('#quit').addEventListener('click', function () { if (window.speechSynthesis) speechSynthesis.cancel(); finish(); });
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); }); });
-    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true, null, ses.hard); if (ses && ses.push) return startPush(0, ses.hard); if (ses && ses.pair) return startPair(S.pairLen || 15); if (againOk()) return startAgain(); if (minOk()) return startMin(ses.min); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
+    $('#dMore').addEventListener('click', function () { if (ses && ses.bingo) return startBingo(true, null, ses.hard); if (ses && ses.push) return startPush(0, ses.hard); if (ses && ses.twin) return startTwin(); if (ses && ses.pair) return startPair(S.pairLen || 15); if (againOk()) return startAgain(); if (minOk()) return startMin(ses.min); if (wildAll().length) start([{ type: 'wild', n: chunkSize() }], 'ひと区切り'); else start(makePlan(5), '5分'); });
     $('#hRange').addEventListener('click', openRange);
     $('#hRoad').addEventListener('click', openRoad);
     $('#hBoss').addEventListener('click', function () { if (TIP) return spotOn(TIP.el(), TIP.lb); var b = todaysBoss(); if (b && !b.won) startBoss(); else if (b && !b.rageWon) startBoss(true); });
@@ -3911,6 +4142,14 @@
     $('#bngQuit').addEventListener('click', function () { bngEnd(); });
     $('#pshQuit').addEventListener('click', function () { pshEnd(); });
     $('#pairQuit').addEventListener('click', function () { pairEnd(); });
+    if ($('#twin')) {
+      $('#twQuit').addEventListener('click', twinEnd);
+      $('#dTwin').addEventListener('click', startTwin);
+      /* 指を置いた瞬間に反応する（つないで！と同じ）。click はキーボードで押したときだけ */
+      var twPtr = 0;
+      $('#twSides').addEventListener('pointerdown', function (e) { var b = e.target.closest('.tw-side'); if (!b || e.button > 0) return; twPtr = Date.now(); twinTap(+b.dataset.i); });
+      $('#twSides').addEventListener('click', function (e) { var b = e.target.closest('.tw-side'); if (b && Date.now() - twPtr > 1000) twinTap(+b.dataset.i); });
+    }
     /* 🔗 つないで：指を置いた瞬間（pointerdown）に反応する（離したときの click だと遅く感じて、誤タップのもとになる）。
      *  click は、読み上げ（iPhone は指を離したときしか読ませない）と、キーボードで押したときだけ */
     var pairPtr = 0;
@@ -3973,6 +4212,9 @@
     /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },
     pair: function (n) { if (!isDebug()) return false; startPair(n || 10); return !!PAIR; },   /* ?debug：🔗 つないで（足りない分は図鑑にない語で） */
+    twin: function (ids) { if (!isDebug()) return false; startTwin(ids); return !!TWIN; },   /* ?debug：🎭 そっくりさん。ids＝[[a, b], …] */
+    twinQ: function () { return TWIN && TWIN.cur != null && !TWIN.busy ? { side: TWIN.sides.indexOf(TWIN.cur), k: TWIN.k, n: TWIN.pairs.length } : null; },
+    twinPairs: function () { return isDebug() ? twinPairs(20).map(function (p) { return p.a.id + '|' + p.b.id; }) : null; },
     pairAns: function () { return PAIR ? { L: PAIR.L.map(function (w) { return w && w.id; }), R: PAIR.R.map(function (w) { return w && w.id; }), done: PAIR.done } : null; },
     wildQ: function () { return isDebug() ? wildQueue() : null; },
     choices: function (id, key, n) { return isDebug() && V.word(id) ? others(V.word(id), n || 6, key || 'ja') : null; },   /* ?debug：はずれの選択肢 */
