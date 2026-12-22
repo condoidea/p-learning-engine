@@ -82,9 +82,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ln.inab:not(.now) { background: rgba(255, 255, 255, .025); }
 .ln.inab .who::after { content: 'AB'; font-family: var(--ja); font-size: 10px; font-weight: 700; color: var(--bg); background: var(--c); border-radius: 4px; padding: 0 3px; margin-top: 3px; }
 .ln .side { display: grid; gap: 6px; align-content: start; }
-.ln .eye, .ln .mine { min-width: 40px; height: 36px; border-radius: 10px; background: var(--bg3); font-size: 16px; display: grid; place-items: center; line-height: 1; }
-.ln .mine { font-size: 13px; color: var(--a2); }
-.ln .mine small { font-size: 10px; display: block; }
+.ln .eye { min-width: 40px; height: 36px; border-radius: 10px; background: var(--bg3); font-size: 16px; display: grid; place-items: center; line-height: 1; }
 .bar-w { display: inline-block; height: .5em; border-radius: 4px; background: var(--bg3); vertical-align: middle; margin: 0 .05em; }
 .ln.now .bar-w { background: #3a4150; }
 .endpad { height: 40vh; }
@@ -99,7 +97,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .w.lk, .ph:not(.key) { text-decoration: underline dotted rgba(236, 232, 223, .3); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
 .ln.now .w.lk, .ln.now .ph:not(.key) { text-decoration-color: rgba(236, 232, 223, .45); }
 
-/* シャドーイング：いまの段階と、あなたの番の残りの棒 */
+/* 書き取り：いまの段階と、書く時間の残りの棒 */
 .turn { margin-top: 8px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--tx2); }
 .turn i { order: 2; flex: 1; height: 6px; border-radius: 3px; background: var(--c); width: 0; max-width: 100%; }
 .turn.my span { color: var(--tx); font-weight: 700; }

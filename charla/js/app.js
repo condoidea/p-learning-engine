@@ -4,9 +4,9 @@
  *  ダイアログ（charla/dialogs/<シリーズ>/<id>/ の dialog.json・audio.mp3・notes.json）を、
  *  シリーズの解説（charla/dialogs/<シリーズ>/guide.md）の訳・★・聞き取りポイントと合わせて、
  *  台本と音声をそろえて聞く道具。ゲームの要素は入れない。
- *    🎧 聞く        台本を見ながら（隠して）聞く。セリフをタップ → そのセリフから。🔁 で「セリフ」（そのセリフをくり返す）⇄「全体」
+ *    🎧 聞く        台本を見ながら（隠して）聞く。セリフをタップ → そのセリフから。🔁 で「セリフ」（そのセリフをくり返す）「全体」「オフ」
  *    ✍️ 書き取り    1セリフずつ「聞く → 書く時間」を回数ぶん → 答えを見る（書くのは紙。アプリは再生だけ）
- *    🗣 シャドーイング 1セリフずつ「聞く → 間（あなたの番）」を回数ぶん。役になる・録音して聞き比べる
+ *    🗣 シャドウイング 音声に重ねて言う。セリフとセリフの間（0.5・1・1.5秒）をあけて流す。🔁 で「セリフ」「全体」をくり返す
  *    📘 解説        guide.md から：聞き取りポイントは台本の頭に（聞く前に読む）。文法ノートなどはたたんで
  *    📒 調べた単語   バルーンで調べた語を記録 → チェックして単語アプリ（¡VAMOS!）のデッキ「charla」へ
  *
@@ -14,7 +14,7 @@
  *    lessons[id].done  最後まで聞いた（コース一覧の進み具合）
  *    looked[id][key]   調べた語（key＝'w:見出し語' か 'p:言い回し'）
  *    pos[id]           最後に聞いていたセリフ
- *    set               速さ・文字・訳・シャドーイングの設定
+ *    set               速さ・文字・訳・シャドウイングの設定
  * ========================================================= */
 (function () {
   'use strict';
@@ -39,9 +39,10 @@
   var GAP = 600;   /* くり返すときに入れる短い無音（ms） */
 
   /* ---------- 保存 ---------- */
-  function fresh() { return { lessons: {}, looked: {}, dict: {}, pos: {}, set: { speed: 1, text: 'show', ja: false, rep: 2, gap: 1.5, role: '', stext: 'show', rec: false, drep: 2, dgap: 3, dtext: 'after', dauto: false, only: '', loop: 'ab' }, pts: {}, dest: '' }; }
+  function fresh() { return { lessons: {}, looked: {}, dict: {}, pos: {}, set: { speed: 1, text: 'show', ja: false, stext: 'show', sloop: 'ab', sgap: 1, drep: 2, dgap: 3, dtext: 'after', dauto: false, only: '', loop: 'ab' }, pts: {}, dest: '' }; }
   function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.set) { var f = fresh(); for (var k in f) if (!(k in s)) s[k] = f[k]; for (var j in f.set) if (!(j in s.set)) s.set[j] = f.set[j]; return s; } } catch (e) { /* 保存領域が使えない */ }
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.set) { var f = fresh(); for (var k in f) if (!(k in s)) s[k] = f[k]; for (var j in f.set) if (!(j in s.set)) s.set[j] = f.set[j]; ['role', 'rec', 'rep', 'gap'].forEach(function (x) { delete s.set[x]; });   /* 前の版の「役・録音・間」（2026-12-22 に外した） */
+      return s; } } catch (e) { /* 保存領域が使えない */ }
     return fresh();
   }
   var S = load();
@@ -205,7 +206,7 @@
         /* 話ごとの解説（レッスン）は、課の説明（最初の「## 会話」より前）も最後にたたんで出す */
         if (d.guide && G.intro.trim()) tail += '<details class="gsec"><summary>このレッスンについて</summary><div class="md">' + T.mdToHtml(G.intro.replace(/^# .*\n/, '')) + '</div></details>';
         if (tail) html += '<h3 class="ghead">教材のメモ</h3>' + tail;
-        html += '<p class="hint">訳は「訳 あり」でセリフの下に。★＝くり返し練習したいセリフ（書き取り・シャドーイングで「★だけ」にできます）。</p>';
+        html += '<p class="hint">訳は「訳 あり」でセリフの下に。★＝くり返し練習したいセリフ（書き取り・シャドウイングで「★だけ」にできます）。</p>';
       } else {
         html += '<div class="md">' + T.mdToHtml(G.intro.replace(/^# .*\n/, '')) + '</div>';
         html += G.extra.map(function (x) { return '<details class="gsec"><summary>' + esc(x.h) + '<small>（ネタバレあり）</small></summary><div class="md">' + T.mdToHtml(x.md) + '</div></details>'; }).join('');
@@ -236,10 +237,10 @@
   try { au.preservesPitch = true; au.webkitPreservesPitch = true; au.mozPreservesPitch = true; } catch (e) { /* */ }
 
   /* 再生の状態
-   *  loop：'ab' セリフをくり返す／'all' 全体をくり返す／'off' くり返さない（S.set.loop に覚える）
+   *  loop：'ab' セリフをくり返す／'all' 全体をくり返す／'off' くり返さない（聞く＝S.set.loop、シャドウイング＝S.set.sloop に覚える）
    *  ab：{ a, b, i, j }（ms と、くり返すセリフ i）
    *  gapT：くり返しの前の短い無音のタイマー
-   *  sh：シャドーイングの進行 { i：セリフ, n：何回目, phase：'play'|'gap'|'turn'|'model', timer } */
+   *  sh：書き取りの進行 { i：セリフ, n：何回目, phase：'play'|'turn', timer } */
   var P = { loop: '', ab: null, cur: -1, sh: null, stopAt: null, raf: 0, reveal: {}, heard: {} };
 
   function seg(i) {
@@ -269,7 +270,7 @@
     loadDialog(id).then(function (c) {
       C = c;
       cancelGap();
-      P = { loop: S.set.loop === 'all' || S.set.loop === 'off' ? S.set.loop : 'ab', ab: null, cur: -1, sh: null, stopAt: null, raf: 0, reveal: {}, heard: {}, ptsOpen: !S.pts[id] };
+      P = { loop: '', ab: null, cur: -1, sh: null, stopAt: null, raf: 0, reveal: {}, heard: {}, ptsOpen: !S.pts[id] };
       S.pts[id] = 1; save();   /* 聞き取りポイントは初めての1回だけ開いて出す */
       au.src = c.base + (c.D.audio || 'audio.mp3');
       au.load();
@@ -303,7 +304,6 @@
     au.pause();
     if (P.sh && P.sh.timer) clearTimeout(P.sh.timer);
     P.sh = null; P.stopAt = null;
-    stopRec();
   }
   $('#pBack').addEventListener('click', home);
   $('#pWords').addEventListener('click', function () { cancelGap(); au.pause(); shPause(); wScope = 'one'; wordsScreen('play'); });
@@ -316,13 +316,18 @@
     $('#optsListen').hidden = m !== 'listen';
     $('#optsShadow').hidden = m !== 'shadow';
     $('#optsDict').hidden = m !== 'dict';
-    $('#cLoop').hidden = m !== 'listen';
+    $('#cLoop').hidden = m === 'dict';
+    P.loop = m === 'dict' ? '' : loopOf(m); P.ab = null; P.pausedAt = null;
     P.reveal = {}; P.heard = {};
     renderScript();
     paintOpts();
     paint();
   }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b && b.dataset.m !== mode) setMode(b.dataset.m); });
+
+  /* モードごとのくり返し（聞く／シャドウイングで別に覚える） */
+  function loopOf(m) { var v = m === 'shadow' ? S.set.sloop : S.set.loop; return v === 'all' || v === 'off' ? v : 'ab'; }
+  function setAB(i) { var x = seg(i); P.ab = { a: x.a, b: x.b, i: i, j: i }; }
 
   /* ---------- 台本 ---------- */
   function tokHTML(toks, li) {
@@ -348,9 +353,9 @@
     return flat.map(function (t) { return t.t === 'x' ? esc(t.s) : '<span class="bar-w" style="width:' + (t.s.length * 0.46) + 'em"></span>'; }).join('');
   }
   function textMode() { return mode === 'shadow' ? S.set.stext : mode === 'dict' ? S.set.dtext : S.set.text; }
-  /* 1セリフずつ進むモード（シャドーイング・書き取り） */
-  function stepMode() { return mode === 'shadow' || mode === 'dict'; }
-  /* 「セリフ：★だけ」：1セリフずつ進むとき、★のセリフだけを回る */
+  /* 1セリフずつ「聞く → 間」で進むモード（書き取り） */
+  function stepMode() { return mode === 'dict'; }
+  /* 「セリフ：★だけ」：書き取り・シャドウイングで、★のセリフだけを回る */
   function onlyStar() { return S.set.only === 'star' && !!C && C.D.lines.some(function (l) { return l.star; }); }
   function stepTo(i, d) {
     var L = C.D.lines;
@@ -368,7 +373,7 @@
     var L = C.D.lines, sp = {}, short = spShort();
     (C.D.speakers || []).forEach(function (s, k) { sp[s.id] = k; });
     $('#script').innerHTML = spLegendHTML(short) + ptsHTML() + L.map(function (l, i) {
-      var hid = lineHidden(i), off = stepMode() && onlyStar() && !l.star;
+      var hid = lineHidden(i), off = mode !== 'listen' && onlyStar() && !l.star;
       return '<div class="ln sp' + (sp[l.speaker] || 0) + (hid ? ' hid' : '') + (off ? ' off' : '') + '" data-i="' + i + '">' +
         '<button class="who' + ((short[l.speaker] || '').length >= 6 ? ' long' : '') + '" data-act="line" aria-label="' + esc(spName(l.speaker)) + '・セリフ' + (i + 1) + 'から">' + esc(short[l.speaker] || spName(l.speaker)) + '<small>' + (l.star ? '<b class="star">★</b>' : '') + (i + 1) + '</small></button>' +
         '<div class="body"><p class="es" lang="es">' + (hid ? hiddenHTML(l) : tokHTML(l.toks, i)) + '</p>' +
@@ -376,7 +381,6 @@
         '<div class="turn" hidden><i></i><span></span></div>' +
         '</div>' +
         '<div class="side">' + (textMode() !== 'show' ? '<button class="eye" data-act="eye" aria-label="このセリフの文字">' + (hid ? '👁' : '🙈') + '</button>' : '') +
-        (P.recs && P.recs[i] ? '<button class="mine" data-act="mine" aria-label="自分の声">▶<small>自分</small></button>' : '') +
         (C.gram && C.gram[i] && !hid ? '<button class="gram" data-act="gram" aria-label="このセリフの文法">文法</button>' : '') + '</div>' +
         '</div>';
     }).join('') + '<div class="endpad"></div>';
@@ -449,7 +453,6 @@
       if (lineHidden(i)) P.reveal[i] = true; else { P.reveal[i] = false; P.heard[i] = false; }
       refreshLine(i); return;
     }
-    if (act && act.dataset.act === 'mine') { playMine(i); return; }
     if (act && act.dataset.act === 'gram') { gramSheet(i); return; }
     var w = e.target.closest('.w.has, .ph');
     /* 語：点線の語（覚えたい語・調べる価値のある語・言い回し）はどのセリフでも意味だけ出す（再生には触らない）。
@@ -471,16 +474,30 @@
     if (labText && P.sh && P.sh.phase !== 'turn') shLabel(labText, 0);
   }
 
-  /* セリフをタップ：聞く → そのセリフの頭から（くり返しが「セリフ」ならそのセリフを、「全体」なら続けて）／シャドーイング → そのセリフから始める */
+  /* セリフをタップ：そのセリフの頭から（🔁 が「セリフ」なら、くり返す）。書き取り → そのセリフから始める */
   function lineTap(i) {
     closeBalloon();
     if (stepMode()) { shStart(i); return; }
-    var s = seg(i);
-    P.ab = { a: s.a, b: s.b, i: i, j: i };
-    P.cur = i;
-    seekMs(s.a);
+    cancelGap(); P.pausedAt = null;
+    P.cur = i; S.pos[C.D.id] = i; save();
+    if (P.loop === 'ab') setAB(i); else P.ab = null;
+    seekMs(seg(i).a);
     play();
     paintOpts(); paint(true);
+  }
+
+  /* ---------- 🗣 シャドウイング：セリフごとに流し、間だけ少しあける（言うのは音声に重ねて。あとから言う時間はとらない） ---------- */
+  function shadowEnd() {
+    var i = P.cur, k = P.loop === 'ab' ? i : stepTo(i + 1, 1), L = C.D.lines;
+    if (!P.heard[i]) { P.heard[i] = true; if (textMode() === 'after') refreshLine(); }
+    if (stepTo(i + 1, 1) < 0) markDone();
+    if (k < 0 && P.loop === 'all') k = stepTo(0, 1);
+    if (k < 0) { au.pause(); P.cur = Math.max(0, stepTo(0, 1)); seekMs(seg(P.cur).a); paint(true); $('#tState').textContent = '✔ 最後まで'; return; }
+    var x = seg(i), y = seg(k);
+    P.prev = i; P.cur = k; S.pos[C.D.id] = k; save();
+    /* 画面が消えていて、すぐ次のセリフなら、止めずに流す（裏からの再生は止められることがある） */
+    if (!(document.hidden && k === i + 1)) repeatFrom(y.a, Math.max(30, S.set.sgap * 1000 - (x.b - L[i].endMs + L[k].startMs - y.a) / S.set.speed));
+    paint(k !== i);
   }
 
   /* 「最後まで聞いた」✓：どのモードでも、最後のセリフを聞き終えたら付く */
@@ -501,21 +518,27 @@
       else if (P.loop === 'ab' && P.ab && t < P.ab.a - 400) { seekMs(P.ab.a); t = P.ab.a; }
       else if (P.stopAt != null && t >= P.stopAt) { au.pause(); P.stopAt = null; }
     }
-    if (stepMode() && P.sh && (P.sh.phase === 'play' || P.sh.phase === 'model')) {
+    if (mode === 'shadow') {
+      if (!au.paused && !P.gapT && P.cur >= 0 && t >= seg(P.cur).b) shadowEnd();
+      paintTime(nowMs());
+      return;
+    }
+    if (stepMode() && P.sh && P.sh.phase === 'play') {
       if (t >= seg(P.sh.i).b) shAfterPlay();
     }
     var k = lineAt(t);
-    if (!(stepMode() && !P.sh) && k !== P.cur && !(P.sh && P.sh.phase !== 'play' && P.sh.phase !== 'model')) {
+    if (!(stepMode() && !P.sh) && k !== P.cur && !(P.sh && P.sh.phase !== 'play')) {
       if (!(P.loop === 'ab' && P.ab && (k < P.ab.i || k > P.ab.j))) { P.cur = k; if (k >= 0) { S.pos[C.D.id] = k; save(); } paint(true); }
     }
     paintTime(t);
   }
   /* くり返し：頭へ戻して、短い無音のあとで再生。画面が消えているときは間を入れない（裏からの再生は止められることがある） */
-  function repeatFrom(ms) {
+  function repeatFrom(ms, gap) {
+    cancelGap();
     if (document.hidden) { seekMs(ms); if (au.paused) play(); return; }
     au.pause(); seekMs(ms);
     var tok = P;
-    P.gapT = setTimeout(function () { tok.gapT = 0; if (P !== tok || !C || mode !== 'listen') { paintPlay(); return; } play(); }, GAP);
+    P.gapT = setTimeout(function () { tok.gapT = 0; if (P !== tok || !C || mode === 'dict') { paintPlay(); return; } play(); }, gap || GAP);
     paintPlay();
   }
   function loopRaf() { tick(); if (!au.paused) P.raf = requestAnimationFrame(loopRaf); }
@@ -530,6 +553,8 @@
       if (P.loop === 'all') repeatFrom(0);
       else if (P.loop === 'ab' && P.ab) repeatFrom(P.ab.a);
     }
+    /* timeupdate で先に進めていれば（頭へ戻していれば）何もしない */
+    if (mode === 'shadow' && !P.gapT && P.cur >= 0 && nowMs() >= C.D.lines[P.cur].endMs - 200) shadowEnd();
     if (stepMode() && P.sh) shAfterPlay();
     paintPlay();
   });
@@ -542,22 +567,32 @@
     var want = force != null ? force : (au.paused && !(P.sh && P.sh.timer));
     if (stepMode()) { if (want) shStart(P.sh ? P.sh.i : stepTo(Math.max(0, P.cur), 1) < 0 ? stepTo(0, 1) : stepTo(Math.max(0, P.cur), 1)); else shPause(); return; }
     if (want) {
-      if (P.loop === 'ab' && !P.ab) { var k = Math.max(0, P.cur); var s0 = seg(k); P.ab = { a: s0.a, b: s0.b, i: k, j: k }; P.cur = k; paint(true); }
-      if (P.loop === 'ab' && P.ab && (nowMs() < P.ab.a || nowMs() >= P.ab.b)) seekMs(P.ab.a);
+      if (P.cur < 0 && (mode === 'shadow' || P.loop === 'ab')) P.cur = 0;
+      if (mode === 'shadow' && onlyStar() && !C.D.lines[P.cur].star) { var st = stepTo(P.cur, 1); lineTap(st < 0 ? stepTo(0, 1) : st); return; }
+      if (P.loop === 'ab' && !P.ab) { setAB(P.cur); paint(true); }
+      if (mode === 'shadow') { var x = seg(P.cur); if (nowMs() < x.a || nowMs() >= x.b) seekMs(x.a); else resumeBack(x.a); }
+      else if (P.loop === 'ab' && P.ab && (nowMs() < P.ab.a || nowMs() >= P.ab.b)) seekMs(P.ab.a);
       /* ⏸ で止めた所からの再開は、ほんの少し前から（語の途中で止まっても、語の頭から聞こえるように）。
          戻しすぎない：等速で 0.3 秒（遅くしているときはその分短く）。AB のときは A より前へは戻さない */
-      else if (P.pausedAt != null && Math.abs(nowMs() - P.pausedAt) < 5) {
-        var back = Math.max(150, 300 * Math.min(1, S.set.speed));
-        seekMs(Math.max(P.loop === 'ab' && P.ab ? P.ab.a : 0, nowMs() - back));
-      }
+      else resumeBack(P.loop === 'ab' && P.ab ? P.ab.a : 0);
       P.pausedAt = null;
       play();
     }
     else { au.pause(); P.pausedAt = nowMs(); }
   }
+  function resumeBack(min) {
+    if (P.pausedAt == null || Math.abs(nowMs() - P.pausedAt) >= 5) return;
+    seekMs(Math.max(min, nowMs() - Math.max(150, 300 * Math.min(1, S.set.speed))));
+  }
   function back2() {
     if (!C) return;
     if (stepMode()) { shBack2(); return; }
+    if (mode === 'shadow') {
+      /* 間なら、いま終わったセリフの最後の2秒をもう一度 */
+      var sp2 = 2000 * Math.max(1, S.set.speed), from = nowMs();
+      if (P.gapT) { cancelGap(); P.cur = P.prev; from = C.D.lines[P.cur].endMs; paint(true); }
+      seekMs(Math.max(seg(Math.max(0, P.cur)).a, from - sp2)); play(); return;
+    }
     var t = nowMs() - 2000 * Math.max(1, S.set.speed);
     if (P.loop === 'ab' && P.ab && t < P.ab.a) t = P.ab.a;
     seekMs(t);
@@ -567,8 +602,9 @@
   function stepLine(d) {
     if (!C) return;
     var n = C.D.lines.length, base = stepMode() && P.sh ? P.sh.i : (P.ab && P.loop === 'ab' ? P.ab.i : P.cur);
+    if (mode === 'shadow') { var sl = stepTo((base < 0 ? 0 : base) + d, d); if (sl < 0) sl = d > 0 ? stepTo(0, 1) : Math.max(0, base); lineTap(sl); return; }
     /* セリフの途中で ⏮ → そのセリフの頭へ（1秒より後なら） */
-    if (d < 0 && mode === 'listen' && base >= 0 && nowMs() - seg(base).a > 1000 && !(P.loop === 'ab')) { seekMs(seg(base).a); play(); return; }
+    if (d < 0 && mode === 'listen' && base >= 0 && nowMs() - seg(base).a > 1000 && P.loop !== 'ab') { seekMs(seg(base).a); play(); return; }
     var i = Math.max(0, Math.min(n - 1, (base < 0 ? 0 : base) + d));
     if (stepMode()) { var k = stepTo(base < 0 ? 0 : base + d, d < 0 ? -1 : 1); if (k < 0) k = stepTo(Math.max(0, base), d < 0 ? 1 : -1); if (k >= 0) shStart(k); return; }
     /* セリフのくり返し：最後のセリフで ⏭ → 先頭のセリフへ */
@@ -582,8 +618,8 @@
   $('#cLoop').addEventListener('click', function () {
     /* セリフ → 全体 → オフ。セリフにしたら、いま聞いているセリフをくり返す。オフ＝最後まで行ったら止まる */
     P.loop = cycle(['ab', 'all', 'off'], P.loop);
-    S.set.loop = P.loop; save();
-    if (P.loop === 'ab' && P.cur >= 0) { var s = seg(P.cur); P.ab = { a: s.a, b: s.b, i: P.cur, j: P.cur }; }
+    S.set[mode === 'shadow' ? 'sloop' : 'loop'] = P.loop; save();
+    if (P.loop === 'ab' && P.cur >= 0) setAB(P.cur); else P.ab = null;
     paintOpts(); paint();
   });
   function cycle(arr, v) { var k = arr.indexOf(v); return arr[(k + 1) % arr.length]; }
@@ -617,7 +653,7 @@
     if (!C) return;
     var r = this.getBoundingClientRect(), ms = (e.clientX - r.left) / r.width * C.D.durationMs;
     if (stepMode()) { shStart(Math.max(0, lineAt(ms))); return; }
-    if (P.loop === 'ab') { lineTap(Math.max(0, lineAt(ms))); return; }
+    if (mode === 'shadow' || P.loop === 'ab') { lineTap(Math.max(0, lineAt(ms))); return; }
     cancelGap();
     seekMs(ms); P.cur = lineAt(ms); paintOpts(); paint(true);
   });
@@ -639,10 +675,10 @@
     $$('#script .ln').forEach(function (el) {
       var i = +el.dataset.i;
       el.classList.toggle('now', i === act);
-      el.classList.toggle('inab', mode === 'listen' && !!P.ab && P.loop === 'ab' && i >= P.ab.i && i <= P.ab.j);
+      el.classList.toggle('inab', !!P.ab && P.loop === 'ab' && i >= P.ab.i && i <= P.ab.j);
     });
     var sh = $('#abShade');
-    if (mode === 'listen' && P.ab && P.loop === 'ab') {
+    if (P.ab && P.loop === 'ab') {
       sh.hidden = false;
       sh.style.left = (P.ab.a / C.D.durationMs * 100) + '%';
       sh.style.width = ((P.ab.b - P.ab.a) / C.D.durationMs * 100) + '%';
@@ -661,18 +697,15 @@
     $('#oSpeed b').textContent = sp; $('#sSpeed b').textContent = sp; $('#dSpeed b').textContent = sp;
     $('#oText b').textContent = S.set.text === 'show' ? '見せる' : '隠す';
     $('#oJa b').textContent = S.set.ja ? 'あり' : 'なし';
-    $('#cLoopT').textContent = P.loop === 'all' ? '全体' : P.loop === 'off' ? 'オフ' : 'セリフ';
+    $('#cLoopT').textContent = { ab: 'セリフ', all: '全体', off: 'オフ' }[P.loop] || '';
     $('#cLoop').classList.toggle('on', P.loop !== 'off');
     var k = speedIdx();
     $$('.chip.step').forEach(function (el) {
       $('[data-d="-1"]', el).disabled = k === 0;
       $('[data-d="1"]', el).disabled = k === SPEEDS.length - 1;
     });
-    $('#sRep b').textContent = S.set.rep;
-    $('#sGap b').textContent = '×' + S.set.gap;
-    $('#sRole b').textContent = S.set.role ? spName(S.set.role) + ' になる' : 'なし';
+    $('#sGap b').textContent = S.set.sgap + '秒';
     $('#sText b').textContent = { show: '見せる', hide: '隠す', after: '聞いたら' }[S.set.stext];
-    $('#sRec b').textContent = S.set.rec ? '録音する' : '録音しない';
     $('#dRep b').textContent = S.set.drep;
     $('#dGap b').textContent = '×' + S.set.dgap;
     $('#dText b').textContent = { show: '見せる', hide: '隠す', after: '書いたら' }[S.set.dtext];
@@ -682,54 +715,41 @@
   }
 
   /* =========================================================
-   * 1セリフずつ進む（🗣 シャドーイング・✍️ 書き取り）
-   *  聞く → 間（セリフの長さ×間）を「回数」くり返す → 次のセリフ
-   *  シャドーイング：間＝あなたが言う番。役を選ぶと、そのセリフは先に言ってからお手本を1回。録音して ▶自分 で聞ける
-   *  書き取り：間＝紙に書く時間。回数ぶん聞いたら、そのセリフで止まる（⏭ で次へ。「次へ：自動」なら進む）。
-   *            文字「書いたら」＝回数ぶん聞き終えたセリフだけ答えが見える
+   * ✍️ 書き取り：1セリフずつ 聞く → 書く時間（セリフの長さ×間）を「回数」くり返す
+   *  回数ぶん聞いたら、そのセリフで止まる（⏭ で次へ。「次へ：自動」なら進む）。文字「書いたら」＝回数ぶん聞き終えたセリフだけ答えが見える
    * ========================================================= */
-  function cfg() {
-    if (mode === 'dict') return { rep: S.set.drep, gap: S.set.dgap, role: '', rec: false, auto: S.set.dauto, turn: '✍️ 書く時間', done: '✔ ▶ もう一度・⏭ 次のセリフ' };
-    return { rep: S.set.rep, gap: S.set.gap, role: S.set.role, rec: S.set.rec, auto: true, turn: '🗣 あなたの番', done: '' };
-  }
+  function cfg() { return { rep: S.set.drep, gap: S.set.dgap, auto: S.set.dauto, turn: '✍️ 書く時間', done: '✔ ▶ もう一度・⏭ 次のセリフ' }; }
   function shStart(i) {
     closeBalloon();
     if (P.sh && P.sh.timer) clearTimeout(P.sh.timer);
-    var role = cfg().role && C.D.lines[i].speaker === cfg().role;
-    P.sh = { i: i, n: 0, phase: role ? 'turn' : 'play', timer: 0 };
+    P.sh = { i: i, n: 0, phase: 'play', timer: 0 };
     P.cur = i; S.pos[C.D.id] = i; save();
-    if (role) shTurn(); else shPlay();
+    shPlay();
     paint(true);
   }
   function shPlay() {
-    P.sh.phase = P.sh.phase === 'model' ? 'model' : 'play';
+    P.sh.phase = 'play';
     seekMs(seg(P.sh.i).a);
     play();
     var c = cfg();
-    shLabel(P.sh.phase === 'model' ? '🔊 お手本' : '🔊 聞く' + (c.rep > 1 ? '（' + Math.min(P.sh.n + 1, c.rep) + '/' + c.rep + '）' : ''), 0);
+    shLabel('🔊 聞く' + (c.rep > 1 ? '（' + Math.min(P.sh.n + 1, c.rep) + '/' + c.rep + '）' : ''), 0);
   }
   function shAfterPlay() {
     if (!P.sh) return;
     au.pause();
-    if (mode === 'shadow' && !P.heard[P.sh.i]) { P.heard[P.sh.i] = true; if (textMode() === 'after') refreshLine(P.sh.i); }
-    if (P.sh.phase === 'model') return shDone();
     shTurn();
   }
-  /* あなたの番：セリフの長さ×間（速さを落としているときは、その分長く） */
+  /* 書く時間：セリフの長さ×間（速さを落としているときは、その分長く） */
   function shTurn() {
     var l = C.D.lines[P.sh.i];
     var c = cfg();
     var ms = (l.endMs - l.startMs) * c.gap / Math.min(1, S.set.speed) + 300;
-    var role = c.role && l.speaker === c.role;
     P.sh.phase = 'turn';
-    shLabel(role ? '🗣 あなたのセリフ' : c.turn, ms);
-    if (c.rec) startRec(P.sh.i, ms);
+    shLabel(c.turn, ms);
     P.sh.timer = setTimeout(function () {
       P.sh.timer = 0;
-      stopRec();
-      if (role && P.sh.n === 0) { P.sh.n = c.rep; P.sh.phase = 'model'; shPlay(); return; }   /* 役：言ったあとにお手本を1回 */
       P.sh.n++;
-      if (!role && P.sh.n < c.rep) { P.sh.phase = 'play'; shPlay(); return; }
+      if (P.sh.n < c.rep) { P.sh.phase = 'play'; shPlay(); return; }
       shDone();
     }, ms);
     paintPlay();
@@ -737,7 +757,7 @@
   /* そのセリフを回数ぶん終えた：書き取りは答えを見せ、「止まる」ならここで止まる */
   function shDone() {
     var c = cfg(), i = P.sh.i;
-    if (mode === 'dict' && !P.heard[i]) { P.heard[i] = true; if (textMode() === 'after') refreshLine(i); }
+    if (!P.heard[i]) { P.heard[i] = true; if (textMode() === 'after') refreshLine(i); }
     if (stepTo(i + 1, 1) < 0) markDone();
     if (!c.auto) {
       P.sh = null; P.cur = i;
@@ -756,7 +776,7 @@
   function shPause() {
     if (!P.sh) return;
     if (P.sh.timer) { clearTimeout(P.sh.timer); P.sh.timer = 0; }
-    au.pause(); stopRec();
+    au.pause();
     shLabel('', 0);
     P.cur = P.sh.i; P.sh = null;
     paint();
@@ -764,10 +784,9 @@
   /* ⟲ 2秒：聞いている途中 → そのセリフの中で2秒戻す／間・止まっているとき → セリフの最後の2秒をもう一度（回数には数えない） */
   function shBack2() {
     var back = 2000 * Math.max(1, S.set.speed);
-    if (P.sh && (P.sh.phase === 'play' || P.sh.phase === 'model') && !au.paused) { seekMs(Math.max(seg(P.sh.i).a, nowMs() - back)); return; }
+    if (P.sh && P.sh.phase === 'play' && !au.paused) { seekMs(Math.max(seg(P.sh.i).a, nowMs() - back)); return; }
     var i = P.sh ? P.sh.i : Math.max(0, P.cur), n = P.sh ? P.sh.n : cfg().rep - 1;
     if (P.sh && P.sh.timer) { clearTimeout(P.sh.timer); P.sh.timer = 0; }
-    stopRec();
     P.sh = { i: i, n: n, phase: 'play', timer: 0 };
     var s = seg(i);
     seekMs(Math.max(s.a, s.b - TAIL - back));
@@ -775,7 +794,7 @@
     shLabel('🔊 2秒もどして', 0);
     paint();
   }
-  /* セリフの下の表示（いまの段階と、あなたの番の残り時間の棒） */
+  /* セリフの下の表示（いまの段階と、書く時間の残りの棒） */
   function shLabel(text, ms) {
     if (!P.sh) { $$('#script .turn').forEach(function (t) { t.hidden = true; }); return; }
     shLabelAt(P.sh.i, text, ms);
@@ -792,9 +811,7 @@
     bar.style.transition = 'none'; bar.style.width = ms ? '100%' : '0';
     if (ms) { void bar.offsetWidth; bar.style.transition = 'width ' + ms + 'ms linear'; bar.style.width = '0'; }
   }
-  $('#sRep').addEventListener('click', function () { S.set.rep = cycle([1, 2, 3], S.set.rep); save(); paintOpts(); });
-  $('#sGap').addEventListener('click', function () { S.set.gap = cycle([1, 1.5, 2], S.set.gap); save(); paintOpts(); });
-  $('#sRole').addEventListener('click', function () { var ids = [''].concat((C.D.speakers || []).map(function (s) { return s.id; })); S.set.role = cycle(ids, S.set.role); save(); paintOpts(); });
+  $('#sGap').addEventListener('click', function () { S.set.sgap = cycle([0.5, 1, 1.5], S.set.sgap); save(); paintOpts(); });
   $('#sText').addEventListener('click', function () { S.set.stext = cycle(['show', 'after', 'hide'], S.set.stext); P.reveal = {}; save(); renderScript(); paintOpts(); });
   $('#dRep').addEventListener('click', function () { S.set.drep = cycle([1, 2, 3], S.set.drep); save(); paintOpts(); });
   $('#dGap').addEventListener('click', function () { S.set.dgap = cycle([2, 3, 4], S.set.dgap); save(); paintOpts(); });
@@ -804,47 +821,6 @@
   function toggleOnly() { S.set.only = S.set.only === 'star' ? '' : 'star'; save(); stopAll(); shLabel('', 0); renderScript(); paintOpts(); paintPlay(); }
   $('#dAuto').addEventListener('click', function () { S.set.dauto = !S.set.dauto; save(); paintOpts(); });
   $('#dSpeed').addEventListener('click', setSpeed);
-  $('#sRec').addEventListener('click', function () {
-    S.set.rec = !S.set.rec; save(); paintOpts();
-    if (S.set.rec) getMic().catch(function () { S.set.rec = false; save(); paintOpts(); alert('マイクを使えませんでした（ブラウザの設定でマイクを許可してください）'); });
-    else dropMic();
-  });
-
-  /* ---------- 録音（MediaRecorder）。iPhone ではイヤホンを使うと、お手本と自分の声が混ざらない ---------- */
-  var mic = null, rec = null;
-  P.recs = {};
-  function getMic() {
-    if (mic) return Promise.resolve(mic);
-    if (!navigator.mediaDevices || !window.MediaRecorder) return Promise.reject(new Error('no'));
-    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { mic = s; return s; });
-  }
-  function dropMic() { stopRec(); if (mic) { mic.getTracks().forEach(function (t) { t.stop(); }); mic = null; } }
-  function startRec(i, ms) {
-    getMic().then(function (s) {
-      if (!P.sh || P.sh.phase !== 'turn') return;
-      var chunks = [];
-      try { rec = new MediaRecorder(s); } catch (e) { return; }
-      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = function () {
-        if (!chunks.length) return;
-        if (!P.recs) P.recs = {};
-        if (P.recs[i]) URL.revokeObjectURL(P.recs[i]);
-        P.recs[i] = URL.createObjectURL(new Blob(chunks, { type: chunks[0].type || 'audio/mp4' }));
-        var el = lineEl(i);
-        if (el && !$('.mine', el)) $('.side', el).insertAdjacentHTML('beforeend', '<button class="mine" data-act="mine" aria-label="自分の声">▶<small>自分</small></button>');
-      };
-      rec.start();
-      void ms;
-    }).catch(function () { /* マイクなし */ });
-  }
-  function stopRec() { if (rec && rec.state !== 'inactive') { try { rec.stop(); } catch (e) { /* */ } } rec = null; }
-  var mine = new Audio();
-  function playMine(i) {
-    if (!P.recs || !P.recs[i]) return;
-    cancelGap(); shPause(); au.pause();
-    mine.src = P.recs[i]; mine.play().catch(function () { /* */ });
-  }
-
   /* =========================================================
    * バルーン（語の意味）と、調べた語の記録
    * ========================================================= */
