@@ -1002,4 +1002,4 @@ body.bonding #fx { z-index: 86; }
 .tw-btn { width: 100%; margin-top: 8px; border-color: var(--accent2); color: var(--accent2); font-size: 16px; }
 .tw-btn[hidden] { display: none; }
 @media (max-height: 610px) { .tw-field { height: 112px; } .tw-side { height: 212px; } .tw-ch { width: 76px; height: 76px; } }
-.plaza.town .p-more { z-index: 300; padding: 1px 10px; border-radius: 999px; background: var(--card); }   /* 風車に重なっても読める */
+.plaza.town .p-more { z-index: 300; top: auto; bottom: 8px; padding: 1px 10px; border-radius: 999px; background: var(--card); }   /* 街の絵にかぶせない（下の角へ） */
