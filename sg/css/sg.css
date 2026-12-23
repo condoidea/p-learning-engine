@@ -15,20 +15,21 @@ b{font-weight:900}
 .htop button{padding:10px 0;color:#cdd6ec}
 .logo{font:400 54px/1.05 var(--disp);margin:18px 0 8px;color:var(--lamp)}
 .lead{margin:0 0 20px;font-size:17px;line-height:1.75}
-.case{display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:center;width:100%;background:var(--paper);color:var(--ink);border-radius:14px;padding:14px;margin:0 0 12px;min-height:112px}
-.case svg{width:74px;height:84px}
+.grp{font:400 19px/1.4 var(--disp);margin:28px 0 12px}
+.grp small{display:block;font:500 14px/1.5 var(--body);color:#cdd6ec}
+.case{display:grid;grid-template-columns:50px 1fr;gap:14px;align-items:center;width:100%;background:var(--paper);color:var(--ink);border-radius:14px;padding:10px 14px;margin:0 0 10px;min-height:92px}
+.case svg{width:50px;height:57px}
 .case small{display:block;font-size:13px;color:var(--sub);font-weight:700;line-height:1.4}
 .case strong{display:block;font:400 20px/1.35 var(--disp);margin:2px 0 4px}
 .case .st{font-size:14px;font-weight:700;line-height:1.4;display:block}
 .case.due{box-shadow:0 0 0 4px var(--lamp)}
 .again{display:flex;gap:10px;margin:-4px 0 16px}
 .again button{flex:1;text-align:center;border:2px solid #52668f;border-radius:10px;padding:9px 6px;font-size:15px;font-weight:700;color:#eef1f8}
-.wall{margin:26px 0 0}
+.wall{margin:0}
 .wall h2{font:400 17px/1.4 var(--disp);margin:0 0 10px}
 .locks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.locks span{height:52px;border-radius:9px;background:var(--night2);display:grid;place-items:center;font-weight:900;font-size:16px;color:#7f91ba}
+.locks span{height:38px;border-radius:9px;background:var(--night2);display:grid;place-items:center;font-weight:900;font-size:16px;color:#7f91ba}
 .locks .on{background:var(--lamp);color:var(--ink)}
-.locks .can{color:#fff;box-shadow:inset 0 0 0 2px var(--lamp)}
 .src{font-size:13px;line-height:1.7;color:#aab6d3;margin:20px 0 0}
 
 /* ---- 調査の画面 ---- */
@@ -84,6 +85,11 @@ span.orig{display:block;font-weight:500}
 .keys .ok{background:#e2f3ea;border-color:var(--go)}
 .keys .ng{opacity:.35}
 .calc{font:400 24px/1.5 var(--disp);text-align:center;margin:0 0 8px}
+.bits{grid-template-columns:1fr 1fr}
+.cnt{margin:8px 0 0;font-size:15px;font-weight:900;color:var(--sub);text-align:right}
+.etbl{border-collapse:collapse;margin:8px 0;font-size:15px;line-height:1.5}
+.etbl td,.etbl th{border:1px solid #888;padding:3px 9px;text-align:right;font-weight:500}
+.etbl td:first-child,.etbl th{text-align:center}
 .hide{filter:blur(8px);user-select:none;-webkit-user-select:none}
 .ans{background:#fff;border:2px solid var(--line);border-radius:11px;padding:12px 14px;min-height:92px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}

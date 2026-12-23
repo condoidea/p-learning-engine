@@ -10,12 +10,12 @@ window.LE_COURSES = [
     desc: '0と1の話から科目Bのプログラム読解まで。55レッスン＋ユニットボス。',
     color: '#38e8ff', color2: '#7a5cff', lessons: 55
   },
-  /* ヌケアナ（sg/）：情報セキュリティマネジメント試験の公開問題を、1問ずつ説明できるまで。独立アプリ。lessons[id].done＝錠を開けた。いまは見本の2問 */
+  /* ヌケアナ（sg/）：情報セキュリティマネジメント試験の公開問題を、1問ずつ説明できるまで。独立アプリ。lessons[id].done＝錠を開けた。2026年度の15問 */
   {
     id: 'sg', entry: 'sg.html', storageKey: 'nukeana.v1',
     title: '情報セキュリティマネジメント試験', brand: 'ヌケアナ', icon: '🔓',
-    desc: '本物の公開問題を、調査員になって解く。入ってみる → 穴をふさぐ → 4つの選択肢の理由を説明できたら錠が開く。見本版（令和8年度 問4・問13）。',
-    color: '#ffc93c', color2: '#1c8a68', lessons: 2
+    desc: '本物の公開問題を、調査員になって解く。入ってみる → 穴をふさぐ → 選択肢の理由を説明できたら錠が開く。2026年度の公開問題、全15問。',
+    color: '#ffc93c', color2: '#1c8a68', lessons: 15
   },
   {
     id: 'fe-kaya', entry: 'fe-kaya.html', storageKey: 'le.fekaya.v1',

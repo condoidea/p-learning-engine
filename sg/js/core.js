@@ -116,15 +116,51 @@
         show(fb);
       }
     };
+    /* 数字を打つ。a は 1けたでも、それより長くてもよい */
     P.num = async function (c) {
-      P.clear(); add(el('p', 'q', fmt(c.q))); var cal = add(el('p', 'calc', c.calc + ' ？')), box = add(el('div', 'keys')), fb;
+      var A = String(c.a), fb; P.clear(); add(el('p', 'q', fmt(c.q))); var cal = add(el('p', 'calc')), box = add(el('div', 'keys'));
+      function draw(v) { cal.textContent = c.calc + ' ' + (A.length === 1 ? v || '？' : v + '□□□□□□'.slice(0, A.length - v.length)) + (c.unit || ''); }
+      if (FAST) box.dataset.a = A;
       for (;;) {
-        box.innerHTML = '';
-        var n = await live(new Promise(function (res) { [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function (d) { var b = el('button', '', d); b.onclick = function () { res(d); }; box.appendChild(b); }); }));
-        hit(n === c.a); if (fb) fb.remove();
-        if (n === c.a) { cal.textContent = c.calc + ' ' + n; Array.from(box.children).forEach(function (b) { b.onclick = null; b.className = +b.textContent === n ? 'ok' : 'ng'; }); return; }
-        fb = add(el('div', 'fb ng', fmt(c.hint))); show(fb);
+        var v = ''; draw(v); if (FAST) box.dataset.i = 0;
+        while (v.length < A.length) {
+          box.innerHTML = '';
+          v += await live(new Promise(function (res) { [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function (d) { var b = el('button', '', d); b.onclick = function () { res(d); }; box.appendChild(b); }); }));
+          if (A.length > 1) snd.tap(); draw(v); if (FAST) box.dataset.i = v.length;
+        }
+        var ok = v === A; hit(ok); if (fb) fb.remove();
+        if (ok) { Array.from(box.children).forEach(function (b) { b.onclick = null; b.className = A.length === 1 && b.textContent === A ? 'ok' : 'ng'; }); return; }
+        fb = add(el('div', 'fb ng', '<b class="h">ここが違う</b>' + fmt(c.hint))); show(fb);
       }
+    };
+    /* あてはまるものを全部見つける。o:[{t,hit,why}] */
+    P.mark = async function (c) {
+      P.clear(); if (c.tag) add(el('span', 'tag', c.tag)); add(el('p', 'q', fmt(c.q)));
+      var box = add(el('div', 'opts')), left = c.o.filter(function (o) { return o.hit; }).length, cnt = add(el('p', 'cnt')), fb;
+      var opts = shuffle(c.o); opts.forEach(function (o) { o.b = el('button', 'opt', '<span>' + fmt(o.t) + '</span>'); box.appendChild(o.b); });
+      while (left) {
+        cnt.textContent = 'あと' + left + 'つ';
+        var o = await live(new Promise(function (res) { opts.forEach(function (x) { x.b.onclick = x.done ? null : function () { res(x); }; }); }));
+        o.done = true; hit(!!o.hit); o.b.classList.add(o.hit ? 'ok' : 'ng'); if (c.each) c.each(o); if (o.hit) left--;
+        if (fb) fb.remove(); fb = add(el('div', 'fb' + (o.hit ? '' : ' ng'), '<b class="h">' + (o.hit ? '正解' : 'ここが違う') + '</b>' + fmt(o.why))); show(fb);
+      }
+      cnt.textContent = '全部見つけた'; opts.forEach(function (x) { x.b.onclick = null; x.done = false; if (!x.hit) x.b.classList.add('off'); }); await P.next(c.next);
+    };
+    /* 8ビットを左から1つずつ決める。mask・ip は '11110000' の形。on(i, v) は決まるたびに呼ぶ */
+    P.bits = async function (c) {
+      P.clear(); add(el('p', 'q', fmt(c.q))); var box = add(el('div', 'keys bits')), fb;
+      for (var i = 0; i < 8; i++) {
+        var a = c.mask[i] === '1' ? c.ip[i] : '0'; c.at(i); if (FAST) { box.dataset.a = a; box.dataset.i = 0; }
+        for (;;) {
+          box.innerHTML = '';
+          var v = await live(new Promise(function (res) { ['0', '1'].forEach(function (d) { var b = el('button', '', d); b.onclick = function () { res(d); }; box.appendChild(b); }); }));
+          hit(v === a); if (fb) { fb.remove(); fb = null; }
+          if (v === a) break;
+          fb = add(el('div', 'fb ng', '<b class="h">ここが違う</b>' + (c.mask[i] === '1' ? 'マスクが 1 の位なので、IPアドレスの数字をそのまま残す。' : 'マスクが 0 の位なので、IPアドレスの数字に関係なく 0 にする。'))); show(fb);
+        }
+        c.on(i, a);
+      }
+      Array.from(box.children).forEach(function (b) { b.onclick = null; b.className = 'ng'; });
     };
     /* 錠のピン：選択肢ごとに理由を言い当てる */
     P.pins = async function (list) {
@@ -188,18 +224,25 @@
     var top = el('div', 'htop', '<a href="index.html">← コース一覧</a>'), sb = el('button', '', S.sound ? '音：あり' : '音：なし');
     sb.onclick = function () { S.sound = !S.sound; save(); sb.textContent = S.sound ? '音：あり' : '音：なし'; snd.tap(); }; top.appendChild(sb); h.appendChild(top);
     h.appendChild(el('h1', 'logo', 'ヌケアナ'));
-    h.appendChild(el('p', 'lead', 'あなたは、会社に頼まれて「本当に入れないか」を試す調査員。抜け穴を見つけて、ふさぎ方を考える。最後に、試験の4つの選択肢について、正しい理由や違う理由を全部答えられたら、錠が開く。'));
-    cases.slice().sort(function (a, b) { return due(b) - due(a); }).forEach(function (k) {
-      var r = S.lessons[k.id] || {}, d = due(k), b = el('button', 'case' + (d ? ' due' : ''));
-      var st = d ? '今日は復習の日' : r.done ? 'あと' + days(r.next) + '日で復習の日' : r.at ? 'つづきから（' + (r.at + 1) + '／' + k.phases.length + '）' : 'はじめから・約' + k.min + '分';
-      b.innerHTML = icon(r.done) + '<span><small>' + k.no + '</small><strong>' + k.title + '</strong><span class="st">' + st + '</span></span>';
-      b.onclick = function () { Sfx.unlock(); snd.tap(); play(k, r.done ? 'review' : 'go'); }; h.appendChild(b);
-      if (r.done) { var ag = el('div', 'again'), a1 = el('button', '', 'はじめから調査する'); a1.onclick = function () { snd.tap(); r.at = 0; play(k, 'again'); }; ag.appendChild(a1); h.appendChild(ag); }
-    });
-    var w = el('div', 'wall', '<h2>2026年度の公開問題　15の錠</h2>'), g = el('div', 'locks');
-    for (var n = 1; n <= 15; n++) { var k = cases.filter(function (c) { return c.n === n; })[0], on = k && (S.lessons[k.id] || {}).done; g.appendChild(el('span', on ? 'on' : k ? 'can' : '', n)); }
+    h.appendChild(el('p', 'lead', 'あなたは、会社に頼まれて「本当に入れないか」を試す調査員。抜け穴を見つけて、ふさぎ方を考える。最後に、試験の問題の選択肢について、正しい理由や違う理由を4つ答えられたら、錠が開く。'));
+    var got = cases.filter(function (k) { return (S.lessons[k.id] || {}).done; }).length;
+    var w = el('div', 'wall', '<h2>2026年度の公開問題　' + got + '／' + cases.length + '</h2>'), g = el('div', 'locks');
+    cases.sort(function (a, b) { return a.n - b.n; }).forEach(function (k) { g.appendChild(el('span', (S.lessons[k.id] || {}).done ? 'on' : '', k.n)); });
     w.appendChild(g); h.appendChild(w);
-    h.appendChild(el('p', 'src', '見本版：問4と問13を調査できます。<br>問題文の出典：令和8年度 情報セキュリティマネジメント試験 公開問題 科目A・B 問4、問13（IPA）。解説・図・依頼の会話は、このアプリで作ったものです。'));
+    function group(t, sub, list) {
+      if (!list.length) return; h.appendChild(el('h2', 'grp', t + (sub ? '<small>' + sub + '</small>' : '')));
+      list.forEach(function (k) {
+        var r = S.lessons[k.id] || {}, d = due(k), b = el('button', 'case' + (d ? ' due' : ''));
+        var st = d ? '今日は復習の日' : r.done ? 'あと' + days(r.next) + '日で復習の日' : r.at ? 'つづきから（' + (r.at + 1) + '／' + k.phases.length + '）' : 'はじめから・約' + k.min + '分';
+        b.innerHTML = icon(r.done) + '<span><small>' + k.no + '</small><strong>' + k.title + '</strong><span class="st">' + st + '</span></span>';
+        b.onclick = function () { Sfx.unlock(); snd.tap(); play(k, r.done ? 'review' : 'go'); }; h.appendChild(b);
+        if (r.done) { var ag = el('div', 'again'), a1 = el('button', '', 'はじめから調査する'); a1.onclick = function () { snd.tap(); r.at = 0; play(k, 'again'); }; ag.appendChild(a1); h.appendChild(ag); }
+      });
+    }
+    function rest(a, b) { return cases.filter(function (k) { return !due(k) && k.n >= a && k.n <= b; }); }
+    group('今日の復習', '理由をまだ思い出せるか、確かめよう', cases.filter(due));
+    group('短い問題（問1〜問12）', 'どれから始めてもいい', rest(1, 12)); group('事例問題（問13〜問15）', '場面を読んで答える、長い問題', rest(13, 15));
+    h.appendChild(el('p', 'src', '問題文の出典：令和8年度 情報セキュリティマネジメント試験 公開問題 科目A・B 問1〜問15（IPA）。解説・図・依頼の会話は、このアプリで作ったものです。'));
     scrollTo(0, 0);
   }
   function due(k) { var r = S.lessons[k.id]; return r && r.done && r.next <= Date.now() ? 1 : 0; }
