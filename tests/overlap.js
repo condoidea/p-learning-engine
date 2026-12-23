@@ -24,10 +24,13 @@ window.overlaps = function (root) {
   for (var i = 0; i < R.length; i++) for (var j = i + 1; j < R.length; j++) {
     var a = R[i], b = R[j];
     if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
-    var ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
-    var iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-    if (ix > 4 && iy > 4) out.push(name(a.e) + ' × ' + name(b.e) + '（' + Math.round(ix) + '×' + Math.round(iy) + '）');
+    if (!hit(a.r, b.r)) continue;
+    /* 文の途中で折り返した言葉は、1行ずつの四角どうしで測り直す（全体の四角だと、重なって見えるだけのことがある） */
+    var h = null; rects(a).some(function (x) { return rects(b).some(function (y) { return (h = hit(x, y)); }); });
+    if (h) out.push(name(a.e) + ' × ' + name(b.e) + '（' + Math.round(h[0]) + '×' + Math.round(h[1]) + '）');
   }
+  function hit(p, q) { var ix = Math.min(p.right, q.right) - Math.max(p.left, q.left), iy = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top); return ix > 4 && iy > 4 ? [ix, iy] : null; }
+  function rects(o) { return getComputedStyle(o.e).display === 'inline' ? Array.prototype.slice.call(o.e.getClientRects()) : [o.r]; }
   function name(e) { var c = e.className && (e.className.baseVal != null ? e.className.baseVal : e.className); return e.tagName.toLowerCase() + (c ? '.' + String(c).split(' ')[0] : '') + '「' + e.textContent.trim().slice(0, 10) + '」'; }
   return out;
 };

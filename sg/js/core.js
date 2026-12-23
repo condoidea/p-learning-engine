@@ -16,6 +16,7 @@
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function fmt(s) { return s.replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>'); }
+  function link(s, skip) { return SG.words.link(s, skip); }   /* 略語を押せるようにする。問いと選択肢には付けない（答えが見えてしまう） */
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* ---- 音（audio.js の部品で作る） ---- */
@@ -83,18 +84,31 @@
       }));
     };
     P.next = function (l) { return P.act(l || '次へ', 'plain'); };
-    P.letter = async function (text, from, label) { P.clear(); add(el('div', 'letter', '<p>' + fmt(text) + '</p><small>' + from + '</small>')); await P.act(label || '引き受ける'); };
+    P.letter = async function (text, from, label) { P.clear(); add(el('div', 'letter', '<p>' + link(fmt(text)) + '</p><small>' + from + '</small>')); await P.act(label || '引き受ける'); };
     /* 説明：見出し＋箇条書き。1つずつ、自分のタップで出す。lines の要素は 文 か [文, 動き] */
     P.say = async function (title, lines, last) {
       P.clear(); if (title) add(el('h3', '', fmt(title)));
       var ul = add(el('ul', 'pts'));
       for (var i = 0; i < lines.length; i++) {
-        var L = lines[i], li = el('li', '', fmt(Array.isArray(L) ? L[0] : L)); ul.appendChild(li); show(li);
+        var L = lines[i], li = el('li', '', link(fmt(Array.isArray(L) ? L[0] : L))); ul.appendChild(li); show(li);
         if (Array.isArray(L)) await L[1]();
         if (i < lines.length - 1) await P.next('つづき'); else await P.next(last);
       }
     };
-    P.note = function (html) { P.clear(); return add(el('p', 'q', fmt(html))); };
+    P.note = function (html) { P.clear(); return add(el('p', 'q', link(fmt(html)))); };
+    /* 略語・団体名のカード。頭文字を開いて見せ、意味と手がかりを1つずつ足す */
+    P.abbr = async function (ids, last) {
+      $('play').classList.add('reading');
+      ids = ids.filter(function (x) { return !(S.seen || {})[x]; });   /* カードは最初の1回だけ。次からは、下線のバルーンで思い出す */
+      if (!ids.length) { $('play').classList.remove('reading'); return; }
+      for (var n = 0; n < ids.length; n++) {
+        var w = SG.words.all[ids[n]], L = [w.to].concat(w.more); P.clear(); add(el('div', '', SG.words.card(ids[n]))); await P.next('つなげると');
+        var ul = add(el('ul', 'pts'));
+        for (var i = 0; i < L.length; i++) { var li = el('li', '', link(fmt(L[i]), ids[n])); ul.appendChild(li); await P.next(i < L.length - 1 ? 'つづき' : n < ids.length - 1 ? '次の言葉へ' : last); }
+        S.seen = S.seen || {}; S.seen[ids[n]] = 1; save();
+      }
+      $('play').classList.remove('reading');
+    };
     /* 報酬：連続するほど増え、5連続からは FEVER で2倍 */
     function earn(n, from, coins) { S.yen = (S.yen || 0) + n; save(); FX.pay(from, coins, S.yen); }
     function streak() { $('run').textContent = P.run > 1 ? P.run + '連続' : ''; $('play').classList.toggle('fever', P.run >= 5); }
@@ -127,8 +141,8 @@
         if (c.run) { opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); }); snd.tap(); await c.run(pick); opts.forEach(function (o) { o.b.classList.remove('off'); }); }
         pick.b.classList.add(pick.ok ? 'ok' : 'ng'); if (fb) fb.remove(); if (pick.ok) opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); });
         await hit(!!pick.ok, pick.b, c.exam && first === pick);
-        fb = add(el('div', 'fb' + (pick.ok ? '' : ' ng'), (pick.ok ? '<b class="h">正解</b>' : '<b class="h">ここが違う</b>') + fmt(pick.why || c.why || '')));
-        if (pick.ok) { show(fb); if (!c.auto) await P.next(c.next); $('play').classList.remove('reading'); return first; }
+        fb = add(el('div', 'fb' + (pick.ok ? '' : ' ng'), (pick.ok ? '<b class="h">正解</b>' : '<b class="h">ここが違う</b>') + link(fmt(pick.why || c.why || ''))));
+        if (pick.ok) { /* 答えたあとは、問いと選択肢の言葉も調べられる */ qe.innerHTML = link(fmt(c.q)); opts.forEach(function (o) { var sp = o.b.querySelector('span'); sp.innerHTML = link(fmt(o.t)); }); show(fb); if (!c.auto) await P.next(c.next); $('play').classList.remove('reading'); return first; }
         show(fb);
       }
     };
@@ -146,7 +160,7 @@
         }
         var ok = v === A; if (fb) fb.remove(); var h = hit(ok, cal);
         if (ok) { Array.from(box.children).forEach(function (b) { b.onclick = null; b.className = A.length === 1 && b.textContent === A ? 'ok' : 'ng'; }); await h; return; }
-        fb = add(el('div', 'fb ng', '<b class="h">ここが違う</b>' + fmt(c.hint))); show(fb);
+        fb = add(el('div', 'fb ng', '<b class="h">ここが違う</b>' + link(fmt(c.hint)))); show(fb);
       }
     };
     /* あてはまるものを全部見つける。o:[{t,hit,why}] */
@@ -158,7 +172,7 @@
         cnt.textContent = 'あと' + left + 'つ';
         var o = await live(new Promise(function (res) { opts.forEach(function (x) { x.b.onclick = x.done ? null : function () { res(x); }; }); }));
         opts.forEach(function (x) { x.b.onclick = null; }); o.done = true; o.b.classList.add(o.hit ? 'ok' : 'ng'); if (c.each) c.each(o); if (o.hit) left--;
-        if (fb) fb.remove(); await hit(!!o.hit, o.b); fb = add(el('div', 'fb' + (o.hit ? '' : ' ng'), '<b class="h">' + (o.hit ? '正解' : 'ここが違う') + '</b>' + fmt(o.why))); show(fb);
+        if (fb) fb.remove(); await hit(!!o.hit, o.b); fb = add(el('div', 'fb' + (o.hit ? '' : ' ng'), '<b class="h">' + (o.hit ? '正解' : 'ここが違う') + '</b>' + link(fmt(o.why)))); show(fb);
       }
       cnt.textContent = '全部見つけた'; opts.forEach(function (x) { x.b.onclick = null; x.done = false; if (!x.hit) x.b.classList.add('off'); }); await P.next(c.next);
     };
@@ -215,7 +229,7 @@
       var shaky = 0;
       for (var i = 0; i < list.length; i++) {
         P.clear(); add(el('span', 'tag', (intro || '思い出す') + '　' + (i + 1) + '／' + list.length)); add(el('p', 'q', fmt(list[i].q)));
-        var a = add(el('div', 'ans hide', fmt(list[i].a))); a.setAttribute('aria-hidden', 'true');
+        var a = add(el('div', 'ans hide', link(fmt(list[i].a)))); a.setAttribute('aria-hidden', 'true');
         await P.act('答えを見る', 'plain'); a.className = 'ans'; a.removeAttribute('aria-hidden'); show(a);
         var ok = await live(new Promise(function (res) {
           var d = el('div', 'pair'), n = el('button', 'go', 'あやしい'), y = el('button', 'go act', '思い出せた'); d.appendChild(n); d.appendChild(y); foot.appendChild(d); show(a);
@@ -284,6 +298,7 @@
     var w = el('div', 'wall', '<h2>2026年度の公開問題　' + got + '／' + cases.length + '</h2>'), g = el('div', 'locks');
     cases.sort(function (a, b) { return a.n - b.n; }).forEach(function (k) { g.appendChild(el('span', 'l' + lv(S.lessons[k.id] || {}), k.n)); });
     w.appendChild(g); if (got) w.appendChild(el('p', 'lvs', '錠の色は 銅 → 銀 → 金 → 虹。復習の日に全部思い出せると、1つ上がる。')); h.appendChild(w);
+    var ws = el('button', 'words', '略語と団体名の一覧'); ws.onclick = function () { snd.tap(); wordList(); }; h.appendChild(ws);
     function group(t, sub, list) {
       if (!list.length) return; h.appendChild(el('h2', 'grp', t + (sub ? '<small>' + sub + '</small>' : '')));
       list.forEach(function (k) {
@@ -300,11 +315,29 @@
     h.appendChild(el('p', 'src', '問題文の出典：令和8年度 情報セキュリティマネジメント試験 公開問題 科目A・B 問1〜問15（IPA）。解説・図・依頼の会話は、このアプリで作ったものです。'));
     scrollTo(0, 0);
   }
+  /* 略語のカードを、下からの紙で出す */
+  function wordSheet(id, back) {
+    var w = SG.words.all[id], b = $('sbody'); b.innerHTML = SG.words.card(id) + '<ul class="pts">' + [w.to].concat(w.more).map(function (l) { return '<li>' + link(fmt(l), id) + '</li>'; }).join('') + '</ul>' + (back ? '<button class="words" id="wBack">一覧へ戻る</button>' : '');
+    if (back) $('wBack').onclick = wordList; openSheet();
+  }
+  function wordList() { $('pop').hidden = true;
+    var b = $('sbody'); b.innerHTML = '<div class="wd"><h3>略語と団体名</h3></div>'; var g = el('div', 'wl');
+    Object.keys(SG.words.all).sort().forEach(function (id) { var x = el('button', '', id); x.onclick = function () { wordSheet(id, true); }; g.appendChild(x); }); b.appendChild(g); openSheet();
+  }
+  /* 下線の言葉を押すと、その場にバルーンで意味を出す（スペイン語アプリと同じ） */
+  function balloon(e) {
+    var p = $('pop'), a = e.target.closest && e.target.closest('.ab'); if (e.target.closest && e.target.closest('#pop')) return; p.hidden = true;
+    if (!a || a.closest('.hide')) return; e.stopPropagation(); e.preventDefault(); snd.tap();
+    var id = a.dataset.w; p.innerHTML = SG.words.pop(id); p.hidden = false; var m = p.querySelector('button'); if (m) m.onclick = function () { p.hidden = true; snd.tap(); wordSheet(id); };
+    var r = a.getClientRects()[0], w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + 'px'; p.style.top = (r.top > h + 14 ? r.top - h - 8 : r.bottom + 8) + 'px';
+  }
+  function openSheet() { $('sheet').hidden = false; $('sheet').querySelector('.sbox').scrollTop = 0; }
   function due(k) { var r = S.lessons[k.id]; return r && r.done && r.next <= Date.now() ? 1 : 0; }
   function icon(on) { return '<svg viewBox="0 0 74 84" aria-hidden="true"><path d="M20 38V25a17 17 0 0 1 34 0v13" fill="none" stroke="#7d879d" stroke-width="7"' + (on ? ' transform="translate(0,-5) rotate(-18 20 38)"' : '') + '/><rect x="9" y="35" width="56" height="44" rx="8" fill="' + ['#22335a', '#d08a52', '#c3cee4', '#ffc93c', 'url(#rb)'][on] + '"/>' + (on === 4 ? '<defs><linearGradient id="rb" x2="1" y2="1"><stop stop-color="#ff9aa8"/><stop offset=".35" stop-color="#ffd75e"/><stop offset=".7" stop-color="#7fe0b8"/><stop offset="1" stop-color="#8fb8ff"/></linearGradient></defs>' : '') + '<path d="M37 50a5 5 0 0 1 3 9l2 9h-10l2-9a5 5 0 0 1 3-9z" fill="' + (on ? '#1d2333' : '#ffc93c') + '"/></svg>'; }
 
   window.SG = {
     add: function (k) { cases.push(k); }, cases: cases, state: function () { return S; }, home: home,
-    boot: function () { FX.setCalm(S.calm); $('quit').onclick = function () { snd.tap(); home(); }; $('sclose').onclick = function () { $('sheet').hidden = true; }; $('sheet').onclick = function (e) { if (e.target === $('sheet')) $('sheet').hidden = true; }; home(); }
+    boot: function () { document.addEventListener('click', balloon, true);
+      FX.setCalm(S.calm); $('quit').onclick = function () { snd.tap(); home(); }; $('sclose').onclick = function () { $('sheet').hidden = true; }; $('sheet').onclick = function (e) { if (e.target === $('sheet')) $('sheet').hidden = true; }; home(); }
   };
 })();

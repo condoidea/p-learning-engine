@@ -5,10 +5,11 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dump = process.argv.includes('--dump'), ti = process.argv.indexOf('--text');
-const cases = [], errs = [], say = t => { if (dump) console.log(t); };
+const cases = [], errs = [], said = [], say = t => { said.push(String(t)); if (dump) console.log(t); };
 const files = fs.readdirSync(path.join(__dirname, '../sg/js')).filter(f => /^q\d+\.js$/.test(f)).map(f => path.join(__dirname, '../sg/js', f));
 const win = { SG: { add: k => cases.push(k) } }; win.window = win; vm.createContext(win);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../sg/js/kit.js'), 'utf8'), win);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../sg/js/words.js'), 'utf8'), win); const WORDS = win.SG.words.all;
 const ANS = 'ウアアエウアエイイイアウエクエ';   /* 公式の解答例（令和8年度 問1〜問15） */
 files.forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), win, { filename: f }));
 const node = () => ({ getAttribute() { return '0'; }, setAttribute() {}, removeAttribute() {}, style: {}, set innerHTML(v) {}, set textContent(v) {} });
@@ -21,6 +22,7 @@ function player(id) {
     tween: async (ms, fn) => fn(1), wait: noop, act: async l => say('  ［' + l + '］'), next: noop, showPaper() {}, clear() {},
     letter: async (t, f) => say('依頼：' + t + '（' + f + '）'), note: t => say('　' + strip(t)), end: noop,
     say: async (t, L) => { say('■ ' + t); if (L.length > 6) bad('説明が7つ以上：' + t); for (const l of L) { say('　・' + strip(Array.isArray(l) ? l[0] : l)); if (Array.isArray(l)) await l[1](); } },
+    abbr: async ids => { for (const id of ids) { const w = WORDS[id]; if (!w) { bad('カードがない略語：' + id); continue; } say('▣ ' + id + '（' + w.yomi + '） ' + w.rows.map(x => x[0] + '=' + x[1] + ' ' + x[2]).join('／')); [w.to].concat(w.more).forEach(l => say('　・' + strip(l))); } },
     num: async c => { say('？ ' + c.q + c.calc + ' → ' + c.a); if (!c.hint) bad('ヒントがない：' + c.q); },
     ask: async c => {
       asks++; say('？ ' + strip(c.q));
@@ -43,9 +45,12 @@ function player(id) {
 }
 (async () => {
   for (const k of cases) {
-    const pl = player(k.id); say('\n===== ' + k.no + '「' + k.title + '」');
+    said.length = 0; const pl = player(k.id); say('\n===== ' + k.no + '「' + k.title + '」');
     for (const f of k.phases) await f(pl.P);
     say('\n--- 確かめ（復習）'); await k.review(pl.P); say('締め：' + k.bye);
+    /* 説明のないアルファベットの略語（2文字以上の大文字）が残っていないか。カードの中の比較用の語と、会社名などは除く */
+    const OK = /^(IDS|SLA|CEO|NPO|AC|RT|JP|DE|TCP)$/, un = new Set(); (said.join('\n').match(/(?<![A-Za-z\/])[A-Z]{2,}(?:\/[A-Z]{2,})?(?![A-Za-z])/g) || []).forEach(a => { if (!WORDS[a] && a !== 'JPCERT' && !OK.test(a)) un.add(a); });
+    if (un.size) errs.push(k.id + '：説明のない略語：' + [...un].join('、'));
     console.log(k.id + '：場面' + k.phases.length + '・問い' + pl.asks());
   }
   if (ti > 0) {

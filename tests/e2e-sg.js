@@ -8,13 +8,14 @@ window.sgE2E = async function (id, how, mode) {
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   var k = SG.cases.filter(function (c) { return c.id === id; })[0], st = SG.state();
   if (mode === 'review') st.lessons[id] = { done: true, next: 1 }; else delete st.lessons[id];
+  st.seen = {};   // 略語のカードを、毎回出す
   SG.home();
   Array.from(document.querySelectorAll('.case')).filter(function (b) { return b.textContent.indexOf(k.title) >= 0; })[0].click();
   for (var idle = 0; idle < 200 && n < 900; ) {
     await sleep(12);
     if (!$('home').hidden) return { ok: !!st.lessons[id].done, screens: n, rec: st.lessons[id], log: log, issues: issues };
     var go = $('goHome') || $('foot').querySelector('.go.act') || $('foot').querySelector('.go'), t = $('panel').innerText + '｜' + $('foot').innerText;
-    if (t !== last) { last = t; n++; log.push(t); if ($('panel').scrollWidth > $('panel').clientWidth + 1) issues.push('横はみ出し：' + t.slice(0, 40)); if (window.overlaps) overlaps($('panel')).concat(overlaps(document.querySelector('.bar'))).forEach(function (o) { if (!/^mark「.*× mark「/.test(o)) add(o); });   /* 折り返した印どうしは、四角で測ると重なって見えるだけ */ art(); seen(go); }
+    if (t !== last) { last = t; n++; log.push(t); if ($('panel').scrollWidth > $('panel').clientWidth + 1) issues.push('横はみ出し：' + t.slice(0, 40)); if (window.overlaps) overlaps($('panel')).concat(overlaps(document.querySelector('.bar'))).forEach(function (o) { add(o); }); art(); seen(go); }
     if (go) { go.click(); idle = 0; continue; }
     var op = Array.from(document.querySelectorAll('#panel .opt')).filter(function (b) { return b.onclick && !b.classList.contains('ng'); }), key = Array.from(document.querySelectorAll('.keys button')).filter(function (b) { return b.onclick; });
     if (op.length) { var o = pick(op); if (o) { o.click(); idle = 0; continue; } }
