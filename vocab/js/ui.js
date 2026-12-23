@@ -2388,7 +2388,7 @@
    * ========================================================= */
   function myDeck() { return !!(D.lang === 'es' && window.Conj && window.DeckCheck && window.VocabDecks && VocabDecks.get(D.id)); }
   function verbIssues(deck) {
-    if (!window.Conj || !window.DeckCheck) return [];
+    if (!window.Conj || !window.DeckCheck || (deck.lang || 'es') !== 'es') return [];   /* 活用はスペイン語だけ。英語の remember・consider も -er で終わる */
     var out = [];
     (deck.words || []).forEach(function (w) {
       if (!w || w.pos !== 'v' || !w.w || !/(ar|er|ir|ír)(se)?$/.test(w.w)) return;
