@@ -77,7 +77,7 @@
     function show(e) { /* 新しく出したものが必ず見えるように */ var b = e.offsetTop - panel.offsetTop + e.offsetHeight + 12; if (b > panel.scrollTop + panel.clientHeight) panel.scrollTo({ top: Math.min(b - panel.clientHeight, e.offsetTop - panel.offsetTop - 8), behavior: FAST ? 'auto' : 'smooth' }); }
     P.act = function (label, kind) {
       return live(new Promise(function (res) {
-        foot.innerHTML = ''; var b = el('button', 'go' + (kind === 'plain' ? '' : ' act'), label); foot.appendChild(b); if (panel.lastElementChild) show(panel.lastElementChild);
+        foot.innerHTML = ''; var b = el('button', 'go' + (kind === 'plain' ? '' : ' act'), label); foot.appendChild(b); var li = panel.querySelectorAll('.pts li'), nw = li.length ? li[li.length - 1] : panel.lastElementChild; if (nw) show(nw);
         b.onclick = function () { b.onclick = null; foot.innerHTML = ''; snd.tap(); res(); };
       }));
     };
@@ -141,7 +141,7 @@
       }
       draw(true); snd.unlock();
       var sh = stage.querySelector('.shk'); await P.tween(420, function (k) { sh.setAttribute('transform', 'translate(0,' + (-14 * k) + ') rotate(' + (-16 * k) + ' 128 84)'); });
-      P.clear(); var e = add(el('div', 'end', '<h3>錠が開いた</h3><p>4つとも、理由まで説明できた。</p>')); e.style.animation = 'in .22s'; await P.next();
+      P.clear(); var e = add(el('div', 'end', '<h3>錠が開いた</h3><p>4つとも、理由まで答えられた。</p>')); e.style.animation = 'in .22s'; await P.next();
     };
     /* 思い出す：問いは見せて、答えだけぼかす */
     P.recall = async function (list, intro) {
@@ -151,7 +151,7 @@
         var a = add(el('div', 'ans hide', fmt(list[i].a))); a.setAttribute('aria-hidden', 'true');
         await P.act('答えを見る', 'plain'); a.className = 'ans'; a.removeAttribute('aria-hidden'); show(a);
         var ok = await live(new Promise(function (res) {
-          var d = el('div', 'pair'), n = el('button', 'go', 'あやしい'), y = el('button', 'go act', '思い出せた'); d.appendChild(n); d.appendChild(y); foot.appendChild(d);
+          var d = el('div', 'pair'), n = el('button', 'go', 'あやしい'), y = el('button', 'go act', '思い出せた'); d.appendChild(n); d.appendChild(y); foot.appendChild(d); show(a);
           n.onclick = function () { res(false); }; y.onclick = function () { res(true); };
         }));
         if (ok) { P.run++; snd.ok(P.run); $('run').textContent = P.run > 1 ? P.run + '連続' : ''; } else { shaky++; snd.tap(); list.length < 12 && !list[i].re && list.push({ q: list[i].q, a: list[i].a, re: 1 }); }
@@ -180,7 +180,7 @@
     if (mode === 'review') r.rev = shaky ? 0 : Math.min(2, (r.rev || 0) + 1);
     else { r.rev = 0; r.at = 0; }
     r.done = true; r.next = Date.now() + GAP[r.rev] * DAY; save();
-    await P.end(mode === 'review' ? '錠はまだ開いている' : '調査終了', [k.bye, '次にこの錠を確かめるのは **' + GAP[r.rev] + '日後**。']);
+    await P.end(mode === 'review' ? '復習おわり' : '調査おわり', [k.bye, '**' + GAP[r.rev] + '日後**に、理由をまだ思い出せるか、もう一度確かめよう。']);
     home();
   }
   function home() {
@@ -188,10 +188,10 @@
     var top = el('div', 'htop', '<a href="index.html">← コース一覧</a>'), sb = el('button', '', S.sound ? '音：あり' : '音：なし');
     sb.onclick = function () { S.sound = !S.sound; save(); sb.textContent = S.sound ? '音：あり' : '音：なし'; snd.tap(); }; top.appendChild(sb); h.appendChild(top);
     h.appendChild(el('h1', 'logo', 'ヌケアナ'));
-    h.appendChild(el('p', 'lead', 'あなたは、会社に頼まれて「本当に入れないか」を試す調査員。抜け穴を見つけて、ふさぐ。理由を4つ説明できたら、錠が開く。'));
+    h.appendChild(el('p', 'lead', 'あなたは、会社に頼まれて「本当に入れないか」を試す調査員。抜け穴を見つけて、ふさぎ方を考える。最後に、試験の4つの選択肢について、正しい理由や違う理由を全部答えられたら、錠が開く。'));
     cases.slice().sort(function (a, b) { return due(b) - due(a); }).forEach(function (k) {
       var r = S.lessons[k.id] || {}, d = due(k), b = el('button', 'case' + (d ? ' due' : ''));
-      var st = d ? '確かめる日が来た' : r.done ? 'あと' + days(r.next) + '日で確かめる' : r.at ? 'つづきから（' + (r.at + 1) + '／' + k.phases.length + '）' : 'はじめから・約' + k.min + '分';
+      var st = d ? '今日は復習の日' : r.done ? 'あと' + days(r.next) + '日で復習の日' : r.at ? 'つづきから（' + (r.at + 1) + '／' + k.phases.length + '）' : 'はじめから・約' + k.min + '分';
       b.innerHTML = icon(r.done) + '<span><small>' + k.no + '</small><strong>' + k.title + '</strong><span class="st">' + st + '</span></span>';
       b.onclick = function () { Sfx.unlock(); snd.tap(); play(k, r.done ? 'review' : 'go'); }; h.appendChild(b);
       if (r.done) { var ag = el('div', 'again'), a1 = el('button', '', 'はじめから調査する'); a1.onclick = function () { snd.tap(); r.at = 0; play(k, 'again'); }; ag.appendChild(a1); h.appendChild(ag); }
