@@ -548,7 +548,7 @@
     },
     twinOf: function (a, b) { return (S.twin || {})[pairKey(a, b)] || null; },
     mixTime: function (a, b) { return (S.mixT || {})[pairKey(a, b)] || 0; },
-    mixLast: 0, today: today,
+    mixLast: 0, today: today, rollDay: rollDay,
     mixOf: function (id) { return ((S.mix || {})[id] || []).map(function (x) { return W[x]; }).filter(Boolean); },
     /* ボス戦で勝ったおまけ：記憶の強さを少しだけ足す（卒業の手前まで） */
     bonus: function (id, f) { var c = card(id); if (!c || c.grad) return; c.s = Math.min(c.s * f, 239); save(); },

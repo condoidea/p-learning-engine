@@ -544,13 +544,19 @@
     show(L[L.length - 1].i);
     tw($('#sheet .sh'), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
   }
+  /* 📔 今月の1枚を残す。ドームの場面を待っている間や、花を次に回すときも、本当の段階で。
+   *  広場を描くときだけでなく、結果が決まったときと、アプリを離れるときにも呼ぶ：月末に結果の画面や学習の途中で閉じても、その月に残るように（2026-12-23 Issue #16） */
+  function albumNow() {
+    if (!window.Album || !townOn()) return;
+    var w = townWords(), k = Math.max(Math.min(lsNum(TOWN_KEY), Town.STAGES.length), Town.stageOf(w));
+    Album.record(ALBUM_KEY, { w: w, f: FLOWER_OTHER + V.flowers().length, k: k, s: Town.step(w, k), fl: flowerStage().f });
+  }
   function townHtml() {
     if (!townOn()) return '';
     var was = 0; try { was = +localStorage.getItem(TOWN_KEY) || 0; } catch (e) { /* 保存領域が使えない */ }
     was = Math.min(was, Town.STAGES.length);
     var k = Math.max(was, Town.stageOf(townWords())), up = k > was, q = flowerStage(), fu = q.f > q.was, wip = Town.step(townWords(), k);
-    /* 📔 今月の1枚。場面を待っている間や、花を次に回すときも、本当の段階で残す */
-    if (window.Album) Album.record(ALBUM_KEY, { w: townWords(), f: FLOWER_OTHER + V.flowers().length, k: k, s: wip, fl: q.f });
+    albumNow();
     /* 新しいドームがあるときは、「届いた！」の場面が終わるまで、前の景色のまま */
     if (!domeOff && k > domeSeen() && Town.STAGES[k - 1].dome) { domeSoon(k); return Town.svg(was, null, q.was, null, Town.step(townWords(), was)) + domeBtn(); }
     if (up) { try { localStorage.setItem(TOWN_KEY, k); } catch (e) { /* */ } }
@@ -624,7 +630,22 @@
   /* ☁ クラウドのログインが切れていたら、ホームで知らせる（気づかずに2台で学ぶと、同じ語がまた新しい語として出る。2026-12-17） */
   function renderCloud() { var c = window.LECloud && LECloud.state(); if ($('#hCloud')) $('#hCloud').hidden = !(c && c.email && c.broken); }
   window.addEventListener('le-cloud-broken', renderCloud);
+  function renderToday() {
+    $('#hExp').textContent = '+' + (S.day.date ? S.day.exp : 0);
+    $('#hGrown').textContent = S.day.grown.length;
+    if (window.ExpDeco) ExpDeco.apply($('#hExp').parentNode, S.day.date ? S.day.exp : 0);
+  }
+  /* アプリに戻ってきたとき：日付が変わっていたら、ホームを今日のものに（2026-12-23 Issue #16）。
+   *  学習中・結果の画面ではさわらない（ホームに戻ったときに変わる）。ドームや本の場面の途中なら、数字だけ */
+  function comeBack() {
+    if (document.hidden || $('#home').hidden || S.day.date === V.today()) return;
+    if (document.body.classList.contains('bonding')) { V.rollDay(); renderToday(); } else renderHome();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) albumNow(); else comeBack(); }, true);   /* true：クラウドへ上げる（cloud.js）より先に残す */
+  window.addEventListener('pagehide', albumNow, true);
+  window.addEventListener('pageshow', comeBack);
   function renderHome() {
+    V.rollDay();   /* 開いたまま日付が変わっていても、次の答えを待たずに今日の数字にする */
     renderCloud();
     var soon = careAll().length;
     var total = D.words.length, got = V.caughtCount(), wild = V.wildList().length, face = V.faceList().length, meet = V.meetList().length;
@@ -644,9 +665,7 @@
     renderBossBanner();
     renderPlaza();
     bookSoon();
-    $('#hExp').textContent = '+' + (S.day.date ? S.day.exp : 0);
-    $('#hGrown').textContent = S.day.grown.length;
-    if (window.ExpDeco) ExpDeco.apply($('#hExp').parentNode, S.day.date ? S.day.exp : 0);
+    renderToday();
     /* 桁が増えたら、文字を少し小さく（図鑑は4桁どうし・EXP は5桁まで） */
     [['#hDex', 10], ['#hExp', 5], ['#hGrown', 4]].forEach(function (q) { var e = $(q[0]); e.classList.toggle('long', e.textContent.length >= q[1]); });
     $$('.mood button').forEach(function (b) { b.classList.toggle('on', b.dataset.mood === S.settings.mood); });
@@ -3011,6 +3030,7 @@
     ses.ended = true;
     var did = ses.caught.length + ses.ups.length + ses.ok + ses.ng + ses.met.length;
     if (!did) { go('home'); return; }
+    albumNow();
     gradScene(showResult);
   }
   function showResult() {
@@ -3529,6 +3549,7 @@
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }
     if (window.Snd && Snd.key) Snd.key(0);
     if (!ses.ok && !ses.ng) return go('home');
+    albumNow();
     missReview(function () { gradScene(function () { bngResult(B); }); });
   }
   /* 結果：そろった列の数、会えた子（mini カード）、まちがえた子は「次の野生戦でもう一度」。総数や点数の比較は出さない */
@@ -3734,6 +3755,7 @@
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }
     if (window.Snd && Snd.key) Snd.key(0);
     if (!ses.ok && !ses.ng) return go('home');
+    albumNow();
     missReview(function () { gradScene(function () { bngResult({ nLines: 0, stamped: P.stamped, pair: P }); }); });
   }
 
@@ -3893,6 +3915,7 @@
     TWIN = null; twShown = V.mixLast;
     if (window.Snd && Snd.key) Snd.key(0);
     if (!ses.ok && !ses.ng) return go('home');
+    albumNow();
     twinResult(P);
   }
   function twinResult(P) {
@@ -4197,6 +4220,7 @@
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }
     if (window.Snd && Snd.key) Snd.key(0);
     if (!ses.ok && !ses.ng) return go('home');
+    albumNow();
     missReview(function () { gradScene(function () { pshResult(P); }); });
   }
   function pshResult(P) {
