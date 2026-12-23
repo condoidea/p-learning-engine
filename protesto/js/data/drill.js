@@ -140,11 +140,11 @@
       if (Math.random() < 0.5) {
         var side = pick(['up', 'dn']), more = side === 'up' ? aBig : !aBig, w = more ? 'más' : 'menos', j = at[side][2];
         return mk('mas', ch, cap(the(A)) + ' es ___ ' + adj(at[side], A) + ' que ' + the(B) + '.', ['más', 'menos'], w,
-          fact(A, B, va, vb, at.unit) + ' → ' + cj(A, B, w, j) + 'だから ' + w + '。', cj(A, B, w, j));
+          fact(A, B, va, vb, at.unit) + '。' + cj(A, B, w, j) + '「〜' + (w === 'más' ? 'より…」は más' : 'ほど…ない」は menos') + ' … que で表す。', cj(A, B, w, j));
       }
       var s2 = aBig ? 'up' : 'dn', ad = adj(at[s2], A);
       return mk('mas', ch, cap(the(A)) + ' es más ___ que ' + the(B) + '.', [at[s2][0], at[s2][1], at[s2][0] + 's'], ad,
-        fact(A, B, va, vb, at.unit) + ' → ' + cj(A, B, 'más', at[s2][2]) + '主語の ' + the(A) + ' は' + (A.f ? '女性' : '男性') + '・1匹 → 形容詞も' + (A.f ? '女性' : '男性') + '・単数の ' + ad + '。',
+        fact(A, B, va, vb, at.unit) + '。形容詞は主語に合わせる。主語の ' + the(A) + ' は' + (A.f ? '女性' : '男性') + '名詞の単数だから、' + ad + ' を使う。',
         cj(A, B, 'más', at[s2][2]));
     },
     tan: function () {
@@ -152,15 +152,15 @@
       if (k === 2) {
         var v = distinctVals(at), lo = Math.min(v[0], v[1]), hi = Math.max(v[0], v[1]);
         return mk('tan', bars(at, [A, B], [lo, hi]), cap(the(A)) + ' ___ tan ' + ad + ' como ' + the(B) + '.', ['no es', 'es'], 'no es',
-          fact(A, B, lo, hi, at.unit) + ' → ' + A.ja + 'のほうが小さくて、同じではない。だから打ち消して no es。', cj(A, B, 'menos', at.up[2]));
+          fact(A, B, lo, hi, at.unit) + '。' + A.ja + 'は' + B.ja + 'ほど' + at.up[2].replace(/い$/, 'くない') + '。「〜ほど…ない」は、es の前に no を置いて no es tan … como と言う。', cj(A, B, 'menos', at.up[2]));
       }
       var ch = bars(at, [A, B], [va, va]), jaEq = A.ja + 'は' + B.ja + 'と同じくらい' + at.up[2] + '。';
       if (k === 0) {
         return mk('tan', ch, cap(the(A)) + ' es ___ ' + ad + ' como ' + the(B) + '.', ['tan', 'más', 'menos'], 'tan',
-          fact(A, B, va, va, at.unit) + ' → 同じ値だから「同じくらい」。だから tan。', jaEq);
+          fact(A, B, va, va, at.unit) + '。2匹は同じ値だから「〜と同じくらい…」。como と組み合わせるのは tan。', jaEq);
       }
       return mk('tan', ch, cap(the(A)) + ' es tan ' + ad + ' ___ ' + the(B) + '.', ['como', 'que', 'de'], 'como',
-        fact(A, B, va, va, at.unit) + ' → 「同じくらい」は tan 〜 como…。que は más・menos の相手の前に使う。だから como。', jaEq);
+        fact(A, B, va, va, at.unit) + '。2匹は同じ値だから「〜と同じくらい…」。tan と組み合わせるのは como。que は más や menos と組み合わせる。', jaEq);
     },
     irr: function () {
       var p = two(ANIMALS), A = p[0], B = p[1];
@@ -168,13 +168,13 @@
         var va = 2 + rnd(30), vb = 2 + rnd(30); while (vb === va) vb = 2 + rnd(30);
         var w = va > vb ? 'mayor' : 'menor';
         return mk('irr', { title: '年齢', unit: '歳', bars: [{ e: A.e, n: A.ja, v: va }, { e: B.e, n: B.ja, v: vb }] }, cap(the(A)) + ' es ___ que ' + the(B) + '.', ['mayor', 'menor', 'más grande'], w,
-          fact(A, B, va, vb, '歳') + ' → ' + A.ja + 'のほうが' + (w === 'mayor' ? '年上' : '年下') + '。年れいの「上」「下」は特別な形の ' + w + '（más grande ではない）。',
+          fact(A, B, va, vb, '歳') + '。' + A.ja + 'のほうが' + (w === 'mayor' ? '年上' : '年下') + '。「' + (w === 'mayor' ? '年上の' : '年下の') + '」は ' + w + ' の1語で表す。más grande は体の大きさをくらべるときに使う。',
           A.ja + 'は' + B.ja + 'より' + (w === 'mayor' ? '年上' : '年下') + '。');
       }
       var pa = 1 + rnd(10), pb = 1 + rnd(10); while (pb === pa) pb = 1 + rnd(10);
       var w2 = pa > pb ? 'mejor' : 'peor';
-      return mk('irr', { title: 'パンの点数', unit: '点', bars: [{ e: A.e, n: A.ja, v: pa }, { e: B.e, n: B.ja, v: pb }] }, 'El pan ' + deThe(A) + ' es ___ que el pan ' + deThe(B) + '.', ['mejor', 'peor', 'más bueno'], w2,
-        fact(A, B, pa, pb, '点') + ' → ' + A.ja + 'のパンのほうが' + (w2 === 'mejor' ? 'よい' : '悪い') + '。「よい」「悪い」の比べる形は特別な ' + w2 + '（más bueno ではない）。',
+      return mk('irr', { title: 'パンの点数', unit: '点', bars: [{ e: A.e, n: A.ja, v: pa }, { e: B.e, n: B.ja, v: pb }] }, 'El pan ' + deThe(A) + ' es ___ que el pan ' + deThe(B) + '.', ['mejor', 'peor', 'más mejor'], w2,
+        fact(A, B, pa, pb, '点') + '。' + A.ja + 'のパンのほうが' + (w2 === 'mejor' ? 'よい' : '悪い') + '。「より' + (w2 === 'mejor' ? 'よい' : '悪い') + '」は ' + w2 + ' の1語で表す。「より」の意味が入っているので、más はつけない。',
         A.ja + 'のパンは' + B.ja + 'のパンより' + (w2 === 'mejor' ? 'おいしい（よい）' : 'まずい（悪い）') + '。');
     },
     tanto: function () {
@@ -182,12 +182,12 @@
       if (Math.random() < 0.5) {
         var n = pick(NOUNS), c = tantForm(n), all = ['tanto', 'tanta', 'tantos', 'tantas'], other = pick(all.filter(function (x) { return x !== c; })), v = 1 + rnd(12);
         return mk('tanto', { title: n.title, unit: n.unit, bars: [{ e: A.e, n: A.ja, v: v }, { e: B.e, n: B.ja, v: v }] }, cap(the(A)) + ' tiene ___ ' + n.es + ' como ' + the(B) + '.', [c, other, 'tan'], c,
-          'グラフで' + A.ja + 'も' + B.ja + 'も ' + v + n.unit + ' → 同じ数。名詞の前では tanto の仲間で、名詞に合わせて形が変わる。' + n.es + ' は' + nounDesc(n) + 'だから ' + c + '。',
+          'グラフで' + A.ja + 'も' + B.ja + 'も ' + v + n.unit + 'で同じ。名詞の数や量をくらべるときは tanto を使い、あとの名詞に合わせる。' + n.es + ' は' + nounDesc(n) + 'だから、' + c + ' になる。',
           A.ja + 'は' + B.ja + 'と同じだけの' + n.ja + 'を持っている。');
       }
       var at = pick(ATTRS), va = val(at);
       return mk('tanto', bars(at, [A, B], [va, va]), cap(the(A)) + ' es ___ ' + adj(at.up, A) + ' como ' + the(B) + '.', ['tan', 'tanto', 'tantos'], 'tan',
-        fact(A, B, va, va, at.unit) + ' → 同じ値。' + adj(at.up, A) + ' は形容詞で、形容詞の前は形が変わらない tan（tanto の仲間は名詞の前）。',
+        fact(A, B, va, va, at.unit) + '。2匹は同じ値。' + adj(at.up, A) + ' は形容詞だから、前には tan を置く。tanto は名詞の前で使う。',
         A.ja + 'は' + B.ja + 'と同じくらい' + at.up[2] + '。');
     },
     sup: function () {
@@ -200,22 +200,22 @@
       if (Math.random() < 0.5) {
         var art = A.f ? 'la' : 'el';
         return mk('sup', ch, cap(the(A)) + ' es ___ más ' + adj(at[side], A) + ' de los tres.', ['el', 'la', 'los'], art,
-          'グラフで' + A.ja + 'が3匹の中でいちばん' + j + ' → 「いちばん」は 冠詞＋más＋形容詞。' + the(A) + ' は' + (A.f ? '女性' : '男性') + '・1匹だから ' + art + '。', A.ja + 'が3匹の中でいちばん' + j + '。');
+          'グラフで' + A.ja + 'が3匹の中でいちばん' + j + '。「いちばん…」は「冠詞 ＋ más ＋ 形容詞」で表す。主語の ' + the(A) + ' は' + (A.f ? '女性' : '男性') + '名詞の単数だから、冠詞は ' + art + '。', A.ja + 'が3匹の中でいちばん' + j + '。');
       }
       return mk('sup', ch, cap(the(A)) + ' es ' + (A.f ? 'la' : 'el') + ' más ' + adj(at[side], A) + ' ___ los tres.', ['de', 'en', 'que'], 'de',
-        'グラフで' + A.ja + 'が3匹の中でいちばん' + j + ' → que は比べる相手1つの前。「3匹の中で」と仲間の範囲を言うときは de。', A.ja + 'が3匹の中でいちばん' + j + '。');
+        'グラフで' + A.ja + 'が3匹の中でいちばん' + j + '。「〜の中でいちばん」と言うときは、範囲の前に de を置く。', A.ja + 'が3匹の中でいちばん' + j + '。');
     },
     masde: function () {
       if (Math.random() < 0.5) {
         var A = pick(ANIMALS), n = 5 + rnd(16), line = (2 + rnd(4)) * 5; while (n === line) n = 5 + rnd(16);
         var w = n > line ? 'más' : 'menos';
         return mk('masde', { title: 'りんごの数', unit: '個', bars: [{ e: A.e, n: A.ja, v: n }, { e: '📏', n: line + '個のライン', v: line }] }, cap(the(A)) + ' tiene ' + w + ' ___ ' + line + ' manzanas.', ['de', 'que'], 'de',
-          'グラフで' + A.ja + 'は ' + n + '個、ラインは ' + line + '個 → ' + line + '個を境に' + (w === 'más' ? '多い' : '少ない') + '。数の前の「〜より」は de。',
+          'グラフで' + A.ja + 'は ' + n + '個、ラインは ' + line + '個だから、' + line + '個より' + (w === 'más' ? '多い' : '少ない') + '。くらべる相手が ' + line + ' という数なので、que ではなく de を使う。',
           A.ja + 'は' + line + '個' + (w === 'más' ? 'より多い' : 'より少ない') + 'りんごを持っている。');
       }
       var at = pick(ATTRS), p = two(ANIMALS), X = p[0], Y = p[1], v2 = distinctVals(at), side = v2[0] > v2[1] ? 'up' : 'dn';
       return mk('masde', bars(at, [X, Y], v2), cap(the(X)) + ' es más ' + adj(at[side], X) + ' ___ ' + the(Y) + '.', ['que', 'de'], 'que',
-        fact(X, Y, v2[0], v2[1], at.unit) + ' → ' + Y.ja + 'という相手とくらべている。もの・人の前の「〜より」は que（de は数の前）。', cj(X, Y, 'más', at[side][2]));
+        fact(X, Y, v2[0], v2[1], at.unit) + '。くらべる相手は' + Y.ja + 'で、数ではない。人や物とくらべるときは que を使う。de を使うのは、数とくらべるとき。', cj(X, Y, 'más', at[side][2]));
     }
   };
 

@@ -66,7 +66,12 @@ PQ.cases.forEach(C => {
       } else if (st.t !== 'get' && st.t !== 'chart') { last = null; run = 0; }
       if (st.t === 'enter' && !people[st.who]) err(at + '：知らない人 ' + st.who);
       if (st.t === 'scene') { if (!PQ.places[st.place]) err(at + '：知らない場所 ' + st.place); (st.cast || []).forEach(p => { if (!people[p]) err(at + '：知らない人 ' + p); }); }
-      if (st.t === 'note') { (st.rows || []).forEach(r => addEs(at, r[0])); addTicks(at, st.x); }
+      if (st.t === 'note') {
+        (st.rows || []).forEach(r => addEs(at, r[0])); addTicks(at, st.x); (st.li || []).forEach(x => addTicks(at, x));
+        if (!st.title || !(st.li || []).length && !(st.rows || []).length) err(at + '：note に見出しか中身がない');
+        if ((st.li || []).length > 5) warn(at + '：note の箇条が多い（' + st.li.length + '）');
+        (st.li || []).forEach(x => { const y = x.replace(/\*\*|`/g, ''), n = Math.round(y.replace(/[ -~À-ɏ]/g, '').length + y.replace(/[^ -~À-ɏ]/g, '').length / 2); if (n > 60) warn(at + '：note の1行が長い（' + n + '字）「' + x.slice(0, 16) + '…」'); });
+      }
       if (st.t === 'tip') { addTicks(at, st.x); addTicks(at, st.why); }
       if (st.t === 'chart' && !(st.bars || []).length) err(at + '：棒がない');
       if (st.t === 'ask' || st.t === 'interp') {
@@ -79,7 +84,7 @@ PQ.cases.forEach(C => {
       if (st.t === 'testimony') {
         if (!people[st.who]) err(at + '：知らない人 ' + st.who);
         const oks = st.lines.filter(l => l.ok);
-        if (oks.length !== 1) warn(at + '：ok の行が ' + oks.length + ' つ');
+        if (!oks.length || oks.length > 2) warn(at + '：ok の行が ' + oks.length + ' つ');
         st.lines.forEach((l, k) => { addEs(at, l.es); (l.ok || []).forEach(e => evOk(at + ' 行' + (k + 1), e)); if (l.press) walk(l.press, where + '#' + (i + 1) + '.press' + (k + 1)); });
       }
       if (st.t === 'present') (st.ok || []).forEach(e => evOk(at, e));

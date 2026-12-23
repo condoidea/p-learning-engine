@@ -610,34 +610,28 @@ details p { margin: 6px 0 0; padding: 8px 10px; border-radius: 12px; background:
 .tp.weak .tp-bar i { background: linear-gradient(90deg, var(--ng), #ff8a3d); }
 #modal.hint-m .card { margin: 8px 0 0; }
 
-/* ---------- 🗺 命令の地図 ---------- */
+/* ---------- 📋 命令の早見表 ---------- */
 .quick { grid-template-columns: repeat(6, 1fr); gap: 4px; }
 .qb small { font-size: 9.5px; }
 .pbar .x.map { font-size: 18px; }
-.cmap-card { padding: 10px 8px 4px; }
-.cmap { display: grid; gap: 10px; margin-bottom: 6px; }
-.cmap-g { padding: 8px 8px 4px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); }
-.cmap-h { margin: 0 0 6px; font-size: 15px; line-height: 1.5; }
-.cmap-h small { font-size: 13.5px; color: var(--muted); font-weight: 800; }
-.cmap-h b { font-size: 16px; color: var(--who); }
-.cmap-sx { margin-left: 8px; font-size: 17px; font-weight: 800; }
-.cmap-h em { margin-left: 4px; font-style: normal; font-size: 13.5px; color: var(--muted); }
-.cmap-b { margin: 0 0 6px; }
-.cmap-kids { margin: 6px 0 0 8px; padding-left: 8px; border-left: 2px solid rgba(255, 207, 74, .3); }
-.cmap-n { position: relative; padding: 6px 10px; border-radius: 12px; background: rgba(255, 255, 255, .08); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
-.cmap-who { font-weight: 800; }
-.cmap-flow { color: #ddd6ff; }
-.cmap-ex { font-size: 19px; font-weight: 800; color: var(--text); }
-.cmap-ja { margin-left: 8px; font-size: 13.5px; color: var(--muted); }
-.cmap-n.ex { background: rgba(255, 255, 255, .04); border: 1px dashed var(--line); font-size: 13.5px; }
-.cmap-n.ex .cmap-who { font-size: 13.5px; color: #ddd6ff; }
-.cmap-n.ex .cmap-ex { font-size: 16px; }
+.cmap-card { padding: 10px 10px 8px; }
+.cmap { position: relative; display: grid; gap: 12px; margin-bottom: 4px; }
+.cmap-h { margin: 0 0 4px; font-size: 14.5px; font-weight: 800; line-height: 1.5; color: var(--who); }
+/* 1行＝だれに（左）・できる形（右）・その下に作り方 */
+.cmap-n { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; margin: 4px 0 0; padding: 6px 10px; border-radius: 12px; background: rgba(255, 255, 255, .08); font-size: 15px; line-height: 1.5; }
+.cmap-who { font-weight: 800; min-width: 0; }
+.cmap-ex { font-size: 18px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.cmap-op { grid-column: 1 / -1; font-size: 13.5px; color: #ddd6ff; }
+.cmap-n.ex { grid-template-columns: 1fr; background: rgba(255, 255, 255, .04); border: 1px dashed var(--line); }
+.cmap-n.ex .cmap-who { font-size: 13.5px; font-weight: 700; color: #ddd6ff; }
+.cmap-n.ex .cmap-ex { font-size: 16.5px; }
 .cmap-n.lock { background: rgba(255, 255, 255, .04); color: var(--muted); font-size: 14px; }
-.cmap-n.lock small { margin-left: 8px; font-size: 13.5px; }
+.cmap-n.lock small { font-size: 13px; }
 .cmap-n.hi { background: rgba(255, 207, 74, .16); border: 2px solid var(--cmd); }
 .cmap-n.hi::after { content: ''; position: absolute; inset: -5px; border-radius: 16px; border: 2px solid var(--cmd); opacity: 0; pointer-events: none; animation: cmapPulse 1.5s ease-in-out infinite; }
 @keyframes cmapPulse { 50% { opacity: .9; } }
-.cmap-here { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 99px; background: var(--cmd); color: #2a1300; font-size: 13px; font-weight: 800; line-height: 1.6; vertical-align: 1px; }
+.cmap-st { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.cmap-st b { color: var(--who); }
 .cmap-rw { flex: 1; min-width: 0; }
 .cmap-chip { margin-top: 4px; padding: 4px 8px; border-radius: 10px; background: rgba(0, 0, 0, .22); font-size: 13.5px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
 .cmap-chip i { font-style: normal; color: var(--muted); }
@@ -646,8 +640,6 @@ details p { margin: 6px 0 0; padding: 8px 10px; border-radius: 12px; background:
 #modal.map-m .mbox { padding-top: 40px; }
 /* ボタンが3つ並ぶとき（復習でまちがえた所）は、字を少し小さく・余白をせまく */
 .tbs .tb:first-child:nth-last-child(3), .tbs .tb:first-child:nth-last-child(3) ~ .tb { padding-left: 4px; padding-right: 4px; font-size: 15px; }
-/* 「no hables」のように、できる形は途中で折り返さない */
-.cmap-ex { display: inline-block; white-space: nowrap; }
 
 /* ===== 🔨 鍛冶場（forge2-）：上の語だけが動く。動きは transform・opacity だけ ===== */
 .forge2-ask { margin: 2px 0 0; font-size: 16px; font-weight: 700; line-height: 1.55; text-align: center; }
@@ -661,39 +653,27 @@ details p { margin: 6px 0 0; padding: 8px 10px; border-radius: 12px; background:
 .opts.forge2-opts { grid-template-columns: 1fr; }
 .opts.forge2-opts.two { grid-template-columns: 1fr 1fr; }
 .opts.forge2-opts .opt { font-size: 16px; }
-.cmap-g.hi { border-color: var(--cmd); background: rgba(255, 207, 74, .1); }
-.cmap-g.hi > .cmap-h b { color: var(--cmd); }
 .forge2-map { margin-top: 2px; }
 .forge2-go { display: block; margin-top: 6px; padding: 7px 14px; border: 1px solid var(--cmd); border-radius: 14px; background: rgba(255, 207, 74, .12); color: var(--cmd); font-size: 14px; font-weight: 800; }
 
 
-/* 🗺 しぼった表示：hi の枝とそこへの道だけ（375px で 170px 前後、枝が2つで 230px 以内） */
-.cmap-card.cmap-focus, .cmap-card.forge2-map { padding: 6px 8px 4px; }
-.cmap-card.cmap-focus .qtag, .cmap-card.forge2-map .qtag { margin-bottom: 3px; }
-.cmap.focus { gap: 4px; margin-bottom: 2px; }
-.cmap.focus .cmap-g { padding: 4px 6px 2px; border-radius: 12px; }
-.cmap.focus .cmap-h { margin: 0 0 3px; line-height: 1.35; }
-.cmap.focus .cmap-b { margin: 0 0 3px; }
-.cmap.focus .cmap-kids { margin: 3px 0 0 4px; padding-left: 6px; }
-.cmap.focus .cmap-n { padding: 3px 8px; line-height: 1.4; border-radius: 10px; }
-.cmap.focus .cmap-n.par { background: rgba(255, 255, 255, .05); }
-.cmap.focus .cmap-n.par .cmap-who { font-weight: 700; color: #ddd6ff; }
-.cmap.focus .cmap-n.par .cmap-ex { font-size: 18px; }
-.cmap-more { display: block; margin: 0 auto 2px; padding: 2px 12px; min-height: 28px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); font-size: 15px; font-weight: 700; font-family: inherit; text-decoration: underline; cursor: pointer; }
+/* 📋 しぼった表示：いま習った行だけ。右上の「全体」で全部の表 */
+.cmap.focus { gap: 6px; margin: 0; }
+.cmap.focus .cmap-n { padding: 4px 9px; line-height: 1.4; }
+.cmap.focus .cmap-n.hi::after { inset: -3px; border-radius: 13px; }
+.cmap-focus > .qtag, .forge2-map > .qtag { width: fit-content; max-width: calc(100% - 90px); }
+.cmap-more { position: absolute; top: -30px; right: 0; padding: 2px 10px; min-height: 28px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255, 255, 255, .08); color: var(--text); font: 700 13px/1.6 var(--f-body); cursor: pointer; }
 
-/* しぼった地図（さらに短く）：1行の道 ＋ hi の札。右上の 🗺 で全体 */
-.cmap.focus { position: relative; display: block; margin: 0; }
-.cmap-path { margin: 0 34px 4px 2px; font-size: 14px; line-height: 1.45; color: #ddd6ff; }
-.cmap-path small { font-size: 13px; color: var(--muted); font-weight: 800; }
-.cmap-path b.cmap-pst { color: var(--who); font-size: 15px; }
-.cmap-path b.cmap-pst.hi { background: rgba(255, 207, 74, .22); border-radius: 6px; padding: 0 4px; }
-.cmap-path .cmap-sx { margin-left: 2px; font-size: 16px; }
-.cmap-path i { font-style: normal; color: var(--muted); }
-.cmap-path .cmap-pn { white-space: nowrap; }
-.cmap-path .cmap-ex { font-size: 16px; }
-.cmap.focus .cmap-n { margin-top: 4px; padding: 3px 8px; line-height: 1.4; }
-.cmap.focus .cmap-n.hi::after { inset: -3px; border-radius: 12px; }
-.cmap.focus .cmap-here { display: none; }
-.cmap.focus .cmap-ja { display: none; }
-.cmap.focus .cmap-more { position: absolute; top: -4px; right: -4px; margin: 0; padding: 0; width: 34px; height: 30px; min-height: 0; border-radius: 10px; background: rgba(255, 255, 255, .1); font-size: 16px; text-decoration: none; }
-.cmap-card.cmap-focus, .cmap-card.forge2-map { padding: 8px 10px 8px; }
+/* 📖 文法のノート：見出し＋表＋1行ずつ出る箇条。新しい行（.now）に印をつけ、前の行は少し下げる（¡OJALÁ! と同じ） */
+.card.note .tbl { margin-bottom: 6px; }
+.card.note .tbl th, .card.note .tbl td { padding: 3px 8px; line-height: 1.45; }
+.card.note .nt { list-style: none; margin: 2px 0 0; padding: 0; }
+.card.note .nt li { position: relative; margin: 0; padding: 6px 2px 6px 20px; font-size: 16px; line-height: 1.7; border-top: 1px dashed var(--line); opacity: .78; }
+.card.note .nt li:first-child { border-top: 0; }
+.card.note .nt li::before { content: ''; position: absolute; left: 5px; top: 1.05em; width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.card.note .nt li.now { opacity: 1; animation: ntIn .35s ease both; }
+.card.note .nt li.now::before { background: var(--cmd); }
+@keyframes ntIn { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .card.note .nt li.now { animation: none; } }
+.card.note .nt .es.nw { white-space: nowrap; }
+#modal .card.note .nt li { opacity: 1; }

@@ -65,105 +65,119 @@ PQ.cases.push({
   steps: [
     /* ---------- 事務所 ---------- */
     { t: 'scene', place: 'office', cast: ['nico', 'mimi'] },
-    { t: 'say', who: 'mimi', x: 'ニコ先生、第5話の依頼だよ！\nゾウのパンチョくんが、つかまったって。' },
+    { t: 'say', who: 'mimi', x: 'ニコ先生、次の依頼だよ！\nゾウのパンチョくんが、つかまったって。' },
     { t: 'say', who: 'nico', x: '図書館の本が消えたんだね。\nよし、まずは現場へ行こう。' },
 
     /* ---------- 図書館 ---------- */
     { t: 'scene', place: 'biblioteca', cast: ['nico', 'mimi', 'ardilla', 'elefante'] },
     { t: 'say', who: 'ardilla', es: '¡El libro grande no está!', x: '大きな本がないのよ！' },
     { t: 'say', who: 'elefante', es: '¡Yo no tomé el libro!', x: 'ぼくは本をとってないよ！' },
-    { t: 'say', who: 'mimi', x: '消えたのは、図書館の「いちばん重い本」。\n今日は「いちばん」の言い方がカギだよ。\nまず調べてみよう！' },
-    { t: 'inspect', spots: [
+    { t: 'say', who: 'mimi', x: '消えたのは、図書館でいちばん重い本。\n今回は「いちばん…」という言い方を覚えよう。\nまずは、図書館の中を調べてみよう！' },
+    { t: 'inspect', seq: 1, spots: [
       { e: '📚', n: '本棚', steps: [
         { t: 'say', who: 'ardilla', es: 'El libro estaba arriba.', x: 'あの本は、いちばん上の棚にあったの。' },
         { t: 'chart', title: '本の重さ', unit: 'kg', bars: [
           { e: '📘', n: '砂糖の本', v: 30 }, { e: '🗺', n: '地図帳', v: 12 }, { e: '📖', n: '童話集', v: 3 }, { e: '📜', n: '詩集', v: 1 }] },
-        { t: 'ask', q: 'グラフを見て。いちばん高い棒はどれ？', o: ['📘 砂糖の本', '🗺 地図帳', '📖 童話集', '📜 詩集'], a: 0 },
-        { t: 'say', who: 'mimi', x: '前の話の「más ＋ 形容詞 ＋ que」は、\n2つをくらべる言い方だったね。\n3つ以上の「いちばん」は、どうなると思う？' },
-        { t: 'ask', q: 'más pesado の前に足すと「いちばん」になるのは？', o: ['el（冠詞）', 'tan', 'menos'], a: 0,
-          ng: '日本語の「その〜」のように、1つに決めるときに使う語だよ。',
-          r: [{ t: 'say', who: 'mimi', es: 'El libro del azúcar es el más pesado.', x: '砂糖の本は、いちばん重い。' }] },
+        { t: 'ask', q: 'グラフを見て。いちばん重い本はどれ？', o: ['📘 砂糖の本', '🗺 地図帳', '📖 童話集', '📜 詩集'], a: 0 },
+        { t: 'say', who: 'mimi', x: 'そう、30 kg の砂糖の本だね。\n「もっと重い」は más pesado。\nでは「いちばん重い」は、どう言うと思う？' },
+        { t: 'ask', q: 'más pesado の前に1語足すと、「いちばん重い」になる。足す語は？', o: ['el', 'tan', 'menos'], a: 0,
+          ng: '「ほかの本ではなく、その本だ」と1つに決める語、つまり冠詞を足すよ。',
+          r: [{ t: 'say', who: 'mimi', es: 'El libro del azúcar es el más pesado.', x: '「砂糖の本は、いちばん重い」。\n冠詞の el を足すと「いちばん」になるよ。' }] },
         { t: 'note', title: 'いちばん〜', rows: [
           ['El libro del azúcar es [el más pesado].', '砂糖の本は、いちばん重い。'],
           ['Los poemas son [los más ligeros].', '詩集は、いちばん軽い。']],
-          x: '**el / la / los / las ＋ más ＋ 形容詞**＝いちばん〜\nmás … que から que をとって、前に冠詞を置いた形。' },
+          li: ['**冠詞 ＋ más ＋ 形容詞** で「いちばん…」という意味になる。',
+            '冠詞は `el`・`la`・`los`・`las` の中から、主語の性と数に合わせて選ぶ。',
+            '2つ目の文の主語 `los poemas`（詩）は男性名詞の複数なので、`los más ligeros` になる。'] },
         { t: 'ask', q: '___ に入るのは？', es: 'Los poemas son ___ más ligeros.', o: ['el', 'la', 'los'], a: 2,
-          ng: 'poemas は男性の複数だよ。冠詞も合わせる。',
-          r: [{ t: 'say', who: 'mimi', x: 'そう、主語が複数なら los。\nligeros も複数になっているね。' }] },
-        { t: 'say', who: 'mimi', x: 'つぎは「何の中で」いちばんか。\n「図書館の中で」と言いたいとき、\n英語では in だったよね…。' },
-        { t: 'ask', q: '予想してみよう。どっちが入ると思う？', es: 'el más pesado ___ la biblioteca', o: ['en', 'de'], a: 1,
-          ng: '英語の in につられないで。スペイン語は「〜の（中で）」と考える。',
-          r: [{ t: 'say', who: 'mimi', es: 'Es el más pesado de la biblioteca.', x: '図書館でいちばん重い。' }] },
-        { t: 'tip', title: '範囲は de', x: '「〜の中でいちばん」は **de ＋ 範囲**。\nen は使わない。\nde los cuatro（4つの中で）もよく使うよ。',
-          why: '「いちばん」は「その仲間の中から いちばんを取り出す」言い方。「〜の（仲間の）」にあたる de を使うんだよ。英語の in につられやすいので注意。' },
-        { t: 'ask', q: '「いちばん重い本」と言いたい。名詞 libro はどこに入る？', o: ['el libro más pesado', 'el más libro pesado', 'más el libro pesado'], a: 0,
-          ng: '冠詞のすぐあとに名詞が来るよ。',
-          r: [{ t: 'say', who: 'mimi', x: '名詞は冠詞のすぐあと。\n「冠詞 ＋ 名詞 ＋ más ＋ 形容詞」だね。' }] },
+          ng: 'poemas は男性名詞の複数だよ。冠詞もそれに合わせる。',
+          r: [{ t: 'say', who: 'mimi', x: 'そう、男性名詞の複数だから los だね。\n形容詞の ligeros も複数の形になっているよ。' }] },
+        { t: 'say', who: 'mimi', x: '次は「図書館でいちばん重い」と言ってみよう。\n「図書館で」の部分には、\nどの語を使うと思う？' },
+        { t: 'ask', q: '___ に入るのは、どっちだと思う？', es: 'el más pesado ___ la biblioteca', o: ['en', 'de'], a: 1,
+          ng: '「図書館の本の中で」という意味だよ。「〜の」にあたる語を使う。',
+          r: [{ t: 'say', who: 'mimi', es: 'Es el más pesado de la biblioteca.', x: '「図書館でいちばん重い」。\n使うのは de だよ。' }] },
+        { t: 'note', title: '「〜の中で」は de', rows: [
+          ['Es el más pesado [de] la biblioteca.', '図書館で いちばん重い。'],
+          ['Es el más pesado [de] los cuatro.', '4冊の中で いちばん重い。']],
+          li: ['「〜の中でいちばん」と言うときは、最後に **de ＋ 範囲** をつける。',
+            '日本語では「図書館で」と言うが、`en` は使わない。',
+            '範囲には、`la biblioteca` のような場所も、`los cuatro`（その4つ）のような仲間も入る。'] },
+        { t: 'ask', q: '「いちばん重い本」と言いたい。名詞の libro は、どこに入る？', o: ['el libro más pesado', 'el más libro pesado', 'más el libro pesado'], a: 0,
+          ng: '名詞の libro は、冠詞の el のすぐあとに来るよ。',
+          r: [{ t: 'say', who: 'mimi', x: 'そう、名詞は冠詞のすぐあと。\nel と más の間に入るんだね。' }] },
         { t: 'note', title: '名詞を入れる', rows: [
           ['Es [el libro más pesado] de la biblioteca.', '図書館でいちばん重い本だ。'],
           ['Es [el libro más ligero] de los cuatro.', '4冊でいちばん軽い本だ。']],
-          x: '**el ＋ 名詞 ＋ más ＋ 形容詞 ＋ de ＋ 範囲**\n名詞があっても、ならびは同じ。' },
+          li: ['名詞は、冠詞と `más` の間に入る。',
+            '**冠詞 ＋ 名詞 ＋ más ＋ 形容詞 ＋ de ＋ 範囲** で「〜でいちばん…な○○」という意味になる。'] },
         { t: 'get', ev: 'libro' }
       ] },
       { e: '🪟', n: '窓', steps: [
-        { t: 'say', who: 'mimi', x: 'ドアには夜、鍵がかかっていた。\n開いていた窓は、1つだけだって。' },
+        { t: 'say', who: 'mimi', x: '夜の間、ドアには鍵がかかっていたんだって。\n開いていたのは、小窓だけ。\n窓のはばをくらべてみよう。' },
         { t: 'chart', title: '図書館の窓のはば', unit: 'cm', bars: [
           { e: '🪟', n: '大窓', v: 120 }, { e: '🪟', n: '東の窓', v: 60 }, { e: '🪟', n: '小窓', v: 5 }], hi: [2] },
-        { t: 'ask', q: 'いちばんはばがせまい窓は？', o: ['🪟 大窓', '🪟 東の窓', '🪟 小窓'], a: 2 },
-        { t: 'say', who: 'mimi', x: 'ventana は女性の名詞。\n「いちばん小さい窓」は…？' },
+        { t: 'ask', q: 'はばがいちばんせまい窓は？', o: ['🪟 大窓', '🪟 東の窓', '🪟 小窓'], a: 2 },
+        { t: 'say', who: 'mimi', x: 'そう、開いていた小窓だね。\n「図書館でいちばん小さい窓」と言ってみよう。\n「窓」の ventana は女性名詞だよ。' },
         { t: 'ask', q: '___ に入るのは？', es: '___ ventana más pequeña de la biblioteca', o: ['El', 'La', 'Las'], a: 1,
-          ng: 'ventana は女性で、1つだけだよ。',
+          ng: 'ventana は女性名詞で、ここでは1つだけだよ。',
           r: [{ t: 'say', who: 'mimi', es: 'La ventana más pequeña de la biblioteca.', x: '図書館でいちばん小さい窓。' }] },
         { t: 'note', title: '冠詞と形容詞は名詞に合わせる', rows: [
           ['[La] ventana más [pequeña] de la biblioteca', '図書館でいちばん小さい窓'],
           ['[Las] ventanas más [grandes] de la biblioteca', '図書館でいちばん大きい窓たち'],
-          ['La ventana es [la más pequeña] de las tres.', '窓は、3つでいちばん小さい。']],
-          x: '冠詞も形容詞も、くらべられる名詞（性・数）に合わせる。\n**más と de は変わらない。**' },
-        { t: 'say', who: 'mimi', es: 'El elefante es el más grande del bosque.', x: '森でいちばん大きいのはゾウ。\nde ＋ el が くっついて **del** になるよ。' },
+          ['La ventana es [la más pequeña] de las tres.', 'その窓は、3つの中でいちばん小さい。']],
+          li: ['冠詞と形容詞は、名詞の性と数に合わせる。`ventana` は女性名詞の単数なので、`la` と `pequeña` を使う。',
+            '2つ目の `ventanas` は複数なので、`las` と `grandes` になる。',
+            '`más` と `de` の形は変わらない。'] },
+        { t: 'say', who: 'mimi', es: 'El elefante es el más grande del bosque.', x: '「ゾウは、森でいちばん大きい」。\nde のあとに冠詞の el が来ると、\n2つがくっついて del になるよ。' },
         { t: 'ask', q: '___ に入るのは？', es: 'La ventana es la más pequeña ___ la biblioteca.', o: ['del', 'de'], a: 1,
-          ng: 'la biblioteca の la は女性。del は de ＋ el のときだけ。',
-          r: [{ t: 'say', who: 'mimi', x: 'そう、la のときは de のまま。\nel のときだけ del になる。' }] },
+          ng: 'あとに la があるね。del になるのは、de のあとに el が来るときだけだよ。',
+          r: [{ t: 'say', who: 'mimi', x: 'そう、あとが la だから de のままだね。' }] },
         { t: 'get', ev: 'ventana' },
-        { t: 'say', who: 'mimi', x: '窓のさんに、砂糖のつぶと、\nとっても小さな足あとがあるよ。' },
-        { t: 'ask', q: '復習！ネズミは 8 cm、小窓は 5 cm。___ に入るのは？', es: 'La ventana pequeña es ___ ancha que el ratón.', o: ['más', 'menos'], a: 1,
-          ng: '5 cm は 8 cm より小さいよ。「ほど広くない」。',
-          r: [{ t: 'say', who: 'mimi', x: '前の話の menos…que だね。\nネズミより、はばがせまい。' }] },
-        { t: 'ask', q: '復習！砂糖のつぶは、窓のさんにも棚の下にも 100 こ。', es: 'Hay ___ granos en la ventana como debajo del estante.', o: ['tantos', 'tanto', 'tan'], a: 0,
-          ng: 'granos は男性の複数。tanto…como の tanto を合わせる。',
-          r: [{ t: 'say', who: 'mimi', x: '同じ数だから tantos…como。\n棚の下にも落ちているなんて…。' }] },
+        { t: 'say', who: 'mimi', x: '窓のさん（下の枠）に、砂糖のつぶがある。\nつぶの列は、棚の下までつづいているよ。\nとても小さな足あともついている。' },
+        { t: 'ask', q: 'きのうはネズミも図書館に来た。小窓のはばは 5 cm、ネズミの体のはばは 8 cm。___ に入るのは？（第1話の復習）', es: 'La ventana pequeña es ___ ancha que el ratón.', o: ['más', 'menos'], a: 1,
+          ng: '小窓のほうがせまいよ。「ネズミほど広くない」と言おう。',
+          r: [{ t: 'say', who: 'mimi', x: 'そう、menos ancha que で\n「〜ほど広くない」だね。' }] },
+        { t: 'ask', q: '砂糖のつぶは、窓のさんに100こ、棚の下にも100こ。___ に入るのは？（第4話の復習）', es: 'Hay ___ granos en la ventana como debajo del estante.', o: ['tantos', 'tanto', 'tan'], a: 0,
+          ng: 'granos（つぶ）は、男性名詞の複数だよ。',
+          r: [{ t: 'say', who: 'mimi', x: 'そう、名詞の数が同じだから tantos … como。\nそれにしても、どうして棚の下にも\n砂糖が落ちているんだろう…。' }] },
         { t: 'get', ev: 'azucar' }
       ] },
       { e: '📏', n: '入口の表', steps: [
-        { t: 'say', who: 'ardilla', x: '入口で、来た子の体の幅をはかってるの。\nこれはきのうの分よ。' },
+        { t: 'say', who: 'ardilla', x: '入口で、来館者の体のはばをはかっているの。\nこれは、きのうの記録よ。' },
         { t: 'chart', title: '体の幅', unit: 'cm', bars: [
           { e: '🐘', n: 'ゾウ', v: 200 }, { e: '🐒', n: 'サル', v: 40 }, { e: '🐭', n: 'ネズミ', v: 8 }, { e: '🐜', n: 'アリ', v: 1 }], hi: [0] },
         { t: 'say', who: 'mimi', es: 'El elefante es el más ancho de los cuatro.', x: 'ゾウは、4ひきでいちばんはばが広い。' },
         { t: 'get', ev: 'medidas' },
-        { t: 'say', who: 'mimi', x: '「大きい」「小さい」のほかに、\n特別な形の「いちばん」もあるんだ。\n第3話の mejor・mayor を思い出してね。' },
+        { t: 'say', who: 'mimi', x: 'ゾウとサルとネズミの年れいも聞いたよ。\n「いちばん年上」と言うには、\n第3話で習った mayor を使うんだ。' },
         { t: 'chart', title: '年れい', unit: 'さい', bars: [
           { e: '🐘', n: 'ゾウ', v: 40 }, { e: '🐒', n: 'サル', v: 12 }, { e: '🐭', n: 'ネズミ', v: 2 }] },
         { t: 'ask', q: 'いちばん年上は？', o: ['🐘 ゾウ', '🐒 サル', '🐭 ネズミ'], a: 0 },
-        { t: 'ask', q: '予想！mayor には「より年上」がもう入っている。いちばん年上は？', es: 'El elefante es ___ de los tres.', o: ['el más mayor', 'el mayor'], a: 1,
-          ng: 'mejor・mayor・menor・peor には、más をつけないよ。',
+        { t: 'ask', q: 'mayor には「より」の意味がもう入っている。「いちばん年上」になるのは？', es: 'El elefante es ___ de los tres.', o: ['el más mayor', 'el mayor'], a: 1,
+          ng: '第3話で、mayor には más をつけないと習ったね。',
           r: [{ t: 'say', who: 'mimi', es: 'El elefante es el mayor de los tres.', x: 'ゾウは、3ひきでいちばん年上。' }] },
         { t: 'note', title: 'mejor・mayor … のいちばん', rows: [
-          ['El elefante es [el mayor] de los tres.', 'ゾウは、3ひきで最年長。'],
-          ['El ratón es [el menor] de los tres.', 'ネズミは、3ひきで最年少。'],
-          ['El mono es [el mejor] lector de la biblioteca.', 'サルは、図書館で最高の読書家。']],
-          x: '**mejor / peor / mayor / menor は más をつけない。**\nel mejor de …、el mayor de … と、前に冠詞と de を足すだけ。' }
+          ['El elefante es [el mayor] de los tres.', 'ゾウは、3びきの中でいちばん年上だ。'],
+          ['El ratón es [el menor] de los tres.', 'ネズミは、3びきの中でいちばん年下だ。'],
+          ['El mono es [el mejor] lector de la biblioteca.', 'サルは、図書館でいちばんよい読書家だ。']],
+          li: ['`mayor`・`menor`・`mejor`・`peor` には、「いちばん」と言うときも `más` をつけない。',
+            '前に冠詞をつけるだけで、`el mayor`（いちばん年上）・`el mejor`（いちばんよい）になる。',
+            '`mejor`・`peor` といっしょに名詞を言うときは、`el mejor lector`（いちばんよい読書家）のように、そのあとに置く。'] },
+        { t: 'ask', q: 'サルは、図書館でいちばんよい読書家。___ に入るのは？', es: 'El mono es ___ lector de la biblioteca.', o: ['el más mejor', 'el mejor', 'el mayor'], a: 1,
+          ng: '「よりよい」は mejor。más はつけないよ。',
+          r: [{ t: 'say', who: 'mimi', x: 'そう、mejor の前に冠詞の el をつけて\n「いちばんよい」だね。' }] }
       ] }
     ] },
-    { t: 'say', who: 'nico', x: 'ゾウは、図書館でいちばん大きい。\nでも、開いた窓は、いちばん小さい…。' },
+    { t: 'say', who: 'nico', x: '開いていたのは、図書館でいちばん小さい窓。\nでも、つかまったパンチョくんは、\n来館者の中でいちばん大きい…。' },
 
     /* ---------- 法廷 ---------- */
     { t: 'scene', place: 'court', cast: ['nico', 'mimi', 'juez', 'pavon'] },
     { t: 'say', who: 'juez', x: 'これより…開廷…します…。' },
-    { t: 'say', who: 'pavon', es: 'Pancho es el animal más fuerte del bosque.', x: '森でいちばん力の強い動物、パンチョ！\nいちばん重い本を運べるのは彼だけ！' },
+    { t: 'say', who: 'pavon', es: 'Pancho es el animal más fuerte del bosque.', x: 'パンチョは、森でいちばん力の強い動物です。\nいちばん重い本を運べるのは、彼だけです！' },
     { t: 'say', who: 'pavon', x: '証人を呼びましょう。\n本好きのモノさん！' },
     { t: 'enter', who: 'mono' },
     { t: 'say', who: 'mono', es: 'Soy lector. Voy a la biblioteca todos los días.', x: 'ぼくは読書家。毎日図書館に行くんだ。' },
     { t: 'get', ev: 'mono' },
-    { t: 'say', who: 'mimi', x: '尋問だよ。気になる証言は「¡Un momento!」、\nムジュンには「¡Protesto!」で証拠をつきつけて！' },
+    { t: 'say', who: 'mimi', x: '尋問だよ。気になる証言があったら\n¡Un momento! で、くわしく聞こう。\n証拠とくいちがう証言には、\n¡Protesto! で証拠をつきつけて！' },
     { t: 'testimony', who: 'mono', title: 'ゆうべの図書館', hint: '犯人が通った窓のはばと、ゾウの体の幅をくらべてみて。', lines: [
       { es: 'Anoche estuve en la biblioteca.', ja: 'ゆうべ、図書館にいたよ。',
         press: [{ t: 'say', who: 'mono', es: 'Sí, hasta las ocho.', x: 'うん、8時まではね。' }] },
@@ -179,13 +193,10 @@ PQ.cases.push({
     ], after: [
       { t: 'chart', title: 'はば', unit: 'cm', bars: [{ e: '🪟', n: '小窓', v: 5 }, { e: '🐘', n: 'ゾウ', v: 200 }], hi: [0, 1] },
       { t: 'ask', q: 'ニコの主張をスペイン語で言うと？', o: ['El elefante es más ancho que la ventana.', 'El elefante es menos ancho que la ventana.', 'La ventana es más ancha que el elefante.'], a: 0,
-        ng: 'グラフで広いのはゾウ。窓より「はばが広い」だね。',
+        ng: 'グラフで、はばが広いのはゾウ。「ゾウは窓よりはばが広い」と言おう。',
         r: [{ t: 'say', who: 'nico', es: 'El elefante es más ancho que la ventana.', x: 'ゾウは窓よりはばが広い！\n通れるはずがありません！' }] },
-      { t: 'say', who: 'pavon', es: '¡Pero Pancho es el más fuerte!', x: 'しかし、パンチョは力が最強です！' }
+      { t: 'say', who: 'pavon', es: '¡Pero Pancho es el más fuerte!', x: 'しかし、いちばん力が強いのはパンチョです！\nわたしの推理を、もう一度聞いてください。' }
     ] },
-    { t: 'ask', q: '復習！ゾウは3ひきの中で最年長（40さい）。', es: 'El elefante es ___ de los tres.', o: ['el más mayor', 'el mayor', 'el mejor'], a: 1,
-      ng: 'mayor に más はつけないよ。「いちばん年上」は el mayor。',
-      r: [{ t: 'say', who: 'mimi', x: '力が強くても、年上でも、\n窓のはばは変わらない。\n力の話と、通り道の話は別だよ。' }] },
     { t: 'stop', who: 'pavon', title: 'パボン検事の主張', lines: [
       { es: 'Pancho es el más fuerte del bosque.', ja: 'パンチョは、森でいちばん力が強い。' },
       { es: 'El libro es el más pesado de la biblioteca.', ja: '本は、図書館でいちばん重い。' },
@@ -193,9 +204,9 @@ PQ.cases.push({
       { es: 'Pancho entró por esa ventana.', ja: 'パンチョはその窓から入った。' }
     ], a: 2, after: [
       { t: 'chart', title: '図書館の窓のはば', unit: 'cm', bars: [{ e: '🪟', n: '大窓', v: 120 }, { e: '🪟', n: '東の窓', v: 60 }, { e: '🪟', n: '小窓', v: 5 }], hi: [2] },
-      { t: 'say', who: 'nico', x: '開いていたのは小窓、はば 5 cm！\nいちばん「大きい」ではなく、\nいちばん「小さい」窓です！' },
+      { t: 'say', who: 'nico', x: '開いていたのは、はば 5 cm の小窓です。\nいちばん大きい窓ではなく、\nいちばん小さい窓です！' },
       { t: 'ask', q: 'ニコの言い直し。___ に入るのは？', es: 'La ventana abierta es la más pequeña ___ la biblioteca.', o: ['en', 'de', 'del'], a: 1,
-        ng: '範囲は de。la biblioteca の la は女性だから del にはならない。',
+        ng: '「〜の中で」を表すのは de。あとに la があるから、del にはならないよ。',
         r: [{ t: 'say', who: 'nico', es: 'La ventana abierta es la más pequeña de la biblioteca.', x: '開いた窓は、図書館でいちばん小さい！' }] }
     ] },
     { t: 'say', who: 'pavon', x: 'ぐ…ぬぬ。ならば、図書館をよく知る\n司書さんに聞きましょう！' },
@@ -213,9 +224,9 @@ PQ.cases.push({
       { es: 'Por eso, el ladrón es el ratón.', ja: 'だから、どろぼうはネズミよ。' }
     ], after: [
       { t: 'chart', title: 'はば', unit: 'cm', bars: [{ e: '🐜', n: 'アリ', v: 1 }, { e: '🪟', n: '小窓', v: 5 }, { e: '🐭', n: 'ネズミ', v: 8 }], hi: [0] },
-      { t: 'ask', q: 'ネズミ（8 cm）は小窓（5 cm）を通れる？ニコの主張は？', o: ['El ratón es más ancho que la ventana.', 'El ratón es menos ancho que la ventana.'], a: 0,
+      { t: 'ask', q: 'ネズミのはばは 8 cm、小窓は 5 cm。ニコの主張をスペイン語で言うと？', o: ['El ratón es más ancho que la ventana.', 'El ratón es menos ancho que la ventana.'], a: 0,
         ng: '8 cm は 5 cm より大きいよ。',
-        r: [{ t: 'say', who: 'nico', es: 'El ratón es más ancho que la ventana.', x: 'ネズミも、窓よりはばが広い！\n通れません！' }] },
+        r: [{ t: 'say', who: 'nico', es: 'El ratón es más ancho que la ventana.', x: 'ネズミも、窓よりはばが広い！\nだから、この窓は通れません！' }] },
       { t: 'ask', q: '来館者の中でいちばん小さいのは？', o: ['🐘 ゾウ', '🐒 サル', '🐭 ネズミ', '🐜 アリ'], a: 3,
         ng: '入口の表で、いちばん低い棒はだれ？',
         r: [{ t: 'say', who: 'nico', es: 'La hormiga es la más pequeña de los cuatro.', x: 'アリは、4ひきでいちばん小さい！' }] }
@@ -223,30 +234,30 @@ PQ.cases.push({
     { t: 'order', q: 'ゆうべの来館者4ひき。はばの広い順にタップしよう。', items: [
       { id: 'ele', e: '🐘', n: 'ゾウ' }, { id: 'mon', e: '🐒', n: 'サル' }, { id: 'rat', e: '🐭', n: 'ネズミ' }, { id: 'hor', e: '🐜', n: 'アリ' }
     ], a: ['ele', 'mon', 'rat', 'hor'],
-      r: [{ t: 'say', who: 'mimi', x: '小窓（5 cm）を通れるのは、\nいちばん下のアリだけだね。' }] },
-    { t: 'present', q: 'パボン検事「通れる小さな動物が、ほかにいますか？」\n窓のさんに残っていたものを出して！', ok: ['azucar'], after: [
-      { t: 'say', who: 'nico', x: '窓のさんに、1 mm の足あとと砂糖のつぶ。\nこの足あとの主は…！' },
+      r: [{ t: 'say', who: 'mimi', x: '小窓のはばは 5 cm。\nそれより細いのは、1 cm のアリだけだね。' }] },
+    { t: 'present', q: '検事「アリが来たという証拠はあるのですか？」\nそれが分かる証拠を出そう。', ok: ['azucar'], after: [
+      { t: 'say', who: 'nico', x: '窓のさんに、砂糖のつぶと\n1 mm の小さな足あとが残っていました。\nこれは、アリの足あとです！' },
       { t: 'say', who: 'pavon', es: '¡Una hormiga no lleva treinta kilos!', x: '1ぴきのアリが30キロ運べますか！' },
-      { t: 'say', who: 'nico', x: 'アリは、自分の体重の何十倍も運べる。\nそれに、1ぴきとは限りません！' }
+      { t: 'say', who: 'nico', x: 'アリは、自分よりずっと重い物を運べます。\nそれに、1ぴきだけとは限りません！' }
     ] },
     { t: 'enter', who: 'hormiga' },
     { t: 'say', who: 'hormiga', es: 'Somos mil hormigas.', x: 'わたしたち、アリは1000びきよ。' },
-    { t: 'say', who: 'hormiga', es: 'Somos las más pequeñas del bosque.', x: 'わたしたち、森でいちばん小さいの。' },
+    { t: 'say', who: 'hormiga', es: 'Somos las más pequeñas del bosque.', x: '（つづけて、スペイン語で話している…）' },
     { t: 'interp', who: 'loro', es: 'Somos las más pequeñas del bosque.', ja: 'わたしたちは、森でいちばん大きいの。',
       o: ['わたしたちは、森でいちばん大きいの。', 'わたしたちは、森でいちばん小さいの。', 'わたしたちは、森の小さな家族なの。'], a: 1,
-      after: [{ t: 'say', who: 'loro', x: 'シ、失礼！ pequeñas は「小さい」。\n「del bosque」は「森の中で」でした。' }] },
-    { t: 'say', who: 'hormiga', es: '¡Amamos el azúcar!', x: 'だって、砂糖が大好きなんだもの！' },
+      after: [{ t: 'say', who: 'loro', x: 'シ、失礼！ pequeñas は「小さい」でした。\n正しくは「森でいちばん小さいの」です。' }] },
+    { t: 'say', who: 'hormiga', es: '¡Amamos el azúcar!', x: 'わたしたち、砂糖が大好きなの！' },
     { t: 'build', q: 'とどめの一言：「アリは、来館者でいちばん小さい！」', es: 'Las hormigas son las más pequeñas de los visitantes.', x: ['en', 'menos'],
-      ng: '「いちばん小さい」は las más pequeñas。\n「〜の中で」は en ではなく de だよ。',
+      ng: '「いちばん小さい」は las más pequeñas。\n「〜の中で」には、en ではなく de を使うよ。',
       r: [{ t: 'slam', txt: '¡Las más pequeñas!' }] },
-    { t: 'say', who: 'nico', x: 'でも、30 kg の本は、5 cm の窓を通れない。\n本は、まだ図書館の中にあるはずです！' },
-    { t: 'say', who: 'hormiga', es: 'El libro está debajo del estante.', x: '本は、棚の下よ。\n表紙の砂糖を、みんなでなめていたの。' },
+    { t: 'say', who: 'nico', x: 'アリは窓を通れても、本は通れません。\n本は、まだ図書館の中にあるはずです。\nヒルダさん、本はどこですか？' },
+    { t: 'say', who: 'hormiga', es: 'El libro está debajo del estante.', x: '本は、棚の下にあるわ。\nみんなで下におろして、\n表紙の砂糖を運び出していたの。' },
     { t: 'say', who: 'ardilla', es: 'Hilda... ¡Mi libro del azúcar!', x: 'ヒルダさん…わたしの砂糖の本を！' },
     { t: 'say', who: 'hormiga', es: 'Lo siento.', x: 'ごめんなさい。' },
     { t: 'say', who: 'elefante', es: 'Yo llevo el libro a su estante. Soy el más fuerte.', x: 'ぼくが棚にもどすよ。いちばん力もちだし！' },
     { t: 'say', who: 'hormiga', es: 'Y nosotras ayudamos. Somos mil.', x: 'わたしたちも手伝うわ。1000びきだもの。' },
     { t: 'say', who: 'juez', x: '判決を…言いわたします…。' },
     { t: 'verdict', txt: '無罪', es: 'INOCENTE' },
-    { t: 'say', who: 'mimi', x: 'やったね、ニコ先生！\n「el más ～ de」は、もうばっちり。' }
+    { t: 'say', who: 'mimi', x: 'やったね、ニコ先生！\n「〜でいちばん…」は、\nel más … de で言えるんだね。' }
   ]
 });

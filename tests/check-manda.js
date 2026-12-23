@@ -50,6 +50,7 @@ MQ.lessons.forEach(L => L.steps.forEach((st, i) => {
   (st.o || []).forEach(o => { if (o.length > 2) addEs(src, o); });
   (st.tbl || []).forEach(r => r.forEach(c => addEs(src, c.replace(/（[^）]*）/g, ' ').replace(/[：:]/g, ' '))));
   ['x', 'r', 'why', 'more', 'q', 'ti', 'hint', 'need'].forEach(k => addTicks(src, st[k]));
+  (st.li || []).forEach(x => addTicks(src, x));
 }));
 MQ.questions.forEach(q => {
   const src = 'Q ' + q.id;
@@ -120,6 +121,12 @@ MQ.lessons.forEach(L => {
       if (!st.x) err(at + '：map に x（ブーホの一言）がない');
     }
     if (st.t === 'tapwho' && !here.has(st.a)) err(at + '：tapwho の正解 ' + st.a + ' が場面にいない');
+    if (st.t === 'note') {   // 文法のノート（¡OJALÁ! と同じ部品）
+      if (!st.ti || !Array.isArray(st.li) || !st.li.length) err(at + '：note に見出し（ti）か箇条（li）がない');
+      if ((st.li || []).length > 5) warn(at + '：note の箇条が多い（' + st.li.length + '）');
+      if ((st.tbl || []).length > 6) warn(at + '：note の表が長い');
+      (st.li || []).forEach(x => { const y = x.replace(/\*\*|__|\(\(|\)\)|`|[\[\]{}^]/g, ''), len = Math.round(y.replace(/[ -~À-ɏ]/g, '').length + y.replace(/[^ -~À-ɏ]/g, '').length / 2); if (len > 60) warn(at + '：note の1行が長い（' + len + '字）「' + x.slice(0, 16) + '…」'); });
+    }
     if (st.t !== 'show' && st.t !== 'enter') run = PASSIVE[st.t] ? run + 1 : 0;
     if (run === 4) warn(at + '：読むだけのステップが4つ続いている');
     owl = st.t === 'say' && !st.who && !st.more ? owl + 1 : 0;
@@ -136,14 +143,15 @@ MQ.lessons.forEach(L => {
 });
 MQ.bosses.forEach(B => { if (!MQ.world.grow[B.id]) warn(B.id + '：島の育ち（world.grow）がない'); });
 
-/* ---------- 命令の地図（MQ.map） ---------- */
+/* ---------- 命令の早見表（MQ.map） ---------- */
 if (MQ.map) {
   const sids = new Set(MQ.map.starts.map(x => x.id)), nids = new Set(MQ.map.nodes.map(x => x.id));
   MQ.map.nodes.forEach(n => {
-    if (!sids.has(n.from) && !nids.has(n.from)) err('地図の枝 ' + n.id + '：from「' + n.from + '」がない');
-    if (!MQ.lessons.some(x => x.no === n.L)) err('地図の枝 ' + n.id + '：L' + n.L + ' の神託がない');
-    if (n.kind === 'ex' ? !n.ti : !(n.who && n.op)) err('地図の枝 ' + n.id + '：who・op（例外の札は ti）がない');
-    if (!n.ex) err('地図の枝 ' + n.id + '：ex がない');
+    if (!sids.has(n.from) && !nids.has(n.from)) err('早見表の行 ' + n.id + '：from「' + n.from + '」がない');
+    if (!MQ.lessons.some(x => x.no === n.L)) err('早見表の行 ' + n.id + '：L' + n.L + ' の神託がない');
+    if (n.kind === 'ex' ? !n.ti : !(n.who && n.op)) err('早見表の行 ' + n.id + '：who・op（例外の札は ti）がない');
+    if (!(MQ.map.groups || []).some(g => g.id === n.g)) err('早見表の行 ' + n.id + '：g「' + n.g + '」がない');
+    if (!n.ex) err('早見表の行 ' + n.id + '：ex がない');
   });
 }
 
@@ -165,11 +173,11 @@ if (MQ.forge) {
     F.WHO.forEach(w => {
       if (!F.can(v, w)) return;
       inDict(v.inf + ' ' + w, F.form(v, w));
-      F.needs(v, w).forEach(id => { if (MQ.map && !MQ.map.nodes.some(n => n.id === id)) err('鍛冶場 ' + v.inf + ' ' + w + '：地図に枝 ' + id + ' がない'); });
+      F.needs(v, w).forEach(id => { if (MQ.map && !MQ.map.nodes.some(n => n.id === id)) err('鍛冶場 ' + v.inf + ' ' + w + '：早見表に行 ' + id + ' がない'); });
     });
   });
   if (F.verbs.length < 20 || F.verbs.length > 26) warn('鍛冶場：動詞が ' + F.verbs.length + ' 個（20〜26のはず）');
-  if (MQ.map) F.WHO.forEach(w => { if (!MQ.map.nodes.some(n => n.id === w && n.who)) err('鍛冶場：枝 ' + w + ' が地図にない'); });
+  if (MQ.map) F.WHO.forEach(w => { if (!MQ.map.nodes.some(n => n.id === w && n.who)) err('鍛冶場：枝 ' + w + ' が早見表にない'); });
   if (process.argv.indexOf('--forge') >= 0) F.WHO.forEach(w => console.log(w + ': ' + F.verbs.filter(v => F.can(v, w)).map(v => v.inf + '→' + F.form(v, w) + (F.needs(v, w).length ? '[' + F.needs(v, w) + ']' : '')).join('  ')));
 }
 

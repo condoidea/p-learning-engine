@@ -371,15 +371,32 @@
   function closeTags(h) { var st = [], re = /<(\/?)([a-z]+)[^>]*>/g, m; while ((m = re.exec(h))) { if (m[2] === 'br') continue; if (m[1]) st.pop(); else st.push(m[2]); } return st.reverse().map(function (t) { return '</' + t + '>'; }).join(''); }
 
   H.note = async function (st) {
-    S.notes[CASE.id + '|' + st.title] = { c: CASE.id, title: st.title, rows: st.rows || [], x: st.x || '', why: st.why || '' }; save();
-    $('#ref').innerHTML = noteHtml(st);
-    $('#talk').hidden = true;
-    $('#board').scrollTop = 0;
+    S.notes[CASE.id + '|' + st.title] = { c: CASE.id, title: st.title, rows: st.rows || [], li: st.li || [], x: st.x || '', why: st.why || '' }; save();
+    /* 例文 → 説明を1行ずつ。読む人が自分で進める（読み終わる前に次の問いを出さない） */
+    var li = st.li || [], k = li.length ? 1 : 0;
+    clearAct(); $('#talk').hidden = true; setSpeaker(null);
+    function show() {
+      $('#ref').innerHTML = noteHtml({ title: st.title, rows: st.rows, li: li.slice(0, k), x: st.x, why: st.why }, true);
+      var now = $('#ref .nt li.now');
+      if (now && k > 1) { var bd = $('#board'), d = now.getBoundingClientRect().bottom - bd.getBoundingClientRect().bottom + 12; if (d > 0) bd.scrollTop += d; }
+    }
+    $('#board').scrollTop = 0; show();
+    while (true) {
+      await wait(function (done) {
+        tray('<button class="btn main wide" id="ntGo">▶ ' + (k < li.length ? 'つぎへ' : 'わかった') + '</button>');
+        $('#ntGo').onclick = function () { Snd.tap(); done(); };
+        cur.solve = function () { $('#ntGo').click(); };
+      });
+      if (k >= li.length) break;
+      k++; show();
+    }
+    tray('');
   };
   H.tip = function (st) { return H.note({ title: st.title, x: st.x, why: st.why, rows: [] }); };
-  function noteHtml(n) {
+  function noteHtml(n, live) {
     var h = '<div class="note"><div class="nh">📓 ' + esc(n.title) + '</div>';
     (n.rows || []).forEach(function (r) { h += '<div class="nr"><p class="nes">' + es(r[0]) + sayBtn(r[0]) + '</p><p class="nja">' + ja(r[1]) + '</p></div>'; });
+    if ((n.li || []).length) h += '<ul class="nt">' + n.li.map(function (x, i) { return '<li' + (live && i === n.li.length - 1 ? ' class="now"' : '') + '>' + ja(x) + '</li>'; }).join('') + '</ul>';
     if (n.x) h += '<p class="nx2">' + ja(n.x) + '</p>';
     if (n.why) h += '<details class="why"><summary>🤔 なぜ？</summary><p>' + ja(n.why) + '</p></details>';
     return h + '</div>';
@@ -458,12 +475,15 @@
       var idx = await wait(function (done) {
         var box = el('div', 'spots');
         st.spots.forEach(function (s, i) {
-          var b = el('button', 'spot' + (seen[i] ? ' seen' : ''), '<span class="em">' + s.e + '</span><small>' + esc(s.n) + '</small>' + (seen[i] ? '<i class="ck">✓</i>' : ''));
+          /* seq：文法は順に積み上がるので、前の場所を調べるまで次は開かない */
+          var lock = st.seq && !seen[i] && i > 0 && !seen[i - 1];
+          var b = el('button', 'spot' + (seen[i] ? ' seen' : '') + (lock ? ' lock' : ''), '<span class="em">' + s.e + '</span><small>' + esc(s.n) + '</small>' + (seen[i] ? '<i class="ck">✓</i>' : ''));
+          if (lock) b.disabled = true;
           b.onclick = function () { Snd.tap(); done(i); };
           box.appendChild(b);
         });
         $('#ref').innerHTML = '';
-        act().innerHTML = '<p class="guide">🔍 調べるところをタップ（' + Object.keys(seen).length + ' / ' + st.spots.length + '）</p>';
+        act().innerHTML = '<p class="guide">🔍 ' + (st.seq ? '左から順に調べよう' : '調べるところをタップ') + '（' + Object.keys(seen).length + ' / ' + st.spots.length + '）</p>';
         act().appendChild(box);
         tray('');
         $('#board').scrollTop = 0;
@@ -864,7 +884,17 @@
    * 表紙（絵本）
    * ========================================================= */
   function caseOpen(i) { return i === 0 || SANDBOX || !!(S.lessons[D.cases[i - 1].id] || {}).done; }
+  /* 台本を書き直したら、書きためたノートも新しい中身にそろえる（前の版の見出しは消し、解決した事件のぶんは全部入れる） */
+  function syncNotes() {
+    D.cases.forEach(function (C) {
+      var now = {}, done = !!(S.lessons[C.id] || {}).done;
+      caseNotes(C).forEach(function (n) { now[C.id + '|' + n.title] = Object.assign({ c: C.id }, n); });
+      Object.keys(S.notes).forEach(function (k) { if (S.notes[k].c === C.id) { if (now[k]) S.notes[k] = now[k]; else delete S.notes[k]; } });
+      if (done) Object.keys(now).forEach(function (k) { S.notes[k] = now[k]; });
+    });
+  }
   function renderHome() {
+    syncNotes();
     var i = Math.min(S.page || 0, D.cases.length - 1), C = D.cases[i], r = S.lessons[C.id] || {}, open = caseOpen(i);
     var b = $('#book');
     b.innerHTML = '<button class="turn prev" id="bPrev" aria-label="前の話"' + (i === 0 ? ' disabled' : '') + '>◀</button>' +
@@ -1148,7 +1178,7 @@
     (function walk(o) {
       if (Array.isArray(o)) { o.forEach(walk); return; }
       if (!o || typeof o !== 'object') return;
-      if (o.t === 'note' || o.t === 'tip') out.push({ title: o.title, rows: o.rows || [], x: o.x || '', why: o.why || '' });
+      if (o.t === 'note' || o.t === 'tip') out.push({ title: o.title, rows: o.rows || [], li: o.li || [], x: o.x || '', why: o.why || '' });
       Object.keys(o).forEach(function (k) { if (o[k] && typeof o[k] === 'object') walk(o[k]); });
     })(C.steps);
     return out;

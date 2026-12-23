@@ -659,7 +659,7 @@
     if (!isTbl) later(function () {
       var r = card.getBoundingClientRect(), B = boardEl.getBoundingClientRect();
       if (r.bottom > B.bottom) boardEl.scrollTop += Math.min(r.top - B.top - 6, r.bottom - B.bottom + 8);
-      /* しぼった地図が上に残っているときは、その先頭が見える位置を超えて下げない（地図が上・問題がその下） */
+      /* しぼった早見表が上に残っているときは、その先頭が見える位置を超えて下げない（早見表が上・問題がその下） */
       var m = $('.cmap-focus', boardEl);
       if (m) { var mt = m.getBoundingClientRect().top - B.top; if (mt < 4) boardEl.scrollTop += mt - 4; }
     }, 30);
@@ -733,7 +733,7 @@
     setProg();
     if (cur.i >= cur.L.steps.length) return finishLesson();
     var st = cur.L.steps[cur.i++], run = cur.run;
-    ({ say: doSay, show: doShow, enter: doEnter, ask: doAsk, forge: doForge, cast: doCast, tapwho: doTapWho, tip: doTip, map: doMap, q: doQ, drill: doDrill })[st.t](st, run);
+    ({ say: doSay, show: doShow, enter: doEnter, ask: doAsk, forge: doForge, cast: doCast, tapwho: doTapWho, tip: doTip, map: doMap, q: doQ, drill: doDrill, note: doNote })[st.t](st, run);
   }
   function nextBtn(label) { if (!cur) return; setProg(); T1.next(step, label || replyLabel()); }
 
@@ -749,15 +749,36 @@
       ]);
     });
   }
+  function tblHtml(t) { return t ? '<table class="tbl">' + t.map(function (r) { return '<tr><th class="es-cell">' + esHtml(r[0]) + '</th><td class="es-cell">' + esHtml(r[1]) + '</td></tr>'; }).join('') + '</table>' : ''; }
   function doShow(st) {
     var c = el('div', 'card board-tbl', (st.cap ? '<div class="qtag">📋 ' + esc(st.cap) + '</div>' : '') +
-      (st.tbl ? '<table class="tbl">' + st.tbl.map(function (r) { return '<tr><th class="es-cell">' + esHtml(r[0]) + '</th><td class="es-cell">' + esHtml(r[1]) + '</td></tr>'; }).join('') + '</table>' : '') +
+      tblHtml(st.tbl) +
       (st.es ? '<div class="es-line big">' + esHtml(st.es) + sayBtn(st.es) + '</div>' : '') + (st.ja ? '<div class="ja-line">' + esc(st.ja) + '</div>' : ''));
     glossEs(c);
     boardSet(c);
     step();
   }
   function doEnter(st) { addActor(st.who); later(step, 500); }
+  /* 文法のノート：見出し＋（表）＋箇条書き。箇条は「つぎへ」で1行ずつ足す（いっぺんに出さない・読む順が分かる）。
+     文法の説明はここだけに書き、ノートの間は吹き出しを出さない（¡OJALÁ! と同じ部品） */
+  function doNote(st) {
+    talkHide();
+    var c = boardSet(el('div', 'card board-tbl note', '<div class="qtag">📖 ' + esc(st.ti) + '</div>' + tblHtml(st.tbl) + '<ul class="nt"></ul>'));
+    glossEs(c);
+    var ul = $('.nt', c), i = 0, li = st.li || [], me = cur;
+    function more() {
+      if (cur !== me || !cur) return;
+      var old = $('.now', ul); if (old) old.classList.remove('now');
+      var it = el('li', 'now', ja(li[i++])); ul.appendChild(it); glossAll(it);
+      $$('.es', it).forEach(function (e) { if (e.textContent.length <= 22) e.classList.add('nw'); });   // 短いスペイン語は途中で折らない
+      later(function () {
+        var r = it.getBoundingClientRect(), B = boardEl.getBoundingClientRect();
+        if (r.bottom > B.bottom) boardEl.scrollTop += r.bottom - B.bottom + 10;   // 入りきらないときだけ動かす
+      }, 30);
+      if (i < li.length) T1.next(more, '▶ つぎへ'); else nextBtn('▶ わかった');
+    }
+    more();
+  }
 
   function doAsk(st, run) {
     talkHide();
@@ -958,14 +979,14 @@
     var sets = setRewards();
     rewards = rewards.concat(missionDone('stage'), sets);
     var mapNew = first ? MAP.nodes.filter(function (n) { return n.L === L.no; }).slice(0, 2) : [];
-    if (mapNew.length) rewards.push({ icon: '🗺', t: '地図に書きこまれた', h: mapChips(mapNew) });
+    if (mapNew.length) rewards.push({ icon: '📋', t: '早見表に入った形', h: mapChips(mapNew) });
     setFx(sets);
     touchDay();
     var up = addXp(run.xp);
     save(); cur = null;
     showResult({ title: 'ORÁCULO CLEAR!!', sub: oracleNo(L) + '　' + L.ti, stars: stars, run: run, rewards: rewards, card: card, up: up,
       next: { label: first ? '🏝 島へもどる（島が育つ！）' : '🏝 島へもどる', fn: function () { home(first ? { grow: L.id } : null); } }, noHome: true,
-      after: function (scr) {   // 「🗺 地図に書きこまれた」の下の小さな 🔨 きたえる（島が育つ演出は、鍛冶場のあとの「島へ」まで持ちこす）
+      after: function (scr) {   // 「📋 早見表に入った形」の下の小さな 🔨 きたえる（島が育つ演出は、鍛冶場のあとの「島へ」まで持ちこす）
         var fb = $('.forge2-go', scr);
         if (fb) fb.addEventListener('click', function () { if ($('#done').hidden) return; Sfx.unlock(); Sfx.tap(); fgGrow = first ? L.id : null; forgeGo(); });
       } });
@@ -1132,7 +1153,7 @@
             FX.shake(null, true); FX.flash('#ff0040'); paint();
             if (hearts <= 0) return later(function () { bossEnd(B, false, 0); }, 900);
             var hi = mapHiFor(q), lab = '▶ 立て直す（🏠 ' + hearts + '）';
-            if (hi.length) T2.btns([{ t: lab, cls: 'go', fn: one }, { t: '🗺 地図で見る', cls: 'sub', fn: function () { mapModal(hi); } }]);
+            if (hi.length) T2.btns([{ t: lab, cls: 'go', fn: one }, { t: '📋 早見表', cls: 'sub', fn: function () { mapModal(hi); } }]);
             else T2.next(one, lab);
           }, 300);
         }
@@ -1176,7 +1197,7 @@
     T2.next(function () { rushGo(pool); }, '⚡ スタート！', 'boss');
   }
   function rushGo(pool) {
-    T2.clear(); zMain.innerHTML = ''; $('#zMap').hidden = true;   // 60秒の時間が減らないように、ラッシュ中は地図を出さない
+    T2.clear(); zMain.innerHTML = ''; $('#zMap').hidden = true;   // 60秒の時間が減らないように、ラッシュ中は早見表を出さない
     var k = 3;
     (function count() {
       if (k > 0) { FX.slam(String(k), 'cyan'); Sfx.tap(); k--; later(count, 700); }
@@ -1259,7 +1280,7 @@
           if (ok) return T2.next(one, nx);
           var hi = mapHiFor(q);
           T2.btns([{ t: nx, cls: 'go', fn: one }, { t: hi.length ? '📜 ヒント' : '📜 ヒントを見る', cls: 'sub', fn: function () { hintModal(q.L); } }]
-            .concat(hi.length ? [{ t: '🗺 地図', cls: 'sub', fn: function () { mapModal(hi); } }] : []));
+            .concat(hi.length ? [{ t: '📋 早見表', cls: 'sub', fn: function () { mapModal(hi); } }] : []));
         }, 250);
       });
     }
@@ -1278,60 +1299,33 @@
   }
 
   /* =========================================================
-   * 🗺 命令の地図
-   *  命令の形の出発点は3つ（tú の形・yo の形・原形）。きまりを習うたびに枝が1本ずつ書きこまれる。
-   *  データは MQ.map（lessons.js）。
-   *  動かすのは「いまここ」の札（hi）だけ。ほかは動かさない（opacity だけのパルス）。
+   * 📋 命令の早見表
+   *  「だれに・何を言うか」→ 使う形、を上から順に並べた表。習うたびに行が開く。データは MQ.map（lessons.js）。
+   *  動かすのは光らせる行（hi）だけ。ほかは動かさない（opacity だけのパルス）。
    * ========================================================= */
-  var MAP = D.map || { starts: [], nodes: [] };
+  var MAP = D.map || { groups: [], starts: [], nodes: [] };
   /* 形の問題（k:'form'）の相手 → その相手の枝 */
   var PMAP = { 'tú': 'tu', 'usted': 'usted', 'vosotros': 'vos', 'ustedes': 'ustedes', 'no-tú': 'no-tu', 'no-usted': 'no-usted', 'nosotros': 'nos', 'no-vosotros': 'no-vos' };
   function mapOpenN() { return MAP.nodes.filter(function (n) { return lessonDone(n.L); }).length; }
   function mapNodeHtml(n, open, hi, now) {
-    if (!open) { var NL = LESSON['L' + n.L]; return '<div class="cmap-n lock">？？？<small>' + (NL ? esc(oracleNo(NL)) + 'で' : '') + '</small></div>'; }
-    var here = hi ? '<b class="cmap-here">いまここ</b>' : '';
-    if (n.kind === 'ex') return '<div class="cmap-n ex' + (hi ? ' hi' : now ? ' now' : '') + '"><div class="cmap-who">' + esc(n.ti) + here + '</div><div class="cmap-ex">' + esHtml(n.ex) + '</div></div>';
-    return '<div class="cmap-n' + (hi ? ' hi' : now ? ' now' : '') + '"><div class="cmap-who">' + esc(n.who) + here + '</div>' +
-      '<div class="cmap-flow">→ ' + esc(n.op) + ' → <b class="cmap-ex">' + esHtml(n.ex) + '</b>' + (n.ja ? '<small class="cmap-ja">' + esc(n.ja) + '</small>' : '') + '</div></div>';
+    var c = 'cmap-n' + (n.kind === 'ex' ? ' ex' : '') + (hi ? ' hi' : now ? ' now' : '');
+    if (!open) { var NL = LESSON['L' + n.L]; return '<div class="cmap-n lock"><span>' + esc((n.who || n.ti).split('：')[0]) + '</span><small>' + (NL ? esc(oracleNo(NL)) + 'で習う' : '') + '</small></div>'; }
+    return '<div class="' + c + '"><div class="cmap-who">' + esc(n.who || n.ti) + '</div><b class="cmap-ex">' + esHtml(n.ex) + '</b>' + (n.op ? '<div class="cmap-op">' + esc(n.op) + '</div>' : '') + '</div>';
   }
-  /* hi：いま光らせる枝の id の配列。opts.nowL：その番号の神託で習う枝は、まだクリア前でも開いて見せる。opts.hiStart：光らせる出発点の id（鍛冶場） */
+  /* hi：いま光らせる行の id の配列。opts.nowL：その番号の神託で習う行は、まだクリア前でも開いて見せる。
+     opts.focus：光らせる行だけを出す（問題と同時に画面に入る高さ）。opts.hiStart：もとにする形も出す（鍛冶場） */
   function mapHtml(hi, opts) {
     hi = hi || []; opts = opts || {};
-    var kids = {};
-    MAP.nodes.forEach(function (n) { (kids[n.from] || (kids[n.from] = [])).push(n); });
     function isOpen(n) { return lessonDone(n.L) || hi.indexOf(n.id) >= 0 || (opts.nowL && n.L === opts.nowL); }
-    function any(id) { return (kids[id] || []).some(function (n) { return isOpen(n) || any(n.id); }); }
-    function tree(id) {
-      return (kids[id] || []).map(function (n) {
-        return '<div class="cmap-b">' + mapNodeHtml(n, isOpen(n), hi.indexOf(n.id) >= 0, !!opts.nowL && n.L === opts.nowL) + (kids[n.id] ? '<div class="cmap-kids">' + tree(n.id) + '</div>' : '') + '</div>';
-      }).join('');
-    }
-    if (opts.focus) {
-      /* しぼった表示：hi の枝とそこへの道（親の枝）だけ。出発点は hi の枝があるものだけ */
-      var byId = {}, inc = {}, roots = {}, shownRoots = [];
-      MAP.nodes.forEach(function (n) { byId[n.id] = n; });
-      hi.forEach(function (id) {
-        var n = byId[id]; if (!n) return;
-        inc[id] = 1;
-        var r = n; while (byId[r.from]) { r = byId[r.from]; inc[r.id] = 1; }
-        if (!roots[r.from]) { roots[r.from] = 1; shownRoots.push(r.from); }
-      });
-      if (shownRoots.length) {
-        /* 1行の道（出発 → 親の枝）＋ hi の札だけ。問題と同時に画面に入る高さにする。全体は右上の 🗺 で */
-        var first = byId[hi.filter(function (id) { return byId[id]; })[0]], chain = [], r0 = first;
-        while (byId[r0.from]) { r0 = byId[r0.from]; chain.unshift(r0); }
-        var st0 = MAP.starts.filter(function (x) { return x.id === r0.from; })[0] || MAP.starts[0];
-        var path = '<small>出発</small> <b class="cmap-pst' + (opts.hiStart === st0.id ? ' hi' : '') + '">' + esc(st0.ti) + '</b> <span class="cmap-sx">' + esc(st0.ex) + '</span>' +
-          chain.map(function (n) { return ' <i>→</i> <span class="cmap-pn">' + esc((n.who || n.ti).replace(/（.*?）/, '')) + ' <b class="cmap-ex">' + esHtml(n.ex.split('・')[0]) + '</b></span>'; }).join('');
-        return '<div class="cmap focus"><button type="button" class="cmap-more" aria-label="地図の全体を見る">🗺</button><div class="cmap-path">' + path + '</div>' +
-          hi.filter(function (id) { return byId[id]; }).map(function (id) { return mapNodeHtml(byId[id], true, true); }).join('') + '</div>';
-      }
-    }
-    return '<div class="cmap">' + MAP.starts.map(function (s) {
-      var on = any(s.id);
-      return '<section class="cmap-g' + (on ? '' : ' off') + (on && opts.hiStart === s.id ? ' hi' : '') + '"><div class="cmap-h"><small>出発：</small>' +
-        (on ? '<b>' + esc(s.ti) + '</b><span class="cmap-sx">' + esc(s.ex) + '</span><em>（' + esc(s.sub) + '）</em>' : '<b>？？？</b>') + '</div>' + tree(s.id) + '</section>';
-    }).join('') + '</div>';
+    function rows(list) { return list.map(function (n) { return mapNodeHtml(n, isOpen(n), hi.indexOf(n.id) >= 0, !!opts.nowL && n.L === opts.nowL); }).join(''); }
+    var focus = opts.focus && hi.length;
+    var st0 = opts.hiStart && MAP.starts.filter(function (x) { return x.id === opts.hiStart; })[0];
+    return '<div class="cmap' + (focus ? ' focus' : '') + '">' + (focus ? '<button type="button" class="cmap-more" aria-label="早見表の全体を見る">📋 全体</button>' : '') +
+      (st0 ? '<p class="cmap-st">もとにするのは <b>' + esc(st0.ti) + '</b>（' + esc(st0.ex) + '）</p>' : '') +
+      MAP.groups.map(function (g) {
+        var list = MAP.nodes.filter(function (n) { return n.g === g.id && (!focus || hi.indexOf(n.id) >= 0); });
+        return list.length ? '<section class="cmap-g"><div class="cmap-h">' + esc(g.ti) + '</div>' + rows(list) + '</section>' : '';
+      }).join('') + '</div>';
   }
   /* 光っている札が見える所まで、入れ物（ボード・モーダル）の中でスクロール */
   function mapReveal(root, scroller, ms) {
@@ -1341,12 +1335,12 @@
       if (r.top < B.top + 8 || r.bottom > B.bottom - 8) scroller.scrollTop += r.top - B.top - 10;
     }, ms);
   }
-  /* 地図を開く（いつでも）。レッスン中は、いま習っている枝を開いて見せる */
+  /* 早見表を開く（いつでも）。レッスン中は、いま習っている枝を開いて見せる */
   function mapModal(hi) {
     var nowL = cur ? (cur.L.base ? cur.L.base.no : cur.L.no) : 0;
-    modal('<h3 class="m-h">🗺 命令の地図</h3>' + mapHtml(hi, { nowL: nowL }) +
-      '<p class="m-note">' + mapOpenN() + ' / ' + MAP.nodes.length + ' 本が書きこまれている。習うたびに増えるよ。</p>' +
-      (mapOpenN() > 0 && !cur && !zActive ? '<div class="tbs m-btns"><button class="tb go" id="mForge">🔨 この地図で形をきたえる</button></div>' : ''), 'map-m');
+    modal('<h3 class="m-h">📋 命令の早見表</h3>' + mapHtml(hi, { nowL: nowL }) +
+      '<p class="m-note">' + mapOpenN() + ' / ' + MAP.nodes.length + ' 行を習った。神託を進めると、残りの行も開くよ。</p>' +
+      (mapOpenN() > 0 && !cur && !zActive ? '<div class="tbs m-btns"><button class="tb go" id="mForge">🔨 この表の形を練習する</button></div>' : ''), 'map-m');
     mapReveal($('#mbody'), $('.mbox'), 380);
     var fb = $('#mForge'); if (fb) fb.addEventListener('click', function () { Sfx.unlock(); Sfx.tap(); $('#modal').hidden = true; forgeGo(); });
   }
@@ -1357,16 +1351,17 @@
   }
   /* 結果画面：そのレッスンで新しく開いた枝の札（1〜2枚） */
   function mapChips(nodes) {
-    return '<div class="cmap-rw"><b>地図に書きこまれた</b>' + nodes.map(function (n) {
-      return '<div class="cmap-chip"><i>' + esc(n.kind === 'ex' ? n.ti : n.who) + '</i><br>' + (n.kind === 'ex' ? '' : '→ ' + esc(n.op) + ' → ') + '<b>' + esHtml(n.ex) + '</b></div>';
+    function gti(n) { return (MAP.groups.filter(function (g) { return g.id === n.g; })[0] || { ti: '' }).ti; }
+    return '<div class="cmap-rw"><b>早見表に入った形</b>' + nodes.map(function (n) {
+      return '<div class="cmap-chip"><i>' + esc(n.kind === 'ex' ? n.ti : gti(n) + (n.g === 'sub' ? '' : '　' + n.who)) + '</i><br>' + '<b>' + esHtml(n.ex) + '</b>' + (n.op ? '<br><small>' + esc(n.op) + '</small>' : '') + '</div>';
     }).join('') + '<button class="forge2-go" type="button">🔨 きたえる</button></div>';
   }
-  /* しぼった表示の「ほかの枝は 🗺 で」→ 全体の地図 */
+  /* しぼった表示の「📋 全体」→ 早見表の全体 */
   function mapMoreBind(root, hi) {
     var b = $('.cmap-more', root); if (b) b.addEventListener('click', function () { Sfx.tap(); mapModal(hi); });
   }
   function doMap(st) {
-    var c = el('div', 'card board-tbl cmap-card' + ((st.hi || []).length ? ' cmap-focus' : ''), ((st.hi || []).length ? '' : '<div class="qtag">🗺 命令の地図</div>') + mapHtml(st.hi || [], { focus: true }));
+    var c = el('div', 'card board-tbl cmap-card' + ((st.hi || []).length ? ' cmap-focus' : ''), '<div class="qtag">📋 命令の早見表</div>' + mapHtml(st.hi || [], { focus: true }));
     mapMoreBind(c, st.hi || []);
     boardSet(c);
     mapReveal(c, boardEl, 120);
@@ -1378,11 +1373,11 @@
   $('#hMap').addEventListener('click', function () { Sfx.unlock(); Sfx.tap(); mapModal([]); });
 
   /* =========================================================
-   * 🔨 鍛冶場：地図を自分でたどって、命令の形を作る（6問）
+   * 🔨 鍛冶場：早見表の作り方で、命令の形を作る（6問）
    *  毎回「どの形から出発して、何をするか」を自分で選ぶ。ルールは1つの形に1つだけ。
    *   手1 出発点（tú の形・yo の形・原形・例外）→ 手2 何をする（例外は形を選ぶ。書きかえは手2のあとにもう1手）→ 手3 接続法の形のうち、この相手・この場面の形を選ぶ（使い分け）
-   *  手を正解するたびに、上の語がその場で変わる（動かすのはそこだけ）。まちがえたら、その手の正解と地図の枝を見せ、同じ枝の別の動詞を最後に1問足す。
-   *  形の計算と「どの枝にどの動詞を出してよいか」は MQ.forge（forge.js）。ここでは、地図の枝が開いているかだけを見る。
+   *  手を正解するたびに、上の語がその場で変わる（動かすのはそこだけ）。まちがえたら、その手の正解と早見表の行を見せ、同じ枝の別の動詞を最後に1問足す。
+   *  形の計算と「どの枝にどの動詞を出してよいか」は MQ.forge（forge.js）。ここでは、早見表の行が開いているかだけを見る。
    * ========================================================= */
   var FG = D.forge || { verbs: [], WHO: [], DERIVED: [], usted: function () { return ''; }, form: function () { return ''; }, can: function () { return false; }, needs: function () { return []; }, isExc: function () { return false; } };
   var FG_ASK = { 'tu': 'tú（1人・仲よし）への命令に', 'usted': 'usted（1人・ていねい）への命令に', 'ustedes': 'ustedes（何人も・ていねい）への命令に', 'vos': 'vosotros（何人も・仲よし）への命令に',
@@ -1455,7 +1450,7 @@
       var up = addXp(zRun.xp + 20); zRun.xp += 20; save();
       var acc = zRun.ok / list.length, g = fgGrow; fgGrow = null;
       showResult({ title: acc === 1 ? 'PERFECT!!' : 'FORJA CLEAR!', sub: '🔨 鍛冶場 ' + list.length + '問', stars: acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1, run: zRun, up: up,
-        note: 'まちがえた枝は、別の動詞でもう1問ふえている。地図の「出発点 → 操作」を、毎回自分でたどれたかな。', retry: { label: '🔨 もう6問', fn: forgeGo },
+        note: 'まちがえた形は、別の動詞でもう1問出しているよ。迷ったら、📋 早見表で作り方を確かめよう。', retry: { label: '🔨 もう6問', fn: forgeGo },
         next: g ? { label: '🏝 島へもどる（島が育つ！）', fn: function () { home({ grow: g }); } } : null, noHome: !!g });
     }
     one();
@@ -1478,7 +1473,7 @@
       steps.forEach(function (s, i) { later(function () { if (alive()) setW(s); }, i * 450); });
       later(function () { if (alive()) then(); }, steps.length * 450 + 250);
     }
-    /* 1手：items＝[{label, ok}]、hi＝まちがえたときに光らせる地図 {nodes, start} */
+    /* 1手：items＝[{label, ok}]、hi＝まちがえたときに光らせる行 {nodes, start} */
     function hand(prompt, items, hi, why, ok, two) {
       var ans = -1; items.forEach(function (x, i) { if (x.ok) ans = i; });
       $('.forge2-step', c).innerHTML = prompt;
@@ -1488,7 +1483,7 @@
         if (i === ans) { Sfx.whoosh(); return ok(); }
         miss(zRun, c); c.classList.add('is-ng');
         $('.qres', c).innerHTML = '<b class="rk ng">❌ 正解は「' + esc(items[ans].label) + '」</b><p class="forge2-why">' + why + '</p>';
-        var m = el('div', 'card board-tbl cmap-card forge2-map', '<div class="qtag">🗺 光っている所が、この手の答え</div>' + mapHtml(hi.nodes, { hiStart: hi.start, focus: true }));
+        var m = el('div', 'card board-tbl cmap-card forge2-map', '<div class="qtag">📋 光っている行を見てみよう</div>' + mapHtml(hi.nodes, { hiStart: hi.start, focus: true }));
         mapMoreBind(m, hi.nodes);
         zMain.appendChild(m); mapReveal(m, zMain, 150);
         later(function () { if (alive()) finish(false); }, 350);
@@ -1553,7 +1548,7 @@
     var hi1 = exc ? { nodes: [exNode] } : startK === 'tu' ? { nodes: ['tu'], start: 's-tu' } : startK === 'inf' ? { nodes: ['vos'], start: 's-inf' } : { nodes: [who], start: 's-yo' };
     var items1 = [{ label: 'tú の形　' + v.tu, ok: !exc && startK === 'tu' }, { label: 'yo の形　' + v.yo, ok: !exc && startK === 'yo' }, { label: '原形　' + v.inf, ok: !exc && startK === 'inf' }];
     if (exc || fgOpen('tu4a') || fgOpen('tu4b') || fgOpen('oy4')) items1.push({ label: '例外（覚えた形）', ok: exc });
-    hand('出発点は？', items1, hi1, why1, function () {
+    hand('どの形から作る？', items1, hi1, why1, function () {
       if (exc) return later(function () { if (alive()) h2(); }, 300);
       seq([startK === 'tu' ? v.tu : startK === 'inf' ? v.inf : v.yo], h2);
     });
@@ -1582,7 +1577,7 @@
     list.sort(function (a, b) { return S.weak[b].ids.length - S.weak[a].ids.length || LESSON['L' + a].ord - LESSON['L' + b].ord; });
     return list[0] || 0;
   }
-  var REMEDY_KEEP = { show: 1, forge: 1, cast: 1, tapwho: 1, ask: 1, tip: 1, map: 1 };
+  var REMEDY_KEEP = { show: 1, note: 1, forge: 1, cast: 1, tapwho: 1, ask: 1, tip: 1, map: 1 };
   function remedyLesson(no) {
     var L = LESSON['L' + no], ids = (S.weak[no] ? S.weak[no].ids : []).slice(0, 4), steps = [];
     steps.push({ t: 'say', x: oracleNo(L) + '「' + L.ti + '」で、\nまちがえた問題があったね。\n1回で覚えきれないのは、あたりまえ。\n要点だけ、さっともう一度いこう！' });
@@ -1615,9 +1610,11 @@
   /* 復習でまちがえたときの「📜 ヒント」：その神託の Tips と表 */
   function hintModal(no) {
     var L = LESSON['L' + no], tips = L.steps.filter(function (st) { return st.t === 'tip'; }), shows = L.steps.filter(function (st) { return st.t === 'show' && st.tbl; });
+    var notes = L.steps.filter(function (st) { return st.t === 'note'; });
     modal('<h3 class="m-h">📜 ' + esc(oracleNo(L)) + '　' + esc(L.ti) + '</h3>' +
       tips.map(function (tip) { return '<div class="card tip"><b class="tip-ti">' + esc(tip.ti) + '</b><div class="tip-x">' + ja(tip.x) + '</div>' + (tip.why ? '<details><summary>🤔 なぜ？</summary><p>' + ja(tip.why) + '</p></details>' : '') + '</div>'; }).join('') +
       shows.map(function (st) { return '<div class="card board-tbl"><div class="qtag">📋 ' + esc(st.cap || '') + '</div><table class="tbl">' + st.tbl.map(function (r) { return '<tr><th class="es-cell">' + esHtml(r[0]) + '</th><td class="es-cell">' + esHtml(r[1]) + '</td></tr>'; }).join('') + '</table></div>'; }).join('') +
+      notes.map(function (st) { return '<div class="card board-tbl note"><div class="qtag">📖 ' + esc(st.ti) + '</div>' + tblHtml(st.tbl) + '<ul class="nt">' + st.li.map(function (x) { return '<li>' + ja(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
       '<p class="m-note">この神託は、復習のあとで「🩹 おさらい」できるよ。</p>', 'hint-m');
     glossAll($('#mbody'));
   }
@@ -1840,7 +1837,7 @@
     $$('.tabs button', d).forEach(function (b) { b.addEventListener('click', function () { Sfx.tap(); dexScreen(b.getAttribute('data-tab')); }); });
     var body = $('.dex-body', d);
     if (tab === 'tips') {
-      body.innerHTML = '<div class="card cmap-card"><div class="qtag">🗺 命令の地図　' + mapOpenN() + ' / ' + MAP.nodes.length + '</div>' + mapHtml([]) + '</div>' +
+      body.innerHTML = '<div class="card cmap-card"><div class="qtag">📋 命令の早見表　' + mapOpenN() + ' / ' + MAP.nodes.length + '</div>' + mapHtml([]) + '</div>' +
         '<p class="dex-note">神託で手に入れたコツ。🤔 なぜ？ を開くと理由が読めるよ。</p>' + TIPS.map(function (t) {
         var st = t.tip, have = S.tips[st.id];
         return have ? '<div class="card tip"><div class="tip-h"><span>' + esc(oracleNo(t.L)) + '</span></div><b class="tip-ti">' + esc(st.ti) + '</b><div class="tip-x">' + ja(st.x) + '</div>' + (st.why ? '<details><summary>🤔 なぜ？</summary><p>' + ja(st.why) + '</p></details>' : '') + '</div>'

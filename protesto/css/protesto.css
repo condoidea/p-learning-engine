@@ -149,6 +149,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .spot:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .spot .em { font-size: 38px; filter: sepia(.25) saturate(.9); } .spot small { font-size: 15px; font-weight: 700; margin-top: 4px; }
 .spot.seen { opacity: .5; box-shadow: none; }
+.spot.lock { opacity: .4; box-shadow: none; border-style: dashed; }
 .spot .ck { position: absolute; top: 4px; right: 8px; font-style: normal; color: var(--green); font-weight: 900; }
 
 /* ボード */
@@ -162,6 +163,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nes, .qes, .tles { font-family: var(--es); font-size: 21px; line-height: 1.4; margin: 0; }
 .nja { margin: 0; font-size: 14.5px; color: var(--ink2); }
 .nx2 { margin: 8px 0 0; font-size: 15px; line-height: 1.7; }
+/* ノートの説明：1行ずつ出る箇条。新しい行（.now）に朱の印をつけ、前の行は少し下げる */
+.nt { list-style: none; margin: 6px 0 0; padding: 0; }
+.nt li { position: relative; padding: 6px 0 6px 18px; font-size: 16px; line-height: 1.7; border-top: 1px dashed var(--ink3); }
+.nt li::before { content: ''; position: absolute; left: 3px; top: 1.05em; width: 7px; height: 7px; border-radius: 50%; background: var(--ink3); }
+#ref .nt li { opacity: .78; }
+#ref .nt li.now { opacity: 1; animation: ntIn .35s ease both; }
+.nt li.now::before { background: var(--red); }
+@keyframes ntIn { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { #ref .nt li.now { animation: none; } }
 .why summary { font-size: 14px; color: var(--ink2); cursor: pointer; }
 .cpt { border-bottom: 1.5px solid currentColor; padding-bottom: 1px; }
 .k-up { color: var(--red); font-weight: 700; } .k-dn { color: var(--blue); font-weight: 700; }

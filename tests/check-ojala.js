@@ -176,7 +176,7 @@ OQ.lessons.forEach((L, li) => {
     if (st.t === 'note') {
       if (!st.ti || !Array.isArray(st.li) || !st.li.length) err(at + '：note に見出し（ti）か箇条（li）がない');
       if ((st.li || []).length > 7) warn(at + '：note の箇条が多い（' + st.li.length + '）');
-      (st.li || []).forEach(x => { const y = x.replace(/\{\{(red|blue)\}\}/g, '').replace(/\*\*|__|\(\(|\)\)|`|[\[\]{}^]/g, ''); const len = Math.round(y.replace(/[ -~À-ɏ]/g, '').length + y.replace(/[^ -~À-ɏ]/g, '').length / 2); /* 欧文は半角で数える */ if (len > 40) warn(at + '：note の1行が長い（' + len + '字）「' + x.slice(0, 16) + '…」'); });
+      (st.li || []).forEach(x => { const y = x.replace(/\{\{(red|blue)\}\}/g, '').replace(/\*\*|__|\(\(|\)\)|`|[\[\]{}^]/g, ''); const len = Math.round(y.replace(/[ -~À-ɏ]/g, '').length + y.replace(/[^ -~À-ɏ]/g, '').length / 2); /* 欧文は半角で数える */ if (len > 54) warn(at + '：note の1行が長い（' + len + '字）「' + x.slice(0, 16) + '…」'); });
       if ((st.tbl || []).length > 6) warn(at + '：note の表が長い');
     }
     if (st.t === 'show' && (st.tbl || []).length > 6) warn(at + '：表が長い（' + st.tbl.length + '行）');

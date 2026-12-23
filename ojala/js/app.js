@@ -919,7 +919,7 @@
       sealOk = false; miss(run, c); stamp(c, i, true);
       var res = $('.qres', c);
       /* 見せたいのは「届いた先の誤解の返事」。パロマの吹き出しで隠さず、返事の下に一言だけ添えて、返事が見える位置までボードを送る */
-      res.innerHTML = '<div class="misreply"><b>届いた先で……</b><p>' + ja(st.mis) + '</p><p class="mis-fix">' + (want ? 'que のあとは、事実として述べない → <i class="wx red"></i>赤（接続法）' : 'que のあとは、事実として述べる → 🔵 青（直説法）') + '</p></div>';
+      res.innerHTML = '<div class="misreply"><b>届いた先で……</b><p>' + ja(st.mis) + '</p><p class="mis-fix">' + ja(String(st.why || '').split('\n')[0]) + '</p></div>';
       glossAll(res);
       later(function () {
         var r = res.getBoundingClientRect(), B = boardEl.getBoundingClientRect();
@@ -1588,6 +1588,7 @@
     var L = LESSON['L' + no], tips = L.steps.filter(function (st) { return st.t === 'tip'; }), shows = L.steps.filter(function (st) { return st.t === 'show' && st.tbl; });
     modal('<h3 class="m-h">📜 ' + esc(oracleNo(L)) + '　' + esc(L.ti) + '</h3>' +
       tips.map(function (tip) { return '<div class="card tip"><b class="tip-ti">' + esc(tip.ti) + '</b><div class="tip-x">' + ja(tip.x) + '</div>' + (tip.why ? '<details><summary>なぜ？</summary><p>' + ja(tip.why) + '</p></details>' : '') + '</div>'; }).join('') +
+      L.steps.filter(function (st) { return st.t === 'note'; }).map(function (st) { return '<div class="card board-tbl note"><div class="qtag">📖 ' + esc(st.ti) + '</div>' + (st.tbl ? '<table class="tbl">' + st.tbl.map(function (r) { return '<tr><th class="es-cell">' + esHtml(r[0]) + '</th><td class="es-cell">' + esHtml(r[1]) + '</td></tr>'; }).join('') + '</table>' : '') + '<ul class="nt">' + st.li.map(function (x) { return '<li>' + ja(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
       shows.map(function (st) { return '<div class="card board-tbl"><div class="qtag">' + esc(st.cap || '') + '</div><table class="tbl">' + st.tbl.map(function (r) { return '<tr><th class="es-cell">' + esHtml(r[0]) + '</th><td class="es-cell">' + esHtml(r[1]) + '</td></tr>'; }).join('') + '</table></div>'; }).join('') +
       '<p class="m-note">この依頼は、読み返しのあとで「🩹 おさらい」できるよ。</p>', 'hint-m');
     glossAll($('#mbody'));
@@ -1598,12 +1599,12 @@
    *  分野ごとの正解数を出し、まちがえた依頼は「🩹 おさらい」へ。合格ライン 70%
    * ========================================================= */
   var TOPICS = [
-    { id: 'wish', ti: '願いの que と形（-ar は e・-er・-ir は a）', L: [1, 2], n: 4 },
-    { id: 'feel', ti: '気持ちの que と例外の形（vaya・sea・esté・haya）', L: [3], n: 3 },
-    { id: 'doubt', ti: '疑い・必要（no creo que・es necesario que）と直説法', L: [4], n: 4 },
-    { id: 'yet', ti: 'まだのこと・目的（cuando・antes de que・para que）', L: [5], n: 3 },
-    { id: 'who', ti: 'さがしている人（busco…que・no hay nadie que）', L: [6], n: 3 },
-    { id: 'tell', ti: '伝える／頼む（dile que viene・dile que venga）', L: [7], n: 3 }
+    { id: 'wish', ti: '願いの que と形の作り方（quiero que・espero que）', L: [1, 2], n: 4 },
+    { id: 'ex6', ti: '形を覚える6つの動詞と ojalá（sea・esté・vaya）', L: [3], n: 3 },
+    { id: 'tell', ti: '頼みごと・伝言と原形（pedir que・dile que）', L: [4], n: 3 },
+    { id: 'doubt', ti: '感情・疑い・必要の que と直説法', L: [5], n: 4 },
+    { id: 'who', ti: '人や物を説明する que（busco … que・no hay nadie que）', L: [6], n: 3 },
+    { id: 'yet', ti: '時・目的（cuando・antes de que・para que）', L: [7], n: 3 }
   ];
   var EXAMK = { pick: 1, form: 1, mood: 1, ng: 1, bug: 1, ja: 1 };
   function topicOf(q) { for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].L.indexOf(q.L) >= 0) return TOPICS[i]; }
