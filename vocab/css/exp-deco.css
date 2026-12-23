@@ -1,0 +1,27 @@
+/* 「今日 EXP」の枠の飾り（exp-deco.js）。どれも枠の線の上に重ねるだけで、枠の大きさは変えない */
+.st[data-xd] { position: relative; }
+.xd { position: absolute; top: -1px; right: -1px; bottom: -1px; left: -1px; pointer-events: none;
+  --xd-gold: #f3c767; --xd-star: #f3c767; --xd-leaf: #86ad78; --xd-gem1: #c3a6e8; --xd-gem2: #f58ea0; --xd-gem3: #a9d5dd; --xd-glow: rgba(243, 199, 103, .5); }
+/* 英語のスキンは、紺・れんが色・マスタードに寄せる */
+html[data-skin="avenue"] .xd { --xd-gold: #dcae55; --xd-star: #e0a83b; --xd-leaf: #7f9a73; --xd-gem1: #6f8fb8; --xd-gem2: #c4707a; --xd-gem3: #8fb8de; --xd-glow: rgba(224, 168, 59, .45); }
+.xd svg { display: block; }
+.xd > svg { position: relative; overflow: visible; }
+.st[data-xd="2"] .xd::before, .st[data-xd="3"] .xd::before, .st[data-xd="4"] .xd::before, .st[data-xd="5"] .xd::before {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border: 1.5px solid var(--xd-gold); border-radius: 16px; }
+.st[data-xd="5"] .xd::before { box-shadow: 0 0 0 2.5px rgba(243, 199, 103, .22), 0 0 10px 2px var(--xd-glow); }
+.xd-star { fill: var(--xd-star); stroke: var(--xd-star); stroke-width: 1.6; stroke-linejoin: round; }
+.xd-spark { fill: var(--xd-star); }
+.xd-stem { fill: none; stroke: var(--xd-leaf); stroke-width: 1.2; stroke-linecap: round; }
+.xd-leaf { fill: var(--xd-leaf); }
+.xd-berry { fill: var(--xd-gem2); }
+.xd-gem1, .xd-gem2, .xd-gem3 { stroke-width: 1; stroke-linejoin: round; }
+.xd-gem1 { fill: var(--xd-gem1); stroke: var(--xd-gem1); }
+.xd-gem2 { fill: var(--xd-gem2); stroke: var(--xd-gem2); }
+.xd-gem3 { fill: var(--xd-gem3); stroke: var(--xd-gem3); }
+.xd-shine { fill: #fffaf0; opacity: .75; }
+/* 段階が上がったときだけ、1回（0.6秒以内） */
+.xd-new { animation: xd-pop .45s cubic-bezier(.3, 1.5, .6, 1) .15s backwards; }
+.st .xd-new2::before, .st .xd-new5::before { animation: xd-fade .45s ease-out .15s backwards; }
+@keyframes xd-pop { from { opacity: 0; transform: translateY(3px) scale(.3); } }
+@keyframes xd-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .xd-new, .st .xd-new2::before, .st .xd-new5::before { animation: none; } }

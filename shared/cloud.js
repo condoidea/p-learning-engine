@@ -12,6 +12,7 @@
  *    cloud.meta   キーごとに「最後にクラウドとそろえたときの中身（ハッシュ）と、クラウド側の更新時刻」
  *  両方で変わっていたら、
  *    ・単語アプリの進み具合（vocab.〜.v1・plaza.〜.v1）は、単語ごとに合わせる（どちらで覚えた語も残る）
+ *    ・思い出アルバム（vocab.album〜）は、月ごとに合わせる（片方にしかない月も残る）
  *    ・ほかの記録は、あとで変えたほうを残す
  *  合わせる前・負けたほうの版は、クラウドの履歴（kv_history）に置く。
  * ========================================================= */
@@ -35,8 +36,8 @@
   function readJSON(k) { try { return JSON.parse(lsGet(k)) || null; } catch (e) { return null; } }
   function writeJSON(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { /* 容量不足 */ } }
 
-  /* 同期するキー：テスト用・お試し用・このファイル自身・お知らせの既読・広場の街の段階（語数から計算しなおせる）は端末ごと */
-  function tracked(k) { return !/^cloud\.|^le\.news\.|^vocab\.(townmax|domeseen|flmax|flseen|deckseen)|e2e|sandbox/.test(k); }
+  /* 同期するキー：テスト用・お試し用・このファイル自身・お知らせの既読・広場の街の段階（語数から計算しなおせる）・合同卒業式をもう見たか（gradday）は端末ごと */
+  function tracked(k) { return !/^cloud\.|^le\.news\.|^vocab\.(townmax|domeseen|flmax|flseen|deckseen|gradday)|e2e|sandbox/.test(k); }
   function localKeys() {
     var a = [];
     try { for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k && tracked(k)) a.push(k); } } catch (e) { /* */ }
@@ -123,7 +124,42 @@
     }
     return JSON.stringify(R);
   }
-  function merged(k, a, b) { return mergeable(k) && a != null && b != null ? (/^traca\.extra\./.test(k) ? mergeExtra(a, b) : mergeProgress(a, b)) : null; }
+  /* 思い出アルバム（vocab.album〜。vocab/js/album.js）：記念の1枚は早いほう、月は足し合わせ。同じ月は下げない（景色と工事は組）。
+   *  記念に選ばれなかったほうは、その月の1枚に合わせる（導入した月の値は first にしかないことがあるので、捨てると消える）。
+   *  どちらの順で合わせても、同じ文字列になる。形がちがうときは null */
+  function mergeAlbum(a, b) {
+    var NUMS = ['w', 'f', 'k', 's', 'fl'];
+    function entry(e) {
+      if (!e || typeof e !== 'object' || !/^\d{4}-\d{2}-\d{2}$/.test(e.d) || typeof e.t !== 'number' || !isFinite(e.t)) return null;
+      if (!NUMS.every(function (q) { return typeof e[q] === 'number' && e[q] >= 0 && isFinite(e[q]); })) return null;
+      return { d: e.d, t: e.t, w: e.w, f: e.f, k: e.k, s: e.s, fl: e.fl };
+    }
+    function parse(raw) {
+      var o;
+      try { o = JSON.parse(raw); } catch (x) { return null; }
+      if (!o || o.v !== 1 || !o.m || typeof o.m !== 'object' || Array.isArray(o.m)) return null;
+      var r = { first: entry(o.first), m: {} };
+      return r.first && Object.keys(o.m).every(function (k) { return /^\d{4}-\d{2}$/.test(k) && (r.m[k] = entry(o.m[k])); }) ? r : null;
+    }
+    var A = parse(a), B = parse(b);
+    if (!A || !B) return null;
+    var x = A.first, y = B.first, sx = JSON.stringify(x), sy = JSON.stringify(y), R = { v: 1, first: y.t < x.t || y.t === x.t && sy < sx ? y : x, m: {} };
+    function up(p, q) {
+      if (!p || !q) return p || q;
+      var far = q.k > p.k || q.k === p.k && q.s > p.s ? q : p, late = q.t > p.t || q.t === p.t && q.d > p.d ? q : p;
+      return { d: late.d, t: late.t, w: Math.max(p.w, q.w), f: Math.max(p.f, q.f), k: far.k, s: far.s, fl: Math.max(p.fl, q.fl) };
+    }
+    var m = {};
+    Object.keys(Object.assign({}, A.m, B.m)).forEach(function (k) { m[k] = up(A.m[k], B.m[k]); });
+    if (sx !== sy) { var lose = R.first === x ? y : x, ym = lose.d.slice(0, 7); m[ym] = up(m[ym], lose); }
+    Object.keys(m).sort().forEach(function (k) { R.m[k] = m[k]; });
+    return JSON.stringify(R);
+  }
+  function merged(k, a, b) {
+    if (a == null || b == null) return null;
+    if (/^vocab\.album/.test(k)) return mergeAlbum(a, b);
+    return mergeable(k) ? (/^traca\.extra\./.test(k) ? mergeExtra(a, b) : mergeProgress(a, b)) : null;
+  }
 
   /* 中身の指紋（FNV-1a 32bit＋長さ）。null は「キーがない」 */
   function hv(s) {

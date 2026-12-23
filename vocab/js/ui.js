@@ -312,7 +312,7 @@
    *  一度見えた景色はもどらない（TOWN_KEY に、いちばん進んだ段階を覚える。同期はしない：端末ごとに語数から決まる） */
   var TLANG = D.lang || 'es', TSUF = window.VocabDecks && VocabDecks.app && VocabDecks.app.id === 'plaza' ? '.plaza' : TLANG === 'es' ? '' : '.' + TLANG;   /* 覚える名前のうしろ：スペイン語はなし・WORD AVENUE は .en・WORD PLAZA は .plaza */
   if (window.Town && Town.has(TLANG)) Town.use(TLANG);
-  var TOWN_OTHER = null, FLOWER_OTHER = 0, TOWN_KEY = 'vocab.townmax' + TSUF;
+  var TOWN_OTHER = null, FLOWER_OTHER = 0, TOWN_KEY = 'vocab.townmax' + TSUF, ALBUM_KEY = 'vocab.album' + TSUF;
   function townOn() { return !!window.Town && Town.has(TLANG); }
   function townWords() {
     if (TOWN_OTHER === null) {
@@ -527,7 +527,9 @@
   function openDomes() {
     var L = domeList(domeSeen()), all = domeList(Town.STAGES.length); if (!L.length) return;
     $('#sheetBody').innerHTML = '<p class="u-title">🔮 街のスノードーム</p><div class="dm-big"><canvas class="dm-cv" width="' + DOME_W + '" height="' + DOME_H + '"></canvas></div><p class="dm-name"></p><div class="dm-shelf">' +
-      all.map(function (x) { return x.i < domeSeen() ? '<button type="button" class="dm-c" data-i="' + x.i + '" aria-label="' + esc(x.s.name) + '">' + domeThumb(x.s) + '<small>' + esc(x.s.name) + '</small></button>' : '<span class="dm-c no"><i>？</i><small>' + x.s.n + '語〜</small></span>'; }).join('') + '</div>';
+      all.map(function (x) { return x.i < domeSeen() ? '<button type="button" class="dm-c" data-i="' + x.i + '" aria-label="' + esc(x.s.name) + '">' + domeThumb(x.s) + '<small>' + esc(x.s.name) + '</small></button>' : '<span class="dm-c no"><i>？</i><small>' + x.s.n + '語〜</small></span>'; }).join('') + '</div>' + (window.Album ? Album.button(ALBUM_KEY) : '');
+    var al = $('#sheetBody .al-open');
+    if (al) al.addEventListener('click', function () { if (window.Snd) Snd.flip(); Album.open(ALBUM_KEY, $('#sheetBody'), openDomes); $('#sheet .sh').scrollTop = 0; });
     var cv = $('#sheetBody .dm-cv');
     function show(i) {
       var s = Town.STAGES[i], c = cv.getContext('2d'), th = new Image(); cv._spin = (cv._spin || 0) + 1; cv._at = i;
@@ -546,13 +548,15 @@
     if (!townOn()) return '';
     var was = 0; try { was = +localStorage.getItem(TOWN_KEY) || 0; } catch (e) { /* 保存領域が使えない */ }
     was = Math.min(was, Town.STAGES.length);
-    var k = Math.max(was, Town.stageOf(townWords())), up = k > was, q = flowerStage(), fu = q.f > q.was;
+    var k = Math.max(was, Town.stageOf(townWords())), up = k > was, q = flowerStage(), fu = q.f > q.was, wip = Town.step(townWords(), k);
+    /* 📔 今月の1枚。場面を待っている間や、花を次に回すときも、本当の段階で残す */
+    if (window.Album) Album.record(ALBUM_KEY, { w: townWords(), f: FLOWER_OTHER + V.flowers().length, k: k, s: wip, fl: q.f });
     /* 新しいドームがあるときは、「届いた！」の場面が終わるまで、前の景色のまま */
-    if (!domeOff && k > domeSeen() && Town.STAGES[k - 1].dome) { domeSoon(k); return Town.svg(was, null, q.was, null) + domeBtn(); }
+    if (!domeOff && k > domeSeen() && Town.STAGES[k - 1].dome) { domeSoon(k); return Town.svg(was, null, q.was, null, Town.step(townWords(), was)) + domeBtn(); }
     if (up) { try { localStorage.setItem(TOWN_KEY, k); } catch (e) { /* */ } }
     if (up) q.f = q.was, fu = false;   /* 街と花が同時に変わるときは、1つずつ（花は次に開いたとき） */
     if (fu) lsPut(FLMAX_KEY, q.f);
-    return Town.svg(k, up ? was : null, q.f, fu ? q.was : null) + (q.f >= 8 ? '<span class="p-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '') +
+    return Town.svg(k, up ? was : null, q.f, fu ? q.was : null, wip) + (q.f >= 8 ? '<span class="p-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '') +
       (fu ? '<span class="p-new">🌼 広場に「' + Town.FNAME[q.f - 1][0] + '」が ' + Town.FNAME[q.f - 1][1] + '！</span>' : '') + (up ? '<span class="p-new">🏘 広場に「' + Town.STAGES[k - 1].name + '」が ' + (Town.STAGES[k - 1].verb || 'できた') + '！</span>' : '') + domeBtn();
   }
   var CROWN = '<svg class="p-crown" viewBox="0 0 40 16" aria-hidden="true"><path d="M4 11 Q20 3 36 11" stroke="#86ad78" stroke-width="4" fill="none" stroke-linecap="round"/>' + [[5, 11, '#f58ea0'], [12, 7.5, '#fff'], [20, 6, '#ffd36e'], [28, 7.5, '#c3a6e8'], [35, 11, '#f58ea0']].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="' + c[2] + '" stroke="#8a6a58" stroke-width=".8"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="1.4" fill="#fff3c4"/>'; }).join('') + '</svg>';
@@ -642,8 +646,9 @@
     bookSoon();
     $('#hExp').textContent = '+' + (S.day.date ? S.day.exp : 0);
     $('#hGrown').textContent = S.day.grown.length;
+    if (window.ExpDeco) ExpDeco.apply($('#hExp').parentNode, S.day.date ? S.day.exp : 0);
     /* 桁が増えたら、文字を少し小さく（図鑑は4桁どうし・EXP は5桁まで） */
-    [['#hDex', 10], ['#hExp', 6], ['#hGrown', 5]].forEach(function (q) { var e = $(q[0]); e.classList.toggle('long', e.textContent.length >= q[1]); });
+    [['#hDex', 10], ['#hExp', 5], ['#hGrown', 4]].forEach(function (q) { var e = $(q[0]); e.classList.toggle('long', e.textContent.length >= q[1]); });
     $$('.mood button').forEach(function (b) { b.classList.toggle('on', b.dataset.mood === S.settings.mood); });
     var nx = !meet && townOn() ? Town.STAGES.filter(function (s) { return s.dome && s.n > townWords(); })[0] : null;   /* 出会う単語がなくなったら、次に届くドームの影を見せる。押すとデッキの画面 */
     var tiles = [
@@ -1324,7 +1329,7 @@
             var hold = holdOf(s);
             if (need[w.id] <= 0) {
               moveTrack(s, w, close[w.id], 'happy', '出会った！'); captureFx(w, $('.q-card', s), false, true);
-              setTimeout(function () { bondMoment({ w: w, kind: 'meet', next: (V.memory(w.id) || {}).next }, one); }, 650);
+              setTimeout(function () { if (!ses.ended) bondMoment({ w: w, kind: 'meet', next: (V.memory(w.id) || {}).next }, one); }, 650);
             }
             else { moveTrack(s, w, close[w.id], 'happy'); if (hold) after(s, '', one); else setTimeout(one, 900); }
           } else { close[w.id] = Math.max(0.04, close[w.id] - 0.04); moveTrack(s, w, close[w.id], 'meh'); q.push(it); total++; after(s, s._mix || '<div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '</div>', one); }
@@ -1405,11 +1410,11 @@
           if (r.back) { ses.backs++; ses.backIds.push(w.id); }
           if (r.grad) ses.grads.push(w.id);
           if (r.up) levelFx(w, r.up);
-          var moment = r.grad ? 'grad' : r.back ? 'back' : null;
+          var moment = r.back && !r.grad ? 'back' : null;   /* 🎓 卒業の場面は、途中に出さず結果の前にまとめる（finish の gradScene） */
           var line = r.relearn ? '<p class="mem-line">🔁 取り返した。次に会うのは <b>' + daysText(Math.max(0, mem1.next)) + '後</b>（早めにもう一度会って、固める）</p>' : memLine(mem0, mem1);
           var go = function () { after(s, quirkLine(w) + gaugeHtml(w) + (shiny ? '<p class="mem-line shiny">✨ きらきらボーナス：長持ち ＋15%</p>' : '') + line, cb, r.up || holdOf(s) ? 0 : shiny || r.relearn ? 2400 : 1600); };
-          /* 野生から取り戻したとき・卒業したときは「身に付いた瞬間」を見せてから */
-          if (moment) setTimeout(function () { bondMoment({ w: w, kind: moment, prev: mem0 && mem0.s * 0.415, next: mem1 && mem1.next }, go); }, 700);
+          /* 野生から取り戻したときは「身に付いた瞬間」を見せてから（その前に ✕ でやめていたら、結果の上に重ねない） */
+          if (moment) setTimeout(function () { if (!ses.ended) bondMoment({ w: w, kind: moment, prev: mem0 && mem0.s * 0.415, next: mem1 && mem1.next }, go); }, 700);
           else go();
         } else {
           /* まちがえたその場で、とりちがえた相手と、覚え方（例文・💡）をもう一度見せる（読むだけにしない：このあと、もう一度出す） */
@@ -1994,6 +1999,7 @@
         if (ok) {
           V.bonus(id, 1.15);   /* ひと晩こえて思い出せた：いつもの成長に、少しボーナス */
           ses.exp += r.exp;
+          if (r.grad) ses.grads.push(id);
           if (r.up) levelFx(w, r.up);
           after(s, '<div class="meaning' + gcls(w) + '">' + headHtml(w) + ' ＝ <b>' + esc(w.ja) + '</b>' + jxHtml(w) + '</div>', one, r.up ? 0 : 1100);
         } else {
@@ -2639,34 +2645,62 @@
   function daysText(d) { return d < 1 ? '約' + Math.max(1, Math.round(d * 24)) + '時間' : '約' + (d < 10 ? Math.round(d * 10) / 10 : Math.round(d)) + '日'; }
   function bondMoment(o, done) {
     var w = o.w, k = BOND[o.kind], el = document.createElement('div');
-    var gd = o.kind === 'grad' && V.card(w.id) && V.card(w.id).cap ? Math.round((Date.now() - V.card(w.id).cap) / 864e5) : 0;
-    var mem = o.kind === 'grad' ? (gd > 0 ? '🎓 出会ってから ' + gd + '日' : '') + (o.more ? (gd > 0 ? '　' : '') + 'ほかにも ' + o.more + '体が卒業' : '') + (townOn() ? (gd > 0 || o.more ? '　' : '') + '🌼 広場に花が咲くよ' : '')
+    /* 🎓 2体以上の合同卒業式：卒業生が主役なので、自キャラと見送りの子は出さない。並べるのは5体まで（4体は2+2、5体は奥2＋手前3） */
+    var many = o.group, shown = many ? many.slice(0, 5) : [], rows = shown.length > 3 ? [shown.slice(0, 2), shown.slice(2)] : [shown];
+    var gd = o.kind === 'grad' && !o.group && V.card(w.id) && V.card(w.id).cap ? Math.round((Date.now() - V.card(w.id).cap) / 864e5) : 0;
+    var mem = o.kind === 'grad' ? (gd > 0 ? '🎓 出会ってから ' + gd + '日' : '') + (townOn() ? (gd > 0 ? '　' : '') + '🌼 広場に花が咲くよ' : '')
       : o.next != null ? '🌱 次に会うのは ' + daysText(o.next) + '後' + (o.prev != null ? '（前は ' + daysText(o.prev) + '）' : '') : '';
-    el.id = 'bond'; el.className = 'bond k-' + o.kind;
-    el.innerHTML = '<div class="bond-glow"></div><div class="bond-stage"><span class="bond-me">' + Chara.me({ mood: 'happy' }) + '</span><span class="bond-bud">' + cs(w, { mood: o.kind === 'back' ? 'sleep' : 'wow', holo: o.kind === 'grad' }) + '</span></div>' +
-      '<p class="bond-eye">' + esc(pick(k.eye)) + '</p><div class="bond-word">' + (o.label ? esc(o.label) : headHtml(w)) + '</div><div class="bond-ja">' + esc(o.ja || w.ja) + '</div>' +
-      '<p class="bond-line">' + esc(pick(k.line)) + '</p>' + (mem ? '<p class="bond-mem">' + esc(mem) + '</p>' : '') + '<p class="bond-go">タップでつづける</p>' + (o.kind === 'grad' ? crowdHtml(w) : '');
+    el.id = 'bond'; el.className = 'bond k-' + o.kind + (many ? ' k-many' : '');
+    var tail = '<p class="bond-line">' + esc(pick(k.line)) + '</p>' + (mem ? '<p class="bond-mem">' + esc(mem) + '</p>' : '') + '<p class="bond-go">タップでつづける</p>';
+    el.innerHTML = '<div class="bond-glow"></div>' + (many
+      ? '<p class="bond-eye"><small>' + many.length + '体 そろって</small>' + esc(pick(k.eye)) + '</p><div class="bond-grads">' + rows.map(function (r) {
+          return '<div class="bg-row">' + r.map(function (x) { return '<span class="bg-one"><i class="bg-cap">🎓</i><span class="bg-ch">' + cs(x, { mood: 'wow', holo: true }) + '</span><b class="bg-w">' + esc(V.head(x)) + '</b></span>'; }).join('') + '</div>';
+        }).join('') + '</div>' + (many.length > shown.length ? '<p class="bond-rest">ほか ' + (many.length - shown.length) + '体</p>' : '') + tail
+      : '<div class="bond-stage"><span class="bond-me">' + Chara.me({ mood: 'happy' }) + '</span><span class="bond-bud">' + cs(w, { mood: o.kind === 'back' ? 'sleep' : 'wow', holo: o.kind === 'grad' }) + '</span></div>' +
+        '<p class="bond-eye">' + esc(pick(k.eye)) + '</p><div class="bond-word">' + (o.label ? esc(o.label) : headHtml(w)) + '</div><div class="bond-ja">' + esc(o.ja || w.ja) + '</div>' +
+        tail + (o.kind === 'grad' ? crowdHtml(w) : ''));
     document.body.appendChild(el);
+    $$('.bg-w', el).forEach(function (t) { fitEl(t, [16, 15, 14, 13], [1, 1]); });   /* 長い語は字を小さく（それでも入らなければ折り返す） */
+    if (o.kind === 'grad' && !many) fitEl($('.bond-word', el), [30, 27, 24, 21], [1, 2]);   /* 1人の場面の長い語も、せまい画面からはみ出さないように */
     document.body.classList.add('bonding');   /* 花びら・紙ふぶき（#fx）を、この場面の手前に */
     if (window.Snd) { if (o.kind === 'back') Snd.back(); else if (o.kind === 'grad') (Snd.grad ? Snd.grad() : Snd.levelUp(3)); else Snd.capture(); }
-    setTimeout(function () { Speech.say(o.say || V.head(w)); }, 500);
+    /* 合同のときは読み上げない（人数分は長く、1語だけ読むのも変） */
+    var sayT = many ? 0 : setTimeout(function () { Speech.say(o.say || V.head(w)); }, 500);
     var bud = $('.bond-bud', el), canGo = false, tl = null;
     function wake() {
+      if (many) {
+        $$('.bg-ch', el).forEach(function (c, i) { c.innerHTML = cs(shown[i], { mood: 'happy', holo: true }); c.classList.add('joined'); });
+        FX.burst($('.bond-grads', el), 'tile', 36);
+        if (G) G.fromTo($$('.bg-cap', el), { y: 10, scale: 0.3, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: o.quick ? 0.3 : 0.6, stagger: o.quick ? 0 : 0.08, ease: 'back.out(3)' });
+        else $$('.bg-cap', el).forEach(function (c) { c.style.opacity = 1; });
+        return;
+      }
       bud.innerHTML = cs(w, { mood: 'happy', holo: o.kind === 'grad' }); bud.classList.add('joined'); FX.burst(bud, o.kind === 'meet' ? 'petal' : 'tile', 36);
       var h = document.createElement('span'); h.className = 'bond-heart'; h.textContent = o.kind === 'grad' ? '🎓' : o.kind === 'back' ? '💙' : '💛';
       $('.bond-stage', el).appendChild(h);
       if (G) G.fromTo(h, { y: 10, scale: 0.3, opacity: 0 }, { y: -30, scale: 1.2, opacity: 1, duration: 0.6, ease: 'back.out(3)' });
     }
-    if (G) {
+    if (G && o.quick) {
+      /* 🎓 その日の2回目から：約1秒で全員が見えて、すぐ閉じられる */
+      tl = G.timeline()
+        .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2 })
+        .fromTo(many ? $$('.bg-one', el) : bud, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.05, ease: 'back.out(1.6)' }, 0.05)
+        .fromTo($$('.bond-eye, .bond-word, .bond-ja, .bond-rest, .bond-line, .bond-mem, .bond-go', el), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2)
+        .add(function () { canGo = true; }, 0.25)
+        .add(wake, 0.55)
+        .add(function () { FX.rain('tile'); }, 0.55);
+      if (!many) tl.fromTo($$('.bond-crowd span', el), { y: 90 }, { y: 0, duration: 0.35, stagger: 0.03, ease: 'back.out(1.8)' }, 0.2);
+    } else if (G) {
+      var come = many ? $$('.bg-one', el) : bud;
       tl = G.timeline()
         .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3 })
         .fromTo($('.bond-glow', el), { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'power2.out' }, 0)
-        .fromTo(bud, { x: 150, scale: 0.45, filter: o.kind === 'back' ? 'grayscale(1)' : 'none' }, { x: 0, scale: 1, filter: 'grayscale(0)', duration: 1.1, ease: 'power2.out' }, 0.2)
+        .fromTo(come, { x: many ? 60 : 150, scale: 0.45, opacity: many ? 0 : 1, filter: o.kind === 'back' ? 'grayscale(1)' : 'none' }, { x: 0, scale: 1, opacity: 1, filter: 'grayscale(0)', duration: many ? 0.8 : 1.1, stagger: 0.08, ease: 'power2.out' }, 0.2)
         .add(wake, 1.3)
-        .fromTo(bud, { y: 0 }, { y: -22, duration: 0.22, yoyo: true, repeat: 1, ease: 'power1.out' }, 1.3)
+        .fromTo(many ? $('.bond-grads', el) : bud, { y: 0 }, { y: many ? -10 : -22, duration: 0.22, yoyo: true, repeat: 1, ease: 'power1.out' }, 1.3)
         .fromTo($('.bond-eye', el), { y: 14, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, 1.0)
-        .fromTo($('.bond-word', el), { opacity: 0, letterSpacing: '0.4em' }, { opacity: 1, letterSpacing: '0em', duration: 0.9, ease: 'power3.out' }, 1.2)
-        .fromTo($('.bond-ja', el), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5 }, 1.7)
+        .fromTo($$('.bond-word', el), { opacity: 0, letterSpacing: '0.4em' }, { opacity: 1, letterSpacing: '0em', duration: 0.9, ease: 'power3.out' }, 1.2)
+        .fromTo($$('.bond-ja, .bond-rest', el), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5 }, 1.7)
         .fromTo($('.bond-line', el), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 2.1)
         /* 「もう、知らない単語じゃない。」が出はじめたら、タップで先へ進める（2026-11-29 依頼者。
          *  それより前の、キャラが来て色が戻る・音が鳴る所はごほうびなので飛ばさない＝v14 の失敗） */
@@ -2682,6 +2716,7 @@
       if (!canGo) return;
       canGo = false;
       if (tl) tl.kill();   /* 途中で飛ばしたとき：残りの文字の出方を止めて、そのまま消える */
+      clearTimeout(sayT);   /* すぐ閉じたとき、あとから読み上げない */
       if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* 読み上げを止められない */ } }   /* 読み上げを次の画面に残さない */
       var end = function () { el.remove(); document.body.classList.remove('bonding'); done && done(); };
       if (G) G.to(el, { opacity: 0, duration: 0.3, onComplete: end }); else end();
@@ -2694,11 +2729,17 @@
     ids = ids.filter(function (id) { return S.cards[id].lv >= 2; }).concat(ids.filter(function (id) { return S.cards[id].lv < 2; })).slice(0, 7);
     return '<div class="bond-crowd">' + ids.map(function (id) { return '<span>' + cs(V.word(id), { mood: 'happy' }) + '</span>'; }).join('') + '</div>';
   }
-  /* あそび場で卒業した子：遊んでいる間は出さず、結果の前に1回だけ場面を見せる（何体いても1回） */
-  function gradScene(then) {
-    var g = (ses.grads || []).filter(function (id) { return V.word(id); });
+  /* 🎓 卒業した子：学習・あそび場の途中では出さず、結果の前に1回だけ場面を見せる（何体いても1回）。
+   *  その日の2回目からは短く。「今日は見せた」はこの端末だけで覚える（GRADDAY_KEY。同期しない） */
+  var GRADDAY_KEY = 'vocab.gradday' + TSUF;
+  function gradShownToday() {
+    try { var t = V.today(); if (localStorage.getItem(GRADDAY_KEY) === t) return true; localStorage.setItem(GRADDAY_KEY, t); } catch (e) { /* 保存できない：毎回ふつうの長さ */ }
+    return false;
+  }
+  function gradScene(then, list) {
+    var g = (list || ses.grads || []).map(function (id) { return V.word(id); }).filter(Boolean);
     if (!g.length) return then();
-    bondMoment({ w: V.word(g[0]), kind: 'grad', more: g.length - 1 }, then);
+    bondMoment({ w: g[0], kind: 'grad', group: g.length > 1 ? g : null, quick: gradShownToday() }, then);
   }
 
   /* ---- 🤝 なつかせる：もうすぐしおれる子に、しおれる前に会いに行く ----
@@ -2966,8 +3007,13 @@
    * 結果
    * ========================================================= */
   function finish() {
+    if (ses.ended) return;   /* ✕ でやめたあと、待っていた次の問いが終わっても、場面と結果を2回出さない */
+    ses.ended = true;
     var did = ses.caught.length + ses.ups.length + ses.ok + ses.ng + ses.met.length;
     if (!did) { go('home'); return; }
+    gradScene(showResult);
+  }
+  function showResult() {
     if (window.Snd) Snd.finish();
     go('done');
     var grown = []; ses.caught.concat(ses.ups, ses.backIds).forEach(function (id) { if (grown.indexOf(id) < 0) grown.push(id); });
@@ -4511,6 +4557,8 @@
     push: function (stage, hard) { startPush(stage || 0, hard); return !!PSH; },
     bingoHard: function () { startBingo(true, null, true); return !!BNG; },
     rage: function () { startBoss(true); return true; },
+    /* 🎓 卒業の場面だけを出す（?debug のときだけ）。ids の数で1人・合同が変わる。閉じたら VUI.bondDone が true */
+    grads: function (ids) { if (!isDebug()) return false; window.VUI.bondDone = false; gradScene(function () { window.VUI.bondDone = true; }, ids || []); return true; },
     /* 💫 身に付いた瞬間を出す（?debug のときだけ）。kind：'meet' | 'back' | 'grad'。閉じたら VUI.bondDone が true */
     fx: function (el, kind, n) { if (!isDebug()) return; if (el) FX.burst(el, kind, n); else FX.rain(kind); },   /* ?debug：正解の花・星を飛ばす */
     bond: function (id, kind) { if (!isDebug()) return false; var w = V.word(id) || D.words[0]; window.VUI.bondDone = false; bondMoment({ w: w, kind: kind || 'meet', next: 1 }, function () { window.VUI.bondDone = true; }); return true; },

@@ -1,0 +1,41 @@
+/* =========================================================
+ * album.css — 月ごとの思い出アルバム（album.js）。色と書体はスキンの CSS 変数
+ *  高さは字の長さで変わらないように決めておく（ページをめくっても、矢印が動かない）
+ * ========================================================= */
+/* 棚に置く写真帳 */
+.al-open { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 14px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); font-size: 16px; font-weight: 900; }
+.al-open svg { width: 44px; height: 40px; flex: none; }
+
+.al-book { overflow: hidden; border-radius: 20px; background: #fffaf0; border: 1px solid var(--line); box-shadow: 0 3px 10px rgba(90, 60, 20, .12); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.al-page { padding: 12px 14px; }
+.al-date { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 52px; margin: 0 0 8px; white-space: nowrap; }
+.al-date b { font-size: 21px; line-height: 30px; }
+.al-date small { height: 20px; font-size: 15px; line-height: 20px; color: var(--muted); }
+.al-date small:empty { display: none; }
+/* 写真：白いふちと薄い影、四隅の留め */
+.al-photo { position: relative; padding: 7px; background: #fff; border-radius: 6px; box-shadow: 0 2px 7px rgba(90, 60, 20, .2); }
+.al-photo i { position: absolute; width: 22px; height: 22px; background: #f3c767; opacity: .9; pointer-events: none; }
+.al-photo i:nth-of-type(1) { left: -3px; top: -3px; border-radius: 5px 0 0 0; -webkit-clip-path: polygon(0 0, 100% 0, 0 100%); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.al-photo i:nth-of-type(2) { right: -3px; top: -3px; border-radius: 0 5px 0 0; -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.al-photo i:nth-of-type(3) { left: -3px; bottom: -3px; border-radius: 0 0 0 5px; -webkit-clip-path: polygon(0 0, 100% 100%, 0 100%); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.al-photo i:nth-of-type(4) { right: -3px; bottom: -3px; border-radius: 0 0 5px 0; -webkit-clip-path: polygon(100% 0, 100% 100%, 0 100%); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.al-town { aspect-ratio: 360 / 130; overflow: hidden; border-radius: 3px; }
+/* 広場では重ねて置く街（vocab.css の .p-town）を、写真の中では普通に置く */
+.al-town .p-town { position: static; display: block; width: 100%; height: auto; }
+.al-count { display: flex; justify-content: center; align-items: baseline; gap: 16px; height: 34px; margin: 10px 0 0; font-size: 15px; line-height: 34px; white-space: nowrap; }
+.al-count b { margin-left: 4px; font-size: 21px; color: var(--accent); }
+@media (max-width: 340px) { .al-page { padding: 12px 8px; } .al-count { gap: 10px; } .al-count b { margin-left: 2px; font-size: 18px; } }
+.al-none { margin: 0; padding: 40px 0; text-align: center; font-size: 15px; }
+
+.al-nav { display: flex; justify-content: space-between; gap: 12px; }
+.al-arrow { flex: 1; min-height: 52px; border-radius: 16px; background: var(--card); border: 2px solid var(--line-strong); font-size: 20px; }
+.al-arrow:disabled { opacity: .3; }
+.al-back { min-height: 46px; font-size: 16px; }
+
+.al-from-r { animation: al-r .25s ease-out; }
+.al-from-l { animation: al-l .25s ease-out; }
+@keyframes al-r { from { transform: translateX(56px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes al-l { from { transform: translateX(-56px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .al-from-r, .al-from-l { animation: none; } }
+/* 見出しの絵は、棚のボタンと同じ写真帳にする */
+.al-title svg { width: 1.3em; height: 1.2em; margin-right: 8px; vertical-align: -0.25em; }

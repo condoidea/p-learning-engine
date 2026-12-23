@@ -953,11 +953,30 @@ body.bonding #fx { z-index: 86; }
 /* 🎓 卒業の場面：見送りの子たち */
 .bond.k-grad { padding-bottom: 92px; }
 .k-grad .bond-eye { font-size: 38px; }
-.k-grad .bond-line { white-space: pre-line; }
+.k-grad .bond-line { white-space: pre-line; text-wrap: balance; }
+.k-grad .bond-word { align-self: stretch; }
+.k-grad .bond-word.bng-brk { white-space: normal; }
 .bond-crowd { position: absolute; left: 50%; bottom: max(6px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; justify-content: center; width: min(100%, 440px); overflow: hidden; padding-top: 14px; }
 .bond-crowd span { flex: 0 1 60px; min-width: 0; }
 .bond-crowd .chara { width: 100%; animation: bob 1.4s ease-in-out infinite; }
 .bond-crowd span:nth-child(2n) .chara { animation-delay: -.7s; }
+/* 🎓 合同卒業式（2体以上）：卒業生を横にゆるく並べる（4・5体は奥と手前の2列）。見送りの子は出さない */
+.bond.k-grad.k-many { padding-bottom: 24px; }
+.k-many .bond-eye { margin: 0; font-size: 38px; line-height: 1.2; }
+.bond-eye small { display: block; font-size: 20px; color: var(--ink); white-space: nowrap; }
+.bond-grads { position: relative; width: min(100%, 420px); margin: 6px 0 0; }
+.bg-row { display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
+.bg-one { position: relative; flex: 0 1 31%; min-width: 0; padding-top: 14px; }
+.bg-row .bg-one:nth-child(2) { margin-bottom: 8px; }
+.bg-ch { display: block; width: min(100%, 92px); margin: 0 auto; }
+.bg-ch .chara { width: 100%; }
+.bg-ch.joined .chara { animation: bob 1.6s ease-in-out infinite; }
+.bg-row .bg-one:nth-child(2n) .chara { animation-delay: -.8s; }
+.bg-cap { position: absolute; left: 0; right: 0; top: 0; font-style: normal; font-size: 20px; line-height: 1; opacity: 0; z-index: 1; }
+.bg-w { display: block; height: 34px; overflow: visible; font-family: var(--f-es); font-size: 17px; font-weight: 800; line-height: 22px; white-space: nowrap; }
+.bg-w.bng-brk { white-space: normal; overflow-wrap: anywhere; line-height: 1.1; }
+.bond-rest { position: relative; margin: 2px 0 0; font-size: 16px; font-weight: 700; color: var(--muted); }
+@media (max-height: 620px) { .bg-ch { width: min(100%, 68px); } .k-many .bond-eye { font-size: 32px; } .k-many .bond-line { margin-top: 4px; } .k-many .bond-go { margin-top: 8px; } }
 
 /* 🏘 広場の街（town.js）。キャラの並ぶ所（.p-in）は前と同じ高さ240。その上に空と街の分だけ広げる */
 .plaza.town { height: 290px; }
@@ -1068,4 +1087,4 @@ body.bonding #fx { z-index: 86; }
 .stats .st:not(.dex-st) { display: flex; align-items: baseline; align-content: center; flex-wrap: wrap; gap: 0 3px; padding: 6px 12px; }
 .stats .st:not(.dex-st) small { flex: 1 0 auto; font-size: 12px; }
 .stats .st b { white-space: nowrap; } .stats .st:not(.dex-st) b { line-height: 1.2; } .stats .st b.long { font-size: 19px; }
-@media (max-width: 350px) { .stats .st.st { padding-left: 9px; padding-right: 9px; } .stats .st:not(.dex-st) { padding-left: 9px; padding-right: 9px; } .stats .st b.long { font-size: 17px; } .st .rel { gap: 1px 4px; } .st .rel span { gap: 2px; font-size: 11px; } .st .rel b { font-size: 11.5px; } }
+@media (max-width: 350px) { .stats .st.st { padding-left: 9px; padding-right: 9px; } .stats .st:not(.dex-st) { padding-left: 9px; padding-right: 9px; } .stats .st b.long { font-size: 16px; } .stats .st:not(.dex-st) { flex-wrap: nowrap; gap: 0 2px; } .stats .st:not(.dex-st) small { font-size: 11px; white-space: nowrap; } .stats .st:not(.dex-st) .unit { margin-left: 1px; } .st .rel { gap: 1px 4px; } .st .rel span { gap: 2px; font-size: 11px; } .st .rel b { font-size: 11.5px; } }

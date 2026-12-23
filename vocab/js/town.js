@@ -6,6 +6,8 @@
  *  ・dome：届くスノードームの名前（vocab/img/dome/<名前>.webp と -s.webp。作り方は tools/dome/）。ドームのない段階は dome を書かない
  *  ・段階を足すとき：STAGES に { n: 語数, name, dome, z, svg } を1行足すだけ（1万語・12段階まで広げる予定。いまは8つ）。
  *    並びは n の小さい順。z は重なりの順（小さいほど奥。1以下は手前の丘より奥）
+ *  ・🏗 工事中：次の景色は、そこまでの区間の 20・40・60・80% で少しずつできる（Town.step → svg の step）。
+ *    段階ごとの wip(p)（p＝1〜4）が、いまの部品をクリップ・拡縮して、共通の小物を添える（画像や別の絵は持たない）。p=4 でも全景は見せない。wip がなければ工事の絵は出ない
  *  ・絵柄：絵本の挿絵ふう。濃い輪郭線は使わない。淡い色・丸い角（同じ色の太い線で角を丸める）・反った屋根・右側にうすい影
  *  ・絵の座標は 360×130。地面は y 95 から下。x の割りふり：
  *    木 0〜28｜家 30〜97｜海の見えるすき間 98〜126｜鐘の塔 128〜146｜大聖堂 154〜216｜水道橋の見えるすき間 217〜249｜家 250〜334｜木 332〜360
@@ -47,18 +49,18 @@
   function tuft(x, y) { return S('M' + x + ' ' + y + ' q-1 -3 -2.500 -4 M' + x + ' ' + y + ' v-5 M' + x + ' ' + y + ' q1 -3 2.500 -4', '#8fb27c', 1.1); }
   function flower(x, y, c) { return S('M' + x + ' ' + y + ' v-3.500', '#8fb27c', 0.9) + C(x, y - 4.4, 1.7, c) + C(x, y - 4.4, 0.7, '#fff3c4'); }
   function cypress(x, y, h) { return S('M' + x + ' ' + y + ' v-4', '#a9805f', 1.6) + P('M' + x + ' ' + (y - h) + ' C' + (x + 5.5) + ' ' + (y - h * 0.5) + ' ' + (x + 5) + ' ' + (y - 3) + ' ' + x + ' ' + (y - 2.5) + ' C' + (x - 5) + ' ' + (y - 3) + ' ' + (x - 5.5) + ' ' + (y - h * 0.5) + ' ' + x + ' ' + (y - h) + 'z', '#7fa587') + P('M' + x + ' ' + (y - h + 2) + ' C' + (x - 4) + ' ' + (y - h * 0.5) + ' ' + (x - 4) + ' ' + (y - 6) + ' ' + (x - 1) + ' ' + (y - 4) + ' Q' + (x - 1.5) + ' ' + (y - h * 0.5) + ' ' + x + ' ' + (y - h + 2) + 'z', '#a3c3a0', 0.8); }
-  function orange(x, y, f) {
+  function orange(x, y, f, bare) {   /* bare＝育ちかけ：1は実も花もなし・2は花だけ */
     var s = '<g transform="translate(' + x + ' ' + y + ') scale(' + f + ' 1)"><ellipse cx="0" cy="0" rx="13" ry="2.200" fill="#a9805f" opacity=".18"/>' + P('M-2.600 0 Q-1.200 -7 -2 -15 H2 Q1.400 -7 3 0 Q0 1 -2.600 0z', '#b48a68') + S('M0 -11 Q3 -14 6 -17 M0 -13 Q-3 -16 -6 -18', '#b48a68', 1.6);
     [[-9, -21, 8, '#86ad78'], [9, -20, 8, '#7ca271'], [0, -19, 9, '#7ca271'], [-6, -30, 8.5, '#9cbf87'], [6, -30, 8.5, '#8fb57d'], [0, -36, 7.5, '#abca92'], [-9, -27, 3.5, '#b7d39d'], [-2, -38, 3, '#c3dba8']].forEach(function (c) { s += C(c[0], c[1], c[2], c[3]); });
-    [[-10, -20], [-3, -26], [6, -22], [10, -28], [1, -34], [-7, -33], [2, -17]].forEach(function (c) { s += C(c[0], c[1], 2.3, '#f6a55c') + C(c[0] - 0.7, c[1] - 0.8, 0.75, '#ffe0b5'); });
-    [[4, -39], [-12, -27], [12, -20]].forEach(function (c) { s += C(c[0], c[1], 1.2, '#fffaf0'); });
+    if (!bare) [[-10, -20], [-3, -26], [6, -22], [10, -28], [1, -34], [-7, -33], [2, -17]].forEach(function (c) { s += C(c[0], c[1], 2.3, '#f6a55c') + C(c[0] - 0.7, c[1] - 0.8, 0.75, '#ffe0b5'); });
+    if (bare !== 1) [[4, -39], [-12, -27], [12, -20]].forEach(function (c) { s += C(c[0], c[1], 1.2, '#fffaf0'); });
     return s + tuft(-7, 1) + flower(8, 1, '#f7b0a8') + flower(-11, 1.5, '#fff') + '</g>';
   }
-  function mill(x, y, k, a) {
+  function mill(x, y, k, a, n) {   /* n＝付いた羽根の数（省くと4枚） */
     var s = '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><ellipse cx="1" cy="0" rx="13" ry="2.200" fill="#6f8a5c" opacity=".25"/>' + B('M-8.500 0 Q-7.200 -13 -6.500 -24 H6.500 Q7.200 -13 8.500 0z', '#fffaf0') + P('M2.500 0 V-24 H6.500 Q7.200 -13 8.500 0z', '#b9a08c', 0.2) + B('M-8.400 -.2 L-8.100 -3.600 H8.100 L8.400 -.2z', '#9dbccb', 0.8);
     s += B('M-8 -24 Q-3.500 -28 0 -35 Q3.500 -28 8 -24 Q0 -22 -8 -24z', '#8a9fb5') + P('M0 -35 Q3.500 -28 8 -24 Q4 -23 1.500 -23z', '#5f7690', 0.35) + door(0, 0, 4.6, 8, '#8fb0bf') + C(0, -14, 1.5, '#ffdf9a');
     s += '<g transform="translate(0 -25) rotate(' + a + ')">';
-    for (var i = 0; i < 4; i++) s += '<g transform="rotate(' + i * 90 + ')">' + S('M0 0 V-19', '#b48a68', 1.3) + B('M1 -18.500 h4.600 v13 h-4.600z', '#fff1d8', 1) + S('M1.200 -15 h4.200 M1.200 -11.700 h4.200 M1.200 -8.400 h4.200', '#d9b48c', 0.6) + '</g>';
+    for (var i = 0; i < (n == null ? 4 : n); i++) s += '<g transform="rotate(' + i * 90 + ')">' + S('M0 0 V-19', '#b48a68', 1.3) + B('M1 -18.500 h4.600 v13 h-4.600z', '#fff1d8', 1) + S('M1.200 -15 h4.200 M1.200 -11.700 h4.200 M1.200 -8.400 h4.200', '#d9b48c', 0.6) + '</g>';
     return s + C(0, 0, 1.9, '#c99c78') + '</g></g>';
   }
   function aqueduct() {
@@ -100,24 +102,96 @@
     var s = '<path d="M0 58 H134 V92 H0z" fill="url(#tnSea)"/>' + S('M4 63 q3 -1.500 6 0 M40 61.500 q3 -1.500 6 0 M70 63 q3 -1.500 6 0 M100 72 q3 -1.500 6 0 M118 67 q3 -1.500 6 0 M108 79 q3 -1.500 6 0 M56 60.500 h5 M88 61 h6', '#fff', 1, 0.75);
     return s + '<g transform="translate(112 66)">' + P('M-9 3.500 q9 2.500 18 0', '#fff', 0.5) + B('M-8 0 Q0 1.200 8 -.6 Q6.500 4 4 4.200 H-4.500 Q-7 3.600 -8 0z', '#e3917c', 1) + S('M0 0 V-19', '#b48a68', 1.1) + P('M1 -18.500 Q9 -10 8.500 -2.500 Q4.500 -1.500 1 -2z', '#fffaf0') + P('M-1 -15.500 Q-7 -8.500 -6.500 -2.500 Q-3.500 -1.800 -1 -2z', '#ffe0a8') + '</g>' + S('M92 48 q2 -2.500 4 0 q2 -2.500 4 0 M103 43 q1.600 -2 3.200 0 q1.600 -2 3.200 0', '#8a9fb5', 0.9, 0.8);
   }
+  /* ---------- 🏗 工事中の小物（どの景色でも同じものを使う） ---------- */
+  var CID = 0;   /* clipPath の名前は1枚ごとに変える：隠れている別の SVG を指すと、切り抜きが効かないことがある */
+  /* rects＝[左, 上, 右] の並び。その中の、上より下だけを見せる */
+  function rise(rects, h) {
+    var id = 'tnc' + (++CID);
+    return '<clipPath id="' + id + '">' + rects.map(function (r) { return '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + (r[2] - r[0]) + '" height="' + (130 - r[1]) + '"/>'; }).join('') + '</clipPath><g clip-path="url(#' + id + ')">' + h + '</g>';
+  }
+  /* 足場：柱と板。いちばん上の板で、切り口をかくす */
+  function scaf(x0, x1, top, base) {
+    var s = S('M' + x0 + ' ' + base + ' V' + (top - 5) + ' M' + x1 + ' ' + base + ' V' + (top - 5), '#a9805f', 1.1), y;
+    for (y = top + 15; y < base - 6; y += 15) s += S('M' + x0 + ' ' + y + ' H' + x1, '#b48a68', 0.9, 0.85);
+    if (base - top > 12) s += S('M' + x0 + ' ' + Math.min(base, top + 15) + ' L' + x1 + ' ' + top, '#b48a68', 0.7, 0.7);
+    return s + S('M' + (x0 - 1.5) + ' ' + top + ' H' + (x1 + 1.5), '#c99468', 2.4);
+  }
+  /* 上の端にかけた布（屋根に見えないように、たいらに垂らす） */
+  function tarp(x0, x1, y, c) {
+    var u = (x1 - x0) / 3, d = 'M' + x0 + ' ' + (y - 1) + ' Q' + (x0 + x1) / 2 + ' ' + (y + 1) + ' ' + x1 + ' ' + (y - 1) + ' V' + (y + 6) + ' q' + -u / 2 + ' -3 ' + -u + ' 0 q' + -u / 2 + ' -3 ' + -u + ' 0 q' + -u / 2 + ' -3 ' + -u + ' 0z';
+    return B(d, c, 1) + S('M' + (x0 + u * 0.5) + ' ' + (y + 0.5) + ' v3.500 M' + (x0 + u * 1.5) + ' ' + (y + 1) + ' v3.500 M' + (x0 + u * 2.5) + ' ' + (y + 0.5) + ' v3.500', '#fffaf0', 1.3, 0.8) + S('M' + (x0 - 1.5) + ' ' + (y - 1.5) + ' H' + (x1 + 1.5), '#c99468', 1.4);
+  }
+  function fence(x, y, n) { var d = '', i; for (i = 0; i < n; i++) d += 'M' + (x + i * 3.6) + ' ' + y + ' v-5.500 '; return S(d, '#b98560', 1.7) + S('M' + (x - 1) + ' ' + (y - 3.4) + ' h' + ((n - 1) * 3.6 + 2), '#d9a877', 1.2); }
+  function crate(x, y) { return B('M' + x + ' ' + y + ' v-6 h7 v6z', '#d9a877', 1.2) + S('M' + (x + 0.6) + ' ' + (y - 5.4) + ' l5.800 4.800 M' + x + ' ' + (y - 6) + ' h7', '#a9805f', 0.9); }
+  function stones(x, y) { return B('M' + x + ' ' + y + ' v-3 h5 v3z M' + (x + 6) + ' ' + y + ' v-3 h5 v3z', '#c9b59a', 1.6) + B('M' + (x + 3) + ' ' + (y - 4.2) + ' v-2.600 h5 v2.600z', '#dccbb0', 1.6); }
+  function ladder(x, y, h) { var d = 'M' + x + ' ' + y + ' l3 ' + -h + ' M' + (x + 4.5) + ' ' + y + ' l3 ' + -h, i; for (i = 3; i < h - 1; i += 3.4) d += ' M' + (x + 3 * i / h).toFixed(1) + ' ' + (y - i).toFixed(1) + ' h4.500'; return S(d, '#a9805f', 0.9); }
+  /* 小さなクレーン：(x, y) に立てて、d の向きに石をつる */
+  function crane(x, y, h, d) { return S('M' + x + ' ' + y + ' v' + -h + ' l' + 11 * d + ' 2 M' + x + ' ' + (y - h + 6) + ' l' + 5 * d + ' -5', '#a9805f', 1.3) + S('M' + (x + 11 * d) + ' ' + (y - h + 2) + ' v6', '#8a6a58', 0.6) + B('M' + (x + 11 * d - 2.5) + ' ' + (y - h + 8) + ' h5 v3.500 h-5z', '#dccbb0', 1); }
+  /* 土台から建つもの：blocks＝[左, 右, [p=1〜4 の高さ（y）]]。pad＝足場を内側に寄せる幅 */
+  function build(p, h, blocks, base, pad, cloth) {
+    var s = rise(blocks.map(function (b) { return [b[0], b[2][p - 1], b[1]]; }), h);
+    blocks.forEach(function (b) { var y = b[2][p - 1]; s += scaf(b[0] + pad, b[1] - pad, y, base); if (p === 4) s += tarp(b[0] + pad, b[1] - pad, y, cloth); });
+    return s;
+  }
+  /* 苗木と、育つ木（根元を中心に拡大する） */
+  function sapling(x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="7" ry="2.200" fill="#b98f6a"/>' + S('M' + (x + 3.5) + ' ' + y + ' v-11', '#c99468', 1.3) + S('M' + x + ' ' + y + ' q-1 -5 0 -10', '#8a9a5f', 1.4) + C(x - 3, y - 9, 3, '#86ad78') + C(x + 2.6, y - 11, 3.2, '#9cbf87') + C(x - 0.5, y - 13.5, 2.6, '#abca92') + S('M' + x + ' ' + (y - 6) + ' h3.500', '#fffaf0', 0.9); }
+  function trees(p, tree) {
+    var z = [0, 0.5, 0.66, 0.82][p - 1];
+    return [[14, 1], [346, -1]].map(function (q) {
+      var x = q[0];
+      return p === 1 ? sapling(x, 104) + fence(x - 9, 106, 3) : '<g transform="translate(' + x + ' 104) scale(' + z + ') translate(' + -x + ' -104)">' + tree(x, q[1]) + '</g>' + fence(x + 6 * q[1] - 4, 106, 3);
+    }).join('');
+  }
+  /* 霧：x0 から右の海をおおう */
+  function mist(p, x0, x1) {
+    var a = '', b = '', x, i = 0;
+    for (x = x0; x <= x1; x += 13, i++) a += '<ellipse cx="' + x + '" cy="' + (66 + i % 2 * 5) + '" rx="14" ry="' + (8 - i % 3) + '"/>';
+    for (x = x0 - 14, i = 0; x <= x1; x += 29, i++) b += '<ellipse cx="' + x + '" cy="' + (62 + i % 2 * 12) + '" rx="17" ry="4.500"/>';
+    return '<g fill="#f4f8f8" opacity="' + [0.95, 0.9, 0.86, 0.82][p - 1] + '">' + a + '</g><g fill="#fff" opacity=".6">' + b + '</g>';
+  }
   var ES = [
-    { n: 30, name: 'オレンジの木', dome: 'orange', z: 9, svg: function () { return orange(14, 104, 1) + orange(346, 104, -1); } },
-    { n: 100, name: '白い家', dome: 'house', z: 6, svg: function () {
+    { n: 30, name: 'オレンジの木', dome: 'orange', z: 9, wip: function (p) { return trees(p, function (x, d) { return orange(x, 104, d, p < 4 ? 1 : 2); }); },
+      svg: function () { return orange(14, 104, 1) + orange(346, 104, -1); } },
+    { n: 100, name: '白い家', dome: 'house', z: 6, wip: function (p) {
+      return build(p, this.svg(), [[28, 55.5, [91, 84, 76, 69]], [55.5, 75.5, [92, 87, 81, 76]], [75.5, 101, [93, 86, 79, 71]]], 99, 3, '#8fb8b5') +
+        (p < 3 ? stones(100, 100) : crate(100, 100)) + ladder(20, 100, p < 3 ? 12 : 22) + fence(33, 102, 5); },
+      svg: function () {
       return house({ x: 32, w: 21, h: 23, wall: '#fffaf0', roof: '#e39a80', dark: '#b8654e', shut: '#8fb8b5', door: '#8fb0bf', wins: [[5.8, 12, 1], [15.2, 12, 1]], dx: 10.5, chim: 1 }) +
         house({ x: 57, w: 16, h: 16, rh: 9, wall: '#fdeccb', roof: '#dba08d', dark: '#a9604f', shut: '', door: '#c98a6b', wins: [[11.8, 5]], dx: 4.6 }) +
         house({ x: 77, w: 19, h: 21, wall: '#fff6ea', roof: '#e8ab84', dark: '#bb7650', shut: '#a9bfe0', door: '#9db78c', wins: [[9.5, 12, 1]], dx: 9.5 }) + flower(54.5, 99, '#f08f98') + flower(75, 99, '#fff') + tuft(98.5, 99); } },
-    { n: 300, name: '家なみ', dome: 'street', z: 6, svg: function () {
+    { n: 300, name: '家なみ', dome: 'street', z: 6, wip: function (p) {
+      return cypress(248, 98, [9, 13, 17, 21][p - 1]) + build(p, this.svg(), [[250, 273.5, [90, 84, 79, 72]], [273.5, 297, [93, 86, 78, 70]], [297, 315.5, [93, 88, 83, 77]], [315.5, 337, [94, 89, 82, 72]]], 99, 3.5, '#8fb8b5') +
+        (p < 3 ? stones(236, 100) : crate(237, 100)) + ladder(334, 100, p < 3 ? 12 : 22) + fence(283, 102, 5); },
+      svg: function () {
       return cypress(248, 98, 25) + house({ x: 253, w: 18, h: 19, wall: '#fbe0d6', roof: '#d9937f', dark: '#a85f4e', shut: '#fffaf0', door: '#8fb0bf', wins: [[9, 11, 1]], dx: 9 }) +
         house({ x: 275, w: 20, h: 23, rh: 10, wall: '#fdeec0', roof: '#e5a27e', dark: '#b56c4c', shut: '#9db78c', door: '#c98a6b', wins: [[5.5, 12, 1], [14.5, 12, 1]], dx: 10 }) +
         house({ x: 299, w: 15, h: 16, rh: 9, wall: '#fffaf0', roof: '#e0a48f', dark: '#ae6653', shut: '', door: '#a9bfe0', wins: [[11, 5]], dx: 4.4 }) +
         house({ x: 317, w: 16, h: 21, wall: '#e3efe4', roof: '#e39a80', dark: '#b8654e', shut: '#e3a08c', door: '#b48a68', wins: [[8, 11.5, 1]], dx: 8 }) +
         /* 家と家のあいだの、小さな旗 */
         S('M271 80 Q273 84 275 78', '#c99c78', 0.6) + S('M53 78 Q55 84 57 84', '#c99c78', 0.6) + flower(273, 99, '#f7b0a8') + flower(296.8, 99, '#f08f98') + tuft(315.5, 99); } },
-    { n: 600, name: '鐘の塔', dome: 'tower', z: 5, svg: tower },
-    { n: 1000, name: '風車', dome: 'mill', z: 2, svg: function () { return mill(277, 52, 0.72, 22) + mill(313, 48, 0.82, 52); } },
-    { n: 2000, name: '水道橋', dome: 'aqueduct', z: 3, svg: aqueduct },
-    { n: 3500, name: '海', dome: 'sea', z: 1, svg: sea },
-    { n: 5000, name: '大聖堂', dome: 'church', z: 4, svg: church }
+    { n: 600, name: '鐘の塔', dome: 'tower', z: 5, wip: function (p) { return build(p, tower(), [[123, 151, [80, 62, 43, 25]]], 99, 2, '#eda58d') + stones(99, 100) + crate(151, 100) + fence(160, 101, 3); },
+      svg: tower },
+    { n: 1000, name: '風車', dome: 'mill', z: 2, wip: function (p) {
+      var s = '';
+      if (p === 1) s += rise([[260, 43, 294]], mill(277, 52, 0.72, 22)) + scaf(269, 285, 43, 53) + stones(292, 52) + crate(259, 54);
+      if (p === 2) s += rise([[260, 34.8, 294]], mill(277, 52, 0.72, 22)) + scaf(269, 285, 35, 53) + rise([[296, 39, 330]], mill(313, 48, 0.82, 52)) + scaf(304, 322, 39, 49) + stones(287, 54);
+      if (p === 3) s += mill(277, 52, 0.72, 22, 0) + ladder(283, 53, 20) + rise([[296, 28.4, 330]], mill(313, 48, 0.82, 52)) + scaf(304, 322, 28.5, 49) + crate(324, 51);
+      if (p === 4) s += mill(277, 52, 0.72, 22, 2) + ladder(262, 54, 17) + mill(313, 48, 0.82, 52, 0) + scaf(303, 323, 30, 49) + crate(324, 51);
+      return s; },
+      svg: function () { return mill(277, 52, 0.72, 22) + mill(313, 48, 0.82, 52); } },
+    { n: 2000, name: '水道橋', dome: 'aqueduct', z: 3, wip: function (p) {
+      /* 下の段を左から → 上の段を左から。右はしは完成まで空けておく */
+      var low = [194, 263, 263, 263][p - 1], up = [0, 0, 194, 234.5][p - 1], r = [[136, 66.2, low]];
+      if (up) r.push([136, 46, up]);
+      var x = up || (p === 1 ? low : 248), y = up ? 51 : 66.5;
+      return rise(r, aqueduct()) + (p === 1 ? scaf(x - 3, x + 11, 80, 98) : p === 2 ? '' : scaf(x - 2, x + 11, 57, 67)) + crane(x - 5, y, p === 2 ? 16 : 14, 1) + (p < 3 ? stones(p === 1 ? 214 : 238, 100) : stones(246, 100)); },
+      svg: aqueduct },
+    { n: 3500, name: '海', dome: 'sea', z: 1, wip: function (p) { return sea() + mist(p, [2, 40, 72, 98][p - 1], 132); },
+      svg: sea },
+    { n: 5000, name: '大聖堂', dome: 'church', z: 4, wip: function (p) {
+      return build(p, church(), [[152.5, 168, [80, 66, 50, 39]], [168, 202, [84, 68, 48, 29]], [202, 217.5, [82, 69, 53, 41]]], 99, 2, '#b7a8d8') +
+        (p < 3 ? stones(219, 100) + stones(140, 100) : crate(219, 100)) + fence(177, 102, 5); },
+      svg: church }
     /* ここから先（1万語まで）は、まだ絵がない。足すときの目安：6000・7000・8500・10000 */
   ];
   /* ---------- 英語の街 ----------
@@ -141,14 +215,16 @@
     [[-12, -23], [5, -27], [11, -33], [-3, -35], [2, -20]].forEach(function (c) { s += S('M' + c[0] + ' ' + c[1] + ' q1.600 1.600 3.200 0', '#fff', 0.9, 0.45); });
     return s + tuft(-8, 1) + flower(9, 1, '#f7b0c0') + flower(-12, 1.5, '#fff') + '</g>';
   }
-  function bus() {
+  function busCar() {
     var s = '<g transform="translate(76 101)"><ellipse cx="16" cy="0" rx="18" ry="2" fill="#6f8a5c" opacity=".28"/>' + B('M0 -2 V-23 Q0 -25.500 2.500 -25.500 H29 Q32 -25.500 32 -22.500 V-2z', '#ee9088', 1.4) + P('M0 -13 H32.400 V-10.800 H0z', '#fff3de') + P('M24 -2 V-25.500 H29 Q32 -25.500 32 -22.500 V-2z', '#a94f52', 0.14);
     [3.5, 10, 16.5, 23].forEach(function (x) { s += B('M' + x + ' -16 v-4.600 h4.300 v4.600z', '#fff1c8', 0.9); });
     [3.5, 10].forEach(function (x) { s += B('M' + x + ' -5 v-3.800 h4.300 v3.800z', '#fff1c8', 0.9); });
     s += B('M17 -2.400 v-7.200 h4 v7.200z', '#fff6e4', 0.8) + B('M25 -5 v-4 h5.400 v4z', '#d5ebee', 0.9) + S('M2 -23.700 H29', '#f9b9b0', 1);
     [7, 25].forEach(function (x) { s += C(x, -1.6, 3.2, '#6f6470') + C(x, -1.6, 1.4, '#f3e6d6'); });
-    return s + C(31.6, -3.6, 0.9, '#ffe2a4') + '</g>' + S('M111 100 V84', '#7f8794', 1.1) + C(111, 82.6, 2, '#ffe2a4') + S('M109 80.200 h4', '#7f8794', 1.1);
+    return s + C(31.6, -3.6, 0.9, '#ffe2a4') + '</g>';
   }
+  function busStop() { return S('M111 100 V84', '#7f8794', 1.1) + C(111, 82.6, 2, '#ffe2a4') + S('M109 80.200 h4', '#7f8794', 1.1); }
+  function bus() { return busCar() + busStop(); }
   function clock() {
     var x = 121, s = B('M113.500 98 L114.300 38 H127.700 L128.500 98z', '#f3dfb8') + P('M123.600 98 V38 H127.700 L128.500 98z', '#a9805f', 0.15);
     for (var i = 0; i < 3; i++) s += S('M' + (117 + i * 4) + ' 92 V60', '#dcc193', 0.9, 0.8);
@@ -172,12 +248,16 @@
     [212, 246].forEach(function (c) { s += B('M' + (c - 3.4) + ' 92 V46 h6.800 V92z', '#bfd2dc') + P('M' + (c + 1) + ' 92 V46 h2.400 V92z', '#5b7690', 0.2) + P(arch(c, 73, 3.4, 12), '#93abba') + P(arch(c, 57.5, 3, 6), '#93abba') + B('M' + (c - 4.2) + ' 45.500 h8.400', '#fffaf0', 1.6) + B('M' + (c - 3) + ' 44 L' + c + ' 37 L' + (c + 3) + ' 44z', '#8fa9bd', 1.2); });
     return s + S('M193 77 L212 46.500 Q229 93 246 46.500 L265 77', '#f0a59a', 1.5) + S('M191 78 H267', '#f6e6cb', 3.4) + S('M191 80 H267', '#c9ab86', 1);
   }
-  function wheel() {
+  function wheel(p) {   /* p＝組み立ての途中 1〜4（省くと完成） */
     var x = 163, y = 50, r = 25, s = S('M163 50 L150 97 M163 50 L176 97', '#c3cfe0', 2.4) + S('M154.500 82 H171.500', '#c3cfe0', 1.6), i, a, q, w, c = ['#f7a8b4', '#ffd58a', '#a9d3c0', '#b9c6ec'];
-    s += '<circle cx="163" cy="50" r="25" fill="none" stroke="#fffaf0" stroke-width="2.600"/><circle cx="163" cy="50" r="25" fill="none" stroke="#b9c6ec" stroke-width="1.100"/><circle cx="163" cy="50" r="15" fill="none" stroke="#fffaf0" stroke-width="1.200"/>';
-    for (i = 0; i < 12; i++) { a = i * Math.PI / 6 + 0.26; q = (x + Math.cos(a) * r).toFixed(1); w = (y + Math.sin(a) * r).toFixed(1); s += S('M163 50 L' + q + ' ' + w, '#fffaf0', 0.9); }
-    for (i = 0; i < 12; i++) { a = i * Math.PI / 6 + 0.26; q = +(x + Math.cos(a) * r).toFixed(1); w = +(y + Math.sin(a) * r).toFixed(1); s += B('M' + (q - 2.6) + ' ' + (w + 1.6) + ' h5.200 v2.200 q0 2 -2 2 h-1.200 q-2 0 -2 -2z', c[i % 4], 1.2) + S('M' + (q - 2.4) + ' ' + (w + 1.4) + ' Q' + q + ' ' + (w - 2) + ' ' + (q + 2.4) + ' ' + (w + 1.4), c[i % 4], 1.2); }
-    return s + C(163, 50, 3.4, '#ffd58a') + C(163, 50, 1.5, '#fffaf0') + B('M156 98 v-6 h14 v6z', '#f7c6c0', 1.4) + S('M155 91.500 h16', '#fffaf0', 1.8);
+    var base = B('M156 98 v-6 h14 v6z', '#f7c6c0', 1.4) + S('M155 91.500 h16', '#fffaf0', 1.8);
+    if (p === 1) return s + base;
+    if (p === 2) { for (i = 0; i < 12; i += 2) { a = i * Math.PI / 6 + 0.26; s += S('M163 50 L' + (x + Math.cos(a) * 15).toFixed(1) + ' ' + (y + Math.sin(a) * 15).toFixed(1), '#b9c6ec', 1.1); } return s + C(163, 50, 3.4, '#ffd58a') + base; }
+    if (p === 3) s += S('M138 50 A25 25 0 0 0 188 50', '#fffaf0', 2.6) + S('M138 50 A25 25 0 0 0 188 50', '#b9c6ec', 1.1) + '<circle cx="163" cy="50" r="15" fill="none" stroke="#fffaf0" stroke-width="1.200"/>';
+    else s += '<circle cx="163" cy="50" r="25" fill="none" stroke="#fffaf0" stroke-width="2.600"/><circle cx="163" cy="50" r="25" fill="none" stroke="#b9c6ec" stroke-width="1.100"/><circle cx="163" cy="50" r="15" fill="none" stroke="#fffaf0" stroke-width="1.200"/>';
+    for (i = 0; i < 12; i++) { a = i * Math.PI / 6 + 0.26; if (p === 3 && Math.sin(a) < 0) continue; q = (x + Math.cos(a) * r).toFixed(1); w = (y + Math.sin(a) * r).toFixed(1); s += S('M163 50 L' + q + ' ' + w, '#fffaf0', 0.9); }
+    for (i = 0; i < 12; i++) { if (p === 3 || (p === 4 && (i < 1 || i > 4))) continue; a = i * Math.PI / 6 + 0.26; q = +(x + Math.cos(a) * r).toFixed(1); w = +(y + Math.sin(a) * r).toFixed(1); s += B('M' + (q - 2.6) + ' ' + (w + 1.6) + ' h5.200 v2.200 q0 2 -2 2 h-1.200 q-2 0 -2 -2z', c[i % 4], 1.2) + S('M' + (q - 2.4) + ' ' + (w + 1.4) + ' Q' + q + ' ' + (w - 2) + ' ' + (q + 2.4) + ' ' + (w + 1.4), c[i % 4], 1.2); }
+    return s + C(163, 50, 3.4, '#ffd58a') + C(163, 50, 1.5, '#fffaf0') + base;
   }
   function castle() {
     function tw(x, y, w, h, c) { var m = x + w / 2; return B('M' + x + ' ' + y + ' v' + -h + ' h' + w + ' v' + h + 'z', '#efe6dc') + P('M' + (x + w * 0.64) + ' ' + y + ' v' + -h + ' h' + w * 0.36 + ' v' + h + 'z', '#7d6f8a', 0.14) + S('M' + (x - 0.8) + ' ' + (y - h) + ' h' + (w + 1.6), '#fffaf0', 1.6) + B('M' + (x - 1.4) + ' ' + (y - h - 1) + ' Q' + (m - 1.4) + ' ' + (y - h - 4.5) + ' ' + m + ' ' + (y - h - w * 1.35) + ' Q' + (m + 1.4) + ' ' + (y - h - 4.5) + ' ' + (x + w + 1.4) + ' ' + (y - h - 1) + 'z', c, 1.2) + P(arch(m, y - h * 0.5, 2, 4), '#ffdf9a'); }
@@ -187,17 +267,48 @@
     return s + P(arch(304.5, 56.6, 7.4, 9), '#fffaf0') + P(arch(304.5, 56.6, 5.4, 7.6), '#a98a78') + S('M304.500 50 V56 M302.500 53 h4', '#e6cdb0', 0.6) + P(arch(296, 53.5, 1.8, 3.6), '#ffdf9a') + P(arch(313, 53.5, 1.8, 3.6), '#ffdf9a') + C(284, 57.5, 2.4, '#a3c08a') + C(325.5, 57.5, 2.6, '#a3c08a') + C(324.8, 56.7, 1.3, '#bcd3a0');
   }
   var EN = [
-    { n: 30, name: '大きな木', dome: 'oak', z: 9, svg: function () { return oak(14, 104, 1) + oak(346, 104, -1); } },
-    { n: 100, name: 'れんがの家', dome: 'brick', z: 6, svg: function () {
+    { n: 30, name: '大きな木', dome: 'oak', z: 9, wip: function (p) { return trees(p, function (x, d) { return oak(x, 104, d); }); },
+      svg: function () { return oak(14, 104, 1) + oak(346, 104, -1); } },
+    { n: 100, name: 'れんがの家', dome: 'brick', z: 6, wip: function (p) {
+      return build(p, this.svg(), [[29, 51.5, [92, 86, 79, 71]], [51.5, 72.5, [91, 84, 76, 68]], [265.5, 287, [93, 87, 80, 73]], [287, 307, [93, 89, 84, 77]], [307, 330, [92, 86, 80, 70]]], 99, 3, '#9db78c') +
+        (p < 3 ? stones(73, 100) + stones(253, 100) : crate(73, 100) + crate(257, 100)) + ladder(334, 100, p < 3 ? 12 : 22) + fence(36, 102, 5); },
+      svg: function () {
       return terr({ x: 32, w: 18, h: 20, wall: '#eab7a4', dark: '#cf8d7c', roof: '#a5b2c4', door: '#8fb0bf', f: 1 }) + terr({ x: 52, w: 18, h: 23, wall: '#f1cdb0', dark: '#d8a487', roof: '#98a7bb', door: '#9db78c', f: 1 }) +
         terr({ x: 268, w: 18, h: 21, wall: '#f1cdb0', dark: '#d8a487', roof: '#a5b2c4', door: '#b7a8d8', f: 1 }) + terr({ x: 288, w: 18, h: 18, wall: '#eab7a4', dark: '#cf8d7c', roof: '#98a7bb', door: '#e58a80' }) + terr({ x: 308, w: 19, h: 21, wall: '#f3dcc6', dark: '#dcb596', roof: '#a5b2c4', door: '#8fb0bf', f: 1 }) +
         flower(51, 99.5, '#fff') + flower(287, 99.5, '#f7b0c0') + tuft(72, 99) + tuft(266, 99); } },
-    { n: 250, name: '赤いバス', dome: 'bus', z: 8, verb: 'やって来た', svg: bus },
-    { n: 500, name: '時計塔', dome: 'clock', z: 5, svg: clock },
-    { n: 1000, name: '灯台', dome: 'light', z: 1, svg: light },
-    { n: 1800, name: 'つり橋', dome: 'bridge', z: 3, svg: bridge },
-    { n: 2800, name: '観覧車', dome: 'wheel', z: 4, svg: wheel },
-    { n: 4000, name: 'お城', dome: 'castle', z: 2, svg: castle }
+    { n: 250, name: '赤いバス', dome: 'bus', z: 8, verb: 'やって来た', wip: function (p) {
+      /* 停留所ができて、待つ支度がととのい、左の木のかげからバスが近づいてくる */
+      var s = busStop() + (p === 1 ? fence(89, 101, 4) + stones(76, 101) : S('M90 96 h13 M92 96 v5 M101 96 v5', '#a9805f', 1.5) + S('M90 92 h13', '#d9a877', 2) + S('M91.500 92 v4 M101.500 92 v4', '#a9805f', 0.9));
+      if (p >= 2) s += crate(79, 101);
+      if (p >= 3) { var x = p === 3 ? -70 : -55; s += '<g transform="translate(' + x + ' 0)">' + busCar() + '</g>' + C(x + 72, 98, 2.6, '#fffaf0', 0.9) + C(x + 67.5, 96, 1.8, '#fffaf0', 0.8); }
+      return s; },
+      svg: bus },
+    { n: 500, name: '時計塔', dome: 'clock', z: 5, wip: function (p) { return build(p, clock(), [[107, 135, [79, 61, 42, 24]]], 99, 2, '#eda58d') + stones(94, 100) + crate(135, 100) + fence(101, 100, 3); },
+      svg: clock },
+    { n: 1000, name: '灯台', dome: 'light', z: 1, wip: function (p) {
+      /* 霧が晴れながら、島の灯台が下から建つ */
+      var y = [56, 50, 43, 36][p - 1];
+      return rise([[0, 57.5, 130], [83, y, 99]], light()) + (p < 4 ? mist(p, 2, [66, 50, 34][p - 1]) : '') + (p > 1 ? scaf(85, 97, y, 62) : crane(85, 62, 13, 1)) + (p === 4 ? tarp(85, 97, y, '#8fb8b5') : ''); },
+      svg: light },
+    { n: 1800, name: 'つり橋', dome: 'bridge', z: 3, wip: function (p) {
+      /* 川 → 橋の柱 → 両岸から道 → 両はしの綱（まんなかの綱は完成まで） */
+      var y = p === 1 ? 68 : 36, r = [[186, 84, 272], [206.5, y, 217.5], [240.5, y, 251.5]];
+      if (p === 3) r.push([186, 76, 217], [241, 76, 272]);
+      if (p === 4) r.push([186, 76, 272], [186, 44, 217], [241, 44, 272]);
+      var s = rise(r, bridge());
+      if (p === 1) s += scaf(207, 217, 68, 92) + scaf(241, 251, 68, 92) + stones(188, 100);
+      if (p === 2) s += scaf(207, 217, 58, 92) + crane(246, 37, 9, -1) + stones(188, 100);
+      if (p === 3) s += crane(216, 77, 16, 1) + crate(186, 100);
+      if (p === 4) s += crane(222, 77, 15, 1);
+      return s; },
+      svg: bridge },
+    { n: 2800, name: '観覧車', dome: 'wheel', z: 4, wip: function (p) {
+      return wheel(p) + (p === 1 ? scaf(154, 172, 66, 97) + crane(184, 98, 30, -1) : p === 2 ? scaf(154, 172, 60, 97) + crane(186, 98, 52, -1) : p === 3 ? crane(192, 98, 52, -1) : ladder(178, 99, 22)) + crate(137, 100) + (p < 4 ? stones(178, 100) : ''); },
+      svg: wheel },
+    { n: 4000, name: 'お城', dome: 'castle', z: 2, wip: function (p) {
+      return build(p, castle(), [[280, 299.5, [53, 48, 41, 36]], [299.5, 312.5, [52, 44, 34, 26]], [312.5, 329, [53, 48, 41, 36]]], 58, 2, '#8fb8b5') +
+        (p < 3 ? stones(268, 59) + crate(331, 58) : crate(272, 59) + ladder(330, 59, 16)); },
+      svg: castle }
   ];
   /* 街ごとの下地の色。sea：海の見える段階（そこから、手前の丘の左側をあける）。left：あけたときの丘の始まり */
   var SETS = {
@@ -258,12 +369,20 @@
   function flowerOf(n) { var f = 0; (CUR === SETS.es ? FNEED.es : FNEED.en).forEach(function (q, i) { if (n >= q) f = i + 1; }); return f; }
 
   function stageOf(words) { var k = 0; STAGES.forEach(function (s, i) { if (words >= s.n) k = i + 1; }); return k; }
+  /* 次の景色の工事の進み 0〜4：いまの段階 k の語数から次の語数までを、5つに分ける */
+  function step(words, k) {
+    var nx = STAGES[k], lo = k ? STAGES[k - 1] && STAGES[k - 1].n : 0;
+    if (!nx || words < lo) return 0;
+    return Math.min(4, Math.floor((words - lo) * 5 / (nx.n - lo)));
+  }
   function cloud(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="#fff" opacity=".8"><circle cx="-9" cy="0" r="5"/><circle cx="-2" cy="-4" r="7"/><circle cx="7" cy="-1" r="5.500"/><rect x="-14" y="-1" width="27" height="6" rx="3"/></g>'; }
   /* k＝いまの段階（0〜）、from＝前に見たときの段階（それより新しいものに .tn-new を付ける）。f・ffrom＝花の段階も同じ */
-  function svg(k, from, f, ffrom) {
+  function svg(k, from, f, ffrom, step) {
     f = f || 0;
     function F(i, h) { return f >= i ? '<g class="' + (ffrom != null && i > ffrom ? 'tn-new' : '') + '">' + h() + '</g>' : ''; }
     var L = STAGES.slice(0, k).map(function (s, i) { return { z: s.z, i: i, h: '<g class="tn-g' + (from != null && i >= from ? ' tn-new' : '') + '">' + s.svg() + '</g>' }; });
+    var nx = STAGES[k], p = Math.min(4, Math.floor(step || 0));
+    if (p >= 1 && nx && nx.wip) L.push({ z: nx.z, i: k, h: '<g class="tn-wip">' + nx.wip(p) + '</g>' });
     L.sort(function (a, b) { return a.z - b.z || a.i - b.i; });
     var back = L.filter(function (x) { return x.z <= 1; }), front = L.filter(function (x) { return x.z > 1; }), h = function (x) { return x.h; };
     var sea = k >= CUR.sea, bush = '';
@@ -278,6 +397,6 @@
       '<path d="M' + (sea ? CUR.left : '0 98 V83 Q56 70 112 84 Q150 74 196 77') + ' Q236 74 262 56 Q300 40 332 50 Q348 55 360 62 V130 H0 V98z" fill="url(#tnHill)"/>' + F(5, meadow) + bush +
       '<path d="M0 97 Q90 90 180 95 Q270 90 360 97 V130 H0z" fill="url(#tnGr)"/>' + F(4, lane) + front.map(h).join('') + (k >= 2 ? F(3, function () { return vines(k); }) : '') + F(8, fest) + F(1, function () { return bed(62) + bed(298); }) + F(2, farch) + F(7, balloon) + F(6, garland) + '</svg>';
   }
-  window.Town = { STAGES: STAGES, stageOf: stageOf, svg: svg, flowerOf: flowerOf, FNAME: FNAME, has: function (lang) { return !!SETS[lang]; },
+  window.Town = { STAGES: STAGES, stageOf: stageOf, step: step, svg: svg, flowerOf: flowerOf, FNAME: FNAME, has: function (lang) { return !!SETS[lang]; },
     use: function (lang) { CUR = SETS[lang] || SETS.es; STAGES = Town.STAGES = CUR.st; } };
 })();
