@@ -12,6 +12,7 @@ b{font-weight:900}
 #home{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));color:#eef1f8}
 .htop{display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .htop a{color:#cdd6ec;text-decoration:none;padding:10px 0}
+.htop span{display:flex;gap:16px}
 .htop button{padding:10px 0;color:#cdd6ec}
 .logo{font:400 54px/1.05 var(--disp);margin:18px 0 8px;color:var(--lamp)}
 .lead{margin:0 0 20px;font-size:17px;line-height:1.75}
@@ -29,7 +30,16 @@ b{font-weight:900}
 .wall h2{font:400 17px/1.4 var(--disp);margin:0 0 10px}
 .locks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .locks span{height:38px;border-radius:9px;background:var(--night2);display:grid;place-items:center;font-weight:900;font-size:16px;color:#7f91ba}
-.locks .on{background:var(--lamp);color:var(--ink)}
+.locks span:not(.l0){color:var(--ink)}
+.locks .l1{background:#d08a52}.locks .l2{background:#c3cee4}.locks .l3{background:var(--lamp)}.locks .l4{background:linear-gradient(120deg,#ff9aa8,#ffd75e 35%,#7fe0b8 70%,#8fb8ff)}
+.lvs{margin:9px 0 0;font-size:14px;line-height:1.6;color:#cdd6ec}
+.rank{background:var(--night2);border-radius:14px;padding:12px 15px;margin:0 0 20px}
+.rank span{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rank b{font:400 20px/1.4 var(--disp)}
+.rank span i{font:400 18px/1.4 var(--disp);color:var(--lamp)}
+.rank small{font-size:14px;color:#cdd6ec}
+.gauge{height:12px;border-radius:6px;background:#3a4c77;margin:7px 0 4px;overflow:hidden}
+.gauge i{display:block;height:100%;border-radius:6px;background:var(--lamp)}
 .src{font-size:13px;line-height:1.7;color:#aab6d3;margin:20px 0 0}
 
 /* ---- 調査の画面 ---- */
@@ -39,7 +49,14 @@ b{font-weight:900}
 .prog{flex:1;display:flex;gap:4px}
 .prog i{flex:1;height:7px;border-radius:4px;background:#3a4c77}
 .prog i.on{background:var(--lamp)}
-.run{min-width:58px;text-align:right;font-size:14px;font-weight:900;color:var(--lamp);white-space:nowrap}
+.gain{flex:none;width:80px;text-align:right;line-height:1.15;white-space:nowrap}
+.gain b{display:block;font:400 15px/1.2 var(--disp);color:#fff;transform-origin:100% 50%}
+.gain b.bump{animation:bump .3s ease-out}
+.run{display:block;height:16px;font-size:14px;font-weight:900;color:var(--lamp)}
+/* FEVER：読んでいる間は動かさず、色だけで続いていることを見せる */
+.fever .bar{background:linear-gradient(90deg,#d8412f,#ff9d2e)}
+.fever .prog i{background:rgba(23,35,63,.45)}.fever .prog i.on{background:#fff}.fever .run{color:#fff}
+.fever .stage{box-shadow:0 4px 0 #ff9d2e}
 .paper{background:#fff;color:var(--ink);font-size:14px;font-weight:900;border-radius:7px;padding:5px 9px;line-height:1.4;white-space:nowrap}
 .stage{flex:none;width:100%;aspect-ratio:360/200;background:var(--night);overflow:hidden}
 .stage svg{display:block;width:100%;height:100%}
@@ -94,7 +111,8 @@ span.orig{display:block;font-weight:500}
 .ans{background:#fff;border:2px solid var(--line);border-radius:11px;padding:12px 14px;min-height:92px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .end{text-align:center;padding-top:8px}
-.end h3{font-size:26px}
+.end h3{font-size:26px;margin:0 0 2px}
+.end .sum{font:400 38px/1.2 var(--disp);color:#a66a00;margin:0}
 .end p{margin:0 0 10px}
 
 #sheet{position:fixed;inset:0;background:rgba(10,16,32,.72);z-index:20;display:flex;align-items:flex-end;justify-content:center}
@@ -105,4 +123,31 @@ span.orig{display:block;font-weight:500}
 .sbox p{margin:0 0 10px;text-indent:1em}
 .sbox p.n{text-indent:0}
 @media (max-height:600px){.stage{aspect-ratio:auto;height:180px}.panel{padding-top:10px}}
+
+/* ---- ごほうび ---- */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:31}
+#cut{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:rgba(13,20,39,.6);animation:fade .1s;--c:#ffc93c;--t:#1d2333}
+#cut.hot{--c:linear-gradient(90deg,#d8412f,#ff9d2e);--t:#fff}
+#cut.jack,#cut.l4{--c:linear-gradient(100deg,#ff9aa8,#ffd75e 35%,#7fe0b8 70%,#8fb8ff)}
+#cut.l2{--c:#c3cee4}
+#cut .band{position:absolute;left:-8%;width:116%;text-align:center;background:var(--c);color:var(--t);padding:16px 8% 18px;transform:rotate(-5deg);box-shadow:0 0 0 5px #fff;animation:band .24s cubic-bezier(.2,1.5,.4,1)}
+#cut b{display:block;font:400 min(15vw,68px)/1.15 var(--disp);animation:slam .32s .06s cubic-bezier(.2,1.6,.4,1) both}
+#cut span{display:block;font-weight:900;font-size:17px;line-height:1.5}
+#cut.big b,#cut.jack b{font-size:min(19vw,88px)}
+#cut .ray{position:absolute;left:50%;top:50%;margin:-100vmax 0 0 -100vmax;width:200vmax;height:200vmax;background:repeating-conic-gradient(rgba(255,201,60,.34) 0 9deg,transparent 9deg 18deg);animation:turn 9s linear infinite;-webkit-mask:radial-gradient(#000 10%,transparent 52%);mask:radial-gradient(#000 10%,transparent 52%)}
+#cut.out{opacity:0;transform:scale(1.12);transition:.16s ease-in}
+@keyframes fade{from{opacity:0}}
+@keyframes band{from{transform:rotate(-5deg) scaleY(0)}}
+@keyframes slam{from{transform:scale(2.6);opacity:0}}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes bump{40%{transform:scale(1.45);color:var(--lamp)}}
+.pop{animation:pop .3s ease-out}
+@keyframes pop{35%{transform:scale(1.06)}}
+.jolt{animation:jolt .26s linear}
+@keyframes jolt{20%{transform:translate(4px,-3px)}45%{transform:translate(-4px,2px)}70%{transform:translate(2px,1px)}}
+.quake{animation:quake .5s linear}
+@keyframes quake{12%{transform:translate(9px,-6px)}28%{transform:translate(-8px,5px)}44%{transform:translate(6px,4px)}60%{transform:translate(-5px,-3px)}78%{transform:translate(3px,1px)}}
+.rumble{animation:rumble .09s linear 7}
+@keyframes rumble{25%{transform:translate(-2.5px,1px)}75%{transform:translate(2.5px,-1px)}}
+.calm #cut .ray{display:none}.calm #cut b,.calm #cut .band,.calm .gain b.bump{animation:none}
 @media (prefers-reduced-motion:reduce){.pts li,.q,.fb,.letter{animation:none}}

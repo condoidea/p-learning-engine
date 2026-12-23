@@ -19,7 +19,8 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* ---- 音（audio.js の部品で作る） ---- */
-  var R = Sfx.raw;
+  var R = Sfx.raw, FX = SGFX, LV = ['', '銅', '銀', '金', '虹'];
+  function lv(r) { return r.lv || (r.done ? 1 : 0); }
   var snd = {
     tap: Sfx.tap, ok: Sfx.correct, ng: Sfx.wrong, whoosh: Sfx.whoosh,
     grab: function () { R.play(function (t) { R.tone(520, t, .07, 'triangle', .2, 1100); R.noise(t, .06, .1, 3000, 1200); }); },
@@ -38,7 +39,7 @@
     return new Promise(function (res) {
       var t0 = performance.now(), end = false;
       function fin() { if (end) return; end = true; fn(1); res(); }
-      function f(now) { if (end) return; var k = Math.min(1, (now - t0) / ms); if (k >= 1) return fin(); fn(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); requestAnimationFrame(f); }
+      function f(now) { if (end) return; var k = Math.max(0, Math.min(1, (now - t0) / ms)); if (k >= 1) return fin(); fn(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); requestAnimationFrame(f); }
       requestAnimationFrame(f); setTimeout(fin, ms + 120);
     });
   }
@@ -67,7 +68,7 @@
   /* ---- 台本の道具 ---- */
   var gen = 0;
   function Player(kase) {
-    var me = ++gen, panel = $('panel'), foot = $('foot'), stage = $('stage'), P = { snd: snd, tween: null, stage: stage, mouse: mouse, run: 0, miss: 0 };
+    var me = ++gen, panel = $('panel'), foot = $('foot'), stage = $('stage'), P = { snd: snd, tween: null, stage: stage, mouse: mouse, run: 0, miss: 0, best: 0 };
     /* やめたあとは、待っている台本をそのまま止める */
     function live(pr) { return new Promise(function (res) { pr.then(function (v) { if (me === gen) res(v); }); }); }
     P.tween = function (ms, fn) { return live(tween(ms, function (k) { if (me === gen) fn(k); })); };
@@ -94,7 +95,22 @@
       }
     };
     P.note = function (html) { P.clear(); return add(el('p', 'q', fmt(html))); };
-    function hit(ok) { if (ok) { P.run++; snd.ok(P.run); } else { P.run = 0; P.miss++; snd.ng(); } $('run').textContent = P.run > 1 ? P.run + '連続' : ''; }
+    /* 報酬：連続するほど増え、5連続からは FEVER で2倍 */
+    function earn(n, from, coins) { S.yen = (S.yen || 0) + n; save(); FX.pay(from, coins, S.yen); }
+    function streak() { $('run').textContent = P.run > 1 ? P.run + '連続' : ''; $('play').classList.toggle('fever', P.run >= 5); }
+    P.earn = earn;
+    /* 答えた瞬間。from＝押したボタン。大きな節目のときだけカットインが入るので、解説は await のあとに出す */
+    function hit(ok, from, exam) {
+      if (!ok) { P.run = 0; P.miss++; snd.ng(); streak(); return Promise.resolve(); }
+      P.run++; P.best = Math.max(P.best, P.run); var fv = P.run >= 5, n = P.run, big = exam || n % 5 === 0; streak();
+      FX.snd.good(n, fv); FX.anim(from, 'pop'); FX.burst(from, 16 + Math.min(n, 10) * 4, 6 + Math.min(n, 10) * .7);
+      earn((100 + 20 * Math.min(n - 1, 10)) * (fv ? 2 : 1) + (exam ? 1000 : 0), from, exam ? 10 : fv ? 6 : 3);
+      if (!big) return Promise.resolve();
+      return live((async function () {
+        await FX.wait(220); if (me !== gen) return; FX.snd.cut(exam); FX.shake(); if (exam) FX.confetti(70);
+        await (exam ? FX.cut('一発正解！', '本番の問題で ＋¥1,000', 'gold', 1150) : n === 5 ? FX.cut('FEVER', '5連続！ ここから報酬が2倍', 'hot', 1100) : FX.cut(n + '連続！', '報酬2倍が続いている', 'hot', 850));
+      })());
+    }
     P.hit = hit;
     /* 問い。o:[{t,ok,why}]。まちがえたら理由を読んで、正解するまで。guess:true は採点しない予想（すぐあとで試す） */
     P.ask = async function (c) {
@@ -109,10 +125,10 @@
         if (first === null) first = pick;
         if (c.guess) { snd.tap(); pick.b.style.borderColor = '#1d2333'; opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); }); await P.wait(260); return pick; }
         if (c.run) { opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); }); snd.tap(); await c.run(pick); opts.forEach(function (o) { o.b.classList.remove('off'); }); }
-        hit(!!pick.ok); pick.b.classList.add(pick.ok ? 'ok' : 'ng');
-        if (fb) fb.remove();
+        pick.b.classList.add(pick.ok ? 'ok' : 'ng'); if (fb) fb.remove(); if (pick.ok) opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); });
+        await hit(!!pick.ok, pick.b, c.exam && first === pick);
         fb = add(el('div', 'fb' + (pick.ok ? '' : ' ng'), (pick.ok ? '<b class="h">正解</b>' : '<b class="h">ここが違う</b>') + fmt(pick.why || c.why || '')));
-        if (pick.ok) { opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); }); show(fb); if (!c.auto) await P.next(c.next); $('play').classList.remove('reading'); return first; }
+        if (pick.ok) { show(fb); if (!c.auto) await P.next(c.next); $('play').classList.remove('reading'); return first; }
         show(fb);
       }
     };
@@ -128,8 +144,8 @@
           v += await live(new Promise(function (res) { [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function (d) { var b = el('button', '', d); b.onclick = function () { res(d); }; box.appendChild(b); }); }));
           if (A.length > 1) snd.tap(); draw(v); if (FAST) box.dataset.i = v.length;
         }
-        var ok = v === A; hit(ok); if (fb) fb.remove();
-        if (ok) { Array.from(box.children).forEach(function (b) { b.onclick = null; b.className = A.length === 1 && b.textContent === A ? 'ok' : 'ng'; }); return; }
+        var ok = v === A; if (fb) fb.remove(); var h = hit(ok, cal);
+        if (ok) { Array.from(box.children).forEach(function (b) { b.onclick = null; b.className = A.length === 1 && b.textContent === A ? 'ok' : 'ng'; }); await h; return; }
         fb = add(el('div', 'fb ng', '<b class="h">ここが違う</b>' + fmt(c.hint))); show(fb);
       }
     };
@@ -141,8 +157,8 @@
       while (left) {
         cnt.textContent = 'あと' + left + 'つ';
         var o = await live(new Promise(function (res) { opts.forEach(function (x) { x.b.onclick = x.done ? null : function () { res(x); }; }); }));
-        o.done = true; hit(!!o.hit); o.b.classList.add(o.hit ? 'ok' : 'ng'); if (c.each) c.each(o); if (o.hit) left--;
-        if (fb) fb.remove(); fb = add(el('div', 'fb' + (o.hit ? '' : ' ng'), '<b class="h">' + (o.hit ? '正解' : 'ここが違う') + '</b>' + fmt(o.why))); show(fb);
+        opts.forEach(function (x) { x.b.onclick = null; }); o.done = true; o.b.classList.add(o.hit ? 'ok' : 'ng'); if (c.each) c.each(o); if (o.hit) left--;
+        if (fb) fb.remove(); await hit(!!o.hit, o.b); fb = add(el('div', 'fb' + (o.hit ? '' : ' ng'), '<b class="h">' + (o.hit ? '正解' : 'ここが違う') + '</b>' + fmt(o.why))); show(fb);
       }
       cnt.textContent = '全部見つけた'; opts.forEach(function (x) { x.b.onclick = null; x.done = false; if (!x.hit) x.b.classList.add('off'); }); await P.next(c.next);
     };
@@ -154,11 +170,11 @@
         for (;;) {
           box.innerHTML = '';
           var v = await live(new Promise(function (res) { ['0', '1'].forEach(function (d) { var b = el('button', '', d); b.onclick = function () { res(d); }; box.appendChild(b); }); }));
-          hit(v === a); if (fb) { fb.remove(); fb = null; }
+          if (fb) { fb.remove(); fb = null; } Array.from(box.children).forEach(function (b) { b.onclick = null; }); if (v === a) c.on(i, a);
+          await hit(v === a, Array.from(box.children).filter(function (b) { return b.textContent === v; })[0]);
           if (v === a) break;
           fb = add(el('div', 'fb ng', '<b class="h">ここが違う</b>' + (c.mask[i] === '1' ? 'マスクが 1 の位なので、IPアドレスの数字をそのまま残す。' : 'マスクが 0 の位なので、IPアドレスの数字に関係なく 0 にする。'))); show(fb);
         }
-        c.on(i, a);
       }
       Array.from(box.children).forEach(function (b) { b.onclick = null; b.className = 'ng'; });
     };
@@ -172,12 +188,27 @@
         await P.ask({ tag: x.tag, q: (x.orig ? '<span class="orig">' + x.orig + '</span>' : '') + x.q, o: x.o, next: i < 3 ? '次のピンへ' : '錠を回す', auto: true });
         var g = stage.querySelectorAll('.pin')[i], X = 121 + i * 39.3; await P.wait(260); snd.pin(n);
         await P.tween(240, function (k) { g.setAttribute('transform', 'translate(' + X + ',' + (136 - 32 * k) + ')'); });
-        L[i].on = true; n++; draw();
+        L[i].on = true; n++; draw(); FX.burst(stage.querySelectorAll('.pin')[i], 22, 7, ['#7fe0b8', '#ffffff', '#ffc93c']); FX.anim(stage.firstElementChild, 'jolt');
         await P.next(i < 3 ? '次のピンへ' : '錠を回す');
       }
-      draw(true); snd.unlock();
+      /* 錠が開く：ためてから、音・光・紙ふぶきを同時に */
+      P.clear(); FX.snd.rumble(); FX.anim(stage.firstElementChild, 'rumble'); await P.wait(640);
+      draw(true); FX.snd.unlock(); FX.shake(true); FX.confetti(130); FX.burst(stage, 60, 12); var cutin = live(FX.cut('解錠！', '4つの理由が、全部そろった', 'gold big', 1700));
       var sh = stage.querySelector('.shk'); await P.tween(420, function (k) { sh.setAttribute('transform', 'translate(0,' + (-14 * k) + ') rotate(' + (-16 * k) + ' 128 84)'); });
-      P.clear(); var e = add(el('div', 'end', '<h3>錠が開いた</h3><p>4つとも、理由まで答えられた。</p>')); e.style.animation = 'in .22s'; await P.next();
+      await cutin; await P.safe();
+    };
+    /* 金庫：中身は3段階。一度もまちがえていなければ、必ず¥3,000以上 */
+    P.safe = async function () {
+      stage.innerHTML = FX.safeSVG(false); P.clear(); var clean = !P.miss, r = Math.random();
+      add(el('div', 'end', '<h3>奥に、金庫があった</h3><p>' + (clean ? '一度もまちがえずにここまで来た。中身は、必ず¥3,000以上。' : '中の報酬は、開けるまでわからない。') + '</p>')); await P.act('金庫を開ける');
+      var tier = clean ? (r < .5 ? 2 : 1) : r < .12 ? 2 : r < .5 ? 1 : 0, sum = [1000, 3000, 10000][tier];
+      FX.snd.rumble(); FX.anim(stage.querySelector('#safe'), 'rumble'); await P.wait(640);
+      FX.snd.safe(tier); FX.shake(tier > 0); var dr = stage.querySelector('#door');
+      await P.tween(200, function (k) { dr.setAttribute('transform', 'translate(110,0) scale(' + (1 - .84 * k) + ',1) translate(-110,0)'); });
+      stage.innerHTML = FX.safeSVG(true, tier, FX.yen(sum)); FX.rain(stage, [14, 32, 60][tier]); if (tier) FX.confetti(tier * 60);
+      if (tier === 2) await live(FX.cut('大当たり！', '金庫の中に ¥10,000', 'jack', 1500)); else await P.wait(350);
+      earn(sum, stage, 6 + tier * 5);
+      P.clear(); add(el('div', 'end', '<h3>' + ['報酬 ¥1,000', '当たり！ ¥3,000', '大当たり！ ¥10,000'][tier] + '</h3><p>最後に、理由を思い出してみよう。</p>')); await P.next();
     };
     /* 思い出す：問いは見せて、答えだけぼかす */
     P.recall = async function (list, intro) {
@@ -190,11 +221,27 @@
           var d = el('div', 'pair'), n = el('button', 'go', 'あやしい'), y = el('button', 'go act', '思い出せた'); d.appendChild(n); d.appendChild(y); foot.appendChild(d); show(a);
           n.onclick = function () { res(false); }; y.onclick = function () { res(true); };
         }));
-        if (ok) { P.run++; snd.ok(P.run); $('run').textContent = P.run > 1 ? P.run + '連続' : ''; } else { shaky++; snd.tap(); list.length < 12 && !list[i].re && list.push({ q: list[i].q, a: list[i].a, re: 1 }); }
+        /* 自分で決める問いなので、どちらを選んでも報酬は同じ（正直に答えて損をしない） */
+        earn(100, foot, 3);
+        if (ok) { FX.snd.good(Math.min(8, i + 2)); FX.burst(a, 20, 7); } else { shaky++; snd.tap(); list.length < 12 && !list[i].re && list.push({ q: list[i].q, a: list[i].a, re: 1 }); }
       }
       return shaky;
     };
-    P.end = async function (title, lines) { P.clear(); add(el('div', 'end', '<h3>' + title + '</h3>' + lines.map(function (l) { return '<p>' + fmt(l) + '</p>'; }).join(''))); await P.act('一覧へ戻る'); };
+    /* 終わり：ランク → 今回の報酬 → 次の錠。続けるか戻るかを選ぶ（返り値＝続けるなら true） */
+    P.end = async function (c) {
+      P.clear(); $('play').classList.remove('fever'); $('run').textContent = '';
+      var a = FX.rank(c.y0), b = FX.rank(S.yen), e = add(el('div', 'end', '<h3>' + c.title + '</h3><p class="sum">¥0</p><p>' + (P.best > 1 ? '最高' + P.best + '連続' : '') + '</p>'));
+      stage.innerHTML = FX.rankSVG(a.i === b.i ? S.yen : c.y0);
+      await live(FX.count(e.querySelector('.sum'), 0, S.yen - c.y0, 750)); FX.snd.coin(); FX.burst(e.querySelector('.sum'), 30, 8);
+      if (c.lv) { FX.snd.cut(true); FX.confetti(90); await live(FX.cut(LV[c.lv] + 'の錠', '理由を、日をあけても思い出せた', 'l' + c.lv, 1500)); }
+      if (b.i > a.i) { FX.snd.rank(); FX.confetti(120); stage.innerHTML = FX.rankSVG(S.yen); await live(FX.cut('昇格！', b.name, 'gold big', 1700)); }
+      c.lines.forEach(function (l) { e.appendChild(el('p', '', fmt(l))); });
+      return live(new Promise(function (res) {
+        var d = el('div', c.next ? 'pair' : ''), h = el('button', 'go' + (c.next ? '' : ' act'), '一覧へ'); h.id = 'goHome'; d.appendChild(h); h.onclick = function () { snd.tap(); res(false); };
+        if (c.next) { var n = el('button', 'go act', '次の錠へ'); d.appendChild(n); n.onclick = function () { snd.tap(); res(true); }; }
+        foot.innerHTML = ''; foot.appendChild(d);
+      }));
+    };
     return P;
   }
 
@@ -207,7 +254,7 @@
     $('home').hidden = true; $('play').hidden = false; $('play').classList.remove('reading'); $('run').textContent = ''; $('paper').hidden = true;
     $('paper').onclick = function () { $('sbody').innerHTML = k.paper; $('sheet').hidden = false; $('sheet').querySelector('.sbox').scrollTop = 0; };
     P.showPaper = function () { $('paper').hidden = !k.paper; };
-    var shaky = 0;
+    var shaky = 0, y0 = S.yen || 0, wasDue = due(k), up = 0; FX.setYen(y0); $('play').classList.remove('fever');
     for (var i = from; i < list.length; i++) {
       $('prog').innerHTML = list.map(function (_, n) { return '<i class="' + (n <= i ? 'on' : '') + '"></i>'; }).join('');
       if (mode !== 'review') { r.at = i; save(); }
@@ -215,26 +262,34 @@
     }
     if (mode === 'review') r.rev = shaky ? 0 : Math.min(2, (r.rev || 0) + 1);
     else { r.rev = 0; r.at = 0; }
+    if (!lv(r)) r.lv = 1; else if (mode === 'review' && wasDue && !shaky && lv(r) < 4) up = r.lv = lv(r) + 1;
     r.done = true; r.next = Date.now() + GAP[r.rev] * DAY; save();
-    await P.end(mode === 'review' ? '復習おわり' : '調査おわり', [k.bye, '**' + GAP[r.rev] + '日後**に、理由をまだ思い出せるか、もう一度確かめよう。']);
+    var c = lv(r), rest = cases.filter(function (x) { return x !== k && (due(x) || !(S.lessons[x.id] || {}).done); }).sort(function (a, b) { return due(b) - due(a) || (b.n > k.n) - (a.n > k.n) || a.n - b.n; }), nx = rest[0];
+    var go = await P.end({ title: mode === 'review' ? '復習おわり' : '調査おわり', y0: y0, lv: up, next: nx, lines: [
+      '次の復習は**' + GAP[r.rev] + '日後**。' + (c < 4 ? 'その日に全部思い出せたら、この錠は' + LV[c] + 'から**' + LV[c + 1] + '**に変わる。' : 'この錠は、いちばん上の虹になっている。'), k.bye].concat(nx ? ['次の錠：' + nx.title] : []) });
+    if (go) return play(nx, due(nx) ? 'review' : 'go');
     home();
   }
   function home() {
-    gen++; $('play').hidden = true; $('sheet').hidden = true; var h = $('home'); h.hidden = false; h.innerHTML = '';
+    gen++; var ct = $('cut'); if (ct) ct.remove(); $('play').hidden = true; $('sheet').hidden = true; var h = $('home'); h.hidden = false; h.innerHTML = '';
     var top = el('div', 'htop', '<a href="index.html">← コース一覧</a>'), sb = el('button', '', S.sound ? '音：あり' : '音：なし');
-    sb.onclick = function () { S.sound = !S.sound; save(); sb.textContent = S.sound ? '音：あり' : '音：なし'; snd.tap(); }; top.appendChild(sb); h.appendChild(top);
+    sb.onclick = function () { S.sound = !S.sound; save(); sb.textContent = S.sound ? '音：あり' : '音：なし'; snd.tap(); };
+    var fb = el('button', '', S.calm ? '演出：ひかえめ' : '演出：全開'), sp = el('span'); fb.onclick = function () { S.calm = !S.calm; save(); FX.setCalm(S.calm); fb.textContent = S.calm ? '演出：ひかえめ' : '演出：全開'; snd.tap(); if (!S.calm) FX.confetti(60); };
+    sp.appendChild(fb); sp.appendChild(sb); top.appendChild(sp); h.appendChild(top);
     h.appendChild(el('h1', 'logo', 'ヌケアナ'));
-    h.appendChild(el('p', 'lead', 'あなたは、会社に頼まれて「本当に入れないか」を試す調査員。抜け穴を見つけて、ふさぎ方を考える。最後に、試験の問題の選択肢について、正しい理由や違う理由を4つ答えられたら、錠が開く。'));
+    var rk = FX.rank(S.yen || 0);
+    if (S.yen) h.appendChild(el('div', 'rank', '<span><b>' + rk.name + '</b><i>' + FX.yen(S.yen) + '</i></span><div class="gauge"><i style="width:' + Math.max(4, rk.k * 100) + '%"></i></div><small>' + (rk.next ? 'あと ' + FX.yen(rk.left) + ' で「' + rk.next + '」' : '最高のランク') + '</small>'));
+    else h.appendChild(el('p', 'lead', 'あなたは、会社に頼まれて「本当に入れないか」を試す調査員。抜け穴を見つけて、ふさぎ方を考える。最後に、試験の問題の選択肢について、正しい理由や違う理由を4つ答えられたら、錠が開く。'));
     var got = cases.filter(function (k) { return (S.lessons[k.id] || {}).done; }).length;
     var w = el('div', 'wall', '<h2>2026年度の公開問題　' + got + '／' + cases.length + '</h2>'), g = el('div', 'locks');
-    cases.sort(function (a, b) { return a.n - b.n; }).forEach(function (k) { g.appendChild(el('span', (S.lessons[k.id] || {}).done ? 'on' : '', k.n)); });
-    w.appendChild(g); h.appendChild(w);
+    cases.sort(function (a, b) { return a.n - b.n; }).forEach(function (k) { g.appendChild(el('span', 'l' + lv(S.lessons[k.id] || {}), k.n)); });
+    w.appendChild(g); if (got) w.appendChild(el('p', 'lvs', '錠の色は 銅 → 銀 → 金 → 虹。復習の日に全部思い出せると、1つ上がる。')); h.appendChild(w);
     function group(t, sub, list) {
       if (!list.length) return; h.appendChild(el('h2', 'grp', t + (sub ? '<small>' + sub + '</small>' : '')));
       list.forEach(function (k) {
         var r = S.lessons[k.id] || {}, d = due(k), b = el('button', 'case' + (d ? ' due' : ''));
         var st = d ? '今日は復習の日' : r.done ? 'あと' + days(r.next) + '日で復習の日' : r.at ? 'つづきから（' + (r.at + 1) + '／' + k.phases.length + '）' : 'はじめから・約' + k.min + '分';
-        b.innerHTML = icon(r.done) + '<span><small>' + k.no + '</small><strong>' + k.title + '</strong><span class="st">' + st + '</span></span>';
+        b.innerHTML = icon(lv(r)) + '<span><small>' + k.no + '</small><strong>' + k.title + '</strong><span class="st">' + st + '</span></span>';
         b.onclick = function () { Sfx.unlock(); snd.tap(); play(k, r.done ? 'review' : 'go'); }; h.appendChild(b);
         if (r.done) { var ag = el('div', 'again'), a1 = el('button', '', 'はじめから調査する'); a1.onclick = function () { snd.tap(); r.at = 0; play(k, 'again'); }; ag.appendChild(a1); h.appendChild(ag); }
       });
@@ -246,10 +301,10 @@
     scrollTo(0, 0);
   }
   function due(k) { var r = S.lessons[k.id]; return r && r.done && r.next <= Date.now() ? 1 : 0; }
-  function icon(on) { return '<svg viewBox="0 0 74 84" aria-hidden="true"><path d="M20 38V25a17 17 0 0 1 34 0v13" fill="none" stroke="#7d879d" stroke-width="7"' + (on ? ' transform="translate(0,-5) rotate(-18 20 38)"' : '') + '/><rect x="9" y="35" width="56" height="44" rx="8" fill="' + (on ? '#ffc93c' : '#22335a') + '"/><path d="M37 50a5 5 0 0 1 3 9l2 9h-10l2-9a5 5 0 0 1 3-9z" fill="' + (on ? '#1d2333' : '#ffc93c') + '"/></svg>'; }
+  function icon(on) { return '<svg viewBox="0 0 74 84" aria-hidden="true"><path d="M20 38V25a17 17 0 0 1 34 0v13" fill="none" stroke="#7d879d" stroke-width="7"' + (on ? ' transform="translate(0,-5) rotate(-18 20 38)"' : '') + '/><rect x="9" y="35" width="56" height="44" rx="8" fill="' + ['#22335a', '#d08a52', '#c3cee4', '#ffc93c', 'url(#rb)'][on] + '"/>' + (on === 4 ? '<defs><linearGradient id="rb" x2="1" y2="1"><stop stop-color="#ff9aa8"/><stop offset=".35" stop-color="#ffd75e"/><stop offset=".7" stop-color="#7fe0b8"/><stop offset="1" stop-color="#8fb8ff"/></linearGradient></defs>' : '') + '<path d="M37 50a5 5 0 0 1 3 9l2 9h-10l2-9a5 5 0 0 1 3-9z" fill="' + (on ? '#1d2333' : '#ffc93c') + '"/></svg>'; }
 
   window.SG = {
     add: function (k) { cases.push(k); }, cases: cases, state: function () { return S; }, home: home,
-    boot: function () { $('quit').onclick = function () { snd.tap(); home(); }; $('sclose').onclick = function () { $('sheet').hidden = true; }; $('sheet').onclick = function (e) { if (e.target === $('sheet')) $('sheet').hidden = true; }; home(); }
+    boot: function () { FX.setCalm(S.calm); $('quit').onclick = function () { snd.tap(); home(); }; $('sclose').onclick = function () { $('sheet').hidden = true; }; $('sheet').onclick = function (e) { if (e.target === $('sheet')) $('sheet').hidden = true; }; home(); }
   };
 })();
