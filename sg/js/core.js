@@ -1,0 +1,212 @@
+/* =========================================================
+ * ヌケアナ（情報セキュリティマネジメント試験）の土台
+ *  1問＝1件の調査。台本は「場面（phase）」の配列で、場面ごとに途中から再開できる。
+ *  台本が使う道具 P：say（1つずつ出す説明）／act（自分で押す）／ask（問い）／num（数字）／
+ *                   pins（選択肢ごとの理由。1本ずつピンが上がる）／recall（思い出す）
+ *  ?sandbox … 別の保存先。?mute … 音を出さない。?fast … 動きを縮める（通しテスト用）
+ * ========================================================= */
+(function () {
+  'use strict';
+  var Q = location.search, KEY = 'nukeana.v1' + (/[?&](sandbox|e2e)\b/.test(Q) ? '.sandbox' : '');
+  var MUTE = /[?&]mute\b/.test(Q), FAST = /[?&]fast\b/.test(Q), DAY = 864e5, GAP = [7, 14, 30];
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  S = S || { v: 1, sound: true, lessons: {} };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 保存できない環境 */ } }
+  window.SfxOn = function () { return S.sound && !MUTE; };
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function fmt(s) { return s.replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>'); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ---- 音（audio.js の部品で作る） ---- */
+  var R = Sfx.raw;
+  var snd = {
+    tap: Sfx.tap, ok: Sfx.correct, ng: Sfx.wrong, whoosh: Sfx.whoosh,
+    grab: function () { R.play(function (t) { R.tone(520, t, .07, 'triangle', .2, 1100); R.noise(t, .06, .1, 3000, 1200); }); },
+    open: function () { R.buzz(15); R.play(function (t) { [0, 5, 9].forEach(function (s, i) { R.tone(R.hz(s), t + i * .06, .3, 'triangle', .14); }); R.noise(t, .25, .1, 400, 3000); }); },
+    shut: function () { R.buzz([25, 30, 25]); R.play(function (t) { R.tone(140, t, .22, 'square', .14, 70); R.noise(t, .12, .22, 900, 200); }); },
+    pin: function (n) { R.buzz(18); R.play(function (t) { R.noise(t, .035, .3, 5000, 2500); R.tone(R.hz([0, 4, 7, 12][n]), t + .03, .45, 'triangle', .2); R.tone(R.hz([0, 4, 7, 12][n] + 12), t + .03, .3, 'sine', .08); }); },
+    unlock: function () { R.buzz([20, 40, 20, 40, 70]); R.play(function (t) {
+      R.noise(t, .09, .3, 1200, 400); R.noise(t + .14, .06, .35, 4000, 1500);
+      [0, 4, 7, 12, 16, 19, 24].forEach(function (s, i) { R.tone(R.hz(s), t + .22 + i * .065, .7, 'triangle', .13); R.tone(R.hz(s - 12), t + .22 + i * .065, .5, 'sine', .1); });
+      R.noise(t + .6, .9, .12, 2000, 11000); }); }
+  };
+
+  /* ---- 動き：画面が裏にあっても必ず終わる ---- */
+  function tween(ms, fn) {
+    if (FAST) ms = 1;
+    return new Promise(function (res) {
+      var t0 = performance.now(), end = false;
+      function fin() { if (end) return; end = true; fn(1); res(); }
+      function f(now) { if (end) return; var k = Math.min(1, (now - t0) / ms); if (k >= 1) return fin(); fn(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); requestAnimationFrame(f); }
+      requestAnimationFrame(f); setTimeout(fin, ms + 120);
+    });
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, FAST ? 1 : ms); }); }
+
+  /* ---- 錠：説明できた数だけピンが上がる ---- */
+  function lockSVG(n, labels, open) {
+    var s = '<svg viewBox="0 0 360 200" role="img" aria-label="錠。4本のうち' + n + '本のピンが上がっている"><rect width="360" height="200" fill="#17233f"/><g transform="translate(28.8,32) scale(.84)">' +
+      '<path class="shk" d="M128 84V52a52 44 0 0 1 104 0v32" fill="none" stroke="#c9d1e3" stroke-width="15" ' + (open ? 'transform="translate(0,-14) rotate(-16 128 84)"' : '') + '/>' +
+      '<rect x="84" y="78" width="192" height="112" rx="14" fill="' + (open ? '#ffc93c' : '#e0a526') + '"/><rect x="102" y="98" width="156" height="74" rx="7" fill="#33260a"/>' +
+      '<path d="M102 134H258" stroke="#ffe9a8" stroke-width="2" stroke-dasharray="5 5"/>';
+    for (var i = 0; i < 4; i++) {
+      var up = labels[i].on;
+      s += '<g class="pin" data-i="' + i + '" transform="translate(' + (121 + i * 39.3) + ',' + (up ? 104 : 136) + ')"><rect x="-14" y="0" width="28" height="29" rx="5" fill="' + (up ? '#7fe0b8' : '#8d97ae') + '"/><text x="0" y="20" font-size="15" text-anchor="middle" fill="#1d2333">' + labels[i].t + '</text></g>';
+    }
+    return s + '</g></svg>';
+  }
+
+  /* ---- 調査員（ねずみ）。x,y は足もと ---- */
+  function mouse(id) {
+    return '<g id="' + id + '"><path d="M-13 -5q-13 2 -12 -9" fill="none" stroke="#e8b7ae" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="-2" cy="-9" rx="13" ry="9" fill="#aab4c9"/>' +
+      '<circle cx="9" cy="-15" r="8" fill="#bcc5d8"/><circle cx="4" cy="-23" r="5.5" fill="#bcc5d8"/><circle cx="4" cy="-23" r="3" fill="#e8b7ae"/>' +
+      '<circle cx="12" cy="-16" r="1.7" fill="#17233f"/><circle cx="17" cy="-13" r="1.8" fill="#e8b7ae"/><path d="M1 -10q7 5 13 1l-1 5q-7 2 -12 -2z" fill="#ffc93c"/><path d="M-9 -1h6M3 -1h6" stroke="#8792aa" stroke-width="3" stroke-linecap="round"/></g>';
+  }
+
+  /* ---- 台本の道具 ---- */
+  var gen = 0;
+  function Player(kase) {
+    var me = ++gen, panel = $('panel'), foot = $('foot'), stage = $('stage'), P = { snd: snd, tween: null, stage: stage, mouse: mouse, run: 0, miss: 0 };
+    /* やめたあとは、待っている台本をそのまま止める */
+    function live(pr) { return new Promise(function (res) { pr.then(function (v) { if (me === gen) res(v); }); }); }
+    P.tween = function (ms, fn) { return live(tween(ms, function (k) { if (me === gen) fn(k); })); };
+    P.wait = function (ms) { return live(wait(ms)); };
+    P.clear = function () { panel.innerHTML = ''; panel.scrollTop = 0; foot.innerHTML = ''; };
+    function add(e) { panel.appendChild(e); return e; }
+    function show(e) { /* 新しく出したものが必ず見えるように */ var b = e.offsetTop - panel.offsetTop + e.offsetHeight + 12; if (b > panel.scrollTop + panel.clientHeight) panel.scrollTo({ top: Math.min(b - panel.clientHeight, e.offsetTop - panel.offsetTop - 8), behavior: FAST ? 'auto' : 'smooth' }); }
+    P.act = function (label, kind) {
+      return live(new Promise(function (res) {
+        foot.innerHTML = ''; var b = el('button', 'go' + (kind === 'plain' ? '' : ' act'), label); foot.appendChild(b); if (panel.lastElementChild) show(panel.lastElementChild);
+        b.onclick = function () { b.onclick = null; foot.innerHTML = ''; snd.tap(); res(); };
+      }));
+    };
+    P.next = function (l) { return P.act(l || '次へ', 'plain'); };
+    P.letter = async function (text, from, label) { P.clear(); add(el('div', 'letter', '<p>' + fmt(text) + '</p><small>' + from + '</small>')); await P.act(label || '引き受ける'); };
+    /* 説明：見出し＋箇条書き。1つずつ、自分のタップで出す。lines の要素は 文 か [文, 動き] */
+    P.say = async function (title, lines, last) {
+      P.clear(); if (title) add(el('h3', '', fmt(title)));
+      var ul = add(el('ul', 'pts'));
+      for (var i = 0; i < lines.length; i++) {
+        var L = lines[i], li = el('li', '', fmt(Array.isArray(L) ? L[0] : L)); ul.appendChild(li); show(li);
+        if (Array.isArray(L)) await L[1]();
+        if (i < lines.length - 1) await P.next('つづき'); else await P.next(last);
+      }
+    };
+    P.note = function (html) { P.clear(); return add(el('p', 'q', fmt(html))); };
+    function hit(ok) { if (ok) { P.run++; snd.ok(P.run); } else { P.run = 0; P.miss++; snd.ng(); } $('run').textContent = P.run > 1 ? P.run + '連続' : ''; }
+    P.hit = hit;
+    /* 問い。o:[{t,ok,why}]。まちがえたら理由を読んで、正解するまで。guess:true は採点しない予想（すぐあとで試す） */
+    P.ask = async function (c) {
+      P.clear(); $('play').classList.toggle('reading', !!c.exam);   /* 本番の問題は、絵をたたんで文を広く見せる */
+      if (c.tag) add(el('span', 'tag', c.tag));
+      var qe = add(el('p', c.orig ? 'orig' : 'q', fmt(c.q)));
+      var opts = c.keep ? c.o : shuffle(c.o), box = add(el('div', 'opts ' + (c.cls || (c.o.length === 2 ? 'two' : '')))), fb = null, first = null;
+      opts.forEach(function (o) { o.b = el('button', 'opt', (o.k ? '<i>' + o.k + '</i>' : '') + '<span>' + fmt(o.t) + '</span>'); box.appendChild(o.b); });
+      for (;;) {
+        var pick = await live(new Promise(function (res) { opts.forEach(function (o) { o.b.onclick = function () { if (!o.b.classList.contains('ng')) res(o); }; }); }));
+        opts.forEach(function (o) { o.b.onclick = null; });
+        if (first === null) first = pick;
+        if (c.guess) { snd.tap(); pick.b.style.borderColor = '#1d2333'; opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); }); await P.wait(260); return pick; }
+        if (c.run) { opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); }); snd.tap(); await c.run(pick); opts.forEach(function (o) { o.b.classList.remove('off'); }); }
+        hit(!!pick.ok); pick.b.classList.add(pick.ok ? 'ok' : 'ng');
+        if (fb) fb.remove();
+        fb = add(el('div', 'fb' + (pick.ok ? '' : ' ng'), (pick.ok ? '<b class="h">正解</b>' : '<b class="h">ここが違う</b>') + fmt(pick.why || c.why || '')));
+        if (pick.ok) { opts.forEach(function (o) { if (o !== pick) o.b.classList.add('off'); }); show(fb); if (!c.auto) await P.next(c.next); $('play').classList.remove('reading'); return first; }
+        show(fb);
+      }
+    };
+    P.num = async function (c) {
+      P.clear(); add(el('p', 'q', fmt(c.q))); var cal = add(el('p', 'calc', c.calc + ' ？')), box = add(el('div', 'keys')), fb;
+      for (;;) {
+        box.innerHTML = '';
+        var n = await live(new Promise(function (res) { [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(function (d) { var b = el('button', '', d); b.onclick = function () { res(d); }; box.appendChild(b); }); }));
+        hit(n === c.a); if (fb) fb.remove();
+        if (n === c.a) { cal.textContent = c.calc + ' ' + n; Array.from(box.children).forEach(function (b) { b.onclick = null; b.className = +b.textContent === n ? 'ok' : 'ng'; }); return; }
+        fb = add(el('div', 'fb ng', fmt(c.hint))); show(fb);
+      }
+    };
+    /* 錠のピン：選択肢ごとに理由を言い当てる */
+    P.pins = async function (list) {
+      var L = list.map(function (x) { return { t: x.k, on: false }; }), n = 0;
+      function draw(open) { stage.innerHTML = lockSVG(n, L, open); }
+      draw();
+      for (var i = 0; i < list.length; i++) {
+        var x = list[i];
+        await P.ask({ tag: x.tag, q: (x.orig ? '<span class="orig">' + x.orig + '</span>' : '') + x.q, o: x.o, next: i < 3 ? '次のピンへ' : '錠を回す', auto: true });
+        var g = stage.querySelectorAll('.pin')[i], X = 121 + i * 39.3; await P.wait(260); snd.pin(n);
+        await P.tween(240, function (k) { g.setAttribute('transform', 'translate(' + X + ',' + (136 - 32 * k) + ')'); });
+        L[i].on = true; n++; draw();
+        await P.next(i < 3 ? '次のピンへ' : '錠を回す');
+      }
+      draw(true); snd.unlock();
+      var sh = stage.querySelector('.shk'); await P.tween(420, function (k) { sh.setAttribute('transform', 'translate(0,' + (-14 * k) + ') rotate(' + (-16 * k) + ' 128 84)'); });
+      P.clear(); var e = add(el('div', 'end', '<h3>錠が開いた</h3><p>4つとも、理由まで説明できた。</p>')); e.style.animation = 'in .22s'; await P.next();
+    };
+    /* 思い出す：問いは見せて、答えだけぼかす */
+    P.recall = async function (list, intro) {
+      var shaky = 0;
+      for (var i = 0; i < list.length; i++) {
+        P.clear(); add(el('span', 'tag', (intro || '思い出す') + '　' + (i + 1) + '／' + list.length)); add(el('p', 'q', fmt(list[i].q)));
+        var a = add(el('div', 'ans hide', fmt(list[i].a))); a.setAttribute('aria-hidden', 'true');
+        await P.act('答えを見る', 'plain'); a.className = 'ans'; a.removeAttribute('aria-hidden'); show(a);
+        var ok = await live(new Promise(function (res) {
+          var d = el('div', 'pair'), n = el('button', 'go', 'あやしい'), y = el('button', 'go act', '思い出せた'); d.appendChild(n); d.appendChild(y); foot.appendChild(d);
+          n.onclick = function () { res(false); }; y.onclick = function () { res(true); };
+        }));
+        if (ok) { P.run++; snd.ok(P.run); $('run').textContent = P.run > 1 ? P.run + '連続' : ''; } else { shaky++; snd.tap(); list.length < 12 && !list[i].re && list.push({ q: list[i].q, a: list[i].a, re: 1 }); }
+      }
+      return shaky;
+    };
+    P.end = async function (title, lines) { P.clear(); add(el('div', 'end', '<h3>' + title + '</h3>' + lines.map(function (l) { return '<p>' + fmt(l) + '</p>'; }).join(''))); await P.act('一覧へ戻る'); };
+    return P;
+  }
+
+  /* ---- 進行 ---- */
+  var cases = [];
+  function rec(id) { return S.lessons[id] || (S.lessons[id] = {}); }
+  function days(ts) { return Math.max(1, Math.ceil((ts - Date.now()) / DAY)); }
+  async function play(k, mode) {
+    var P = Player(k), r = rec(k.id), list = mode === 'review' ? [k.review] : k.phases, from = mode === 'go' && r.at && r.at < list.length ? r.at : 0;
+    $('home').hidden = true; $('play').hidden = false; $('play').classList.remove('reading'); $('run').textContent = ''; $('paper').hidden = true;
+    $('paper').onclick = function () { $('sbody').innerHTML = k.paper; $('sheet').hidden = false; $('sheet').querySelector('.sbox').scrollTop = 0; };
+    P.showPaper = function () { $('paper').hidden = !k.paper; };
+    var shaky = 0;
+    for (var i = from; i < list.length; i++) {
+      $('prog').innerHTML = list.map(function (_, n) { return '<i class="' + (n <= i ? 'on' : '') + '"></i>'; }).join('');
+      if (mode !== 'review') { r.at = i; save(); }
+      shaky += (await list[i](P)) || 0;
+    }
+    if (mode === 'review') r.rev = shaky ? 0 : Math.min(2, (r.rev || 0) + 1);
+    else { r.rev = 0; r.at = 0; }
+    r.done = true; r.next = Date.now() + GAP[r.rev] * DAY; save();
+    await P.end(mode === 'review' ? '錠はまだ開いている' : '調査終了', [k.bye, '次にこの錠を確かめるのは **' + GAP[r.rev] + '日後**。']);
+    home();
+  }
+  function home() {
+    gen++; $('play').hidden = true; $('sheet').hidden = true; var h = $('home'); h.hidden = false; h.innerHTML = '';
+    var top = el('div', 'htop', '<a href="index.html">← コース一覧</a>'), sb = el('button', '', S.sound ? '音：あり' : '音：なし');
+    sb.onclick = function () { S.sound = !S.sound; save(); sb.textContent = S.sound ? '音：あり' : '音：なし'; snd.tap(); }; top.appendChild(sb); h.appendChild(top);
+    h.appendChild(el('h1', 'logo', 'ヌケアナ'));
+    h.appendChild(el('p', 'lead', 'あなたは、会社に頼まれて「本当に入れないか」を試す調査員。抜け穴を見つけて、ふさぐ。理由を4つ説明できたら、錠が開く。'));
+    cases.slice().sort(function (a, b) { return due(b) - due(a); }).forEach(function (k) {
+      var r = S.lessons[k.id] || {}, d = due(k), b = el('button', 'case' + (d ? ' due' : ''));
+      var st = d ? '確かめる日が来た' : r.done ? 'あと' + days(r.next) + '日で確かめる' : r.at ? 'つづきから（' + (r.at + 1) + '／' + k.phases.length + '）' : 'はじめから・約' + k.min + '分';
+      b.innerHTML = icon(r.done) + '<span><small>' + k.no + '</small><strong>' + k.title + '</strong><span class="st">' + st + '</span></span>';
+      b.onclick = function () { Sfx.unlock(); snd.tap(); play(k, r.done ? 'review' : 'go'); }; h.appendChild(b);
+      if (r.done) { var ag = el('div', 'again'), a1 = el('button', '', 'はじめから調査する'); a1.onclick = function () { snd.tap(); r.at = 0; play(k, 'again'); }; ag.appendChild(a1); h.appendChild(ag); }
+    });
+    var w = el('div', 'wall', '<h2>2026年度の公開問題　15の錠</h2>'), g = el('div', 'locks');
+    for (var n = 1; n <= 15; n++) { var k = cases.filter(function (c) { return c.n === n; })[0], on = k && (S.lessons[k.id] || {}).done; g.appendChild(el('span', on ? 'on' : k ? 'can' : '', n)); }
+    w.appendChild(g); h.appendChild(w);
+    h.appendChild(el('p', 'src', '見本版：問4と問13を調査できます。<br>問題文の出典：令和8年度 情報セキュリティマネジメント試験 公開問題 科目A・B 問4、問13（IPA）。解説・図・依頼の会話は、このアプリで作ったものです。'));
+    scrollTo(0, 0);
+  }
+  function due(k) { var r = S.lessons[k.id]; return r && r.done && r.next <= Date.now() ? 1 : 0; }
+  function icon(on) { return '<svg viewBox="0 0 74 84" aria-hidden="true"><path d="M20 38V25a17 17 0 0 1 34 0v13" fill="none" stroke="#7d879d" stroke-width="7"' + (on ? ' transform="translate(0,-5) rotate(-18 20 38)"' : '') + '/><rect x="9" y="35" width="56" height="44" rx="8" fill="' + (on ? '#ffc93c' : '#22335a') + '"/><path d="M37 50a5 5 0 0 1 3 9l2 9h-10l2-9a5 5 0 0 1 3-9z" fill="' + (on ? '#1d2333' : '#ffc93c') + '"/></svg>'; }
+
+  window.SG = {
+    add: function (k) { cases.push(k); }, cases: cases, state: function () { return S; }, home: home,
+    boot: function () { $('quit').onclick = function () { snd.tap(); home(); }; $('sclose').onclick = function () { $('sheet').hidden = true; }; $('sheet').onclick = function (e) { if (e.target === $('sheet')) $('sheet').hidden = true; }; home(); }
+  };
+})();

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script src="shared/cloud.js?v=12"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:manipulation}</style><script>document.addEventListener('gesturestart',function(e){e.preventDefault()})</script>
+<title>ヌケアナ｜情報セキュリティマネジメント試験</title>
+<meta name="theme-color" content="#17233f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<script src="shared/smooth-fonts.js?v=1"></script>
+<link rel="stylesheet" href="sg/css/sg.css?v=1">
+</head>
+<body>
+<section id="home"></section>
+<section id="play" hidden>
+  <header class="bar">
+    <button class="x" id="quit" aria-label="やめて一覧へ">✕</button>
+    <div class="prog" id="prog" aria-label="進み具合"></div>
+    <span class="run" id="run"></span>
+    <button class="paper" id="paper" hidden>問題文</button>
+  </header>
+  <div class="stage" id="stage"></div>
+  <main class="panel" id="panel"></main>
+  <footer class="foot" id="foot"></footer>
+</section>
+<div id="sheet" hidden><div class="sbox"><button class="sclose" id="sclose">閉じる</button><div id="sbody"></div></div></div>
+<script src="engine/js/audio.js?v=10"></script>
+<script src="sg/js/core.js?v=1"></script>
+<script src="sg/js/q4.js?v=1"></script>
+<script src="sg/js/q13.js?v=1"></script>
+<script>SG.boot();</script>
+<script src="news/news.js?v=10"></script>
+</body>
+</html>
