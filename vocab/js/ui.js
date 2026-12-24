@@ -24,7 +24,7 @@
    * 読み上げ（標準の音声合成。学ぶ言語の声を自動で選ぶ。声がなければ出さない）
    * ========================================================= */
   var Speech = (function () {
-    var syn = window.speechSynthesis, voice = null, sayT = 0;
+    var syn = window.speechSynthesis, voice = null, sayT = 0, sayFn = null, holdTo = 0;
     /* iPhone は、最初の読み上げを指でふれたときにしか始めさせない。読み上げを少し遅らせて始めるので、最初にふれたときに空の読み上げで許可をもらっておく */
     if (syn) document.addEventListener('pointerdown', function unlock() {
       document.removeEventListener('pointerdown', unlock, true);
@@ -44,19 +44,34 @@
       ok: function () { return !S.settings.quiet && !!S.settings.speak && !!(syn && (voice || find())); },
       /* 読み上げは、タップの手ごたえ（色・音）が画面に出たあとに始める（30ms 後）。止めるのは、話している・待っているときだけ。
        *  iPhone の読み上げは、始める・止める瞬間に画面を一瞬止めることがあり、タップのたびに止めて話すと重く感じる（2026-12-08 依頼者「iPhone で読み上げが入る時に重くなる」。AI の推論・実機で確かめる） */
-      say: function (text, slow) {
+      say: function (text, slow, now) {
         if (S.settings.quiet || !S.settings.speak || !syn || !(voice || find())) return;
         /* 男女同形の名詞は「el/la estudiante」と出すが、続けて読むと聞き分けられないので「el estudiante, la estudiante」と読む */
         var t = String(text).replace(/[{}]/g, '').replace(/\b(el|los)\/(la|las) (\S+)/g, '$1 $3, $2 $3');
+        if (now) holdTo = 0;   /* 🔊 を押したときは待たせない */
         clearTimeout(sayT);
-        sayT = setTimeout(function () {
+        sayFn = function () {
+          sayFn = null;
           try {
             if (syn.speaking || syn.pending) syn.cancel();
             var u = new SpeechSynthesisUtterance(t);
             u.voice = voice; u.lang = voice.lang; u.rate = slow ? 0.7 : 0.9;
             syn.speak(u);
           } catch (e) { /* 読み上げできない */ }
-        }, 30);
+        };
+        sayT = setTimeout(sayFn, Math.max(30, holdTo - Date.now()));
+      },
+      /* ファンファーレのあいだ、読み上げを待たせる（いま始まるところの読み上げも、あとへ回す）。
+       *  iPhone は、読み上げのあいだと終わって約1秒、ほかの音を小さくするので、重なるとファンファーレが小さくなる（WebKit bug 278598。2026-12-24） */
+      hold: function (ms) {
+        if (!S.settings.sound || S.settings.quiet) return;
+        holdTo = Date.now() + ms;
+        if (sayFn) { clearTimeout(sayT); sayT = setTimeout(sayFn, ms); }
+      },
+      /* 次の場面へ進んだら、待たせていた読み上げはやめる（次の問題の上で、前の単語を読まない） */
+      drop: function () {
+        if (holdTo > Date.now() && sayFn) { clearTimeout(sayT); sayFn = null; }
+        holdTo = 0;
       }
     };
   })();
@@ -71,7 +86,7 @@
   function sayBtn(text, cls) { return '<button class="say ' + (cls || '') + '" data-say="' + esc(text) + '" aria-label="読み上げ"' + (Speech.ok() ? '' : ' hidden') + '>🔊</button>'; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-say]');
-    if (b) { e.stopPropagation(); Speech.say(b.getAttribute('data-say'), b.classList.contains('slow')); }
+    if (b) { e.stopPropagation(); Speech.say(b.getAttribute('data-say'), b.classList.contains('slow'), true); }
   }, true);
 
   /* =========================================================
@@ -953,7 +968,7 @@
     if (!b) return finish();
     ({ face: blockFace, meet: blockMeet, wild: blockWild, rescue: blockRescue, conj: blockConj, learn: blockLearn, care: blockCare, morning: blockMorning, exfill: blockEx })[b.type](b, nextBlock);
   }
-  function stage(html) { document.body.classList.remove('hot-typing'); var s = $('#stage'); s.innerHTML = html; fitCh(s); if (scrollY) window.scrollTo(0, 0);   /* 問いはいつも同じ位置から（前の説明でスクロールした分が残って、選択肢の位置が問いごとにずれないように） */ tw(s.firstElementChild, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }); return s; }
+  function stage(html) { Speech.drop(); document.body.classList.remove('hot-typing'); var s = $('#stage'); s.innerHTML = html; fitCh(s); if (scrollY) window.scrollTo(0, 0);   /* 問いはいつも同じ位置から（前の説明でスクロールした分が残って、選択肢の位置が問いごとにずれないように） */ tw(s.firstElementChild, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }); return s; }
 
   /* ---- 選択肢 ----
    *  意味が重なる語（「すぐに・ただちに」と「すぐに・まもなく」）は、はずれに出さない（どちらも正解に見えてしまう）。
@@ -1257,8 +1272,9 @@
       .fromTo(fly, { xPercent: -50, yPercent: -50, scale: 0.6, opacity: 0 }, { scale: 1.15, opacity: 1, duration: 0.3, ease: 'back.out(2)' })
       .to(fly, { left: b.left + b.width / 2, top: b.top + b.height / 2, scale: 0.2, rotate: 20, duration: 0.55, ease: 'power2.in', delay: 0.25 });
   }
-  function levelFx(w, up) {
+  function levelFx(w, up, auto) {
     ses.ups.push(w.id);
+    if (!auto) Speech.hold(350 + (up >= 3 ? 1800 : 1250));   /* 読み上げは、ファンファーレの決めが鳴り終わってから。auto：1.5秒で次へ進む所は、読み上げが消えるので待たせない */
     setTimeout(function () {
       if (window.Snd) Snd.levelUp(up);
       FX.slam(pick(T.evo), w.w + ' と ' + V.RANKS[up].rel + 'に！（' + V.RANKS[up].name + '）');
@@ -1835,7 +1851,7 @@
           var id = x[0], had = !!V.card(id), big = false;
           if (ok) {
             need[id]--;
-            if (had) { var r = V.answer(id, true); ses.exp += r.exp; if (r.up) { levelFx({ id: id, w: typeLabel(id) + '（' + TN[t].short + '）' }, r.up); big = true; } }
+            if (had) { var r = V.answer(id, true); ses.exp += r.exp; if (r.up) { levelFx({ id: id, w: typeLabel(id) + '（' + TN[t].short + '）' }, r.up, true); big = true; } }
             if (need[id] <= 0 && !had) { close[id] = REL_C[0]; moveTrack(s, w, close[id], 'happy', '覚えた！'); capCj(id, $('.q-card', s)); big = true; }
             else { close[id] = Math.min(REL_C[0], close[id] + 0.07); moveTrack(s, w, close[id], 'happy'); }
             if (big) after(s, conjTable(w.w, t, p), one, 1500);   /* 覚えた瞬間・ランクアップは演出の時間をとる */
@@ -3027,7 +3043,7 @@
    * ========================================================= */
   function finish() {
     if (ses.ended) return;   /* ✕ でやめたあと、待っていた次の問いが終わっても、場面と結果を2回出さない */
-    ses.ended = true;
+    ses.ended = true; Speech.drop();
     var did = ses.caught.length + ses.ups.length + ses.ok + ses.ng + ses.met.length;
     if (!did) { go('home'); return; }
     albumNow();

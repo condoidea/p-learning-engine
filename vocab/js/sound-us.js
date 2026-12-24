@@ -6,16 +6,16 @@
  * ========================================================= */
 (function () {
   'use strict';
-  var R = window.Sfx && Sfx.raw;
   window.SndPacks = window.SndPacks || {};
-  if (!R) return;
+  if (!window.Sfx || !Sfx.raw) return;
+  var K = SndKit(pluckBuf), R = K.R, pick = K.pick;   /* 音を先に作っておくしくみ（sound-es.js） */
 
   var C3 = 130.81, KEY = 0;   /* KEY：ゲームごとに調をずらす（Snd.key）。同じ音のくり返しで飽きないように */
   function f(semi) { return C3 * Math.pow(2, (semi + KEY) / 12); }
   /* メジャー・ペンタトニック＋ブルーノート（コンボで上がっていく） */
   var SCALE = [12, 14, 16, 19, 21, 24, 26, 27, 28, 31, 33, 36, 38, 40, 43];
 
-  var cache = {};
+  var cache = {}, gameKeys = [];   /* gameKeys：あそび場の調（KEY が 0 以外）で作った音。調が変わったら手放す */
   function pluckBuf(ctx, freq, dur, bright) {
     var k = Math.round(freq * 10) + ':' + dur + ':' + bright;
     if (cache[k]) return cache[k];
@@ -24,10 +24,11 @@
     for (i = 0; i < p; i++) ring[i] = (Math.random() * 2 - 1) * 0.9 + (i < p / 2 ? 0.1 : -0.1);   // スチール弦らしく、少し硬いアタック
     var damp = 0.5 * (bright || 0.9975);
     for (i = 0; i < n; i++) { var nx = (idx + 1) % p, v = ring[idx]; ring[idx] = (v + ring[nx]) * damp; d[i] = v; idx = nx; }
-    cache[k] = buf;
+    cache[k] = buf; if (KEY) gameKeys.push(k);
     return buf;
   }
   function pluck(t, freq, vol, dur, bright) {
+    if (K.dry(freq, dur || 1.4, bright)) return;
     var ctx = R.ctx(), src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = pluckBuf(ctx, freq, dur || 1.4, bright);
     g.gain.value = vol || 0.45;
@@ -39,7 +40,6 @@
   function strum(t, semis, gap, vol) { semis.forEach(function (s, i) { pluck(t + i * (gap || 0.02), f(s), vol || 0.3, 1.8); }); }
 
   var CMAJ9 = [0, 7, 11, 14, 16], DM9 = [2, 9, 12, 16, 17], G13 = [-5, 5, 11, 16, 21], FMAJ7 = [5, 12, 16, 21, 24], AM9 = [-3, 7, 12, 14, 19], E7S9 = [4, 11, 14, 19, 20];
-  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
   window.SndPacks.us = {
     tap: function () { R.play(function (t) { pluck(t, f(31), 0.12, 0.3, 0.985); }); },
@@ -97,7 +97,12 @@
     back: function () { R.play(function (t) { [12, 16, 19, 23, 26].forEach(function (s, i) { pluck(t + i * 0.08, f(s), 0.28, 1.5); }); }); },
     finish: function () { R.play(function (t) { strum(t, FMAJ7, 0.04, 0.26); strum(t + 0.5, CMAJ9, 0.06, 0.34); brush(t + 0.5, 0.07); }); },
     /* ---- あそび場用（sound-es.js と同じ名前） ---- */
-    key: function (k) { KEY = k || 0; },
+    key: function (k) {
+      if ((k || 0) === KEY) return;
+      gameKeys.forEach(function (x) { delete cache[x]; }); gameKeys = [];
+      KEY = k || 0;
+      if (R.ctx()) K.warm(KEY ? gameSounds : baseSounds);
+    },
     stamp: function (combo) {
       R.buzz(combo >= 5 ? [12, 30, 12] : 12);
       R.play(function (t) {
@@ -141,4 +146,11 @@
       ]));
     }
   };
+
+  /* 先に作っておく音。早く要るものから */
+  var P = SndPacks.us;
+  function combos(fn) { for (var i = 0; i <= SCALE.length - 3; i++) fn(i); }
+  function baseSounds() { P.tap(); P.ok(0); P.ok(1); P.appear(); P.flip(); P.ng(); P.guess(); P.levelUp(3); P.capture(); P.back(); combos(P.ok); P.finish(); P.grad(); }
+  function gameSounds() { P.tap(); P.ok(0); P.stamp(0); P.hit(0, true); P.ng(); combos(P.ok); combos(P.stamp); combos(P.hit); P.bingo(); P.clear(); P.levelUp(3); P.capture(); P.finish(); }
+  K.ready(P, baseSounds);
 })();

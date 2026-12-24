@@ -6,9 +6,53 @@
  * ========================================================= */
 (function () {
   'use strict';
-  var R = window.Sfx && Sfx.raw;
   window.SndPacks = window.SndPacks || {};
-  if (!R) { window.Snd = window.Snd || {}; return; }
+  if (!window.Sfx || !Sfx.raw) { window.Snd = window.Snd || {}; return; }
+
+  /* 効果音を、鳴らす前に作っておくしくみ（sound-us.js と共用。2026-12-24）
+   *  ギターの音は計算で作るので、はじめて鳴らす瞬間に画面が引っかかる（iPhone の ?perf：最初の正解だけ処理 81ms、2回目は 5ms）。
+   *  鳴らす関数を「空回し」して（音・振動は出さない）使う音の一覧を集め、手の空いたときに少しずつ作る。音色・タイミングは変わらない */
+  window.SndKit = window.SndKit || function (make) {
+    var O = Sfx.raw, want = null, queue = [], timer = 0;
+    var K = {
+      R: {
+        play: function (fn) { if (want) fn(0); else O.play(fn); },
+        noise: function () { if (!want) O.noise.apply(O, arguments); },
+        tone: function () { if (!want) O.tone.apply(O, arguments); },
+        buzz: function (p) { if (!want) O.buzz(p); },
+        ctx: function () { return O.ctx(); }, out: function () { return O.out(); }
+      },
+      /* 空回しのあいだは、一覧に足すだけ（true なら鳴らさない） */
+      dry: function (freq, dur, bright) { if (!want) return false; want.push([freq, dur, bright]); return true; },
+      /* ランダムに1つ。空回しのあいだは、ぜんぶ */
+      pick: function (arr) {
+        if (want) return function (t) { arr.forEach(function (g) { g(t); }); };
+        return arr[Math.floor(Math.random() * arr.length)];
+      },
+      /* fn が使う音を、少しずつ作る（1回に 2ms ほど。画面の動きを止めない） */
+      warm: function (fn) {
+        want = [];
+        try { fn(); } finally { queue = want; want = null; }
+        clearTimeout(timer); timer = setTimeout(step, 60);
+      },
+      /* はじめて画面にふれて、音の出口ができたら、ふだんの音を作りはじめる */
+      ready: function (pack, fn) {
+        ['pointerup', 'touchend', 'keyup'].forEach(function (ev) { document.addEventListener(ev, go, true); });
+        function go() {
+          if (window.Snd !== pack || !O.ctx()) return;
+          ['pointerup', 'touchend', 'keyup'].forEach(function (ev) { document.removeEventListener(ev, go, true); });
+          K.warm(fn);
+        }
+      }
+    };
+    function step() {
+      var t = performance.now(), q;
+      while (queue.length && performance.now() - t < 2) { q = queue.shift(); make(O.ctx(), q[0], q[1], q[2]); }
+      if (queue.length) timer = setTimeout(step, 40);
+    }
+    return K;
+  };
+  var K = SndKit(pluckBuf), R = K.R, pick = K.pick;
 
   /* スペインらしい音階（フリジア旋法：ミ・ファ・ソ#・ラ・シ・ド・レ） */
   var SCALE = [0, 1, 4, 5, 7, 8, 10, 12, 13, 16, 17, 19, 20, 22, 24];
@@ -16,7 +60,7 @@
   function f(semi) { return E3 * Math.pow(2, (semi + KEY) / 12); }
 
   /* ギターの弦をはじく音 */
-  var cache = {};
+  var cache = {}, gameKeys = [];   /* gameKeys：あそび場の調（KEY が 0 以外）で作った音。調が変わったら手放す */
   function pluckBuf(ctx, freq, dur, bright) {
     var k = Math.round(freq) + ':' + dur + ':' + bright;
     if (cache[k]) return cache[k];
@@ -29,10 +73,11 @@
       ring[idx] = (v + ring[nx]) * damp;
       d[i] = v; idx = nx;
     }
-    cache[k] = buf;
+    cache[k] = buf; if (KEY) gameKeys.push(k);
     return buf;
   }
   function pluck(t, freq, vol, dur, bright) {
+    if (K.dry(freq, dur || 1.2, bright)) return;
     var ctx = R.ctx(), src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = pluckBuf(ctx, freq, dur || 1.2, bright);
     g.gain.value = vol || 0.5;
@@ -47,8 +92,6 @@
   var CH_E = [0, 7, 12, 16, 19, 24];   // ミのコード
   var CH_F = [1, 8, 13, 17, 20, 25];   // ファのコード（ミ→ファがスペインっぽい）
   var CH_A = [5, 12, 17, 21, 24];      // ラのコード
-
-  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   /* サウンドパックとして登録（ui.js がデッキの sound で選ぶ）。既定はこのパック */
   window.Snd = window.SndPacks.es = {
@@ -114,7 +157,12 @@
     finish: function () { R.play(function (t) { strum(t, CH_A, 0.03); strum(t + 0.4, CH_E, 0.05, 0.4); }); },
     /* ---- あそび場用 ---- */
     /* 調を変える（ゲームの始めに、ランダムに。終わったら 0 に戻す） */
-    key: function (k) { KEY = k || 0; },
+    key: function (k) {
+      if ((k || 0) === KEY) return;
+      gameKeys.forEach(function (x) { delete cache[x]; }); gameKeys = [];
+      KEY = k || 0;
+      if (R.ctx()) K.warm(KEY ? gameSounds : baseSounds);
+    },
     /* ビンゴのマスにスタンプ：コンボで上がる2音＋ポンという打音。3種類から */
     stamp: function (combo) {
       R.buzz(combo >= 5 ? [12, 30, 12] : 12);
@@ -162,4 +210,11 @@
       ]));
     }
   };
+
+  /* 先に作っておく音。早く要るものから */
+  var P = SndPacks.es;
+  function combos(fn) { for (var i = 0; i <= SCALE.length - 3; i++) fn(i); }
+  function baseSounds() { P.tap(); P.ok(0); P.ok(1); P.appear(); P.flip(); P.ng(); P.guess(); P.levelUp(3); P.capture(); P.back(); combos(P.ok); P.finish(); P.grad(); }
+  function gameSounds() { P.tap(); P.ok(0); P.stamp(0); P.hit(0, true); P.ng(); combos(P.ok); combos(P.stamp); combos(P.hit); P.bingo(); P.clear(); P.levelUp(3); P.capture(); P.finish(); }
+  K.ready(P, baseSounds);
 })();
