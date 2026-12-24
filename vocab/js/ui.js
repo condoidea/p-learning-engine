@@ -648,7 +648,12 @@
   function renderToday() {
     $('#hExp').textContent = '+' + (S.day.date ? S.day.exp : 0);
     $('#hGrown').textContent = S.day.grown.length;
-    if (window.ExpDeco) ExpDeco.apply($('#hExp').parentNode, S.day.date ? S.day.exp : 0);
+    /* 飾りがつく動きは、その日その段階を1回だけ。見せた段階は S.day.xd に残す（日付が変わると S.day ごと消える。結果の画面で閉じても、次に開いたときに見られる） */
+    var cell = $('#hExp').parentNode;
+    if (window.ExpDeco) ExpDeco.apply(cell, S.day.date ? S.day.exp : 0, S.day.xd, function (lv) {
+      S.day.xd = lv; V.save();
+      setTimeout(function () { if (cell.offsetParent) FX.burst(cell, 'tile', 16); }, 600);   /* 1つめの飾りが着くのに合わせて */
+    });
   }
   /* アプリに戻ってきたとき：日付が変わっていたら、ホームを今日のものに（2026-12-23 Issue #16）。
    *  学習中・結果の画面ではさわらない（ホームに戻ったときに変わる）。ドームや本の場面の途中なら、数字だけ */

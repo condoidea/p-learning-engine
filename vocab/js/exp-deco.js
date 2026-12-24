@@ -1,7 +1,9 @@
 /* =========================================================
  * exp-deco.js — ホームの「今日 EXP」の枠の飾り（段階0〜5）
  *  数字が主役なので、飾りは枠の線の上だけに置く（文字に重ねない・大きさを変えない）
- *  ExpDeco.level(exp) / ExpDeco.apply(cell, exp)   見た目は exp-deco.css
+ *  ExpDeco.level(exp) / ExpDeco.apply(cell, exp, seen, onShow)   見た目は exp-deco.css
+ *   seen：今日もう見せた段階（なければ 0）。それより上がっていたら、枠が見えるようになってから1回だけ動いてつく。
+ *   onShow(段階)：動きはじめたとき（見せた段階を残す・星を散らす）
  * ========================================================= */
 (function () {
   var MIN = [38, 75, 113, 225, 338];   /* 段階1〜5の下限 */
@@ -21,9 +23,9 @@
     }).join('');
 
   /* 枠の角や辺（％）を基準に置くと、枠の幅が変わってもずれない */
-  function at(x, y, dx, dy, body, isNew) {
+  function at(x, y, dx, dy, body, wait, cls) {
     return '<svg x="' + x + '" y="' + y + '" overflow="visible"><g transform="translate(' + dx + ' ' + dy + ')"><g' +
-      (isNew ? ' class="xd-new"' : '') + '>' + body + '</g></g></svg>';
+      (wait >= 0 ? ' class="xd-new' + (cls || '') + '" style="animation-delay:' + wait.toFixed(2) + 's"' : '') + '>' + body + '</g></g></svg>';
   }
   function path(cls, d, size) {
     return '<path class="' + cls + '" d="' + d + '"' + (size ? ' transform="scale(' + size + ')"' : '') + '/>';
@@ -33,8 +35,9 @@
   }
 
   function art(lv, from) {
-    function add(need, x, y, dx, dy, body) { if (lv >= need) s += at(x, y, dx, dy, body, need > from); }
-    var s = '';
+    /* 新しい飾りは、枠がはずんだあとに1つずつ */
+    function add(need, x, y, dx, dy, body) { if (lv >= need) s += at(x, y, dx, dy, body, need > from ? .25 + .14 * n++ : -1, need === 3 ? ' xd-rise' : ''); }   /* 葉は大きいので、数字に重ならないよう下から */
+    var s = '', n = 0;
     add(3, '50%', '100%', 0, -1, SPRIG + '<g transform="scale(-1 1)">' + SPRIG + '</g><circle class="xd-berry" r="2.3" cy="1"/>');
     add(1, '100%', 0, -14, 1, path('xd-star', STAR));
     add(4, '50%', 0, 0, 0, gem('xd-gem1', 1));
@@ -46,28 +49,48 @@
     return '<svg width="100%" height="100%" overflow="visible" focusable="false">' + s + '</svg>';
   }
 
-  function apply(cell, exp) {
-    if (!cell) return;
-    var lv = level(exp), prev = cell._xdLv;
-    cell._xdLv = lv;
+  function draw(cell, lv, from) {
     var el = cell.querySelector('.xd');
-    /* 同じ段階なら作り直さない（ホームを描き直すたびに動かないように） */
-    if (el && cell.getAttribute('data-xd') === String(lv)) return;
     if (el) cell.removeChild(el);
-    if (!lv) { cell.removeAttribute('data-xd'); return; }
-    var from = prev === undefined ? lv : prev;   /* 開いた直後は動かさない */
+    cell.classList.remove('xd-hop');
+    if (!lv) { cell.removeAttribute('data-xd'); return null; }
     el = document.createElement('span');
-    el.className = 'xd' + (from < 2 ? ' xd-new2' : '') + (from < 5 && lv === 5 ? ' xd-new5' : '');
+    el.className = 'xd' + (lv > from ? ' xd-up' : '') + (from < 2 && lv >= 2 ? ' xd-new2' : '') + (from < 5 && lv === 5 ? ' xd-new5' : '');
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = art(lv, from);
     cell.setAttribute('data-xd', lv);
     cell.appendChild(el);
-    /* 動きの印は1回で外す。残すと、画面を切りかえて戻るたびに CSS の動きがやり直される */
-    if (lv > from) setTimeout(function () {
-      el.className = 'xd';
-      var a = el.querySelectorAll('.xd-new');
-      for (var i = 0; i < a.length; i++) a[i].removeAttribute('class');
-    }, 700);
+    return el;
+  }
+
+  /* いま枠が見えているか（お知らせ・本・ドームの場面・シートが重なっていない、画面の中にある） */
+  function clear(cell) {
+    var sh = document.getElementById('sheet'), r = cell.getBoundingClientRect();
+    return !document.hidden && !document.body.classList.contains('bonding') && !document.querySelector('.le-news-bg, .evt-stage') && !(sh && !sh.hidden) &&
+      r.top >= 0 && r.bottom <= innerHeight;
+  }
+
+  function apply(cell, exp, seen, onShow) {
+    if (!cell) return;
+    var lv = level(exp), from = Math.min(seen || 0, lv);
+    if (cell._xdTo === lv) return;   /* 同じ段階なら作り直さない（ホームを描き直すたびに動かないように） */
+    clearTimeout(cell._xdT);
+    cell._xdTo = lv;
+    draw(cell, from, from);
+    if (lv === from) return;
+    /* ホームがふわっと出てくる動き（0.45秒＋順番待ち）が終わってから。その中で動かすと、枠がまだ薄くて気づかない */
+    cell._xdT = setTimeout(function look() {
+      if (!cell.offsetParent) { cell._xdTo = -1; return; }   /* 見る前にほかの画面へ：次にホームへ戻ったときに */
+      if (!clear(cell)) { cell._xdT = setTimeout(look, 400); return; }
+      var el = draw(cell, lv, from);
+      cell.classList.add('xd-hop');
+      if (onShow) onShow(lv);
+      /* 動きの印は1回で外す。残すと、画面を切りかえて戻るたびに CSS の動きがやり直される */
+      cell._xdT = setTimeout(function () {
+        cell.classList.remove('xd-hop'); el.className = 'xd';
+        [].forEach.call(el.querySelectorAll('.xd-new'), function (a) { a.removeAttribute('class'); a.removeAttribute('style'); });
+      }, 2400);
+    }, 900);
   }
 
   window.ExpDeco = { level: level, apply: apply };
