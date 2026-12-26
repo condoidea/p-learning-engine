@@ -46,7 +46,7 @@
   Decks.builtin = [
     { id: 'spanish', app: 'es', brand: '¡VAMOS!', title: 'スペイン語 単語', sub: '西検 5級 → 4級', words: 78, src: 'vocab/decks/spanish/deck.js' },
     { id: 'juku-1009', app: 'en', brand: 'WORD AVENUE', title: '塾プリント10月9日', sub: 'Lesson 7', words: 47, src: 'vocab/decks/english/juku-1009.js' },
-    { id: 'target', app: 'en', brand: 'WORD AVENUE', title: 'ターゲット', sub: 'S1〜S6', words: 531, src: 'vocab/decks/english/target.js' }
+    { id: 'target', app: 'en', brand: 'WORD AVENUE', title: 'ターゲット', sub: 'S1〜S7', words: 578, src: 'vocab/decks/english/target.js' }
   ];
   /* WORD PLAZA に入っているのは、お試しのサンプルだけ（自宅用のデッキは見せない） */
   if (APPINFO.id === 'plaza') Decks.builtin = [

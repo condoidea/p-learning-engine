@@ -1,11 +1,12 @@
 /* =========================================================
- * WORD AVENUE（英単語）デッキ「ターゲット」— S1〜S6（531語）
+ * WORD AVENUE（英単語）デッキ「ターゲット」— S1〜S7（578語）
  *
  *  単語と意味は、利用者が手で打ち込んだリストから（綴り・訳の誤りを直し、利用者の確認のうえで内蔵）。
  *  直したもの：綴り31件（masure → measure など）、訳10件（statement 生命 → 声明 など）、
  *  be concern about → be concerned about などの形、stuck → stick（use: be stuck）。
  *  「force 〜 to do」は force のカードにまとめた（use: force A to do）。
  *  S6（2026-12-26）：利用者入力の91語を追加し、明らかな綴り・訳の誤り7件を修正。
+ *  S7（2026-12-26）：利用者入力の47語を追加。
  *  例文・予想の手がかり・覚え方は、このアプリのためのオリジナル。
  *  例文の決まり：見出し語以外の語はやや低めのレベル。どの例文にも同じ区間の別の見出し語が1つ入り、
  *  区間の全語がちょうど1回ずつ他の例文に出てくる（区間の例文を全部読むと、どの語にも2回出会う）。
@@ -16,7 +17,7 @@ window.VOCAB_DECK = {
   app: 'en',
   title: 'ターゲット',
   brand: 'WORD AVENUE',
-  sub: 'S1〜S6',
+  sub: 'S1〜S7',
   book: 'ターゲット',
   lang: 'en',
   skin: 'avenue',
@@ -136,7 +137,8 @@ window.VOCAB_DECK = {
     { id: 'S3', name: 'ターゲット S3' },
     { id: 'S4', name: 'ターゲット S4' },
     { id: 'S5', name: 'ターゲット S5' },
-    { id: 'S6', name: 'ターゲット S6' }
+    { id: 'S6', name: 'ターゲット S6' },
+    { id: 'S7', name: 'ターゲット S7' }
   ],
   words: [
     /* ---------------- ターゲット S1（77語） ---------------- */
@@ -679,6 +681,54 @@ window.VOCAB_DECK = {
     {"id":"initial","s":"S6","w":"initial","pos":"adj","ja":"初めの","ex":["Our {initial} price was too high for the client.","私たちの最初の提示額は顧客には高すぎた。"],"clue":{"t":"ctx","text":"🟢 計画や作業が始まったばかりの段階。"},"memo":"initial stage＝初期段階"},
     {"id":"exact","s":"S6","w":"exact","pos":"adj","ja":"正確な","ex":["The two boxes have distinct shapes, but I know their {exact} weights: 2 kg and 4 kg.","その二つの箱は形が明らかに違うが、正確な重さは2キロと4キロだと分かっている。"],"clue":{"t":"ctx","text":"🔢 およそではなく、ぴったりその数字。"},"memo":"exact number/time＝正確な数・時刻"},
     {"id":"precise","s":"S6","w":"precise","pos":"adj","ja":"正確な","ex":["The dancer repeated the {precise} motion of her hands that her teacher taught her.","ダンサーは先生に教わった手の正確な動きを繰り返した。"],"clue":{"t":"ctx","text":"📏 細かい違いまでずれなく合わせる。"},"memo":"exact はぴったり一致、precise は細部まで正確"},
-    {"id":"latter","s":"S6","w":"latter","pos":"adj","ja":"後者の","ex":["We can walk or take a bus; the {latter} choice makes me less anxious about being late.","歩くかバスに乗るかだが、後者の選択なら遅刻する心配が少ない。"],"clue":{"t":"ctx","text":"👉 二つ並べたものの、二番目の方。"},"memo":"the latter（後者）、the former（前者）"}
+    {"id":"latter","s":"S6","w":"latter","pos":"adj","ja":"後者の","ex":["We can walk or take a bus; the {latter} choice makes me less anxious about being late.","歩くかバスに乗るかだが、後者の選択なら遅刻する心配が少ない。"],"clue":{"t":"ctx","text":"👉 二つ並べたものの、二番目の方。"},"memo":"the latter（後者）、the former（前者）"},
+    // S7
+    {"id":"commit","s":"S7","w":"commit","pos":"v","ja":"献身する","ex":["She {committed} herself to helping children pursue their dreams.","彼女は子どもたちが夢を追求できるよう支えることに献身した。"],"clue":{"t":"ctx","text":"🤝 自分の時間や力を惜しまず、あることに尽くす。"},"memo":"commit oneself to A＝Aに専念する・献身する"},
+    {"id":"stimulate","s":"S7","w":"stimulate","pos":"v","ja":"を刺激する","ex":["Games that make players think and react quickly can {stimulate} their minds.","素早く考えて反応するゲームは、プレーヤーの頭を刺激することができる。"],"clue":{"t":"ctx","text":"💡 何かに働きかけて、その活動を活発にする。"},"memo":"stimulate growth＝成長を促す"},
+    {"id":"enhance","s":"S7","w":"enhance","pos":"v","ja":"（価値などを）高める・増す","ex":["To impress visitors, we {enhanced} the beauty of the garden with lights.","来園者に感動してもらうため、照明で庭の美しさを高めた。"],"clue":{"t":"ctx","text":"✨ 工夫して、もともと良いものをさらに良くする。"},"memo":"enhance quality＝質を高める"},
+    {"id":"pursue","s":"S7","w":"pursue","pos":"v","ja":"を追求する","ex":["He committed himself to daily practice to {pursue} a career in music.","彼は音楽の道を追求するため、毎日の練習に専念した。"],"clue":{"t":"ctx","text":"🎯 目標を達成しようと努力を続ける。"},"memo":"pursue a dream＝夢を追う"},
+    {"id":"react","s":"S7","w":"react","pos":"v","ja":"反応する","ex":["When the sound stimulated the baby's senses, she {reacted} with a smile.","その音が赤ちゃんの感覚を刺激すると、赤ちゃんは笑顔で反応した。"],"clue":{"t":"ctx","text":"😊 何かが起きると、それに応じて表情や行動が変わる。"},"memo":"react to A＝Aに反応する"},
+    {"id":"stare","s":"S7","w":"stare","pos":"v","ja":"じっと見る","ex":["She {stared} at the strange sign because its words puzzled her.","彼女は不思議な看板の言葉に当惑し、その看板をじっと見た。"],"clue":{"t":"ctx","text":"👀 しばらく目をそらさず、一点を見続ける。"},"memo":"stare at A＝Aをじっと見る"},
+    {"id":"abandon","s":"S7","w":"abandon","pos":"v","ja":"を捨てる","ex":["The team had to {abandon} its plan after two members quit.","二人のメンバーがやめたため、チームは計画を捨てざるを得なかった。"],"clue":{"t":"ctx","text":"🛑 進めていた計画を途中でもう続けないことにする。"},"memo":"abandon a plan＝計画を放棄する"},
+    {"id":"quit","s":"S7","w":"quit","pos":"v","ja":"をやめる","ex":["She {quit} her office job but did not abandon her dream of opening a bakery.","彼女は事務の仕事をやめたが、パン屋を開く夢は捨てなかった。"],"clue":{"t":"ctx","text":"🚪 続けていた仕事や習慣に終止符を打つ。"},"memo":"quit doing＝〜するのをやめる"},
+    {"id":"capture","s":"S7","w":"capture","pos":"v","ja":"をとらえる","ex":["A witness helped the police {capture} the man who stole a bag.","目撃者が警察に協力し、かばんを盗んだ男を捕らえた。"],"clue":{"t":"ctx","text":"🏃 逃げた人や動物を捕まえる。"},"memo":"写真や映像にとらえる意味もある"},
+    {"id":"transfer","s":"S7","w":"transfer","pos":"v","ja":"を移す","ex":["Please {transfer} these photos to your computer before you attach one to the email.","メールに写真を一枚添付する前に、これらの写真をパソコンに移してください。"],"clue":{"t":"ctx","text":"💻 ある場所や機器から別の場所へデータを移動する。"},"memo":"transfer A to B＝AをBへ移す"},
+    {"id":"bother","s":"S7","w":"bother","pos":"v","ja":"を悩ます","ex":["It {bothers} me that my dog disturbs the neighbors at night.","夜、飼い犬が近所の人たちの迷惑になっていることが私を悩ませている。"],"clue":{"t":"ctx","text":"😟 ずっと頭に引っかかっていて、気持ちが落ち着かない。"},"memo":"It bothers me that ...＝〜のことが気になる"},
+    {"id":"persuade","s":"S7","w":"persuade","pos":"v","ja":"を説得する","ex":["She {persuaded} the teacher to permit a short break.","彼女は短い休憩を許可してくれるよう先生を説得した。"],"clue":{"t":"ctx","text":"💬 理由を話して、相手に考えを変えてもらう。"},"memo":"persuade A to do＝Aを説得して〜させる"},
+    {"id":"rent","s":"S7","w":"rent","pos":"v","ja":"を賃借する","ex":["We {rented} a car and reserved a room near the beach.","私たちは車を借り、海辺の部屋を予約した。"],"clue":{"t":"ctx","text":"🚗 お金を払って、車などを一定期間使う。"},"memo":"rent a car＝車を借りる"},
+    {"id":"breed","s":"S7","w":"breed","pos":"v","ja":"を繁殖させる・育てる","ex":["Local farmers {breed} sheep instead of having to import them.","地元の農家は羊を輸入する代わりに、自分たちで繁殖させている。"],"clue":{"t":"ctx","text":"🐑 家畜が子を産み、群れの数が増えるように世話をする。"},"memo":"breed-bred-bred"},
+    {"id":"invest","s":"S7","w":"invest","pos":"v","ja":"投資する","ex":["She {invested} a small sum of money in her friend's new shop.","彼女は友人の新しい店に少額のお金を投資した。"],"clue":{"t":"ctx","text":"💰 将来の利益を期待して、お金を事業などに使う。"},"memo":"invest in A＝Aに投資する"},
+    {"id":"reserve","s":"S7","w":"reserve","pos":"v","ja":"を予約する","ex":["Before visiting the island, let's {reserve} a table at a restaurant and rent bikes.","島を訪れる前に、レストランの席を予約し、自転車を借りておこう。"],"clue":{"t":"ctx","text":"🍽️ あとで使えるよう、先に場所や席を取っておく。"},"memo":"reserve a seat＝席を予約する"},
+    {"id":"trace","s":"S7","w":"trace","pos":"v","ja":"（足跡・起源など）をたどる","ex":["We suspect our family came from Spain, so we want to {trace} its history.","私たちの家族はスペイン出身ではないかと思い、その歴史をたどりたい。"],"clue":{"t":"ctx","text":"🗺️ 手がかりをもとに、物事が始まった場所や時代を探る。"},"memo":"trace A back to B＝Aの起源をBまでたどる"},
+    {"id":"illustrate","s":"S7","w":"illustrate","pos":"v","ja":"を説明する","ex":["The teacher {illustrated} the sequence of steps with four simple drawings.","先生は簡単な四枚の絵で、手順の流れを説明した。"],"clue":{"t":"ctx","text":"🖼️ 絵や例を使って、話を分かりやすくする。"},"memo":"illustrate A with B＝Bを使ってAを説明する"},
+    {"id":"convey","s":"S7","w":"convey","pos":"v","ja":"を伝える","ex":["The teacher {conveyed} the sad news in a soft tone.","先生は悲しい知らせを穏やかな口調で伝えた。"],"clue":{"t":"ctx","text":"💌 言葉や表情で、自分の考えや気持ちを相手に届ける。"},"memo":"convey a message＝メッセージを伝える"},
+    {"id":"attach","s":"S7","w":"attach","pos":"v","ja":"を（取り）付ける","ex":["Please {attach} a name tag to each bag before we transfer it to the next truck.","荷物を次のトラックに移す前に、一つずつ名前札を取り付けてください。"],"clue":{"t":"ctx","text":"🏷️ かばんに名前札を結んだり、壁に写真を留めたりする。"},"memo":"attach A to B＝AをBに取り付ける"},
+    {"id":"puzzle","s":"S7","w":"puzzle","pos":"v","ja":"を当惑させる","ex":["It {puzzles} me when people stare at their phones during dinner.","食事中に人が携帯電話をじっと見ていると、なぜなのか分からず戸惑う。"],"clue":{"t":"ctx","text":"❓ 理由が分からなくて、どう考えたらよいか迷う。"},"memo":"be puzzled by A＝Aに当惑する"},
+    {"id":"disturb","s":"S7","w":"disturb","pos":"v","ja":"をかき乱す","ex":["Street lights don't bother me, but loud music can {disturb} my sleep.","街灯は気にならないが、大きな音楽は私の睡眠を妨げることがある。"],"clue":{"t":"ctx","text":"🌙 静かな状態や、物事の進み具合を邪魔する。"},"memo":"disturb the peace＝平穏を乱す"},
+    {"id":"crash","s":"S7","w":"crash","pos":"v","ja":"衝突する・墜落する","ex":["A small plane {crashed} in a field, and the incident was on the news.","小型飛行機が野原に墜落し、その出来事はニュースになった。"],"clue":{"t":"ctx","text":"💥 速く動く物が別の物に激しくぶつかったり、落ちたりする。"},"memo":"crash into A＝Aに衝突する"},
+    {"id":"cope","s":"S7","w":"cope","pos":"v","ja":"うまく処理する","ex":["They learned to {cope} with the burden of taking care of a sick parent.","彼らは病気の親の世話という負担にうまく対処することを学んだ。"],"clue":{"t":"ctx","text":"🤲 難しい状況でも、工夫して何とかやっていく。"},"memo":"cope with A＝Aに対処する"},
+    {"id":"permit","s":"S7","w":"permit","pos":"v","ja":"を許可する","ex":["No one could persuade the guard to {permit} entry to the closed park.","閉園した公園への立ち入りを許可するよう警備員を説得できた人はいなかった。"],"clue":{"t":"ctx","text":"✅ ある行動をしてもよいと認める。"},"memo":"permit A to do＝Aが〜することを許可する"},
+    {"id":"impress","s":"S7","w":"impress","pos":"v","ja":"を感動させる","ex":["The young artist {impressed} us with the way she enhanced an old photo.","若い芸術家は、古い写真の魅力を高めた方法で私たちに感銘を与えた。"],"clue":{"t":"ctx","text":"👏 すばらしい作品や行動を見て、強い感銘を受ける。"},"memo":"be impressed by A＝Aに感銘を受ける"},
+    {"id":"suspect","s":"S7","w":"suspect","pos":"v","ja":"〜ではないかと思う","ex":["We {suspect} the letter is fake, so we are trying to trace its source.","その手紙は偽物ではないかと思い、出どころをたどろうとしている。"],"clue":{"t":"ctx","text":"🔍 確かな証拠はないが、こうだったのでは、と考える。"},"memo":"suspect that ＋ 文＝〜ではないかと思う"},
+    {"id":"upset","s":"S7","w":"upset","pos":"v","ja":"を動揺させる","ex":["The news of the storm frightened the children and {upset} their teacher.","嵐の知らせは子どもたちを怖がらせ、先生を動揺させた。"],"clue":{"t":"ctx","text":"😢 悪い知らせなどで相手の気持ちを乱す。"},"memo":"upset-upset-upset"},
+    {"id":"frighten","s":"S7","w":"frighten","pos":"v","ja":"（人）を怖がらせる","ex":["The film didn't upset Tom, but some scenes {frightened} his little sister.","その映画でトムは動揺しなかったが、いくつかの場面は妹を怖がらせた。"],"clue":{"t":"ctx","text":"😱 突然の音や怖い物で、人が恐怖を感じるようにする。"},"memo":"be frightened of A＝Aを怖がる"},
+    {"id":"import","s":"S7","w":"import","pos":"v","ja":"を輸入する","ex":["Our country {imports} oil but exports cars.","私たちの国は石油を輸入するが、自動車を輸出している。"],"clue":{"t":"ctx","text":"🚢 外国から品物を国内に入れる。"},"memo":"反対は export"},
+    {"id":"export","s":"S7","w":"export","pos":"v","ja":"を輸出する","ex":["The farm {exports} the horses it breeds to other countries.","その農場は繁殖させた馬を他国へ輸出している。"],"clue":{"t":"ctx","text":"🌍 国内で作ったものを外国へ送り出す。"},"memo":"反対は import"},
+    {"id":"investigate","s":"S7","w":"investigate","pos":"v","ja":"を調査する","ex":["The city will {investigate} the cause of the problem and monitor the river for a year.","市は問題の原因を調査し、一年間その川を監視する予定だ。"],"clue":{"t":"ctx","text":"📋 原因や事実を明らかにするため、よく調べる。"},"memo":"investigation＝調査"},
+    {"id":"monitor","s":"S7","w":"monitor","pos":"v","ja":"を監視する","ex":["The teacher {monitored} the class's progress as students investigated why plants need light.","生徒たちが植物にはなぜ光が必要なのかを調査する間、先生はクラスの進み具合を継続的に確認した。"],"clue":{"t":"ctx","text":"📈 変化がないか、継続して見たり測ったりする。"},"memo":"monitor A＝Aを継続的に観察する"},
+    {"id":"calculate","s":"S7","w":"calculate","pos":"v","ja":"を計算する","ex":["Before we eliminate any items from the list, let's {calculate} the total cost.","リストから何かを取り除く前に、合計費用を計算しよう。"],"clue":{"t":"ctx","text":"🧮 数字を使って、答えを求める。"},"memo":"calculation＝計算"},
+    {"id":"eliminate","s":"S7","w":"eliminate","pos":"v","ja":"を取り除く","ex":["I calculated that walking to school would {eliminate} my daily bus costs.","毎日学校へ歩けば、バス代がかからなくなると計算した。"],"clue":{"t":"ctx","text":"🧹 不要なものや問題の原因をなくす。"},"memo":"eliminate A from B＝BからAを取り除く"},
+    {"id":"ease","s":"S7","w":"ease","pos":"v","ja":"を軽減する","ex":["Rest and warm drinks may {ease} the symptoms of a cold.","休養と温かい飲み物は風邪の症状を軽減することがある。"],"clue":{"t":"ctx","text":"🍵 痛みや心配などを少し楽にする。"},"memo":"ease pain＝痛みを和らげる"},
+    {"id":"launch","s":"S7","w":"launch","pos":"v","ja":"を開始する","ex":["It was an honor to be chosen to {launch} our school's new radio station.","学校の新しいラジオ局を始動させる役に選ばれて光栄だった。"],"clue":{"t":"ctx","text":"🚀 新しい事業や活動を始める。"},"memo":"launch a project＝企画を始める"},
+    {"id":"sequence","s":"S7","w":"sequence","pos":"n","ja":"連続","ex":["This {sequence} of photos illustrates how a flower opens.","この一連の写真は、花が開く様子を説明している。"],"clue":{"t":"ctx","text":"🔢 物事がある順番で次々に並んでいる。"},"memo":"a sequence of A＝一連のA"},
+    {"id":"therapy","s":"S7","w":"therapy","pos":"n","ja":"療法","ex":["Music {therapy} may ease some patients' stress.","音楽療法は一部の患者のストレスを軽減するかもしれない。"],"clue":{"t":"ctx","text":"🎵 薬だけでなく音楽などを使って、心身を治す方法。"},"memo":"physical therapy＝理学療法"},
+    {"id":"symptom","s":"S7","w":"symptom","pos":"n","ja":"症状","ex":["The main {symptom} was pain in her knee, so she began physical therapy.","主な症状はひざの痛みだったため、彼女は理学療法を始めた。"],"clue":{"t":"ctx","text":"🤒 病気になったときに体に現れる発熱や痛みなど。"},"memo":"a symptom of A＝Aの症状"},
+    {"id":"incident","s":"S7","w":"incident","pos":"n","ja":"出来事・事件","ex":["No one was hurt in the {incident}, but a truck crashed through the school gate.","その事件では誰もけがをしなかったが、トラックが校門にぶつかって突き破った。"],"clue":{"t":"ctx","text":"🚨 普段とは違う、記録や報告の対象になることが起きる。"},"memo":"an unusual incident＝珍しい出来事"},
+    {"id":"witness","s":"S7","w":"witness","pos":"n","ja":"目撃者","ex":["The police asked a {witness} if her phone had captured the accident.","警察は目撃者に、携帯電話で事故の様子をとらえていたか尋ねた。"],"clue":{"t":"ctx","text":"👁️ 事件が起きるところをその場で見ていた人。"},"memo":"動詞では「目撃する」"},
+    {"id":"sum","s":"S7","w":"sum","pos":"n","ja":"（金）額","ex":["She won a large {sum} of money in a contest and chose to invest it.","彼女はコンテストで多額のお金を獲得し、それを投資することにした。"],"clue":{"t":"ctx","text":"💴 支払いや投資で扱う、まとまったお金。"},"memo":"a sum of money＝金額"},
+    {"id":"burden","s":"S7","w":"burden","pos":"n","ja":"負担","ex":["The cost of the new books is a heavy {burden} that many families cannot cope with.","新しい本の費用は、多くの家庭が対処しきれない重い負担だ。"],"clue":{"t":"ctx","text":"🎒 お金や責任が重くのしかかること。"},"memo":"a heavy burden＝重い負担"},
+    {"id":"tone","s":"S7","w":"tone","pos":"n","ja":"口調","ex":["Her cheerful {tone} conveyed her excitement about the trip.","彼女の明るい口調は、旅行へのわくわくした気持ちを伝えていた。"],"clue":{"t":"ctx","text":"🗣️ 話すときの声や言い方から、気持ちが分かる。"},"memo":"in a ... tone＝〜な口調で"},
+    {"id":"honor","s":"S7","w":"honor","pos":"n","ja":"光栄","ex":["It was an {honor} to receive an award from my favorite writer.","大好きな作家から賞を受け取れて光栄だった。"],"clue":{"t":"ctx","text":"🌟 すばらしい人や機会と関わることをありがたく、誇らしく思う。"},"memo":"It is an honor to do＝〜できて光栄です"},
+    {"id":"award","s":"S7","w":"award","pos":"n","ja":"賞","ex":["She received an {award} for launching a free library for local children.","彼女は地元の子どもたちのための無料図書館を始めたことで賞を受け取った。"],"clue":{"t":"ctx","text":"🏆 優れた活動や成績をたたえて贈られるもの。"},"memo":"win an award＝賞を受ける"}
   ]
 };
