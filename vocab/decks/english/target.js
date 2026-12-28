@@ -1,5 +1,5 @@
 /* =========================================================
- * WORD AVENUE（英単語）デッキ「ターゲット」— S1〜S7（578語）
+ * WORD AVENUE（英単語）デッキ「ターゲット」— S1〜S7（624語）
  *
  *  単語と意味は、利用者が手で打ち込んだリストから（綴り・訳の誤りを直し、利用者の確認のうえで内蔵）。
  *  直したもの：綴り31件（masure → measure など）、訳10件（statement 生命 → 声明 など）、
@@ -7,9 +7,10 @@
  *  「force 〜 to do」は force のカードにまとめた（use: force A to do）。
  *  S6（2026-12-26）：利用者入力の91語を追加し、明らかな綴り・訳の誤り7件を修正。
  *  S7（2026-12-26）：利用者入力の47語を追加。
+ *  S7（2026-12-28）：後半の確定46語を追加（計93語、確認待ち3語は保留）。
  *  例文・予想の手がかり・覚え方は、このアプリのためのオリジナル。
- *  例文の決まり：見出し語以外の語はやや低めのレベル。どの例文にも同じ区間の別の見出し語が1つ入り、
- *  区間の全語がちょうど1回ずつ他の例文に出てくる（区間の例文を全部読むと、どの語にも2回出会う）。
+ *  例文の決まり：見出し語以外の語はやや低めのレベル。意味が伝わる自然な場面を優先し、
+ *  同じ区間の別の見出し語を入れる工夫は任意（2回ずつの出現は必須としない）。
  *  形式は docs/vocab/単語データの作り方.md。
  * ========================================================= */
 window.VOCAB_DECK = {
@@ -24,6 +25,16 @@ window.VOCAB_DECK = {
   sound: 'us',
   /* 難しめの語（見出し語ではない）：例文の中で点線 → タップで意味のバルーン */
   gloss: {
+    'footprints': '足跡',
+    'cracked': 'ひびが入った',
+    'flooded': '水浸しにした',
+    'lid': 'ふた',
+    'nests': '巣（複数形）',
+    'equator': '赤道',
+    'dodos': 'ドードー（昔いた飛べない鳥）',
+    'oven': 'オーブン',
+    'nod': 'うなずき',
+    'villagers': '村人たち',
     'activities': '活動（activity の複数形）',
     'argument': '口論',
     'artists': '芸術家（artist の複数形）',
@@ -729,6 +740,52 @@ window.VOCAB_DECK = {
     {"id":"burden","s":"S7","w":"burden","pos":"n","ja":"負担","ex":["The cost of the new books is a heavy {burden} that many families cannot cope with.","新しい本の費用は、多くの家庭が対処しきれない重い負担だ。"],"clue":{"t":"ctx","text":"🎒 お金や責任が重くのしかかること。"},"memo":"a heavy burden＝重い負担"},
     {"id":"tone","s":"S7","w":"tone","pos":"n","ja":"口調","ex":["Her cheerful {tone} conveyed her excitement about the trip.","彼女の明るい口調は、旅行へのわくわくした気持ちを伝えていた。"],"clue":{"t":"ctx","text":"🗣️ 話すときの声や言い方から、気持ちが分かる。"},"memo":"in a ... tone＝〜な口調で"},
     {"id":"honor","s":"S7","w":"honor","pos":"n","ja":"光栄","ex":["It was an {honor} to receive an award from my favorite writer.","大好きな作家から賞を受け取れて光栄だった。"],"clue":{"t":"ctx","text":"🌟 すばらしい人や機会と関わることをありがたく、誇らしく思う。"},"memo":"It is an honor to do＝〜できて光栄です"},
-    {"id":"award","s":"S7","w":"award","pos":"n","ja":"賞","ex":["She received an {award} for launching a free library for local children.","彼女は地元の子どもたちのための無料図書館を始めたことで賞を受け取った。"],"clue":{"t":"ctx","text":"🏆 優れた活動や成績をたたえて贈られるもの。"},"memo":"win an award＝賞を受ける"}
+    {"id":"award","s":"S7","w":"award","pos":"n","ja":"賞","ex":["She received an {award} for launching a free library for local children.","彼女は地元の子どもたちのための無料図書館を始めたことで賞を受け取った。"],"clue":{"t":"ctx","text":"🏆 優れた活動や成績をたたえて贈られるもの。"},"memo":"win an award＝賞を受ける"},
+    {"id":"priority","s":"S7","w":"priority","pos":"n","ja":"優先事項","ex":["We can buy chairs later. Our first {priority} is fixing the roof before it rains.","椅子はあとで買える。最優先なのは雨が降る前に屋根を直すことだ。"],"clue":{"t":"ctx","text":"🏠 椅子と雨漏り、先に手をつけるのはどっち？"},"memo":"top priority＝最優先事項"},
+    {"id":"logic","s":"S7","w":"logic","pos":"n","ja":"論理","ex":["I see your {logic}: if the key never left this room, it must still be here.","君の考えの筋道がわかったよ。鍵をこの部屋から持ち出していないなら、まだここにあるはずだ。"],"clue":{"t":"ctx","text":"🔑 わかっていることから順に考えて答えを出す。"},"memo":"logical＝論理的な"},
+    {"id":"minimum","s":"S7","w":"minimum","pos":"n","ja":"最小限度","ex":["Four players is the {minimum}; with only three, we can't start the game.","必要な人数は最低四人だ。三人だけでは試合を始められない。"],"clue":{"t":"ctx","text":"🎲 あと一人いれば始められるのに。"},"memo":"a minimum of four＝少なくとも四つ"},
+    {"id":"exception","s":"S7","w":"exception","pos":"n","ja":"例外","ex":["Every room is locked at night, with one {exception}: the kitchen stays open.","夜はどの部屋にも鍵がかかる。ただし一つだけ例外があって、台所は開いている。"],"clue":{"t":"ctx","text":"🔓 一つの部屋だけ、ほかと決まりが違う。"},"memo":"an exception to the rule＝その規則の例外"},
+    {"id":"clue","s":"S7","w":"clue","pos":"n","ja":"手がかり","ex":["The wet footprints gave us a {clue} about where the dog had gone.","ぬれた足跡が、犬がどこへ行ったのかを知る手がかりになった。"],"clue":{"t":"ctx","text":"🐾 犬は見えないけれど、地面に何か残っている。"},"memo":"give someone a clue＝人に手がかりを与える"},
+    {"id":"bond","s":"S7","w":"bond","pos":"n","ja":"絆","ex":["The sisters live far apart, but their {bond} is strong: they call each other every night.","姉妹は離れて暮らしているが、絆は強く、毎晩電話で話している。"],"clue":{"t":"ctx","text":"☎️ 何百キロ離れても、二人の心は近い。"},"memo":"a strong bond＝強い絆"},
+    {"id":"virus","s":"S7","w":"virus","pos":"n","ja":"ウイルス","ex":["A {virus} spread through the class, and soon half the students were home sick.","クラスでウイルスが広まり、やがて半分の生徒が病気で学校を休んだ。"],"clue":{"t":"ctx","text":"🤧 クラスで同じ風邪をひく人が増えてきた。"},"memo":"a cold virus＝風邪の原因になるウイルス"},
+    {"id":"surgery","s":"S7","w":"surgery","pos":"n","ja":"（外科）手術","ex":["After {surgery} to fix her knee, Emi had to learn to walk without help again.","ひざを治す手術を受けたあと、エミはまた一人で歩く練習をしなければならなかった。"],"clue":{"t":"ctx","text":"🏥 麻酔を受けて、ひざを治してもらった。"},"memo":"have surgery on one's knee＝ひざの手術を受ける"},
+    {"id":"insurance","s":"S7","w":"insurance","pos":"n","ja":"保険","ex":["When a tree fell on our car, our {insurance} paid for the repairs.","車に木が倒れてきたとき、修理代は保険でまかなえた。"],"clue":{"t":"ctx","text":"🚗 毎月払っていたおかげで、大きな修理代に困らずに済んだ。"},"memo":"car insurance＝自動車保険"},
+    {"id":"frame","s":"S7","w":"frame","pos":"n","ja":"枠・額縁","ex":["The photo was fine, but the wooden {frame} around it had cracked.","写真は無事だったが、周りの木製の額縁にはひびが入っていた。"],"clue":{"t":"ctx","text":"🖼️ 写真を壁に飾るとき、その周りにはめるもの。"},"memo":"a picture frame＝写真や絵を飾る額"},
+    {"id":"shelter","s":"S7","w":"shelter","pos":"n","ja":"避難所・保護","ex":["When the river flooded our street, the school gym became a {shelter} for families.","川の水があふれて通りが水につかったとき、学校の体育館が家族の避難所になった。"],"clue":{"t":"ctx","text":"🏫 家にいられなくなった人が体育館に集まった。"},"memo":"take shelter＝避難する"},
+    {"id":"territory","s":"S7","w":"territory","pos":"n","ja":"領土","ex":["The island is part of our country's {territory}, even though no one lives there.","その島には誰も住んでいないが、わが国の領土の一部だ。"],"clue":{"t":"ctx","text":"🏝️ 無人島にも、どの国に属するかという区別がある。"},"memo":"動物の「縄張り」も territory"},
+    {"id":"boundary","s":"S7","w":"boundary","pos":"n","ja":"境界（線）","ex":["This low wall marks the {boundary} between our garden and our neighbor's garden.","この低い塀が、うちの庭と隣の庭との境界を示している。"],"clue":{"t":"ctx","text":"🧱 塀のこちらはうちの庭、向こうはお隣。"},"memo":"the boundary between A and B＝二つを分ける境界"},
+    {"id":"habitat","s":"S7","w":"habitat","pos":"n","ja":"生息地","ex":["The pond is the only {habitat} for these frogs in our town; they live nowhere else here.","この池は町で唯一のこのカエルの生息地で、町内のほかの場所にはいない。"],"clue":{"t":"ctx","text":"🐸 カエルが食べ、育ち、卵を産む場所。"},"memo":"natural habitat＝自然の生息地"},
+    {"id":"district","s":"S7","w":"district","pos":"n","ja":"地区","ex":["In the old shopping {district}, every street has small shops on both sides.","昔からの商業地区では、どの通りにも道の両側に小さな店が並んでいる。"],"clue":{"t":"ctx","text":"🏘️ 地図を見ると、その一帯に商店が集まっている。"},"memo":"a shopping district＝商業地区"},
+    {"id":"conservation","s":"S7","w":"conservation","pos":"n","ja":"保護・保全","ex":["Forest {conservation} means keeping trees standing, not just planting new ones.","森林の保全には、新しい木を植えるだけでなく、今ある木を残すことも含まれる。"],"clue":{"t":"ctx","text":"🌳 苗を植えるだけでなく、古い森も残したい。"},"memo":"conserve＝資源や自然を大切に守る"},
+    {"id":"harvest","s":"S7","w":"harvest","pos":"n","ja":"収穫（量）","ex":["This year's apple {harvest} filled ten boxes; last year we filled only six.","今年のリンゴの収穫は十箱分だった。去年は六箱にしかならなかった。"],"clue":{"t":"ctx","text":"🍎 果樹園から運び出した箱を数えている。"},"memo":"a good harvest＝豊作"},
+    {"id":"predator","s":"S7","w":"predator","pos":"n","ja":"捕食動物","ex":["A rabbit eats grass, but a fox is a {predator}: it hunts rabbits for food.","ウサギは草を食べるが、キツネは捕食動物で、ウサギを狩って食べる。"],"clue":{"t":"ctx","text":"🦊 草を食べる側ではなく、ウサギを追う側。"},"memo":"捕らえて食べられる側は prey"},
+    {"id":"trap","s":"S7","w":"trap","pos":"n","ja":"わな","ex":["The mouse went into the {trap} for the cheese, and the little door shut behind it.","ネズミがチーズを目当てにわなに入ると、後ろで小さな扉が閉まった。"],"clue":{"t":"ctx","text":"🐭 入ると自分では外に出られない仕掛け。"},"memo":"set a trap＝わなを仕掛ける"},
+    {"id":"trick","s":"S7","w":"trick","pos":"n","ja":"こつ","ex":["The {trick} to opening this jar is to warm the lid first.","この瓶を開けるこつは、まずふたを温めることだ。"],"clue":{"t":"ctx","text":"🫙 力を入れなくても、ひと工夫で開けられる。"},"memo":"the trick to doing＝〜するこつ"},
+    {"id":"fault","s":"S7","w":"fault","pos":"n","ja":"責任","ex":["It was my {fault} that we missed the train: I read the wrong time.","電車に乗り遅れたのは私の責任だ。私が時刻を読み間違えたのだ。"],"clue":{"t":"ctx","text":"🚃 間違った時刻を教えたのは自分だった。"},"memo":"It's not your fault.＝君のせいじゃない。"},
+    {"id":"discount","s":"S7","w":"discount","pos":"n","ja":"割引","ex":["With the student {discount}, my ticket cost eight dollars instead of ten.","学生割引で、私の切符は十ドルではなく八ドルになった。"],"clue":{"t":"ctx","text":"🎟️ 学生証を見せると二ドル安くなった。"},"memo":"get a discount＝割引を受ける"},
+    {"id":"cooperation","s":"S7","w":"cooperation","pos":"n","ja":"協力・共同","ex":["Moving the piano took everyone's {cooperation}: four of us lifted it while Dad held the door open.","ピアノを運ぶにはみんなの協力が必要だった。四人で持ち上げ、お父さんが扉を開けておいた。"],"clue":{"t":"ctx","text":"🎹 一人では運べないけれど、役割を分ければ動かせる。"},"memo":"cooperate with someone＝人と協力する"},
+    {"id":"dialogue","s":"S7","w":"dialogue","pos":"n","ja":"対話・会話","ex":["Our class wrote a short {dialogue}: one student asked for directions, and another answered.","クラスで短い会話を書いた。一人の生徒が道を尋ね、別の生徒が答えた。"],"clue":{"t":"ctx","text":"💬 二人が交互に話す台本。"},"memo":"a dialogue between A and B＝二人の対話"},
+    {"id":"verbal","s":"S7","w":"verbal","pos":"adj","ja":"言葉の","ex":["A nod was not enough; the nurse needed a {verbal} answer, so I said yes.","うなずくだけでは足りなかった。看護師は言葉での返答を求めていたので、私は「はい」と言った。"],"clue":{"t":"ctx","text":"🗣️ 身ぶりではなく、口に出して伝える。"},"memo":"verbal instructions＝言葉による指示"},
+    {"id":"internal","s":"S7","w":"internal","pos":"adj","ja":"内部の","ex":["The phone looked fine on the outside, but an {internal} wire was broken.","外から見ると電話機は何ともなかったが、内部の線が一本切れていた。"],"clue":{"t":"ctx","text":"📱 外側には傷がない。開けて初めて故障が見えた。"},"memo":"反対は external"},
+    {"id":"solid","s":"S7","w":"solid","pos":"adj","ja":"しっかりした","ex":["The old shelf shook, but the new one is {solid} enough to hold all our books.","古い棚はぐらぐらしたが、新しい棚は全部の本を載せられるほどしっかりしている。"],"clue":{"t":"ctx","text":"📚 分厚い本を並べても、棚はびくともしない。"},"memo":"a solid base＝しっかりした土台"},
+    {"id":"remote","s":"S7","w":"remote","pos":"adj","ja":"遠く離れた","ex":["They live in a {remote} village, a five-hour walk from the nearest road.","彼らは最寄りの道路まで歩いて五時間もかかる、人里離れた村に住んでいる。"],"clue":{"t":"ctx","text":"🏔️ 道路の終点からも、まだ何時間も歩く。"},"memo":"a remote island＝遠く離れた島"},
+    {"id":"principal","s":"S7","w":"principal","pos":"adj","ja":"主要な","ex":["Rain was our {principal} problem on the trip; the cold bothered us much less.","旅行でのいちばんの問題は雨で、寒さはそれほど気にならなかった。"],"clue":{"t":"ctx","text":"☔ 困ったことはいくつかあったが、一番は雨だった。"},"memo":"principle（原則）とはつづりが違う"},
+    {"id":"sophisticated","s":"S7","w":"sophisticated","pos":"adj","ja":"高性能の・精巧な","ex":["This {sophisticated} camera can follow one bird even when a hundred birds fly past.","この高性能カメラは、百羽もの鳥が飛んできても一羽だけを追い続けられる。"],"clue":{"t":"ctx","text":"📷 たくさんの鳥の中でも、一羽を見失わない機械。"},"memo":"人については「洗練された」の意味もある"},
+    {"id":"equivalent","s":"S7","w":"equivalent","pos":"adj","ja":"等しい・相当する","ex":["One hour of practice a day for a week is {equivalent} to seven hours in total.","一週間毎日一時間練習することは、合計七時間の練習に相当する。"],"clue":{"t":"ctx","text":"⏱️ 一時間を七回。まとめて数えると？"},"memo":"be equivalent to A＝Aに相当する"},
+    {"id":"rational","s":"S7","w":"rational","pos":"adj","ja":"理性的な","ex":["I was angry, so I waited until I could think clearly and make a {rational} decision.","腹が立っていたので、落ち着いて考え、理性的な判断ができるようになるまで待った。"],"clue":{"t":"ctx","text":"🧠 怒りにまかせて決めず、理由を考えてから決めた。"},"memo":"a rational decision＝理性的な判断"},
+    {"id":"relevant","s":"S7","w":"relevant","pos":"adj","ja":"関係がある","ex":["For our report on local birds, photos of nests are {relevant}, but photos of cars are not.","地元の鳥についてのレポートには、巣の写真は関係があるが、車の写真は関係がない。"],"clue":{"t":"ctx","text":"🐦 鳥についての資料に入れるなら、どちらの写真？"},"memo":"be relevant to A＝Aに関係がある"},
+    {"id":"absolute","s":"S7","w":"absolute","pos":"adj","ja":"絶対的な","ex":["The king had {absolute} power: no one could say no to him, not even a judge.","王は絶対的な権力を持ち、裁判官でさえ王に逆らえなかった。"],"clue":{"t":"ctx","text":"👑 王の決定を変えられる人は一人もいない。"},"memo":"absolute power＝絶対的な権力"},
+    {"id":"frequent","s":"S7","w":"frequent","pos":"adj","ja":"頻繁な","ex":["We made {frequent} stops on the drive because the baby needed a break every half hour.","赤ちゃんが三十分ごとに休む必要があったので、ドライブの途中で頻繁に車を止めた。"],"clue":{"t":"ctx","text":"🚗 出発したと思ったら、また休憩。"},"memo":"frequently＝頻繁に"},
+    {"id":"permanent","s":"S7","w":"permanent","pos":"adj","ja":"永続的な","ex":["Write your name in pencil, not in {permanent} ink: the next student will use this book too.","次の生徒もこの本を使うので、名前は消えないインクではなく鉛筆で書いてください。"],"clue":{"t":"ctx","text":"🖊️ 消しゴムで消せないと、次の持ち主が困る。"},"memo":"permanent ink＝消えないインク"},
+    {"id":"intense","s":"S7","w":"intense","pos":"adj","ja":"強烈な","ex":["The heat from the oven was so {intense} that I stepped back as soon as I opened the door.","オーブンの熱気があまりにも強烈で、扉を開けるなり一歩下がった。"],"clue":{"t":"ctx","text":"🔥 扉を開けた瞬間、思わず体が後ろへ。"},"memo":"intense heat＝強烈な熱"},
+    {"id":"meaningful","s":"S7","w":"meaningful","pos":"adj","ja":"意味のある","ex":["The gift was small but {meaningful}: Dad gave me the pen he had used to write to Mom.","小さいけれど意味のある贈り物だった。父が母に手紙を書いていたペンをくれたのだ。"],"clue":{"t":"ctx","text":"🖋️ 値段よりも、父と母の思い出がうれしい。"},"memo":"meaning＋-ful（〜に満ちた）"},
+    {"id":"evil","s":"S7","w":"evil","pos":"adj","ja":"邪悪な","ex":["In the story, an {evil} queen steals the villagers' food just to watch them suffer.","その物語では、邪悪な女王が、村人たちが苦しむのを見たいというだけで食べ物を奪う。"],"clue":{"t":"ctx","text":"👑 人が苦しむのを喜ぶ、物語の女王。"},"memo":"an evil plan＝悪だくみ"},
+    {"id":"extinct","s":"S7","w":"extinct","pos":"adj","ja":"絶滅した","ex":["Dodos are {extinct}; not a single one is alive anywhere in the world.","ドードーは絶滅しており、世界中のどこにも一羽も生きていない。"],"clue":{"t":"ctx","text":"🦤 昔はいた鳥を、今はどの島へ行っても見つけられない。"},"memo":"become extinct＝絶滅する"},
+    {"id":"random","s":"S7","w":"random","pos":"adj","ja":"無作為の","ex":["The winner was chosen by a {random} draw: we pulled one name from a hat.","勝者は無作為の抽選で選ばれた。帽子から名前を一つ引いたのだ。"],"clue":{"t":"ctx","text":"🎫 誰の名前を引くかは、引く人にもわからない。"},"memo":"at random＝無作為に"},
+    {"id":"raw","s":"S7","w":"raw","pos":"adj","ja":"生の","ex":["Don't eat the chicken while it is {raw}; cook it first.","鶏肉は生のまま食べないで。まず火を通して。"],"clue":{"t":"ctx","text":"🍗 フライパンに入れる前の肉。"},"memo":"raw vegetables＝生野菜"},
+    {"id":"rude","s":"S7","w":"rude","pos":"adj","ja":"無礼な","ex":["It was {rude} of me to keep looking at my phone while you were speaking. I'm sorry.","君が話している間ずっとスマホを見ていたのは失礼だった。ごめん。"],"clue":{"t":"ctx","text":"📱 せっかく話してくれているのに、目は画面。"},"memo":"be rude to someone＝人に失礼な態度を取る"},
+    {"id":"mere","s":"S7","w":"mere","pos":"adj","ja":"単なる・ほんの","ex":["The trip took a {mere} ten minutes instead of an hour.","移動には一時間ではなく、ほんの十分しかかからなかった。"],"clue":{"t":"ctx","text":"⏰ 一時間かかると思ったのに、もう着いた。"},"memo":"a mere five minutes＝ほんの五分"},
+    {"id":"tropical","s":"S7","w":"tropical","pos":"adj","ja":"熱帯の","ex":["On this {tropical} island near the equator, it stays warm even in January.","赤道に近いこの熱帯の島では、一月でも暖かいままだ。"],"clue":{"t":"ctx","text":"🌴 冬でも暖かく、ヤシの木が生えている。"},"memo":"the tropics＝熱帯地方"},
+    {"id":"forth","s":"S7","w":"forth","pos":"adv","ja":"前へ・先へ","ex":["At sunrise, the travelers set {forth} from the village and began their long walk.","日の出とともに旅人たちは村から出発し、長い道のりを歩き始めた。"],"clue":{"t":"ctx","text":"🌅 朝日が昇った。旅人たちは村をあとにする。"},"memo":"set forth＝出発する"}
   ]
 };
