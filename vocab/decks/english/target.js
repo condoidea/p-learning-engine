@@ -1,5 +1,5 @@
 /* =========================================================
- * WORD AVENUE（英単語）デッキ「ターゲット」— S1〜S7（624語）
+ * WORD AVENUE（英単語）デッキ「ターゲット」— S1〜S7（626語）
  *
  *  単語と意味は、利用者が手で打ち込んだリストから（綴り・訳の誤りを直し、利用者の確認のうえで内蔵）。
  *  直したもの：綴り31件（masure → measure など）、訳10件（statement 生命 → 声明 など）、
@@ -7,7 +7,7 @@
  *  「force 〜 to do」は force のカードにまとめた（use: force A to do）。
  *  S6（2026-12-26）：利用者入力の91語を追加し、明らかな綴り・訳の誤り7件を修正。
  *  S7（2026-12-26）：利用者入力の47語を追加。
- *  S7（2026-12-28）：後半の確定46語を追加（計93語、確認待ち3語は保留）。
+ *  S7（2026-12-28）：後半の確定46語を追加。さらに利用者確認済みの2語を追加（計95語、未確定1語は除外）。
  *  例文・予想の手がかり・覚え方は、このアプリのためのオリジナル。
  *  例文の決まり：見出し語以外の語はやや低めのレベル。意味が伝わる自然な場面を優先し、
  *  同じ区間の別の見出し語を入れる工夫は任意（2回ずつの出現は必須としない）。
@@ -764,7 +764,9 @@ window.VOCAB_DECK = {
     {"id":"fault","s":"S7","w":"fault","pos":"n","ja":"責任","ex":["It was my {fault} that we missed the train: I read the wrong time.","電車に乗り遅れたのは私の責任だ。私が時刻を読み間違えたのだ。"],"clue":{"t":"ctx","text":"🚃 間違った時刻を教えたのは自分だった。"},"memo":"It's not your fault.＝君のせいじゃない。"},
     {"id":"discount","s":"S7","w":"discount","pos":"n","ja":"割引","ex":["With the student {discount}, my ticket cost eight dollars instead of ten.","学生割引で、私の切符は十ドルではなく八ドルになった。"],"clue":{"t":"ctx","text":"🎟️ 学生証を見せると二ドル安くなった。"},"memo":"get a discount＝割引を受ける"},
     {"id":"cooperation","s":"S7","w":"cooperation","pos":"n","ja":"協力・共同","ex":["Moving the piano took everyone's {cooperation}: four of us lifted it while Dad held the door open.","ピアノを運ぶにはみんなの協力が必要だった。四人で持ち上げ、お父さんが扉を開けておいた。"],"clue":{"t":"ctx","text":"🎹 一人では運べないけれど、役割を分ければ動かせる。"},"memo":"cooperate with someone＝人と協力する"},
+    {"id":"patent","s":"S7","w":"patent","pos":"n","ja":"特許","ex":["She got a {patent} for her new type of umbrella, so other companies could not copy her design without permission.","彼女は新しいタイプの傘の特許を取得したため、他の会社が許可なくその設計をまねることはできなかった。"],"clue":{"t":"ctx","text":"☂️ 新しい傘を発明した。ほかの会社に勝手にまねされないようにするための権利。"},"memo":"get a patent for A＝Aの特許を取得する"},
     {"id":"dialogue","s":"S7","w":"dialogue","pos":"n","ja":"対話・会話","ex":["Our class wrote a short {dialogue}: one student asked for directions, and another answered.","クラスで短い会話を書いた。一人の生徒が道を尋ね、別の生徒が答えた。"],"clue":{"t":"ctx","text":"💬 二人が交互に話す台本。"},"memo":"a dialogue between A and B＝二人の対話"},
+    {"id":"component","s":"S7","w":"component","pos":"n","ja":"構成要素","ex":["The battery is a key {component} of this toy car; without it, the car cannot move.","電池はこのおもちゃの車の重要な構成要素だ。電池がなければ車は動かない。"],"clue":{"t":"ctx","text":"🚗 電池、車輪、モーターなど、車を作る一つ一つの部分。"},"memo":"a component of A＝Aの構成要素"},
     {"id":"verbal","s":"S7","w":"verbal","pos":"adj","ja":"言葉の","ex":["A nod was not enough; the nurse needed a {verbal} answer, so I said yes.","うなずくだけでは足りなかった。看護師は言葉での返答を求めていたので、私は「はい」と言った。"],"clue":{"t":"ctx","text":"🗣️ 身ぶりではなく、口に出して伝える。"},"memo":"verbal instructions＝言葉による指示"},
     {"id":"internal","s":"S7","w":"internal","pos":"adj","ja":"内部の","ex":["The phone looked fine on the outside, but an {internal} wire was broken.","外から見ると電話機は何ともなかったが、内部の線が一本切れていた。"],"clue":{"t":"ctx","text":"📱 外側には傷がない。開けて初めて故障が見えた。"},"memo":"反対は external"},
     {"id":"solid","s":"S7","w":"solid","pos":"adj","ja":"しっかりした","ex":["The old shelf shook, but the new one is {solid} enough to hold all our books.","古い棚はぐらぐらしたが、新しい棚は全部の本を載せられるほどしっかりしている。"],"clue":{"t":"ctx","text":"📚 分厚い本を並べても、棚はびくともしない。"},"memo":"a solid base＝しっかりした土台"},
