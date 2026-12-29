@@ -652,9 +652,24 @@
     var cell = $('#hExp').parentNode;
     if (window.ExpDeco) ExpDeco.apply(cell, S.day.date ? S.day.exp : 0, S.day.xd, function (lv) {
       S.day.xd = lv; V.save();
-      setTimeout(function () { if (cell.offsetParent) FX.burst(cell, 'tile', 16); }, 600);   /* 1つめの飾りが着くのに合わせて */
+      ding('back');
+      setTimeout(function () { if (cell.offsetParent) FX.burst(cell, 'tile', 30); }, 350);
+      if (lv >= 3) setTimeout(function () { if (cell.offsetParent) FX.burst(cell, 'petal', 20 + lv * 2); }, 850);
     });
+    renderStk();
   }
+  /* 🏅 連続の行：その日の EXP のメダル（銅・銀・金・ホロ）と、5日からの回る連続メダル（medal.js）。見せた段階は S.day.md／S.streak.ms */
+  function renderStk() {
+    if (!window.Medal) return;
+    Medal.row($('#hStk'), { n: V.streak().n, days: V.streakDays(7), from: $('#hExp').parentNode, seenDay: S.day.md, seenStk: S.streak.ms,
+      onDay: function (t) { S.day.md = t; V.save(); },
+      onStk: function (k) { S.streak.ms = k; V.save(); },
+      onLand: function (el, big) { if (big) { ding('levelUp', 3); FX.burst(el, 'mix', 30); setTimeout(function () { FX.rain('tile'); }, 300); } else { ding('stamp', 2); FX.burst(el, 'tile', 14); } } });
+  }
+  /* ホームのごほうびの音。開いてから一度もふれていないときは鳴らさない（たまって、あとでまとめて鳴ってしまうため） */
+  var touched = false;
+  document.addEventListener('pointerdown', function () { touched = true; }, { capture: true, once: true });
+  function ding(k, a) { if (touched && window.Snd && Snd[k]) Snd[k](a); }
   /* アプリに戻ってきたとき：日付が変わっていたら、ホームを今日のものに（2026-12-23 Issue #16）。
    *  学習中・結果の画面ではさわらない（ホームに戻ったときに変わる）。ドームや本の場面の途中なら、数字だけ */
   function comeBack() {
@@ -709,10 +724,6 @@
     $('#hWant').hidden = !wl.length;
     if (wl.length) $('#hWant').innerHTML = '<span class="wb">' + cs(wl[0].w, { mood: 'wow' }) + '</span><span>💬 新しい型：<b>' + esc(typeLabel(wl[0].id)) + '</b> の <b>' + TN[wl[0].t].name + '</b>' +
       '</span>';   /* ほかに何体いるかは出さない（数で急かさない） */
-    var sk = V.streak(), hs = $('#hStk');
-    hs.hidden = !sk.n;   /* 0日（まだ・3日以上あいた）のときは何も出さない。「切れた」とは言わない */
-    if (sk.n) hs.innerHTML = '<span class="stk-t">🔥 つづいて <b>' + sk.n + '日</b></span><span class="stk-dots" aria-hidden="true">' +
-      sk.week.map(function (s) { return s === 'rest' ? '<i class="stk-d rest">💤</i>' : '<i class="stk-d ' + s + '"></i>'; }).join('') + '</span>';
     $('#hRange').hidden = D.sections.length < 2;
     $('#hRange').innerHTML = '📗 範囲：<b>' + esc(rangeText()) + '</b><small>変える ›</small>';
     renderRoad();
@@ -732,6 +743,7 @@
   function openStreak() {
     var sk = V.streak(), box = $('#sheetBody');
     box.innerHTML = '<p class="u-title">🔥 つづいて ' + sk.n + '日</p>' +
+      Medal.sheet({ days: V.streakDays(28), best: Math.max(sk.best, sk.n) }) +
       '<p class="stk-exp">1問でも答えた日が「来た日」。<br>1日・2日休んでも続く。<br>3日あいたら、また1日目から。<br>通算の「会いに来た日」は減らない。</p>' +
       '<p class="stk-exp"><b>最長</b>　' + Math.max(sk.best, sk.n) + '日<br><b>通算</b>　' + V.cameDays() + '日</p>';
     $('#sheet').hidden = false;
@@ -4633,9 +4645,9 @@
       return { k: kind, id: id, p: p };
     },
     /* 連続記録（?debug のときだけ）。日付の列 ['2026-11-05', …] を入れるとホームをそれで描き直す（保存はしない）。省くと、いまの計算結果を返す。2つめの引数で「今日」も差しかえられる */
-    streak: function (dates, todayStr) {
+    streak: function (dates, todayStr, exps) {
       if (!isDebug()) return false;
-      if (dates) { V.streakOverride(dates, todayStr); if (!$('#home').hidden) renderHome(); }
+      if (dates) { V.streakOverride(dates, todayStr, exps); if (!$('#home').hidden) renderHome(); }
       return V.streak();
     },
     /* 「文で使う」を始める（?debug のときだけ）。ids を省くと自動で選ぶ（集めた語がなければ、例文のある語を仮に使う）。VUI.cur ＝ { id, type:'exspell'|'cloze', right } */

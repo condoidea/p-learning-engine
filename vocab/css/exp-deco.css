@@ -1,33 +1,54 @@
-/* 「今日 EXP」の枠の飾り（exp-deco.js）。どれも枠の線の上に重ねるだけで、枠の大きさは変えない */
-.st[data-xd] { position: relative; }
+/* 「今日 EXP」の枠の飾り（exp-deco.js）。枠の大きさは変えない。ずっと動くのは段階4の光と段階5の星だけ（transform と opacity だけ） */
+.st[data-xd] { position: relative; background: linear-gradient(160deg, #fffdf6, #fff3cf); border-color: #f0d48c; }
 .xd { position: absolute; top: -1px; right: -1px; bottom: -1px; left: -1px; pointer-events: none;
-  --xd-gold: #f3c767; --xd-star: #f3c767; --xd-leaf: #86ad78; --xd-gem1: #c3a6e8; --xd-gem2: #f58ea0; --xd-gem3: #a9d5dd; --xd-glow: rgba(243, 199, 103, .5); }
+  --xd-gold: #efb52f; --xd-star: #ffc93f; --xd-line: #b9791a; --xd-leaf: #6fae62; --xd-gem1: #a77be6; --xd-gem2: #f5688a; --xd-gem3: #58bfdc; --xd-bow: #ee5f70; }
 /* 英語のスキンは、紺・れんが色・マスタードに寄せる */
-html[data-skin="avenue"] .xd { --xd-gold: #dcae55; --xd-star: #e0a83b; --xd-leaf: #7f9a73; --xd-gem1: #6f8fb8; --xd-gem2: #c4707a; --xd-gem3: #8fb8de; --xd-glow: rgba(224, 168, 59, .45); }
+html[data-skin="avenue"] .xd { --xd-gold: #dba02c; --xd-star: #f2b632; --xd-line: #96651a; --xd-leaf: #6d9a63; --xd-gem1: #4778c2; --xd-gem2: #cf5566; --xd-gem3: #62a9dc; --xd-bow: #c24a4a; }
 .xd svg { display: block; }
 .xd > svg { position: relative; overflow: visible; }
+/* 枠：2 金 → 3・4 光る金 → 5 虹 */
+.st[data-xd="2"], .st[data-xd="3"] { background: linear-gradient(160deg, #fffbea, #ffe9a8); }
+.st[data-xd="4"] { background: linear-gradient(160deg, #fffbe6, #ffe28c 55%, #ffeeb8); }
+.st[data-xd="5"] { background: linear-gradient(120deg, #ffe0ee, #fff5cd 32%, #d9f7e6 58%, #d8e8ff 80%, #ecdcff); }
 .st[data-xd="2"] .xd::before, .st[data-xd="3"] .xd::before, .st[data-xd="4"] .xd::before, .st[data-xd="5"] .xd::before {
-  content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border: 1.5px solid var(--xd-gold); border-radius: 16px; }
-.st[data-xd="5"] .xd::before { box-shadow: 0 0 0 2.5px rgba(243, 199, 103, .22), 0 0 10px 2px var(--xd-glow); }
-.xd-star { fill: var(--xd-star); stroke: var(--xd-star); stroke-width: 1.6; stroke-linejoin: round; }
-.xd-spark { fill: var(--xd-star); }
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border: 2.5px solid var(--xd-gold); border-radius: 16px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85); }
+.st[data-xd="3"] .xd::before { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85), 0 0 8px 1px rgba(255, 200, 60, .55); }
+.st[data-xd="4"] .xd::before { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85), 0 0 12px 3px rgba(255, 196, 40, .65); }
+.st[data-xd="5"] .xd::before { border: 0; padding: 3.5px; background: linear-gradient(100deg, #ff7eb8, #ffc94d 28%, #5fdc9c 52%, #57b8ff 76%, #b285ff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); box-shadow: none; }
+.st[data-xd="5"] { box-shadow: 0 0 14px 4px rgba(214, 150, 255, .55); }
+.stats .st[data-xd="4"] #hExp, .stats .st[data-xd="5"] #hExp { color: #9a4d00; text-shadow: 0 1px 0 #fff, 0 0 6px rgba(255, 255, 255, .9); }
+/* 飾り */
+.xd-star { fill: var(--xd-star); stroke: var(--xd-line); stroke-width: 1; stroke-linejoin: round; }
+.xd-face { fill: #6b4636; } .xd-face path { fill: none; stroke: #6b4636; stroke-width: .8; stroke-linecap: round; }
+.xd-fl { stroke: #fff; stroke-width: .5; } .xd-fl.f1 { fill: #f77f9c; } .xd-fl.f2 { fill: #ffab7d; } .xd-fl.f3 { fill: #b493ea; } .xd-fl .xd-fc { fill: #ffe27a; stroke: none; }
+.xd-spark { fill: #fff; stroke: #ffb52e; stroke-width: .9; stroke-linejoin: round; }
 .xd-stem { fill: none; stroke: var(--xd-leaf); stroke-width: 1.2; stroke-linecap: round; }
-.xd-leaf { fill: var(--xd-leaf); }
-.xd-berry { fill: var(--xd-gem2); }
-.xd-gem1, .xd-gem2, .xd-gem3 { stroke-width: 1; stroke-linejoin: round; }
-.xd-gem1 { fill: var(--xd-gem1); stroke: var(--xd-gem1); }
-.xd-gem2 { fill: var(--xd-gem2); stroke: var(--xd-gem2); }
-.xd-gem3 { fill: var(--xd-gem3); stroke: var(--xd-gem3); }
-.xd-shine { fill: #fffaf0; opacity: .75; }
-/* 段階が上がったときだけ、1回（約1.5秒）：枠がぽんとはずむ → 光の輪がひろがる → 飾りが上から1つずつ */
-.xd-hop { z-index: 3; animation: xd-hop .6s ease-out; }
+.xd-leaf { fill: var(--xd-leaf); stroke: #fff; stroke-width: .4; }
+.xd-bow { fill: var(--xd-bow); stroke: #fff; stroke-width: .7; stroke-linejoin: round; }
+.xd-gem1, .xd-gem2, .xd-gem3 { stroke: #fff; stroke-width: .9; stroke-linejoin: round; }
+.xd-gem1 { fill: var(--xd-gem1); }
+.xd-gem2 { fill: var(--xd-gem2); }
+.xd-gem3 { fill: var(--xd-gem3); }
+.xd-shine { fill: #fff; opacity: .8; }
+.xd-tw { animation: xd-tw 2.6s ease-in-out infinite; }
+@keyframes xd-tw { 0%, 100% { transform: scale(.35) rotate(-25deg); opacity: .2; } 50% { transform: scale(1.15); opacity: 1; } }
+/* 枠の中を、ときどき光が走る */
+.xd-sw { position: absolute; inset: 3px; border-radius: 13px; overflow: hidden; }
+.xd-sw::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: 0; width: 34px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85), rgba(255, 255, 255, 0)); transform: translateX(-60px) skewX(-20deg); animation: xd-sweep 4.5s ease-in-out infinite; }
+@keyframes xd-sweep { 0%, 62% { transform: translateX(-60px) skewX(-20deg); } 100% { transform: translateX(230px) skewX(-20deg); } }
+/* 段階が上がったときだけ、1回：枠がはずむ・うしろに光が広がる → 光の輪 → 飾りが上から1つずつ */
+.xd-hop { z-index: 3; animation: xd-hop .75s ease-out; }
 .xd-new { animation: xd-drop .65s cubic-bezier(.34, 1.45, .5, 1) backwards; }
-.xd-up::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--xd-gold); border-radius: 16px; opacity: 0; animation: xd-ring .8s ease-out .2s; }
-.st .xd-new2::before, .st .xd-new5::before { animation: xd-fade .5s ease-out .25s backwards; }
-@keyframes xd-hop { 30% { transform: scale(1.07); } 60% { transform: scale(.985); } }
-@keyframes xd-drop { from { opacity: 0; transform: translateY(-26px) rotate(-40deg) scale(2.6); } 35% { opacity: 1; } }
+.xd-up::after { content: ''; position: absolute; inset: 0; border: 4px solid var(--xd-gold); border-radius: 16px; opacity: 0; animation: xd-ring .8s ease-out .2s; }
+.xd-rays { position: absolute; z-index: -1; left: 50%; top: 50%; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 50%; opacity: 0; background: repeating-conic-gradient(rgba(255, 205, 70, .85) 0 11deg, rgba(255, 240, 190, .35) 11deg 22deg);
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%); mask-image: radial-gradient(circle, #000 35%, transparent 70%); animation: xd-rays 1.9s ease-out; }
+@keyframes xd-rays { from { opacity: 0; transform: scale(.2); } 25% { opacity: 1; transform: scale(1) rotate(12deg); } 70% { opacity: 1; } to { opacity: 0; transform: scale(1.05) rotate(50deg); } }
+@keyframes xd-hop { 25% { transform: scale(1.1) rotate(-1.5deg); } 50% { transform: scale(.97) rotate(1deg); } 75% { transform: scale(1.02); } }
+@keyframes xd-drop { from { opacity: 0; transform: translateY(-34px) rotate(-60deg) scale(2.4); } 35% { opacity: 1; } }
 .xd-new.xd-rise { animation-name: xd-rise; }
 @keyframes xd-rise { from { opacity: 0; transform: translateY(12px) scale(.2); } }
-@keyframes xd-ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.07, 1.25); } }
+@keyframes xd-ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.09, 1.35); } }
+.st .xd-new2::before, .st .xd-new5::before { animation: xd-fade .5s ease-out .25s backwards; }
 @keyframes xd-fade { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .xd-hop, .xd-new, .xd-up::after, .st .xd-new2::before, .st .xd-new5::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .xd-hop, .xd-new, .xd-up::after, .xd-tw, .xd-sw::before, .st .xd-new2::before, .st .xd-new5::before { animation: none; } .xd-sw, .xd-rays { display: none; } }

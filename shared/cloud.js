@@ -87,6 +87,10 @@
     if (N.streak && O.streak) {
       R.streak = Object.assign({}, N.streak, { d: uniq(N.streak.d, O.streak.d).sort(function (x, y) { return dayNum(x) - dayNum(y); }) });
       maxOf(R.streak, N.streak, O.streak, ['best']);
+      if (N.streak.x || O.streak.x) {   /* 日ごとの EXP（ホームのメダル）：同じ日は多いほう */
+        R.streak.x = Object.assign({}, O.streak.x, N.streak.x);
+        Object.keys(O.streak.x || {}).forEach(function (k) { R.streak.x[k] = Math.max(R.streak.x[k] || 0, O.streak.x[k] || 0); });
+      }
     }
     if (dayNum(O.cameDay) > dayNum(N.cameDay)) R.cameDay = O.cameDay;
     maxOf(R, N, O, ['cameN', 'lastSeen']);

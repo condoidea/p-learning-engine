@@ -730,16 +730,10 @@ body.hot-typing #stage, body.hot-typing .sh { padding-bottom: 42vh; }   /* キ�
 @keyframes bng-glow { from { box-shadow: 0 0 0 3px var(--ok); } to { box-shadow: 0 0 0 7px var(--ok-bg); } }
 @keyframes bng-shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
 @keyframes bng-hop { 40% { transform: translateY(-14px) scale(1.12); } }
-/* 連続記録（stk-）：ホームの小さな1行。今日まだのときも赤や警告の色は使わない。動きなし */
+/* 連続記録（stk-）：ホームの1行。メダルの見た目と動きは medal.css。今日まだのときも赤や警告の色は使わない */
 .stk-line[hidden] { display: none; }   /* 0日のとき、空の白い帯が出ていた（2026-12-22） */
 .stk-line:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-bottom: 8px; padding: 6px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 15px; text-align: left; }
 .stk-t b { font-family: var(--f-es); font-weight: 800; }
-.stk-dots { display: flex; align-items: center; gap: 5px; flex: none; }
-.stk-d { display: block; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; font-style: normal; font-size: 15px; line-height: 14px; text-align: center; }
-.stk-d.on { background: var(--accent); }
-.stk-d.rest { width: auto; height: auto; border-radius: 0; line-height: 1; }
-.stk-d.off { width: 6px; height: 6px; margin: 0 4px; background: var(--line-strong); }
-.stk-d.today { border: 2px dotted var(--muted); }
 .stk-exp { margin: 8px 0; font-size: 16px; line-height: 1.7; }
 .bng-game { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
 .bng-game b { font-size: 18px; }

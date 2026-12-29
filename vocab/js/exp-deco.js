@@ -1,6 +1,7 @@
 /* =========================================================
  * exp-deco.js — ホームの「今日 EXP」の枠の飾り（段階0〜5）
- *  数字が主役なので、飾りは枠の線の上だけに置く（文字に重ねない・大きさを変えない）
+ *  数字が主役なので、飾りは枠の線の上に置く（文字に重ねない・枠の大きさを変えない）。段階ごとに、枠の色と光も変わる（2026-12-29 依頼者「地味」）
+ *   1 顔つきの星 → 2 金の枠と花 → 3 月桂樹とリボン → 4 宝石・金の数字・走る光 → 5 虹の枠・またたく星
  *  ExpDeco.level(exp) / ExpDeco.apply(cell, exp, seen, onShow)   見た目は exp-deco.css
  *   seen：今日もう見せた段階（なければ 0）。それより上がっていたら、枠が見えるようになってから1回だけ動いてつく。
  *   onShow(段階)：動きはじめたとき（見せた段階を残す・星を散らす）
@@ -34,19 +35,30 @@
     return '<g transform="scale(' + size + ')">' + path(cls, GEM) + '<path class="xd-shine" d="M-2.2-3H.2L-1.6-1H-3.8Z"/></g>';
   }
 
+  var FACE = '<g class="xd-face"><circle cx="-2.1" cy="-.3" r=".8"/><circle cx="2.1" cy="-.3" r=".8"/><path d="M-1.5 1.3Q0 2.8 1.5 1.3"/></g>';
+  function flower(cls, x, y, r) {
+    var p = '';
+    for (var i = 0; i < 5; i++) p += '<circle cx="' + (Math.sin(i * 1.2566) * 3).toFixed(1) + '" cy="' + (-Math.cos(i * 1.2566) * 3).toFixed(1) + '" r="2.7"/>';
+    return '<g class="xd-fl ' + cls + '" transform="translate(' + x + ' ' + y + ') scale(' + r + ')">' + p + '<circle class="xd-fc" r="2"/></g>';
+  }
+  var BOW = '<path class="xd-bow" d="M-1 0Q-9-7-10-1T-1 1ZM1 0Q9-7 10-1T1 1ZM-1 1L-5 7-2 6 0 2 2 6 5 7 1 1Z"/><circle class="xd-bow" r="2.3"/>';
+  function twinkle(size, delay) { return '<g class="xd-tw" style="animation-delay:' + delay + 's">' + path('xd-spark', SPARK, size) + '</g>'; }
+
   function art(lv, from) {
     /* 新しい飾りは、枠がはずんだあとに1つずつ */
-    function add(need, x, y, dx, dy, body) { if (lv >= need) s += at(x, y, dx, dy, body, need > from ? .25 + .14 * n++ : -1, need === 3 ? ' xd-rise' : ''); }   /* 葉は大きいので、数字に重ならないよう下から */
+    function add(need, x, y, dx, dy, body) { if (lv >= need) s += at(x, y, dx, dy, body, need > from ? .3 + .13 * n++ : -1, need === 3 ? ' xd-rise' : ''); }   /* 葉は大きいので、数字に重ならないよう下から */
     var s = '', n = 0;
-    add(3, '50%', '100%', 0, -1, SPRIG + '<g transform="scale(-1 1)">' + SPRIG + '</g><circle class="xd-berry" r="2.3" cy="1"/>');
-    add(1, '100%', 0, -14, 1, path('xd-star', STAR));
-    add(4, '50%', 0, 0, 0, gem('xd-gem1', 1));
-    add(4, 0, '100%', 11, -3, gem('xd-gem2', .8));
-    add(4, '100%', '100%', -11, -3, gem('xd-gem3', .8));
-    add(5, 0, 0, 13, 1, path('xd-spark', SPARK));
-    add(5, '100%', 0, -28, -1, path('xd-spark', SPARK, .6));
-    add(5, '100%', '50%', 0, 7, path('xd-spark', SPARK, .7));
-    return '<svg width="100%" height="100%" overflow="visible" focusable="false">' + s + '</svg>';
+    add(3, '50%', '100%', 0, 0, '<g transform="scale(1.4 1.3)">' + SPRIG + '<g transform="scale(-1 1)">' + SPRIG + '</g></g>' + BOW);
+    add(1, '100%', 0, -13, 1, '<g transform="scale(1.75) rotate(10)">' + path('xd-star', STAR) + FACE + '</g>');
+    add(2, 0, 0, 12, 1, flower('f2', 9.5, 1, 1.05) + flower('f3', -4, 7, .95) + flower('f1', 0, -1, 1.45));
+    add(4, '50%', 0, 0, 0, '<g transform="rotate(-24) translate(-13 1)">' + gem('xd-gem3', 1) + '</g><g transform="rotate(24) translate(13 1)">' + gem('xd-gem2', 1) + '</g>' + gem('xd-gem1', 1.75));
+    add(4, 0, '100%', 11, -3, gem('xd-gem2', 1.35));
+    add(4, '100%', '100%', -11, -3, gem('xd-gem3', 1.35));
+    add(5, 0, '50%', 0, 6, twinkle(1.5, 0));
+    add(5, '100%', '50%', 0, 6, twinkle(1.6, -.7));
+    add(5, '100%', 0, -37, -3, twinkle(1.1, -1.3));
+    add(5, 0, 0, 38, -3, twinkle(1.2, -1.9));
+    return (lv >= 4 ? '<i class="xd-sw"></i>' : '') + '<svg width="100%" height="100%" overflow="visible" focusable="false">' + s + '</svg>';
   }
 
   function draw(cell, lv, from) {
@@ -57,7 +69,7 @@
     el = document.createElement('span');
     el.className = 'xd' + (lv > from ? ' xd-up' : '') + (from < 2 && lv >= 2 ? ' xd-new2' : '') + (from < 5 && lv === 5 ? ' xd-new5' : '');
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = art(lv, from);
+    el.innerHTML = (lv > from ? '<i class="xd-rays"></i>' : '') + art(lv, from);
     cell.setAttribute('data-xd', lv);
     cell.appendChild(el);
     return el;
@@ -75,23 +87,26 @@
     var lv = level(exp), from = Math.min(seen || 0, lv);
     if (cell._xdTo === lv) return;   /* 同じ段階なら作り直さない（ホームを描き直すたびに動かないように） */
     clearTimeout(cell._xdT);
-    cell._xdTo = lv;
+    cell._xdTo = lv; cell._xdB = lv !== from;
     draw(cell, from, from);
     if (lv === from) return;
     /* ホームがふわっと出てくる動き（0.45秒＋順番待ち）が終わってから。その中で動かすと、枠がまだ薄くて気づかない */
     cell._xdT = setTimeout(function look() {
-      if (!cell.offsetParent) { cell._xdTo = -1; return; }   /* 見る前にほかの画面へ：次にホームへ戻ったときに */
+      if (!cell.offsetParent) { cell._xdTo = -1; cell._xdB = false; return; }   /* 見る前にほかの画面へ：次にホームへ戻ったときに */
       if (!clear(cell)) { cell._xdT = setTimeout(look, 400); return; }
       var el = draw(cell, lv, from);
       cell.classList.add('xd-hop');
       if (onShow) onShow(lv);
       /* 動きの印は1回で外す。残すと、画面を切りかえて戻るたびに CSS の動きがやり直される */
       cell._xdT = setTimeout(function () {
+        cell._xdB = false;
         cell.classList.remove('xd-hop'); el.className = 'xd';
+        var ry = el.querySelector('.xd-rays'); if (ry) el.removeChild(ry);
         [].forEach.call(el.querySelectorAll('.xd-new'), function (a) { a.removeAttribute('class'); a.removeAttribute('style'); });
       }, 2400);
     }, 900);
   }
 
-  window.ExpDeco = { level: level, apply: apply };
+  /* busy：これから動く・動いているあいだ（メダルは、このあとに動く） */
+  window.ExpDeco = { level: level, apply: apply, clear: clear, busy: function (cell) { return !!(cell && cell._xdB); } };
 })();

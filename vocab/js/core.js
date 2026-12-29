@@ -170,7 +170,12 @@
   }
 
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  function rollDay() { var t = today(); if (S.day.date !== t) S.day = { date: t, exp: 0, grown: [], caught: [] }; }
+  function rollDay() { var t = today(); if (S.day.date !== t) { keepExp(); S.day = { date: t, exp: 0, grown: [], caught: [] }; } }
+  /* 🏅 その日の EXP を日ごとに残す（ホームのメダル。直近60日。2026-12-29）。S.streak.x = { 日付: EXP }。これより前の日は分からないので、作らない */
+  function keepExp() {
+    var d = S.day, st = S.streak; if (!st || !st.d || !d.date || !(d.exp > 0)) return;
+    st.x = st.x || {}; st.x[d.date] = Math.max(st.x[d.date] || 0, d.exp);
+  }
   rollDay();
   /* 会いに来た日（通算）。連続記録ではないので、休んでも減らない・途切れない。その日に1問でも答えたら数える */
   function came() {
@@ -181,11 +186,11 @@
 
   /* ---- 休んでも切れにくい連続記録 ----
    *  「来た日」（came() と同じきっかけ）の並びから計算する。来た日どうしが 3日以内（あいた日が 0〜2日）なら続く。まる3日あいたら、新しく1日目から。
-   *  あいた日は「おやすみ」として自動であつかう（券も操作もない）。数字は「来た日の数」。S.streak = { d: [日付…直近60日], best, pend }
+   *  あいた日は「おやすみ」として自動であつかう（券も操作もない）。数字は「来た日の数」。S.streak = { d: [日付…直近400日], best, pend }
    *  streakCalc は純粋な関数（引数：日付の列と今日。'2026-11-05' のゼロ埋めなしでも可） */
-  var STK_GAP = 3, STK_KEEP = 60;
+  var STK_GAP = 3, STK_KEEP = 400, STK_XKEEP = 60;   /* 日付は400日分（60日分だと、連続100日に届かなかった。2026-12-29）。日ごとの EXP は60日分 */
   function dayNo(s) { var m = /^(\d+)-(\d+)-(\d+)$/.exec(String(s)); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : NaN; }
-  function streakCalc(dates, todayStr) {
+  function streakCalc(dates, todayStr, span) {   /* span：さかのぼる日数（省くと直近7日） */
     var T = dayNo(todayStr), seen = {}, ds = [];
     (dates || []).forEach(function (s) { var n = dayNo(s); if (!isNaN(n) && n <= T && !seen[n]) { seen[n] = 1; ds.push(n); } });
     ds.sort(function (a, b) { return a - b; });
@@ -194,7 +199,7 @@
     var L = ds.length ? ds[ds.length - 1] : null, came = L === T, alive = L !== null && T - L <= STK_GAP;
     var n = alive ? run : 0;
     var week = [];
-    for (var d = T - 6; d <= T; d++) {
+    for (var d = T - (span || 7) + 1; d <= T; d++) {
       var st = 'off';
       if (seen[d]) st = 'on';
       else if (d === T) st = 'today';
@@ -224,6 +229,7 @@
     st.pend = { day: t, n: after.n, rest: before.alive && !isNaN(L) && T - L > 1, longest: after.n >= 2 && after.n > prevBest };
     var lim = T - STK_KEEP;
     st.d = st.d.filter(function (s) { return dayNo(s) >= lim; });
+    Object.keys(st.x || {}).forEach(function (s) { if (dayNo(s) < T - STK_XKEEP) delete st.x[s]; });
   }
   var STK_OV = null;   /* テスト用：?debug のとき VUI.streak(dates) が日付の列を差しかえる（保存はしない） */
 
@@ -298,7 +304,7 @@
 
   function gain(id, n) {
     var c = S.cards[id], before = c.lv;
-    c.exp += n; S.day.exp += n; S.total.exp += n;
+    c.exp += n; S.day.exp += n; S.total.exp += n; keepExp();
     var lv = rankOf(c.exp);
     if (lv > c.lv) c.lv = lv;
     if (S.day.grown.indexOf(id) < 0) S.day.grown.push(id);
@@ -516,7 +522,17 @@
       if (!STK_OV) r.best = Math.max(r.best, S.streak.best || 0);
       return r;
     },
-    streakOverride: function (dates, todayStr) { STK_OV = dates ? { d: dates, t: todayStr } : null; },
+    streakOverride: function (dates, todayStr, exps) { STK_OV = dates ? { d: dates, t: todayStr, x: exps } : null; },
+    /* 直近 span 日を古い順に：{ st: on／rest／today／off, exp: その日の EXP（記録がなければ null）, dow: 曜日 0〜6 } */
+    streakDays: function (span) {
+      var t = STK_OV && STK_OV.t || today(), T = dayNo(t), x = {}, src = STK_OV ? STK_OV.x || {} : S.streak.x || {};
+      Object.keys(src).forEach(function (k) { x[dayNo(k)] = src[k]; });
+      if (!STK_OV && S.day.date === t) x[T] = S.day.exp;
+      return streakCalc(STK_OV ? STK_OV.d : S.streak.d, t, span).week.map(function (st, i) {
+        var n = T - span + 1 + i;
+        return { st: st, exp: n in x ? x[n] : null, dow: new Date(n * 864e5).getUTCDay() };
+      });
+    },
     /* その日はじめて来たときの最初の結果で、一度だけ返す：{ n, rest, longest }。なければ null */
     streakNote: function () {
       var p = S.streak.pend; if (!p) return null;
