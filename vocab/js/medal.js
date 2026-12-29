@@ -38,6 +38,7 @@
 
   /* o：{ n, days, from: EXP の枠, seenDay, seenStk, onDay(t), onStk(k), onLand(el, 連続メダルか) } */
   function row(el, o) {
+    (el._mdA || []).forEach(function (x) { x.kill(); }); el._mdA = [];   /* 途中で描き直されたら、前の動きの続きが古い内容で上書きしないように止める */
     clearTimeout(el._mdT); if (el._mdO) { el._mdO.remove(); el._mdO = null; }
     el.hidden = !o.n;   /* 0日（まだ・3日以上あいた）のときは何も出さない。「切れた」とは言わない */
     if (!o.n) return;
@@ -62,12 +63,12 @@
       var a = mid(o.from), b = mid(m), w = m.offsetWidth / 84, box = document.createElement('div');
       box.setAttribute('aria-hidden', 'true'); box.innerHTML = coin(t); el.parentNode.appendChild(box); el._mdO = box;
       var f = box.firstChild; f.classList.add('md-fly'); m.style.opacity = 0;
-      gsap.timeline()
+      el._mdA.push(gsap.timeline()
         .fromTo(f, { x: a[0], y: a[1], scale: 0, rotationY: -900, transformPerspective: 600 }, { y: a[1] - 26, scale: 1, duration: .4, ease: 'back.out(1.8)' })
         .to(f, { rotationY: 0, duration: .95, ease: 'power2.out' }, 0)
         .to(f, { x: b[0], y: b[1], scale: w, duration: .5, ease: 'power2.in' }, .5)
         .add(function () { box.remove(); if (el._mdO === box) el._mdO = null; m.style.opacity = ''; land(); }, 1)
-        .to(m, { scale: 1.4, duration: .12, ease: 'power2.out' }, 1).to(m, { scale: 1, duration: .5, ease: 'elastic.out(1, .45)', clearProps: 'all' }, 1.12);
+        .to(m, { scale: 1.4, duration: .12, ease: 'power2.out' }, 1).to(m, { scale: 1, duration: .5, ease: 'elastic.out(1, .45)', clearProps: 'all' }, 1.12));
     }
     function stkMedal() {
       if (!el.offsetParent) return;
@@ -78,7 +79,7 @@
       box.innerHTML = '<i class="sm-rays"></i><span class="sm-big">' + big(k) + '</span><p>' + STEPS[k - 1] + '日 つづいた！</p>';
       el.parentNode.appendChild(box); el._mdO = box;
       var g = box.querySelector('.sm-big'), c = box.querySelector('.sm-coin'), p = box.querySelector('p'), r = box.querySelector('.sm-rays');
-      gsap.timeline()
+      el._mdA.push(gsap.timeline()
         .fromTo(g, { scale: 0, y: 60 }, { scale: 1, y: 0, duration: .7, ease: 'back.out(1.7)' })
         .fromTo(c, { rotationY: -1080 }, { rotationY: 0, duration: 1.7, ease: 'power3.out' }, 0)
         .fromTo(r, { scale: .2, opacity: 0, rotation: 0 }, { scale: 1, opacity: 1, duration: .6, ease: 'power2.out' }, .15).to(r, { rotation: 70, duration: 2.6, ease: 'none' }, .15)
@@ -89,8 +90,8 @@
           function done() { box.remove(); if (el._mdO === box) el._mdO = null; if (el.offsetParent) draw(el, o, t, k); }   /* 着いてから入れかえる（重い端末で、途中の影が残らないように） */
           if (!el.offsetParent) { done(); return; }
           var a = mid(g), b = mid(el.querySelector('.stk-m'));
-          gsap.to(g, { x: b[0] - a[0], y: b[1] - a[1], scale: .3125, duration: .5, ease: 'power2.in', onComplete: done });
-        }, 2.4);
+          el._mdA.push(gsap.to(g, { x: b[0] - a[0], y: b[1] - a[1], scale: .3125, duration: .5, ease: 'power2.in', onComplete: done }));
+        }, 2.4));
     }
   }
 

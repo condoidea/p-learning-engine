@@ -40,12 +40,14 @@
    *  here     アプリの中で、そのアプリの新しいものを知らせる（url のアプリの中でだけ出す。ほかのアプリでは出さない）
    *  click    「▶」で、リンクの代わりにお知らせを閉じて、このアプリの中のこの要素（CSS セレクタ）を押す（here といっしょに使う）
    *  face     先生の絵（'molmo' ＝ モルモ先生、'push' ＝ わすれんぼう。なければ絵なし）
+   *  off      true のあいだは、どのアプリでも出さない（2026-12-29 依頼者「古いのでいったん全部止める」。もう一度出すときは、この行を消す）
    *  tag / title / sub / body / go   表示する文（body は HTML）
    * ========================================================= */
   var ITEMS = [
     {
       /* 単語アプリの中（¡VAMOS!・WORD AVENUE などデッキごと）で、あそび場の3つ目のゲームを知らせる（2026-12-05 依頼者） */
       id: 'vocab-pair',
+      off: true,
       url: 'vocab.html',
       here: true,
       feature: true,
@@ -59,6 +61,7 @@
     },
     {
       id: 'mole',
+      off: true,
       url: 'mole.html',
       opened: ['le.news.mole.opened', 'mole.v1'],
       exclude: ['relativo.html'],
@@ -71,6 +74,7 @@
     },
     {
       id: 'mole-review',
+      off: true,
       url: 'mole.html',
       opened: ['le.news.mole.opened', 'mole.v1'],
       updated: '2026-11-04T16:00',
@@ -84,6 +88,7 @@
     },
     {
       id: 'vocab-push',
+      off: true,
       url: 'vocab.html',
       href: 'vocab.html?deck=juku-1009',
       app: 'vocab.html#juku-1009',
@@ -117,6 +122,7 @@
     return (it.opened || []).some(function (k) { return !!get(k); });
   }
   function due(it) {
+    if (it.off) return false;
     if (it.here ? it.url !== file : it.url === file) return false;
     if ((it.exclude || []).indexOf(file) >= 0) return false;
     if (it.until && new Date() > new Date(it.until + 'T23:59:59')) return false;
