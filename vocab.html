@@ -81,6 +81,12 @@
       <label><input type="checkbox" id="tgQuiet"> 🔇 音なしモード（聞き取りの問題を出さない）</label>
       <label><input type="checkbox" id="tgSound"> 🔈 効果音</label>
       <label id="tgSpeakRow"><input type="checkbox" id="tgSpeak"> 🗣 発音を読み上げ</label>
+      <div id="voiceSettings" hidden style="width:100%;min-width:0">
+        <label for="voiceSelect">読み上げ音声</label>
+        <select id="voiceSelect" aria-describedby="voiceNotice" style="max-width:100%;font-size:16px;min-height:34px"></select>
+        <button type="button" id="voicePreview">試聴</button>
+        <div id="voiceNotice" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
@@ -185,7 +191,7 @@
 <script src="vocab/js/exp-deco.js?v=3"></script>
 <script src="vocab/js/medal.js?v=2"></script>
 <script src="vocab/js/album.js?v=1"></script>
-<script src="vocab/js/ui.js?v=113"></script>
+<script src="vocab/js/ui.js?v=114"></script>
 <script src="shared/perf-meter.js?v=1"></script>
 <script src="news/news.js?v=11"></script>
 </body>

@@ -30,15 +30,50 @@
       document.removeEventListener('pointerdown', unlock, true);
       try { if (!syn.speaking) { var u = new SpeechSynthesisUtterance(''); u.volume = 0; syn.speak(u); } } catch (e) { /* 読み上げできない */ }
     }, true);
+    /* cloud.js は cloud.* を同期しない。音声URIは端末・ブラウザ固有なのでここにだけ保存する。 */
+    var lang = String(D.lang || 'es').toLowerCase().replace('_', '-').split('-')[0];
+    var locale = String(D.voice || (lang === 'en' ? 'en-US' : 'es-ES')).toLowerCase().replace('_', '-');
+    var app = (window.VocabDecks && VocabDecks.app && VocabDecks.app.prefix) || 'vocab';
+    var choiceKey = 'cloud.device.voice.v1.' + app + '.' + locale;
+    var choice = '';
+    try { choice = localStorage.getItem(choiceKey) || ''; } catch (e) { /* 保存できなくても使える */ }
+    function list() {
+      try { return syn && syn.getVoices ? syn.getVoices() || [] : []; } catch (e) { return []; }
+    }
+    function normalized(v) { return String(v.lang || '').replace('_', '-').toLowerCase(); }
+    function voiceId(v) { return JSON.stringify([String(v.voiceURI || ''), normalized(v), String(v.name || '')]); }
+    function choices(vs) {
+      var used = Object.create(null);
+      return (vs || list()).filter(function (v) {
+        var id = voiceId(v);
+        if ((!v.voiceURI && !v.name) || normalized(v).split('-')[0] !== lang || used[id]) return false;
+        used[id] = true;
+        return true;
+      });
+    }
+    function stop() {
+      clearTimeout(sayT); sayFn = null; holdTo = 0;
+      try { if (syn && (syn.speaking || syn.pending)) syn.cancel(); } catch (e) { /* 止められない */ }
+    }
     function find() {
       if (!syn) return null;
-      var vs = syn.getVoices() || [], L = D.lang || 'es', VL = (D.voice || (L === 'en' ? 'en-US' : 'es-ES')).toLowerCase();
-      voice = vs.filter(function (v) { return v.lang && v.lang.replace('_', '-').toLowerCase() === VL; })[0] ||
+      var vs = list(), L = D.lang || 'es', VL = (D.voice || (L === 'en' ? 'en-US' : 'es-ES')).toLowerCase();
+      var selected = choice && choices(vs).filter(function (v) { return voiceId(v) === choice; })[0];
+      voice = selected || vs.filter(function (v) { return v.lang && v.lang.replace('_', '-').toLowerCase() === VL; })[0] ||
               vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(L) === 0; })[0] || null;
       return voice;
     }
     if (syn) { find(); if ('onvoiceschanged' in syn) syn.onvoiceschanged = function () { find(); refreshSpeak(); }; }
     return {
+      voices: function () { return choices(); },
+      voiceId: voiceId,
+      chosen: function () { return choice; },
+      choose: function (uri) {
+        if (uri && !choices().some(function (v) { return voiceId(v) === uri; })) return;
+        stop(); choice = uri; find();
+        try { if (choice) localStorage.setItem(choiceKey, choice); else localStorage.removeItem(choiceKey); } catch (e) { /* 保存できない */ }
+      },
+      stop: stop,
       can: function () { return !!(syn && (voice || find())); },   /* この端末で読み上げられるか */
       /* いま読み上げを使うか。🔇 音なしモード・読み上げオフのときは使わない（🔊 ボタンも、音だけが手がかりの「聞こえた単語の意味は？」も出さない） */
       ok: function () { return !S.settings.quiet && !!S.settings.speak && !!(syn && (voice || find())); },
@@ -52,6 +87,7 @@
         clearTimeout(sayT);
         sayFn = function () {
           sayFn = null;
+          if (S.settings.quiet || !S.settings.speak || !voice) return;
           try {
             if (syn.speaking || syn.pending) syn.cancel();
             var u = new SpeechSynthesisUtterance(t);
@@ -82,7 +118,27 @@
     t.checked = q;
     ['#tgSound', '#tgSpeak'].forEach(function (k) { var e = $(k); e.disabled = q; e.closest('label').classList.toggle('off', q); });
   }
-  function refreshSpeak() { $$('.say').forEach(function (b) { b.hidden = !Speech.ok(); }); }
+  function refreshVoiceControls() {
+    var row = $('#tgSpeakRow'), settings = $('#voiceSettings'), select = $('#voiceSelect'), preview = $('#voicePreview');
+    if (row) row.hidden = !Speech.can();
+    if (!settings || !select || !preview) return;   /* WORD PLAZA の入口には選択欄がない */
+    var vs = Speech.voices(), chosen = Speech.chosen(), available = false;
+    settings.hidden = !vs.length;
+    while (select.firstChild) select.removeChild(select.firstChild);
+    function option(value, label) {
+      var o = document.createElement('option'); o.value = value; o.textContent = label; select.appendChild(o);
+    }
+    option('', '自動（従来の音声）');
+    vs.forEach(function (v) { var id = Speech.voiceId(v); option(id, v.name + ' (' + v.lang + ')'); if (id === chosen) available = true; });
+    select.value = available ? chosen : '';
+    $('#voiceNotice').textContent = chosen && !available ? '以前選んだ音声が利用できないため自動で読み上げます。' : 'この端末だけの設定です。';
+    select.disabled = !!S.settings.quiet || !S.settings.speak;
+    preview.disabled = select.disabled || !Speech.can();
+  }
+  function refreshSpeak() {
+    $$('.say').forEach(function (b) { b.hidden = !Speech.ok(); });
+    refreshVoiceControls();
+  }
   function sayBtn(text, cls) { return '<button class="say ' + (cls || '') + '" data-say="' + esc(text) + '" aria-label="読み上げ"' + (Speech.ok() ? '' : ' hidden') + '>🔊</button>'; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-say]');
@@ -733,8 +789,8 @@
     $('#hWild').textContent = '👋 おかえり！ みんな待ってたよ。まずは ' + Math.min(wild, chunkSize()) + '体だけ、会いに行こう';
     $('#tgSound').checked = S.settings.sound;
     $('#tgSpeak').checked = S.settings.speak;
-    $('#tgSpeakRow').hidden = !Speech.can();
     quietUi();
+    refreshVoiceControls();
     if (G) G.fromTo('#home .anim', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: 'power3.out' });
     maybeNudge();
   }
@@ -4583,10 +4639,14 @@
     $('#hStk').addEventListener('click', openStreak);
     $('#sheet').addEventListener('click', function (e) { if (e.target.id === 'sheet' || e.target.closest('.sh-close')) closeSheet(); });
     $('#tgSound').addEventListener('change', function (e) { S.settings.sound = e.target.checked; V.save(); });
-    $('#tgSpeak').addEventListener('change', function (e) { S.settings.speak = e.target.checked; V.save(); refreshSpeak(); });
+    $('#tgSpeak').addEventListener('change', function (e) { S.settings.speak = e.target.checked; if (!S.settings.speak) Speech.stop(); V.save(); refreshSpeak(); });
+    if ($('#voiceSelect')) $('#voiceSelect').addEventListener('change', function (e) { Speech.choose(e.target.value); refreshVoiceControls(); });
+    if ($('#voicePreview')) $('#voicePreview').addEventListener('click', function () {
+      Speech.say((D.lang || 'es') === 'en' ? 'Hello. Today is a beautiful day.' : 'Hola. Buenos días. Hoy vamos a aprender español.', false, true);
+    });
     if ($('#tgQuiet')) $('#tgQuiet').addEventListener('change', function (e) {
       S.settings.quiet = e.target.checked; V.save();
-      if (S.settings.quiet && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (x) { /* 読み上げを止められない */ } }
+      if (S.settings.quiet) Speech.stop();
       quietUi(); refreshSpeak();
     });
     $('#xReset').addEventListener('click', function () { if (confirm('このデッキの記録（図鑑・経験値）をすべて消します。よろしいですか？')) V.reset(); });
