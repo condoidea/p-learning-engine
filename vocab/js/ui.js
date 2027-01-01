@@ -600,7 +600,7 @@
     $('#sheetBody').innerHTML = '<p class="u-title">🔮 街のスノードーム</p><div class="dm-big"><canvas class="dm-cv" width="' + DOME_W + '" height="' + DOME_H + '"></canvas></div><p class="dm-name"></p><div class="dm-shelf">' +
       all.map(function (x) { return x.i < domeSeen() ? '<button type="button" class="dm-c" data-i="' + x.i + '" aria-label="' + esc(x.s.name) + '">' + domeThumb(x.s) + '<small>' + esc(x.s.name) + '</small></button>' : '<span class="dm-c no"><i>？</i><small>' + x.s.n + '語〜</small></span>'; }).join('') + '</div>' + (window.Album ? Album.button(ALBUM_KEY) : '');
     var al = $('#sheetBody .al-open');
-    if (al) al.addEventListener('click', function () { if (window.Snd) Snd.flip(); Album.open(ALBUM_KEY, $('#sheetBody'), openDomes); $('#sheet .sh').scrollTop = 0; });
+    if (al) al.addEventListener('click', function () { if (window.Snd) Snd.flip(); albumNow(); Album.open(ALBUM_KEY, $('#sheetBody'), openDomes, Album.monthlyCounts ? albumCounts() : null); $('#sheet .sh').scrollTop = 0; });
     var cv = $('#sheetBody .dm-cv');
     function show(i) {
       var s = Town.STAGES[i], c = cv.getContext('2d'), th = new Image(); cv._spin = (cv._spin || 0) + 1; cv._at = i;
@@ -617,6 +617,27 @@
   }
   /* 📔 今月の1枚を残す。ドームの場面を待っている間や、花を次に回すときも、本当の段階で。
    *  広場を描くときだけでなく、結果が決まったときと、アプリを離れるときにも呼ぶ：月末に結果の画面や学習の途中で閉じても、その月に残るように（2026-12-23 Issue #16） */
+  /* アルバムを開くときだけ、現在の記録と同じ言語の別デッキの記録を数える。
+   * 学習中の保存待ちにも対応するため、現在のデッキ（混合を含む）は S の値を使う。
+   * 別デッキはキャッシュせず読み直す。活用カードは語数から除外する。 */
+  function albumCounts() {
+    var cards = [], skip = Object.create(null), seen = Object.create(null);
+    skip[V.D0.id] = 1;
+    (V.D.with || []).forEach(function (x) { skip[x.id] = 1; });
+    Object.keys(S.cards).forEach(function (k) {
+      if (k.indexOf('cj:') !== 0 && V.word(k)) cards.push(S.cards[k]);
+    });
+    (VocabDecks.builtin || []).filter(function (b) { return b.app === TLANG; }).concat(VocabDecks.list().filter(function (d) { return (d.lang || 'es') === TLANG; })).forEach(function (d) {
+      if (skip[d.id] || seen[d.id]) return; seen[d.id] = 1;
+      try {
+        var p = JSON.parse(localStorage.getItem(VocabDecks.progressKey(d.id)));
+        if (p && p.cards && typeof p.cards === 'object' && !Array.isArray(p.cards)) Object.keys(p.cards).forEach(function (k) {
+          if (k.indexOf('cj:') !== 0) cards.push(p.cards[k]);
+        });
+      } catch (e) { /* 読める記録だけを集計する */ }
+    });
+    return Album.monthlyCounts(cards);
+  }
   function albumNow() {
     if (!window.Album || !townOn()) return;
     var w = townWords(), k = Math.max(Math.min(lsNum(TOWN_KEY), Town.STAGES.length), Town.stageOf(w));

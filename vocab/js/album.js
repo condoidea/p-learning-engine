@@ -75,6 +75,27 @@
     return [pg(data.first, data.first.d.slice(0, 7), true)].concat(Object.keys(data.m).sort().map(function (k) { return pg(data.m[k], k, false); }));
   }
 
+  /* 当月に出会った語・初めて咲いた花。街の写真（v1）とは分け、残っているカードの時刻だけから集計する。
+   * 月の境界は record と today と同じ端末の現地日付。未知・不正・未来の時刻は数えない。
+   * fl は最初の開花。旧記録に fl がない場合にだけ grad を使う。 */
+  function monthlyCounts(cards, now) {
+    var m = Object.create(null), cutoff = now == null ? Date.now() : now;
+    function add(t, k) {
+      if (typeof t !== 'number' || !isFinite(t) || t <= 0 || t > cutoff) return;
+      var d = new Date(t);
+      if (!isFinite(d.getTime())) return;
+      var ym = d.getFullYear() + '-' + pad(d.getMonth() + 1);
+      if (!m[ym]) m[ym] = { w: 0, f: 0 };
+      m[ym][k]++;
+    }
+    (cards || []).forEach(function (c) {
+      if (!c || typeof c !== 'object') return;
+      add(c.cap, 'w');
+      add(c.fl == null || c.fl === 0 ? c.grad : c.fl, 'f');
+    });
+    return m;
+  }
+
   /* 棚の小さな写真帳 */
   var BOOK = '<svg viewBox="0 0 44 40" aria-hidden="true">' +
     '<rect x="6" y="5" width="34" height="32" rx="5" fill="#fffaf0"/><rect x="4" y="2" width="34" height="33" rx="5" fill="#f58ea0"/><rect x="4" y="2" width="7" height="33" rx="3.500" fill="#e07489"/>' +
@@ -94,7 +115,7 @@
   function ymText(ym) { return +ym.slice(0, 4) + '年' + +ym.slice(5, 7) + '月'; }
 
   /* body（棚のシートの中身）に描く。1度に1か月。開いたときは最新 */
-  function open(key, body, onBack) {
+  function open(key, body, onBack, counts) {
     var list = pages(key), at = list.length - 1, from = null;
     body.innerHTML = '<p class="u-title al-title">' + BOOK + '思い出アルバム</p>' +
       '<div class="al-book"><div class="al-page"></div></div>' +
@@ -105,9 +126,10 @@
       var p = list[at];
       prev.disabled = at <= 0; next.disabled = at >= list.length - 1;
       if (!p) { page.innerHTML = '<p class="al-none">まだ写真がありません</p>'; return; }
-      page.innerHTML = '<p class="al-date"><b>' + (p.first ? 'はじまりの記念' : ymText(p.ym)) + '</b><small>' + (p.first ? ymText(p.ym) + +p.d.slice(8) + '日' : '') + '</small></p>' +
+      var n = p.first ? p : counts ? counts[p.ym] || { w: 0, f: 0 } : { w: '—', f: '—' };
+      page.innerHTML = '<p class="al-date"><b>' + (p.first ? 'はじまりの記念' : ymText(p.ym)) + '</b><small>' + (p.first ? ymText(p.ym) + +p.d.slice(8) + '日・記念時点' : '当月分（現存する記録）') + '</small></p>' +
         '<div class="al-photo"><div class="al-town">' + town(p) + '</div><i></i><i></i><i></i><i></i></div>' +
-        '<p class="al-count"><span>出会った語 <b>' + p.w + '</b></span><span>咲いた花 <b>' + p.f + '</b></span></p>';
+        '<p class="al-count"><span>出会った語 <b>' + n.w + '</b></span><span>咲いた花 <b>' + n.f + '</b></span></p>';
       page.className = 'al-page';
       if (dir) { void page.offsetWidth; page.className = 'al-page ' + (dir > 0 ? 'al-from-r' : 'al-from-l'); }   /* 続けてめくっても、毎回すべる */
     }
@@ -129,5 +151,5 @@
     show(0);
   }
 
-  window.Album = { record: record, pages: pages, button: button, open: open };
+  window.Album = { record: record, pages: pages, button: button, open: open, monthlyCounts: monthlyCounts };
 })();
