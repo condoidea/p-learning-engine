@@ -1481,14 +1481,11 @@
     if (easy) return pick(t);
     if (lv >= 1) t.push('ja2es');
     if (lv >= 1 && w.def) t.push('def2w');
-    if (lv >= 2 && !/\s/.test(w.w)) t.push('spell');
-    /* 単語 → 英英の説明（定義が選択肢）は、高校生には難しすぎるので出さない（2026-10-09）。英英は「説明 → 単語」で使う */   /* 2語以上の表現（contento de）はつづりの組み立てに出さない */
-    /* 文のなかで使う練習（応用）：仲間から。つづり・穴埋め・つづって完成は、下で片寄らないように選ぶ。「ゆるく」の気分では出さない（上で返している） */
+    /* 単語 → 英英の説明（定義が選択肢）は、高校生には難しすぎるので出さない（2026-10-09）。英英は「説明 → 単語」で使う */
+    /* 日常復習は選択式を中心にする。仲間からは例文の4択穴埋めも出す。綴りの組み立ては専用の「文で使う」に限定（2027-01-02）。 */
     if (lv >= 2 && hasCloze(w)) t.push('cloze');
-    if (lv >= 2 && exOk(w)) t.push('exspell');
     if (w.pos === 'v' && CU && learned(w).length && Math.random() < 0.25) return 'form';   /* 活用した形 → 意味（意味の復習。変化は問わない） */
-    /* 半分は、いまのレベルの難しい問い方。難しい問い方が3つ以上あるとき（仲間から：つづり・穴埋め・つづって完成）は、その中から選ぶ。
-       「つづって完成」ばかりになるとテンポが落ちるので、1つに片寄らせない（2026-11-12 実測：11問中6問がつづって完成だった） */
+    /* 半分は、いまのレベルの難しい選択式の問い方。残りは通常の候補から選ぶ。 */
     var hard = t.length >= 5 ? t.slice(-3) : [t[t.length - 1]];
     return Math.random() < 0.5 ? pick(hard) : pick(t);
   }
@@ -1498,19 +1495,17 @@
     if (!easy) {
       if (w.def) p.push('def2w');
       if (hasCloze(w)) p.push('cloze');
-      if (exOk(w)) p.push('exspell');
-      if (lv >= 1 && !/\s/.test(w.w)) p.push('spell');
       if (w.pos === 'v' && CU && learned(w).length) p.push('form');
     }
     var q = p.filter(function (x) { return x !== lt; });
     return pick(q.length ? q : p);
   }
-  /* mode：'care'（なつかせる）／'retry'（さっき にげた子に、もう一度）／なし（野生戦・救出）
+  /* mode：'care'（なつかせる）／'retry'（さっき にげた子に、もう一度）／'ex'・'exRetry'（専用の文で使う）／なし（野生戦・救出）
    *  cb(false)＝思い出せなかった（runFights が、ブロックの最後にもう一度出す）
    *  ✨ きらきらの子：野生戦でときどき現れる。思い出せたら長持ち＋15%（ボスに勝ったときと同じおまけ）。まちがえても何も失わない */
   var SHINY = 0.08;
   function fight(w, tagText, cb, mode) {
-    var care = mode === 'care', retry = mode === 'retry', exm = mode === 'ex', st0 = V.state(w.id), wasWild = st0 === 'wild';
+    var care = mode === 'care', retry = mode === 'retry' || mode === 'exRetry', exm = mode === 'ex', st0 = V.state(w.id), wasWild = st0 === 'wild';
     var home = !care && !retry && !exm && V.home(w.id);   /* 🎓 里帰り */
     var shiny = !care && !retry && !exm && !V.grad(w.id) && Math.random() < SHINY;
     var hot0 = V.hot(w.id);
@@ -1521,7 +1516,8 @@
       (shiny ? '<p class="ap-shiny">✨ きらきらの子だ！ 思い出せたら 長持ち＋15%</p>' : '') + '</div>');
     if (window.Snd) Snd.appear();
     setTimeout(function () {
-      var ty = exTypes && exTypes[w.id] || typesFor(w);
+      /* 専用練習を途中で終了しても、残った出題指定を日常復習に持ち込まない。 */
+      var ty = (exm || mode === 'exRetry') && exTypes && exTypes[w.id] || typesFor(w);
       ask(w, ty, { tag: tag, track: trackHtml(w, c0, m0) }, function (ok, s) {
         var r = V.answer(w.id, ok, ty);
         if (!ok) ses.miss[w.id] = (ses.miss[w.id] || 0) + 1;
@@ -1571,7 +1567,7 @@
       var s = stage('<div class="interlude"><p class="big-t">🔁 にげた子に、もう一度</p><p>さっき思い出せなかった ' + missed.length + '体。<br>答えを見たばかりの今、自分で思い出すと残りやすい</p><button class="next go">追いかける ▶</button></div>');
       $('.go', s).addEventListener('click', function () {
         var j = 0;
-        (function one2() { var id = missed[j++]; if (!id) return done(); fightAny(id, '🔁 ' + j + ' / ' + missed.length, function () { one2(); }, 'retry'); })();
+        (function one2() { var id = missed[j++]; if (!id) return done(); fightAny(id, '🔁 ' + j + ' / ' + missed.length, function () { one2(); }, mode === 'ex' ? 'exRetry' : 'retry'); })();
       });
     }
   }
